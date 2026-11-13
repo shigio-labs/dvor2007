@@ -1,0 +1,48 @@
+{
+	"scenario": "interact",
+	"settings":
+	{
+		"overall_scalability": -1,
+		"screen_resolution": "X=1600 Y=900",
+		"r.ScreenPercentage": "0",
+		"r.AntiAliasingMethod": "4",
+		"r.DynamicGlobalIlluminationMethod": "1",
+		"r.Lumen.HardwareRayTracing": "1",
+		"r.Shadow.Virtual.Enable": "1",
+		"r.Nanite": "1",
+		"sg.ShadowQuality": "3",
+		"sg.GlobalIlluminationQuality": "3",
+		"sg.PostProcessQuality": "3",
+		"r.VSync": "0",
+		"t.MaxFPS": "0",
+		"r.VolumetricFog": "1",
+		"rhi": "D3D12",
+		"adapter": "NVIDIA GeForce RTX 4070"
+	},
+	"steps_file": "E:\\dvor2007\\fix\\s29_windows_J.txt",
+	"warm_s": 12.48171329498291,
+	"getup_s": 2.1857578754425049,
+	"checks": [
+		"PASS 004_story_stage story_stage=1 expected 1..1",
+		"PASS 005_story_enemies story_enemies=0 expected 0..0"
+	],
+	"pass": 2,
+	"fail": 0,
+	"log": [
+		"start scenario=interact adapter=NVIDIA GeForce RTX 4070",
+		"interact steps=20 from E:\\dvor2007\\fix\\s29_windows_J.txt",
+		"stood up after 2.19s",
+		"hands check PASS 004_story_stage story_stage=1 expected 1..1",
+		"hands check PASS 005_story_enemies story_enemies=0 expected 0..0",
+		"tp 750,-650,90 ok=1 -> X=750.000 Y=-650.000 Z=90.000",
+		"shot s29_window0_final",
+		"shot s29_window0_motion",
+		"tp 900,-490,90 ok=1 -> X=900.000 Y=-490.000 Z=90.000",
+		"shot s29_window1_final",
+		"tp -900,-490,90 ok=1 -> X=-900.000 Y=-490.000 Z=90.000",
+		"shot s29_window2_final",
+		"tp -1600,-3000,96 ok=1 -> X=-1600.000 Y=-3000.000 Z=96.000",
+		"shot s29_playground_check",
+		"interact summary pass=2 fail=0"
+	]
+}

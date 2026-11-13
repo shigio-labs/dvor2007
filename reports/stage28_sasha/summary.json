@@ -1,0 +1,30 @@
+{
+  "build": "Succeeded",
+  "tests": {
+    "walk": {
+      "pass": 32,
+      "fail": 0
+    },
+    "edges": {
+      "pass": 52,
+      "fail": 0
+    }
+  },
+  "total_pass": 84,
+  "total_fail": 0,
+  "model": "/Game/Dvor2007/Characters/Sasha/SK_Sasha",
+  "height_cm": 165,
+  "imported_animation_clips": 11,
+  "checkout_seconds_per_item": 5,
+  "backup": "D:/dvor2007_work/backups/stage28_pre_20261111_193114",
+  "source_sha256": {
+    "DvorShop.h": "304dbdf41c3cc8619ff802552e8d1e556499a50cc474cdeddca4f443fc5cadc6",
+    "DvorShop.cpp": "06aecdbf6091298c5d12cdf49dbd9e22dc1abb9ab106bccc0544714916b051bd"
+  },
+  "limitations": [
+    "Dialogue is text only; no voice assets supplied.",
+    "The source rig has no finger bones; facial animation and lip-sync were not connected.",
+    "Visit recognition is retained during the current play session, not a persistent relationship save.",
+    "Full companion storyline is not implemented in this character integration."
+  ]
+}

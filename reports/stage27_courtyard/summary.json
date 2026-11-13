@@ -1,0 +1,37 @@
+{
+  "pass": 61,
+  "fail": 0,
+  "routes": {
+    "walk_loop": {
+      "distance_m": 187.27,
+      "seconds": 59.69,
+      "avg_fps": 101.6,
+      "p95_ms": 11.9
+    },
+    "north_path": {
+      "distance_m": 57.55,
+      "seconds": 18.1,
+      "avg_fps": 102.9,
+      "p95_ms": 11.65
+    },
+    "garage_path": {
+      "distance_m": 58.27,
+      "seconds": 18.32,
+      "avg_fps": 102.2,
+      "p95_ms": 11.54
+    },
+    "service_path": {
+      "distance_m": 27.34,
+      "seconds": 8.65,
+      "avg_fps": 109.3,
+      "p95_ms": 10.81
+    }
+  },
+  "new_trees": 19,
+  "replaced_trees": 12,
+  "archived_floating_cutouts": 82,
+  "archived_wire_fragments": 20,
+  "backup": "D:/dvor2007_work/backups/stage27_pre_20261111_181333",
+  "final_map_snapshot": "D:/dvor2007_work/backups/stage28_pre_20261111_193114/Maps",
+  "scope": "Stage27 environment only; enemy AI moved outside the test area, traffic disabled for repeatable route checks."
+}

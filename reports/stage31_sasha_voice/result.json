@@ -1,0 +1,33 @@
+{
+  "tests": {
+    "voice": {
+      "pass": 14,
+      "fail": 0,
+      "run": "D:\\dvor2007_work\\auto\\s31_voiceC_20261112_045905"
+    },
+    "shop": {
+      "pass": 27,
+      "fail": 0,
+      "run": "D:\\dvor2007_work\\auto\\s31_shopC_20261112_050238"
+    }
+  },
+  "build": "Dvor2007Editor Win64 Development: Succeeded",
+  "source_audio": "C:\\Users\\pauul\\Downloads\\sasha_hello.mp3",
+  "source_sha256": "a6f598c4eea5a95bf809fd817c175f47e4a798760f85859a28cd69da0141b6f8",
+  "duration_seconds": 5.407354166666667,
+  "backup": "D:\\dvor2007_work\\backups\\s31_sasha_voice_pre_20261112_041108",
+  "assets": [
+    "/Game/Dvor2007/Characters/Sasha31/SK_Sasha31",
+    "/Game/Dvor2007/Characters/Sasha31/A_Sasha_HelloBody31",
+    "/Game/Dvor2007/Voice/Sasha/SW_Sasha_Hello"
+  ],
+  "face_shapes": [
+    "SpeechOpen",
+    "SpeechRound",
+    "SpeechWide",
+    "Smile",
+    "BrowRaise",
+    "BrowWorry",
+    "Blink"
+  ]
+}

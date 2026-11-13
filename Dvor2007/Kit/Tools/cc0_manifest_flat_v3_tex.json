@@ -1,0 +1,48 @@
+{
+  "ambientcg": [],
+  "polyhaven_models": [],
+  "_doc": "flat_start v3 textures (Poly Haven CC0)",
+  "hdri": [],
+  "polyhaven": [
+    {
+      "set": "PH_peeling_painted_wall",
+      "id": "peeling_painted_wall"
+    },
+    {
+      "set": "PH_painted_plaster_wall",
+      "id": "painted_plaster_wall"
+    },
+    {
+      "set": "PH_concrete_floor_worn_001",
+      "id": "concrete_floor_worn_001"
+    },
+    {
+      "set": "PH_terrazzo_tiles",
+      "id": "terrazzo_tiles"
+    },
+    {
+      "set": "PH_fabric_pattern_07",
+      "id": "fabric_pattern_07"
+    },
+    {
+      "set": "PH_cotton_jersey",
+      "id": "cotton_jersey"
+    },
+    {
+      "set": "PH_dirty_carpet",
+      "id": "dirty_carpet"
+    },
+    {
+      "set": "PH_linoleum_brown",
+      "id": "linoleum_brown"
+    },
+    {
+      "set": "PH_white_plaster_rough_01",
+      "id": "white_plaster_rough_01"
+    },
+    {
+      "set": "PH_blue_painted_planks",
+      "id": "blue_painted_planks"
+    }
+  ]
+}

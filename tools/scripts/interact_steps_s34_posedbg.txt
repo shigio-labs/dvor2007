@@ -1,0 +1,7 @@
+# pose debug
+warm
+press;E
+release;E
+sleep;;6.0
+shot;s34_pose_dbg;0.0
+end

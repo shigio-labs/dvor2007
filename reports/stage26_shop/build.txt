@@ -1,0 +1,31 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" Dvor2007Editor Win64 Development -Project=E:\dvor2007\Dvor2007\Dvor2007.uproject -WaitMutex -NoHotReload -NoHotReloadFromIDE -Log=D:\dvor2007_work\logs\ubt_s26final_20261111_131645.log
+Log file: D:\dvor2007_work\logs\ubt_s26final_20261111_131645.log
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Building Dvor2007Editor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Dvor2007 unity file: Dvor2007.cpp, DvorAutoPilot.cpp, DvorBlendAnim.cpp, DvorBloodFX.cpp, DvorCharacter.cpp, DvorCurtain.cpp, DvorDoor.cpp, DvorDrivableCar.cpp, DvorEnemy.cpp, DvorExposureZone.cpp, DvorGameMode.cpp, DvorHands.cpp, DvorHUD.cpp, DvorKnockable.cpp, DvorMatrixScreen.cpp, DvorPedestrian.cpp, DvorPropCombat.cpp, DvorRain.cpp, DvorSeat.cpp, DvorShop.cpp, DvorSwitch.cpp, DvorThrownBottle.cpp, DvorTrafficCar.cpp, DvorVehicleCombat.cpp, DvorWorldSetup.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.11 GB physical, 35.33 GB/39.61 GB committed
+  UBA Storage capacity 40 GB
+[1/6] Compile [x64] DvorAutoPilot.cpp
+[2/6] Compile [x64] DvorHUD.cpp
+[3/6] Compile [x64] DvorShop.cpp
+[4/6] Link [x64] UnrealEditor-Dvor2007.lib
+   Создается библиотека E:/dvor2007/Dvor2007/Intermediate/Build/Win64/x64/UnrealEditor/Development/Dvor2007/UnrealEditor-Dvor2007.lib и объект E:/dvor2007/Dvor2007/Intermediate/Build/Win64/x64/UnrealEditor/Development/Dvor2007/UnrealEditor-Dvor2007.exp
+[5/6] Link [x64] UnrealEditor-Dvor2007.dll
+[6/6] WriteMetadata Dvor2007Editor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 11.51 seconds
+Output binary: D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 12.42 seconds
+Trace written to file C:\Users\pauul\AppData\Local\UnrealBuildTool\Trace.uba with size 6.8kb

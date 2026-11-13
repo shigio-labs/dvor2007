@@ -1,0 +1,33 @@
+# s36 showcase (report frames): runners of the yard horde slip in blood pools around the hero
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+cmd;dvor.hero.god 1
+tp;200;300;-3900;0
+sleep;;0.3
+cmd;dvor.gore.pool 150 12 360
+cmd;dvor.gore.pool 150 8 560
+sleep;;0.3
+wait_slip;;30
+shot;s36ps_01;0.0
+sleep;;0.25
+shot;s36ps_02;0.0
+sleep;;1.6
+wait_slip;;25
+shot;s36ps_03;0.0
+sleep;;0.25
+shot;s36ps_04;0.0
+sleep;;1.6
+wait_slip;;25
+shot;s36ps_05;0.0
+sleep;;0.25
+shot;s36ps_06;0.0
+sleep;;1.6
+wait_slip;;25
+shot;s36ps_07;0.0
+sleep;;0.25
+shot;s36ps_08;0.0
+expect;gore_slips;1;60
+end

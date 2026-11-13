@@ -1,0 +1,26 @@
+# Двор 2007: репозиторий кода, настроек, отчётов и скриптов.
+# Ассеты (Dvor2007/Content, Dvor2007/SourceArt) ведутся отдельным локальным хранилищем на D:, см. tools/README.md.
+
+# ассеты: только в локальном хранилище (кроме питон-скриптов редактора)
+/Dvor2007/Content/*
+!/Dvor2007/Content/Python/
+/Dvor2007/SourceArt/
+
+# сборка и кэши Unreal
+/Dvor2007/Binaries/
+/Dvor2007/Intermediate/
+/Dvor2007/Saved/
+/Dvor2007/DerivedDataCache/
+/Dvor2007/Build/
+
+# рабочие папки
+/backups/
+/logs/
+/tmp/
+/refdvor/
+
+# локальные настройки и мусор
+.claude/settings.local.json
+__pycache__/
+*.pyc
+Thumbs.db

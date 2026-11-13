@@ -1,0 +1,6 @@
+# Правила Git LFS для ассетов перенесены в локальное хранилище ассетов (D:\dvor2007_git\assets.git\info\attributes).
+# В репозитории кода LFS не используется, общие правила заданы в .gitattributes в корне.
+* text=auto
+*.ps1 text eol=crlf
+*.ini text eol=crlf
+*.py  text eol=lf

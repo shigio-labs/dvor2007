@@ -1,0 +1,2568 @@
+{
+ "errors": [],
+ "flat_actors": [
+  [
+   "Floor",
+   "StaticMeshActor",
+   [
+    600.0,
+    -4710.0,
+    675.0
+   ]
+  ],
+  [
+   "Ceiling",
+   "StaticMeshActor",
+   [
+    600.0,
+    -4710.0,
+    950.0
+   ]
+  ],
+  [
+   "Wall_Left_Calendar",
+   "StaticMeshActor",
+   [
+    798.0,
+    -4710.0,
+    812.5
+   ]
+  ],
+  [
+   "Wall_Right",
+   "StaticMeshActor",
+   [
+    402.0,
+    -4710.0,
+    812.5
+   ]
+  ],
+  [
+   "Wall_Back_Door",
+   "StaticMeshActor",
+   [
+    600.0,
+    -4928.0,
+    812.5
+   ]
+  ],
+  [
+   "WinWall_Left",
+   "StaticMeshActor",
+   [
+    715.0,
+    -4492.0,
+    812.5
+   ]
+  ],
+  [
+   "WinWall_Right",
+   "StaticMeshActor",
+   [
+    425.0,
+    -4492.0,
+    812.5
+   ]
+  ],
+  [
+   "WinWall_Below",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4492.0,
+    722.5
+   ]
+  ],
+  [
+   "WinWall_Above",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4492.0,
+    930.0
+   ]
+  ],
+  [
+   "WinFrame_Top",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4496.0,
+    911.0
+   ]
+  ],
+  [
+   "WinFrame_Bottom",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4496.0,
+    769.0
+   ]
+  ],
+  [
+   "WinFrame_L",
+   "StaticMeshActor",
+   [
+    636.0,
+    -4496.0,
+    840.0
+   ]
+  ],
+  [
+   "WinFrame_R",
+   "StaticMeshActor",
+   [
+    444.0,
+    -4496.0,
+    840.0
+   ]
+  ],
+  [
+   "WinFrame_Mid",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4496.0,
+    840.0
+   ]
+  ],
+  [
+   "WinHandle",
+   "StaticMeshActor",
+   [
+    552.0,
+    -4503.0,
+    850.0
+   ]
+  ],
+  [
+   "WinGlass",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4495.0,
+    840.0
+   ]
+  ],
+  [
+   "WindowSill",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4514.0,
+    763.0
+   ]
+  ],
+  [
+   "Radiator_Fin_00",
+   "StaticMeshActor",
+   [
+    480.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_01",
+   "StaticMeshActor",
+   [
+    489.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_02",
+   "StaticMeshActor",
+   [
+    499.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_03",
+   "StaticMeshActor",
+   [
+    508.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_04",
+   "StaticMeshActor",
+   [
+    518.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_05",
+   "StaticMeshActor",
+   [
+    527.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_06",
+   "StaticMeshActor",
+   [
+    537.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_07",
+   "StaticMeshActor",
+   [
+    546.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_08",
+   "StaticMeshActor",
+   [
+    556.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_09",
+   "StaticMeshActor",
+   [
+    565.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_10",
+   "StaticMeshActor",
+   [
+    575.0,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Radiator_Fin_11",
+   "StaticMeshActor",
+   [
+    584.5,
+    -4512.0,
+    725.0
+   ]
+  ],
+  [
+   "Curtain_L",
+   "StaticMeshActor",
+   [
+    662.0,
+    -4522.0,
+    817.5
+   ]
+  ],
+  [
+   "Curtain_R",
+   "StaticMeshActor",
+   [
+    434.0,
+    -4522.0,
+    817.5
+   ]
+  ],
+  [
+   "CurtainRod",
+   "StaticMeshActor",
+   [
+    540.0,
+    -4522.0,
+    937.0
+   ]
+  ],
+  [
+   "Plant_Pot",
+   "StaticMeshActor",
+   [
+    465.0,
+    -4516.0,
+    774.0
+   ]
+  ],
+  [
+   "Plant_Leaves_0",
+   "StaticMeshActor",
+   [
+    465.0,
+    -4516.0,
+    795.0
+   ]
+  ],
+  [
+   "Plant_Leaves_1",
+   "StaticMeshActor",
+   [
+    459.0,
+    -4516.0,
+    807.0
+   ]
+  ],
+  [
+   "Plant_Leaves_2",
+   "StaticMeshActor",
+   [
+    472.0,
+    -4516.0,
+    805.0
+   ]
+  ],
+  [
+   "Desk_Top",
+   "StaticMeshActor",
+   [
+    679.0,
+    -4545.0,
+    754.0
+   ]
+  ],
+  [
+   "Desk_Pedestal",
+   "StaticMeshActor",
+   [
+    763.0,
+    -4545.0,
+    716.0
+   ]
+  ],
+  [
+   "Desk_LegL",
+   "StaticMeshActor",
+   [
+    574.0,
+    -4545.0,
+    716.0
+   ]
+  ],
+  [
+   "CRT_Body",
+   "StaticMeshActor",
+   [
+    704.0,
+    -4530.0,
+    776.0
+   ]
+  ],
+  [
+   "CRT_Front",
+   "StaticMeshActor",
+   [
+    704.0,
+    -4552.0,
+    777.0
+   ]
+  ],
+  [
+   "CRT_Screen",
+   "StaticMeshActor",
+   [
+    704.5,
+    -4556.4,
+    778.0
+   ]
+  ],
+  [
+   "CRT_Base",
+   "StaticMeshActor",
+   [
+    704.0,
+    -4540.0,
+    757.5
+   ]
+  ],
+  [
+   "PC_Tower",
+   "StaticMeshActor",
+   [
+    649.0,
+    -4535.0,
+    776.0
+   ]
+  ],
+  [
+   "Keyboard",
+   "StaticMeshActor",
+   [
+    699.0,
+    -4567.0,
+    757.0
+   ]
+  ],
+  [
+   "MousePad",
+   "StaticMeshActor",
+   [
+    654.0,
+    -4567.0,
+    756.3
+   ]
+  ],
+  [
+   "Mouse",
+   "StaticMeshActor",
+   [
+    654.0,
+    -4567.0,
+    757.5
+   ]
+  ],
+  [
+   "PencilCup",
+   "StaticMeshActor",
+   [
+    631.0,
+    -4527.0,
+    762.0
+   ]
+  ],
+  [
+   "Books_Stack_0",
+   "StaticMeshActor",
+   [
+    609.0,
+    -4550.0,
+    757.5
+   ]
+  ],
+  [
+   "Books_Stack_1",
+   "StaticMeshActor",
+   [
+    609.0,
+    -4550.0,
+    761.1
+   ]
+  ],
+  [
+   "Books_Stack_2",
+   "StaticMeshActor",
+   [
+    609.0,
+    -4550.0,
+    764.7
+   ]
+  ],
+  [
+   "Books_Left_0",
+   "StaticMeshActor",
+   [
+    758.0,
+    -4575.0,
+    757.5
+   ]
+  ],
+  [
+   "Books_Left_1",
+   "StaticMeshActor",
+   [
+    758.0,
+    -4575.0,
+    761.5
+   ]
+  ],
+  [
+   "Books_Left_2",
+   "StaticMeshActor",
+   [
+    758.0,
+    -4575.0,
+    765.5
+   ]
+  ],
+  [
+   "Books_Left_3",
+   "StaticMeshActor",
+   [
+    758.0,
+    -4575.0,
+    769.5
+   ]
+  ],
+  [
+   "Lamp_Base",
+   "StaticMeshActor",
+   [
+    743.0,
+    -4530.0,
+    757.5
+   ]
+  ],
+  [
+   "Lamp_Arm1",
+   "StaticMeshActor",
+   [
+    743.0,
+    -4532.0,
+    778.0
+   ]
+  ],
+  [
+   "Lamp_Arm2",
+   "StaticMeshActor",
+   [
+    733.0,
+    -4536.0,
+    802.0
+   ]
+  ],
+  [
+   "Lamp_Shade",
+   "StaticMeshActor",
+   [
+    721.0,
+    -4540.0,
+    806.0
+   ]
+  ],
+  [
+   "LGT_DeskLamp_Spot",
+   "SpotLight",
+   [
+    721.0,
+    -4540.0,
+    802.0
+   ]
+  ],
+  [
+   "LGT_DeskLamp_Bounce",
+   "PointLight",
+   [
+    721.0,
+    -4540.0,
+    810.0
+   ]
+  ],
+  [
+   "LGT_CRT_Glow",
+   "RectLight",
+   [
+    704.0,
+    -4540.0,
+    778.0
+   ]
+  ],
+  [
+   "Calendar_2007",
+   "StaticMeshActor",
+   [
+    789.5,
+    -4780.0,
+    865.0
+   ]
+  ],
+  [
+   "Poster_Band",
+   "StaticMeshActor",
+   [
+    789.5,
+    -4660.0,
+    830.0
+   ]
+  ],
+  [
+   "Chair_Base",
+   "StaticMeshActor",
+   [
+    689.0,
+    -4630.0,
+    686.0
+   ]
+  ],
+  [
+   "Chair_Post",
+   "StaticMeshActor",
+   [
+    689.0,
+    -4630.0,
+    705.0
+   ]
+  ],
+  [
+   "Chair_Seat",
+   "StaticMeshActor",
+   [
+    689.0,
+    -4630.0,
+    727.0
+   ]
+  ],
+  [
+   "Chair_Back",
+   "StaticMeshActor",
+   [
+    689.0,
+    -4654.0,
+    760.0
+   ]
+  ],
+  [
+   "INT_Cigarettes",
+   "StaticMeshActor",
+   [
+    629.0,
+    -4570.0,
+    757.5
+   ]
+  ],
+  [
+   "INT_Money",
+   "StaticMeshActor",
+   [
+    617.0,
+    -4563.0,
+    756.2
+   ]
+  ],
+  [
+   "LGT_Ceiling_Off",
+   "PointLight",
+   [
+    600.0,
+    -4710.0,
+    925.0
+   ]
+  ]
+ ],
+ "near": [
+  [
+   "Block_A_West_Core2",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    600.0,
+    -5100.0,
+    332.5
+   ]
+  ],
+  [
+   "Block_A_West_Core3",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    600.0,
+    -5100.0,
+    1840.0
+   ]
+  ],
+  [
+   "Block_A_West_Core4",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    600.0,
+    -5320.0,
+    812.5
+   ]
+  ],
+  [
+   "Block_A_West_EntranceLamp1_Pole",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    500.0,
+    -4440.0,
+    150.0
+   ]
+  ],
+  [
+   "Block_A_West_EntranceLamp1_Arm",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    500.0,
+    -4380.0,
+    290.0
+   ]
+  ],
+  [
+   "Block_A_West_EntranceLamp1_Head",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    500.0,
+    -4320.0,
+    280.0
+   ]
+  ],
+  [
+   "Block_A_West_EntranceLamp1_LGT",
+   "SpotLight",
+   "L_Courtyard",
+   [
+    500.0,
+    -4320.0,
+    265.0
+   ]
+  ],
+  [
+   "LeafDecal_100",
+   "DecalActor",
+   "L_Courtyard",
+   [
+    373.0,
+    -4514.3,
+    5.0
+   ]
+  ],
+  [
+   "Tree_005",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    870.4,
+    -4375.7,
+    0.0
+   ]
+  ],
+  [
+   "Tree_005_part01",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    870.4,
+    -4375.7,
+    0.0
+   ]
+  ],
+  [
+   "Tree_005_part02",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    870.4,
+    -4375.7,
+    0.0
+   ]
+  ],
+  [
+   "Tree_005_part03",
+   "StaticMeshActor",
+   "L_Courtyard",
+   [
+    870.4,
+    -4375.7,
+    0.0
+   ]
+  ],
+  [
+   "CAM_Ref1_Flat",
+   "CineCameraActor",
+   "L_ShopInterior",
+   [
+    470.0,
+    -4870.0,
+    820.0
+   ]
+  ]
+ ],
+ "ism": [
+  [
+   "Block_A_West_BalFrameW",
+   "L_Courtyard",
+   86,
+   "Cube",
+   [
+    "MI_Col_GlazingFrameWood"
+   ],
+   [
+    [
+     13,
+     [
+      272.7,
+      -4387.0,
+      666.0
+     ],
+     [
+      3.3,
+      0.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_BalGlass",
+   "L_Courtyard",
+   140,
+   "Cube",
+   [
+    "MI_Glass_BalconyGlass"
+   ],
+   [
+    [
+     28,
+     [
+      272.7,
+      -4388.0,
+      585.0
+     ],
+     [
+      3.3,
+      0.0,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_BalMullP",
+   "L_Courtyard",
+   270,
+   "Cube",
+   [
+    "MI_Col_GlazingFramePVC"
+   ],
+   [
+    [
+     55,
+     [
+      76.4,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     60,
+     [
+      76.4,
+      -4387.0,
+      865.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_BalMullW",
+   "L_Courtyard",
+   602,
+   "Cube",
+   [
+    "MI_Col_GlazingFrameWood"
+   ],
+   [
+    [
+     91,
+     [
+      440.0,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     92,
+     [
+      384.2,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     93,
+     [
+      328.5,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     94,
+     [
+      272.7,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     95,
+     [
+      217.0,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     96,
+     [
+      161.2,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     97,
+     [
+      105.5,
+      -4387.0,
+      585.0
+     ],
+     [
+      0.1,
+      0.1,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_BalParapet",
+   "L_Courtyard",
+   137,
+   "Cube",
+   [
+    "MI_Col_BalconyParapet"
+   ],
+   [
+    [
+     28,
+     [
+      272.7,
+      -4390.0,
+      450.0
+     ],
+     [
+      3.3,
+      0.1,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_BalSlab",
+   "L_Courtyard",
+   247,
+   "Cube",
+   [
+    "MI_Col_BalconySlab"
+   ],
+   [
+    [
+     48,
+     [
+      272.7,
+      -4445.0,
+      394.0
+     ],
+     [
+      3.4,
+      1.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     49,
+     [
+      272.7,
+      -4445.0,
+      954.0
+     ],
+     [
+      3.4,
+      1.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_Canopy",
+   "L_Courtyard",
+   4,
+   "Cube",
+   [
+    "MI_Col_CanopyConcrete"
+   ],
+   [
+    [
+     1,
+     [
+      500.0,
+      -4430.0,
+      285.0
+     ],
+     [
+      2.2,
+      1.4,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_Door",
+   "L_Courtyard",
+   4,
+   "Cube",
+   [
+    "MI_Col_EntranceDoor"
+   ],
+   [
+    [
+     1,
+     [
+      500.0,
+      -4496.0,
+      110.0
+     ],
+     [
+      1.2,
+      0.1,
+      2.2
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_HoleFill",
+   "L_Courtyard",
+   8,
+   "Cube",
+   [
+    "MI_Col_PanelHoleFill_515"
+   ],
+   [
+    [
+     0,
+     [
+      424.3,
+      -4482.0,
+      675.0
+     ],
+     [
+      0.6,
+      0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     1,
+     [
+      272.7,
+      -4482.0,
+      722.5
+     ],
+     [
+      3.6,
+      0.0,
+      0.8
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     2,
+     [
+      272.7,
+      -4482.0,
+      937.5
+     ],
+     [
+      3.6,
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     3,
+     [
+      265.5,
+      -4482.0,
+      840.0
+     ],
+     [
+      3.5,
+      0.0,
+      1.5
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     4,
+     [
+      630.3,
+      -4482.0,
+      675.0
+     ],
+     [
+      3.5,
+      0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     5,
+     [
+      636.4,
+      -4482.0,
+      722.5
+     ],
+     [
+      3.6,
+      0.0,
+      0.8
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     6,
+     [
+      636.4,
+      -4482.0,
+      937.5
+     ],
+     [
+      3.6,
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    [
+     7,
+     [
+      729.1,
+      -4482.0,
+      840.0
+     ],
+     [
+      1.8,
+      0.0,
+      1.5
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_BD_0_D",
+   "L_Courtyard",
+   60,
+   "Plane",
+   [
+    "MI_Panel_515_BD_0_D"
+   ],
+   [
+    [
+     47,
+     [
+      636.4,
+      -5703.0,
+      820.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_BD_1_D",
+   "L_Courtyard",
+   68,
+   "Plane",
+   [
+    "MI_Panel_515_BD_1_D"
+   ],
+   [
+    [
+     12,
+     [
+      272.7,
+      -4497.0,
+      540.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ],
+    [
+     50,
+     [
+      636.4,
+      -5703.0,
+      540.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_BD_2_D",
+   "L_Courtyard",
+   54,
+   "Plane",
+   [
+    "MI_Panel_515_BD_2_D"
+   ],
+   [
+    [
+     37,
+     [
+      272.7,
+      -5703.0,
+      540.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ],
+    [
+     38,
+     [
+      272.7,
+      -5703.0,
+      820.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_PL_0_D",
+   "L_Courtyard",
+   74,
+   "Plane",
+   [
+    "MI_Panel_515_PL_0_D"
+   ],
+   [
+    [
+     14,
+     [
+      272.7,
+      -4497.0,
+      60.0
+     ],
+     [
+      1.2,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ],
+    [
+     15,
+     [
+      636.4,
+      -4497.0,
+      60.0
+     ],
+     [
+      1.2,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ],
+    [
+     50,
+     [
+      636.4,
+      -5703.0,
+      60.0
+     ],
+     [
+      1.2,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ],
+    [
+     51,
+     [
+      272.7,
+      -5703.0,
+      60.0
+     ],
+     [
+      1.2,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_ST_0_D",
+   "L_Courtyard",
+   22,
+   "Plane",
+   [
+    "MI_Panel_515_ST_0_D"
+   ],
+   [
+    [
+     8,
+     [
+      636.4,
+      -4497.0,
+      260.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ],
+    [
+     9,
+     [
+      636.4,
+      -4497.0,
+      540.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_W1_0_D",
+   "L_Courtyard",
+   24,
+   "Plane",
+   [
+    "MI_Panel_515_W1_0_D"
+   ],
+   [
+    [
+     16,
+     [
+      636.4,
+      -5703.0,
+      260.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_W1_2_D",
+   "L_Courtyard",
+   31,
+   "Plane",
+   [
+    "MI_Panel_515_W1_2_D"
+   ],
+   [
+    [
+     4,
+     [
+      272.7,
+      -4497.0,
+      260.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      90.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  [
+   "Block_A_West_P_W2_2_D",
+   "L_Courtyard",
+   42,
+   "Plane",
+   [
+    "MI_Panel_515_W2_2_D"
+   ],
+   [
+    [
+     31,
+     [
+      272.7,
+      -5703.0,
+      260.0
+     ],
+     [
+      2.8,
+      3.6,
+      1.0
+     ],
+     [
+      -90.0,
+      -90.0,
+      0.0
+     ]
+    ]
+   ]
+  ]
+ ],
+ "lights": [
+  {
+   "label": "LGT_DeskLamp_Spot",
+   "cls": "SpotLight",
+   "lvl": "L_Flat",
+   "loc": [
+    721.0,
+    -4540.0,
+    802.0
+   ],
+   "int": 1200.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "600.0",
+   "temperature": "2700.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_DeskLamp_Bounce",
+   "cls": "PointLight",
+   "lvl": "L_Flat",
+   "loc": [
+    721.0,
+    -4540.0,
+    810.0
+   ],
+   "int": 60.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "350.0",
+   "temperature": "2800.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_CRT_Glow",
+   "cls": "RectLight",
+   "lvl": "L_Flat",
+   "loc": [
+    704.0,
+    -4540.0,
+    778.0
+   ],
+   "int": 4.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "250.0",
+   "temperature": "6500.0",
+   "use_temperature": "False",
+   "cast_shadows": "False"
+  },
+  {
+   "label": "LGT_Ceiling_Off",
+   "cls": "PointLight",
+   "lvl": "L_Flat",
+   "loc": [
+    600.0,
+    -4710.0,
+    925.0
+   ],
+   "int": 0.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "600.0",
+   "temperature": "3000.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_A_West_EntranceLamp0_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -2500.0,
+    -4320.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_A_West_EntranceLamp1_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    500.0,
+    -4320.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_A_West_EntranceLamp2_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    3500.0,
+    -4320.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_A_West_EntranceLamp3_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    6500.0,
+    -4320.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_B_North_EntranceLamp0_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    10280.0,
+    -2000.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_B_North_EntranceLamp1_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    10280.0,
+    1000.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_B_North_EntranceLamp2_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    10280.0,
+    4000.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_C_East_EntranceLamp0_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    1500.0,
+    6720.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "Block_C_East_EntranceLamp1_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    5000.0,
+    6720.0,
+    265.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_00_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -2380.0,
+    -2900.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_01_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    2120.0,
+    -2900.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_02_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    6720.0,
+    -2900.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_03_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    8020.0,
+    1500.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_04_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    8020.0,
+    5000.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_05_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -2280.0,
+    5200.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_06_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -6800.0,
+    -9000.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_07_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -6800.0,
+    -3000.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_08_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -6800.0,
+    3000.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LampPost_09_LGT",
+   "cls": "SpotLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -8440.0,
+    9000.0,
+    765.0
+   ],
+   "int": 6000.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "2500.0",
+   "temperature": "2200.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Shop_Interior",
+   "cls": "RectLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -9320.0,
+    200.0,
+    250.0
+   ],
+   "int": 40.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "1500.0",
+   "temperature": "3400.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Shop_Entrance",
+   "cls": "PointLight",
+   "lvl": "L_Courtyard",
+   "loc": [
+    -9140.0,
+    -150.0,
+    300.0
+   ],
+   "int": 900.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "3000.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fridge",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29730.0,
+    620.0,
+    195.0
+   ],
+   "int": 8.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "200.0",
+   "temperature": "6000.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_00",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29750.0,
+    -450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_01",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29750.0,
+    0.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_02",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29750.0,
+    450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_10",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29300.0,
+    -450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_11",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29300.0,
+    0.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_12",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -29300.0,
+    450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_20",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -28850.0,
+    -450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_21",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -28850.0,
+    0.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Fluo_22",
+   "cls": "RectLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -28850.0,
+    450.0,
+    322.0
+   ],
+   "int": 25.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "900.0",
+   "temperature": "4600.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_Sun",
+   "cls": "DirectionalLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    0.0,
+    0.0,
+    5000.0
+   ],
+   "int": 2.200000047683716,
+   "temperature": "6800.0",
+   "use_temperature": "True",
+   "cast_shadows": "True"
+  },
+  {
+   "label": "LGT_SkyLight",
+   "cls": "SkyLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    0.0,
+    0.0,
+    4000.0
+   ]
+  },
+  {
+   "label": "SKY_HeightFog",
+   "cls": "ExponentialHeightFog",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    0.0,
+    0.0,
+    -100.0
+   ]
+  },
+  {
+   "label": "PPV_Global",
+   "cls": "PostProcessVolume",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "auto_exposure_min_brightness": "-1.0",
+   "auto_exposure_max_brightness": "10.5",
+   "auto_exposure_bias": "0.0",
+   "auto_exposure_method": "<AutoExposureMethod.AEM_HISTOGRAM: 0>",
+   "unbound": true
+  },
+  {
+   "label": "CAM_Ref4_BusStop_FP_Ember",
+   "cls": "PointLight",
+   "lvl": "L_ShopInterior",
+   "loc": [
+    -6676.6,
+    -5928.8,
+    154.1
+   ],
+   "int": 2.0,
+   "intensity_units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius": "30.0",
+   "temperature": "6500.0",
+   "use_temperature": "False",
+   "cast_shadows": "False"
+  }
+ ],
+ "ground": {
+  "520,-4380": [
+   [
+    520.0,
+    -4380.0,
+    292.0
+   ],
+   "Block_A_West_Canopy"
+  ],
+  "520,-4300": [
+   [
+    520.0,
+    -4300.0,
+    6.0
+   ],
+   "Lawn_BlockA"
+  ],
+  "520,-4200": [
+   [
+    520.0,
+    -4200.0,
+    6.0
+   ],
+   "Lawn_BlockA"
+  ],
+  "650,-4450": [
+   [
+    650.0,
+    -4450.0,
+    6.0
+   ],
+   "Lawn_BlockA"
+  ],
+  "520,-4470": [
+   [
+    520.0,
+    -4470.0,
+    292.0
+   ],
+   "Block_A_West_Canopy"
+  ],
+  "1700,-3100": [
+   [
+    1700.0,
+    -3100.0,
+    -0.0
+   ],
+   "Ground_Asphalt"
+  ],
+  "600,-4700": [
+   [
+    600.0,
+    -4700.0,
+    2726.0
+   ],
+   "Block_A_West_Roof"
+  ],
+  "600,-5300": [
+   [
+    600.0,
+    -5300.0,
+    3000.0
+   ],
+   "Block_A_West_LiftRoom"
+  ]
+ },
+ "gm": "<Object '/Game/FirstPerson/Blueprints/BP_FirstPersonGameMode.BP_FirstPersonGameMode_C' (0x000001EE013C1500) Class 'BlueprintGeneratedClass'>",
+ "cls_ok": [
+  "<Object '/Script/Dvor2007.DvorGameMode' (0x000001EDB9AA8C00) Class 'Class'>",
+  "<Object '/Script/Dvor2007.DvorDoor' (0x000001EDB9AA8980) Class 'Class'>",
+  "<Object '/Script/Dvor2007.DvorRain' (0x000001EDB9AA9100) Class 'Class'>",
+  "<Object '/Script/Dvor2007.DvorCharacter' (0x000001EDB9AA7A80) Class 'Class'>"
+ ],
+ "profiles": {
+  "flat3.old_bed_frame": {
+   "origin": [
+    20000.5,
+    20000.2,
+    -19939.9
+   ],
+   "ext": [
+    45.2,
+    100.1,
+    60.1
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/old_bed_frame/old_bed_frame_1k.old_bed_frame_1k",
+    "src": "Poly Haven CC0:old_bed_frame"
+   },
+   "grid_dx": 7.5,
+   "grid_dy": 16.7,
+   "h": {}
+  },
+  "flat3.wooden_bookshelf_worn": {
+   "origin": [
+    20600.0,
+    20000.0,
+    -19896.8
+   ],
+   "ext": [
+    68.7,
+    29.1,
+    103.2
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.wooden_bookshelf_worn_1k",
+    "src": "Poly Haven CC0:wooden_bookshelf_worn"
+   },
+   "grid_dx": 11.4,
+   "grid_dy": 4.8,
+   "h": {}
+  },
+  "flat3.painted_wooden_nightstand": {
+   "origin": [
+    21199.9,
+    20000.2,
+    -19969.2
+   ],
+   "ext": [
+    25.2,
+    25.2,
+    30.8
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/painted_wooden_nightstand/painted_wooden_nightstand1.painted_wooden_nightstand1",
+    "src": "Poly Haven CC0:painted_wooden_nightstand",
+    "parts": [
+     "/Game/Dvor2007/ThirdParty/painted_wooden_nightstand/painted_wooden_nightstand1.painted_wooden_nightstand1",
+     "/Game/Dvor2007/ThirdParty/painted_wooden_nightstand/painted_wooden_nightstand_drawer.painted_wooden_nightstand_drawer"
+    ]
+   },
+   "grid_dx": 4.2,
+   "grid_dy": 4.2,
+   "h": {}
+  },
+  "flat3.painted_wooden_cabinet": {
+   "origin": [
+    21800.3,
+    19999.1,
+    -19940.9
+   ],
+   "ext": [
+    59.7,
+    27.3,
+    59.1
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet1.painted_wooden_cabinet1",
+    "src": "Poly Haven CC0:painted_wooden_cabinet",
+    "parts": [
+     "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet1.painted_wooden_cabinet1",
+     "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet_drawer_01.painted_wooden_cabinet_drawer_01",
+     "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet_drawer_02.painted_wooden_cabinet_drawer_02",
+     "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet_door_02.painted_wooden_cabinet_door_02",
+     "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet_door_01.painted_wooden_cabinet_door_01"
+    ]
+   },
+   "grid_dx": 10.0,
+   "grid_dy": 4.6,
+   "h": {}
+  },
+  "flat.tv_ph": {
+   "origin": [
+    22399.8,
+    19994.7,
+    -19979.4
+   ],
+   "ext": [
+    20.0,
+    17.5,
+    20.6
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/television_02/television_02_1k.television_02_1k",
+    "src": "CC0 Poly Haven television_02 (auto)",
+    "_auto_src": "Poly Haven CC0:television_02"
+   },
+   "grid_dx": 3.3,
+   "grid_dy": 2.9,
+   "h": {}
+  },
+  "flat.crt_pc": {
+   "origin": [
+    23171.6,
+    19847.6,
+    -19965.0
+   ],
+   "ext": [
+    17.5,
+    20.6,
+    21.2
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_002_007.Monitor_002_007",
+    "src": "CC-BY Sketchfab MadeByYeshe 'Retro CRT Computer (1990s Desktop PC)' (imported, not yet placed by build_flat)",
+    "uid": "ea9faf1298d24497b916c27a4ea38636",
+    "_auto_src": "ThirdPartyRaw:flat.crt_pc",
+    "parts": [
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_002_007.Monitor_002_007",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_004_007.PC_004_007",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/NurbsPath_020.NurbsPath_020",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/NurbsPath_021.NurbsPath_021",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/NurbsPath_014.NurbsPath_014",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/NurbsPath_016.NurbsPath_016",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_004_005.PC_004_005",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/KeyBoard_002_005.KeyBoard_002_005",
+     "/Game/Dvor2007/ThirdParty/flat_crt_pc/Mouse_001_005.Mouse_001_005"
+    ]
+   },
+   "grid_dx": 2.9,
+   "grid_dy": 3.4,
+   "h": {}
+  },
+  "flat.desk_lamp_ph": {
+   "origin": [
+    23598.2,
+    20001.0,
+    -19964.2
+   ],
+   "ext": [
+    10.1,
+    30.7,
+    44.6
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/desk_lamp_arm_01/desk_lamp_arm_01_1k.desk_lamp_arm_01_1k",
+    "src": "CC0 Poly Haven desk_lamp_arm_01 (auto)",
+    "_auto_src": "Poly Haven CC0:desk_lamp_arm_01"
+   },
+   "grid_dx": 1.7,
+   "grid_dy": 5.1,
+   "h": {}
+  },
+  "flat.kettle_ph": {
+   "origin": [
+    24199.5,
+    20000.0,
+    -19984.8
+   ],
+   "ext": [
+    16.0,
+    12.4,
+    15.2
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/vintage_electric_kettle/vintage_electric_kettle_1k.vintage_electric_kettle_1k",
+    "src": "CC0 Poly Haven vintage_electric_kettle (auto)",
+    "_auto_src": "Poly Haven CC0:vintage_electric_kettle"
+   },
+   "grid_dx": 2.7,
+   "grid_dy": 2.1,
+   "h": {}
+  },
+  "flat3.WoodenTable_01": {
+   "origin": [
+    24800.0,
+    20000.0,
+    -19972.6
+   ],
+   "ext": [
+    90.0,
+    32.9,
+    27.4
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/WoodenTable_01/WoodenTable_01_1k.WoodenTable_01_1k",
+    "src": "Poly Haven CC0:WoodenTable_01"
+   },
+   "grid_dx": 15.0,
+   "grid_dy": 5.5,
+   "h": {}
+  },
+  "flat3.painted_wooden_chair_01": {
+   "origin": [
+    25399.8,
+    19996.9,
+    -19952.3
+   ],
+   "ext": [
+    21.6,
+    27.0,
+    47.8
+   ],
+   "entry": {
+    "path": "/Game/Dvor2007/ThirdParty/painted_wooden_chair_01/painted_wooden_chair_01_1k.painted_wooden_chair_01_1k",
+    "src": "Poly Haven CC0:painted_wooden_chair_01"
+   },
+   "grid_dx": 3.6,
+   "grid_dy": 4.5,
+   "h": {}
+  }
+ }
+}

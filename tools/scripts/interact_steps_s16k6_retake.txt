@@ -1,0 +1,32 @@
+# s16k6 retakes after chair upright, sideboard east wall, tall entrance door
+warm
+press;E
+release;E
+wait_stand
+# desk + chair (chair should now be upright facing the desk)
+tp;800;620;-4720;20
+aimp;;700;-4620;720
+shot;s16k6_05_chair_bed;1.2
+tp;800;640;-4650;20
+aimp;;720;-4533;770
+shot;s16k6_02_desk;1.3
+# sideboard on the east wall, not on the bed
+tp;800;700;-4760;0
+aimp;;875;-4760;730
+shot;s16k6_04_sideboard;1.2
+# bed corner should now be clear
+tp;800;620;-4700;-90
+aimp;;500;-4855;720
+shot;s16k6_04b_bed_clear;1.2
+# entrance door, tall, facing lobby, E prompt
+tp;200;520;-4640;0
+aimp;;470.5;-4508;110
+shot;s16k6_10_entrance;1.3
+# playground cars
+tp;140;400;-3400;90
+shot;s16k6_11_cars_playground;1.5
+# passat, look north at the car
+tp;140;1400;-2300;90
+aimp;;1400;-2000;80
+shot;s16k6_13_passat;1.2
+end

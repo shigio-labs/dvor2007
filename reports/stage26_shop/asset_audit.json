@@ -1,0 +1,16 @@
+{
+  "s26_actors": 869,
+  "unique_labels": true,
+  "cashier_materials": [
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Skin.M_Cashier_Skin",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Eyes.M_Cashier_Eyes",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Brows.M_Cashier_Brows",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Hair.M_Cashier_Hair",
+    "/Game/Dvor2007/Shop26/Materials/Cashier_Body_teeth_base.Cashier_Body_teeth_base",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Shirt.M_Cashier_Shirt",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Trousers.M_Cashier_Trousers",
+    "/Game/Dvor2007/Shop26/Materials/M_Cashier_Shoes.M_Cashier_Shoes"
+  ],
+  "cashier_bounds": "<Struct 'BoxSphereBounds' (0x0000018E66699A00) {origin: {x: 0.000000, y: 11.347092, z: 78.813152}, box_extent: {x: 48.782013, y: 20.649114, z: 79.828282}, sphere_radius: 95.805142}>",
+  "product_count": 7
+}

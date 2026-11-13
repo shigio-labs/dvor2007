@@ -1,0 +1,327 @@
+{
+ "parents": {
+  "/Game/Dvor2007/Materials/Master/M_Dvor_Surface": {
+   "flags": [
+    "InstancedStaticMeshes"
+   ],
+   "sha_before": "4b1b9b825d1bd17a9779de2ae79240c3bad4976113fc1993cc04d3eebb7da3b8",
+   "sha_after": "330e278939086c2883b864ec56ed5c2cc22d9d79c2f6a847a3afa7419cb4a668"
+  },
+  "/Game/Dvor2007/Materials/Master/M_Dvor_Glass": {
+   "flags": [
+    "InstancedStaticMeshes"
+   ],
+   "sha_before": "c0bde9c4b2b326c6e8119231f56f1c4ca577a071e3822763dbe18776a4adcd75",
+   "sha_after": "dd03e83385b942d642fbc9ae658b07d3570949f4385c67c623ce06aadcbb24c7"
+  },
+  "/Game/Dvor2007/Materials/Master/M_Dvor_SurfaceMasked": {
+   "flags": [
+    "InstancedStaticMeshes"
+   ],
+   "sha_before": "2d643f0ece8b0a9891d6e4799ac0eef0f0308e813bc40f33d85a8a99bbba708b",
+   "sha_after": "b54d184d7fde13536ef93a32bfd56b33f062be2bc57f0d49bc42ef83e2e4c069"
+  },
+  "/Game/Dvor2007/ThirdParty/alarm_clock_01/alarm_clock_01_Glass": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "ba8ce1a7a3bc106dc972982aa6092168f9ed74a46fbd1b9ce8302df720a5bee3",
+   "sha_after": "078595de47cecfac17f5d3fe7d14a01958f8df1cf4bda8e5dee85b056c50f57c"
+  },
+  "/Game/Dvor2007/ThirdParty/alarm_clock_01/alarm_clock_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "7a35451eddd1fe6ffedbcd793c2c742b1042103ca26cd39b5e73ddce928bc037",
+   "sha_after": "d93a508832fa77adfd640571bad7a3f3b922624b872d06b403995e81c609b50b"
+  },
+  "/Game/Dvor2007/ThirdParty/book_encyclopedia_set_01/book_encyclopedia_set_01_cover": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "486b93f71f7059b3d0a659c35ecf7c5e89397d87e42af2eaf704145d9cdbc59f",
+   "sha_after": "1474342ff134e05731a33d9004a807b572bd586a20baee0147bb3e0224a50646"
+  },
+  "/Game/Dvor2007/ThirdParty/book_encyclopedia_set_01/book_encyclopedia_set_01_paper": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "b1eac4e2050b6ee07eadfc08c6ee763b1da96236004c1945688a0ba04b341990",
+   "sha_after": "ad8074fc222c4fc3b845dd96f028f2d7289ebc05c9053041dbdce2ab4398073e"
+  },
+  "/Game/Dvor2007/ThirdParty/desk_lamp_arm_01/desk_lamp_arm_01_light": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "5f63d16d312d0e403024a245cfad8009278722e2b169bff6be010fa54d77d99c",
+   "sha_after": "778c3daa21e48318b834e44dc04abaa6b757ab35a78e6bcb68c2f5a0a2c0696e"
+  },
+  "/Game/Dvor2007/ThirdParty/desk_lamp_arm_01/desk_lamp_arm_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "f63901dc1ebc472a74221b478b3d2a8d575aeb42e4f8d37f39d100bcfb63dc13",
+   "sha_after": "e775adcfef26de1875ee61602d19859dff04935369f9cd1788bffbdd99ff7d64"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_Cream": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "f7a04e9b29a1d9c8e15e40a677a219f525742899060d9aa2d79c331a9881599b",
+   "sha_after": "c006255f251bea026ecf58f7fb7a4cdf9a44754ea84d49b537429de8c01593d7"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_Glass": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "4e3b82d165d661ae5bc4593c1a9074d7b1446d8e580a3f506527c32aeedf09ca",
+   "sha_after": "1ae4e8f3bba1462fff320e787b6f3e1685d98dfb5a7aa7ead0bb93851d4b2635"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Mouse_Cream": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "90a6372069d2c01fe25fa94dc459a52426756406f1c6bf49ec4a366f860f0889",
+   "sha_after": "9289db2979d8dcd290b87746249b1f75a62586e55936050979cd6411dd9a2c70"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_Cream": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "39fef0ee7a2103582a32b96761f2a42362ebceed6af8322dcf5a813cb573336c",
+   "sha_after": "d9f8a994536f40acd426f76455b7f8be8354a40631f31f4609072b85e5cfa4ec"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Pc_Feet": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "120380311a4c86592207215e73f28ba7af063669213aa61fb7d6bc566962fc84",
+   "sha_after": "a08b07b68bccfc06c41cc5dbf45b51a6068fc619398c54d94b692b1ef946a5b2"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_Front_Cream": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "e0151abd5aa890ef40d0f4f7abcb18662738006613796848c9d0790e4bcc4477",
+   "sha_after": "9a7a54fe956e0fa543d33408faabe725474540f5b86dee27c1566a854f601221"
+  },
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Ucupaint_Keyboard_Creme": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "e66a67e9ee7dcf012ca5c4870fb274bf6393e771c19d4353b1b6f3e6a869dd50",
+   "sha_after": "a3a09661a880fb0ec3fe7e974baba56f3f855d34d438d511fda224e1a303baa4"
+  },
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03_artwork": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "7d8a321c0b9f5809391e39334d1511ed0fe8bec1db540ba40298969325029abf",
+   "sha_after": "93bdb66dfd24a58f1d2360e78442043993621a69eefb01a574cd6db3436723df"
+  },
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03_glass": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "49be63fbc98cb537998f7ade9f7d17ce28bbb1b621a0c7d114e14d088bf78b87",
+   "sha_after": "a2711a6b91f450558efe1d1455f2e9b3ebeeafeb5eb655de05b5f47c21633514"
+  },
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "1323973dd7e6a85dd2f52aeb5d89e94476de54217c723a55e3fc13bb5ea4ef0e",
+   "sha_after": "a8e96724f5042da64071e5ff933c39e7ece5dc9b824d86af2451b2c56c20f635"
+  },
+  "/Game/Dvor2007/ThirdParty/jug_01/jug_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "5b2d22d70d6ac598773cf210ce4947777bb985d1eb6eeb68bdeda3055aae4262",
+   "sha_after": "6c7d32f3ecdebf4173daa90a71476edb0e99d4813839ed8cbb5887cfab432aff"
+  },
+  "/Game/Dvor2007/ThirdParty/metal_trash_can/metal_trash_can": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "89ccad140facd7cb3b0cdcf7c08af151ccbf10b5d83c56c41c5a7a3b8f3f6254",
+   "sha_after": "8ab7ffc660311df935e576ca7e7102de5270b194cc84bb13a8ee891ab0bbb38a"
+  },
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_globe": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "09d5dc53e64c23e99803dd276638132996d676e1ca153e449204f309b061058a",
+   "sha_after": "a559b8b7b968e5c2d35683c9d418e951d40dd7406a12d836efdeffe2cb51f539"
+  },
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_lamp_01_glass": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "1d51709ed88abd23a0364a05a16e753d34fca619641b6e7262dcbf188ef510ac",
+   "sha_after": "5c6b7b252b3cbeb18be7fd63225ac1ea90ff9aad34571793fd8d14abf1dec772"
+  },
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_lamp_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "514122b11e9c0c5442944a38ef1d89a6c8d56d4b776252794ea82b86857d5156",
+   "sha_after": "a38ab7bc8d3f345c4522c499ced0d8fdf9f5b3e200eb169c622c34008b56064d"
+  },
+  "/Game/Dvor2007/ThirdParty/old_bed_frame/old_bed_frame": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "d0aa3cbd13cb38995cde675e314731d7ad37fc4540b012660f71ac5b6ac43aef",
+   "sha_after": "737329323ea2dd1bcfadd69ef0c84bac949a9cfd91c458201191282f90045693"
+  },
+  "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "6e59d0633a087d4680be790fd8a20850aad4f82393c0cf7be1f86951485f0500",
+   "sha_after": "0d28ad9049a636a61ab67c038142dfcf19eb3f7c57a6cadda73608ee2483ba5c"
+  },
+  "/Game/Dvor2007/ThirdParty/painted_wooden_chair_01/painted_wooden_chair_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "535ad927b2c58e17b6ba67058418c279fe8bccf0b27e35cd0207ed88f04e1035",
+   "sha_after": "50af77ff45d60fcb25385427b8129d11e7a646ec84f861ee5ca5fe36b6d0ad84"
+  },
+  "/Game/Dvor2007/ThirdParty/painted_wooden_nightstand/painted_wooden_nightstand": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "6a3c7bc45c10a4ab20c9051712e3e80ade4275d48fc09598155309e2a31be7a8",
+   "sha_after": "7cb0736699fad8634c7bed539d932aed787dc9fb268f52e5ea0905a839b2f237"
+  },
+  "/Game/Dvor2007/ThirdParty/potted_plant_02/potted_plant_02_leaves": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "3a16c759e55087ffec5f5a6695beb0d7442028dc64d41822b85c8124f7f183eb",
+   "sha_after": "69bca2309354fecb546436c15c4667f9a6b553a26fa5fbe9a6afbfdf0ec837bb"
+  },
+  "/Game/Dvor2007/ThirdParty/potted_plant_02/potted_plant_02_pot": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "2a008cc240878d0ccc1695ba1f44e2dec8436485f2de374b39b2d797bb12c0c9",
+   "sha_after": "86457ddda374e4fecbb95865db0f3541f0d63bfbdfdb32ff4b4e34ec828d9c2f"
+  },
+  "/Game/Dvor2007/ThirdParty/pull_chain_light_socket/pull_chain_light_socket": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "fcdcfe0290a8fd5e087f762e7dfa0543e8db98c1badcfeabc5f7cb29acb7bc65",
+   "sha_after": "98b35f0f306ed4b3bdadf946eedd80c815cc56b105bf754a9b9fd54c41c7e7a6"
+  },
+  "/Game/Dvor2007/ThirdParty/rubber_boots/rubber_boots_dirty": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "2ed5458a975f195aa8176f64c088ee6ecda05f7d997bdb9a32d32fae4dcb14a7",
+   "sha_after": "0e8fb159383cc2dacde23564a79c27b4007864d42eb3872a6399b3bcc5880106"
+  },
+  "/Game/Dvor2007/ThirdParty/rubber_boots/rubber_boots": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "5daba0d25abc8c6609e82757c3953847a68d56013aef8fb8ea06b6ae71b690f9",
+   "sha_after": "80b425bd6a0903e5a0e867620b52e7b40ea34b8bb976b368134db80fc74656fd"
+  },
+  "/Game/Dvor2007/ThirdParty/television_02/television_02": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "1529cc272ec5e1b6dd40b2dcec4e29f50c17e814cf441d8c1acdceccdadd68cc",
+   "sha_after": "5028bb779be947ea06937e9e39b806e372db971e13bd174664e0c76d2c92677a"
+  },
+  "/Game/Dvor2007/ThirdParty/vintage_suitcase/vintage_suitcase_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "45ed0757711913ade014578d48b70ebb90fba579f586f9952fc5422e51d3fb51",
+   "sha_after": "f9bb78c2080eb9836b664fae49619e9f75ea6f73ab3df2fa2773a7aa49183f0c"
+  },
+  "/Game/Dvor2007/ThirdParty/vintage_suitcase/vintage_suitcase_02": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "025cfcd4343ffd4cbe2ffd74ae5ab3a758078b3add5a989a002d965d9450b51a",
+   "sha_after": "7f63d90f7f82f8fd5f2b8ccb26256b1e9639c590ca495b7f395c41c1fc247a1b"
+  },
+  "/Game/Dvor2007/ThirdParty/wall_clock/wall_clock_glass": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "9743f84beb02c6a95ac7e45aca777a4cc14bf3fec10c95b3e47b63b4909b2a14",
+   "sha_after": "74447ac03486e9aad3c034759a3619ad1c88b8b6899e9a91bbc2717cb5f132fe"
+  },
+  "/Game/Dvor2007/ThirdParty/wall_clock/wall_clock": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "bafdead26f1f1b4ce57945e7e44ae379a0520788ee87eb869622312d6db94e56",
+   "sha_after": "c2a3f66087e92b2a60f30569868c2318b8a58c949ef2a85f785b4fd41da7711a"
+  },
+  "/Game/Dvor2007/ThirdParty/wooden_bookshelf_worn/wooden_bookshelf_worn": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "7eb6b718d226ca0269a279e96f74d0959cc8b830aa947df4d6206019cd1d5831",
+   "sha_after": "f7822e7a1b1059844a855ccbe269c0607bca72aaaeae372b16a1d530db340947"
+  },
+  "/Game/Dvor2007/ThirdParty/WoodenTable_01/WoodenTable_01": {
+   "flags": [
+    "Nanite"
+   ],
+   "sha_before": "7534f3e64d345a462e2090f2a5e7afbb703a649c28958206a3a58d23fc1e820c",
+   "sha_after": "56459c4452745385841e060922bbaa0def370f8f48dc4f73f6304c34726c478f"
+  }
+ },
+ "errors": [],
+ "saved": [
+  "/Game/Dvor2007/Materials/Master/M_Dvor_Surface",
+  "/Game/Dvor2007/Materials/Master/M_Dvor_Glass",
+  "/Game/Dvor2007/Materials/Master/M_Dvor_SurfaceMasked",
+  "/Game/Dvor2007/ThirdParty/alarm_clock_01/alarm_clock_01_Glass",
+  "/Game/Dvor2007/ThirdParty/alarm_clock_01/alarm_clock_01",
+  "/Game/Dvor2007/ThirdParty/book_encyclopedia_set_01/book_encyclopedia_set_01_cover",
+  "/Game/Dvor2007/ThirdParty/book_encyclopedia_set_01/book_encyclopedia_set_01_paper",
+  "/Game/Dvor2007/ThirdParty/desk_lamp_arm_01/desk_lamp_arm_01_light",
+  "/Game/Dvor2007/ThirdParty/desk_lamp_arm_01/desk_lamp_arm_01",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_Cream",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Monitor_Glass",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Mouse_Cream",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_Cream",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Pc_Feet",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/PC_Front_Cream",
+  "/Game/Dvor2007/ThirdParty/flat_crt_pc/Ucupaint_Keyboard_Creme",
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03_artwork",
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03_glass",
+  "/Game/Dvor2007/ThirdParty/hanging_picture_frame_03/hanging_picture_frame_03",
+  "/Game/Dvor2007/ThirdParty/jug_01/jug_01",
+  "/Game/Dvor2007/ThirdParty/metal_trash_can/metal_trash_can",
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_globe",
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_lamp_01_glass",
+  "/Game/Dvor2007/ThirdParty/modern_ceiling_lamp_01/modern_ceiling_lamp_01",
+  "/Game/Dvor2007/ThirdParty/old_bed_frame/old_bed_frame",
+  "/Game/Dvor2007/ThirdParty/painted_wooden_cabinet/painted_wooden_cabinet",
+  "/Game/Dvor2007/ThirdParty/painted_wooden_chair_01/painted_wooden_chair_01",
+  "/Game/Dvor2007/ThirdParty/painted_wooden_nightstand/painted_wooden_nightstand",
+  "/Game/Dvor2007/ThirdParty/potted_plant_02/potted_plant_02_leaves",
+  "/Game/Dvor2007/ThirdParty/potted_plant_02/potted_plant_02_pot",
+  "/Game/Dvor2007/ThirdParty/pull_chain_light_socket/pull_chain_light_socket",
+  "/Game/Dvor2007/ThirdParty/rubber_boots/rubber_boots_dirty",
+  "/Game/Dvor2007/ThirdParty/rubber_boots/rubber_boots",
+  "/Game/Dvor2007/ThirdParty/television_02/television_02",
+  "/Game/Dvor2007/ThirdParty/vintage_suitcase/vintage_suitcase_01",
+  "/Game/Dvor2007/ThirdParty/vintage_suitcase/vintage_suitcase_02",
+  "/Game/Dvor2007/ThirdParty/wall_clock/wall_clock_glass",
+  "/Game/Dvor2007/ThirdParty/wall_clock/wall_clock",
+  "/Game/Dvor2007/ThirdParty/wooden_bookshelf_worn/wooden_bookshelf_worn",
+  "/Game/Dvor2007/ThirdParty/WoodenTable_01/WoodenTable_01"
+ ]
+}

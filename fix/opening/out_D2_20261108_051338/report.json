@@ -1,0 +1,537 @@
+{
+ "events": [
+  "1.33 PIE requested",
+  "2.63 PIE up {'gamemode': 'DvorGameMode', 'pawn': 'DvorCharacter', 'hud': 'DvorHUD', 'spawn': [560.0, -4790.0, 771.0], 'lying': True}",
+  "7.05 shot 01_wake_lying",
+  "7.69 key E down -> True",
+  "7.70 key E up",
+  "9.90 standing after 2.19s, pos [560.0, -4790.0, 771.0]",
+  "10.70 shot 02_room_standing",
+  "11.61 shot 03_room_window",
+  "11.91 rain in_room {'active': 2561, 'respawns': 21418, 'in_flat': 0, 'in_hall': 0, 'in_stair': 0, 'in_lobby': 0, 'under_canopy': 0, 'outside_front': 852}",
+  "13.07 livetest W 111.3cm, D 35.4cm, mouse yaw 7.00",
+  "17.38 STUCK -> teleported to 690,-4880 (flagged)",
+  "18.67 shot 04_hall_aptdoor",
+  "18.95 key E down -> True",
+  "18.99 key E up",
+  "24.96 STUCK -> teleported to 705,-5200 (flagged)",
+  "25.48 shot 05_stair_down",
+  "33.91 shot 06_lobby_entrance",
+  "34.18 key E down -> True",
+  "34.22 key E up",
+  "38.33 rain outside {'active': 2575, 'respawns': 83110, 'in_flat': 0, 'in_hall': 0, 'in_stair': 0, 'in_lobby': 0, 'under_canopy': 0, 'outside_front': 1146}",
+  "39.14 shot 07_courtyard_rain",
+  "39.96 shot 08_entrance_back",
+  "41.50 finished"
+ ],
+ "shots": [
+  {
+   "name": "01_wake_lying",
+   "t": 7.05,
+   "cam": [
+    457.0,
+    -4885.0,
+    766.6
+   ],
+   "rot": [
+    18.0,
+    88.0
+   ],
+   "pawn": [
+    560.0,
+    -4790.0,
+    771.0
+   ],
+   "prompt": "E — встать",
+   "hint": ""
+  },
+  {
+   "name": "02_room_standing",
+   "t": 10.7,
+   "cam": [
+    560.0,
+    -4790.0,
+    835.0
+   ],
+   "rot": [
+    -0.0,
+    -50.0
+   ],
+   "pawn": [
+    560.0,
+    -4790.0,
+    771.0
+   ],
+   "prompt": "E — закрыть дверь",
+   "hint": "WASD — идти, мышь — осмотреться, Shift — быстрее, E — взаимодействовать"
+  },
+  {
+   "name": "03_room_window",
+   "t": 11.61,
+   "cam": [
+    560.0,
+    -4790.0,
+    835.0
+   ],
+   "rot": [
+    -8.0,
+    95.0
+   ],
+   "pawn": [
+    560.0,
+    -4790.0,
+    771.0
+   ],
+   "prompt": "",
+   "hint": "WASD — идти, мышь — осмотреться, Shift — быстрее, E — взаимодействовать"
+  },
+  {
+   "name": "04_hall_aptdoor",
+   "t": 18.67,
+   "cam": [
+    570.1,
+    -5024.0,
+    834.1
+   ],
+   "rot": [
+    -5.0,
+    -97.5
+   ],
+   "pawn": [
+    570.1,
+    -5024.0,
+    770.1
+   ],
+   "prompt": "E — открыть дверь",
+   "hint": ""
+  },
+  {
+   "name": "05_stair_down",
+   "t": 25.48,
+   "cam": [
+    705.0,
+    -5200.0,
+    834.2
+   ],
+   "rot": [
+    -28.0,
+    -90.0
+   ],
+   "pawn": [
+    705.0,
+    -5200.0,
+    770.2
+   ],
+   "prompt": "",
+   "hint": ""
+  },
+  {
+   "name": "06_lobby_entrance",
+   "t": 33.91,
+   "cam": [
+    523.5,
+    -4660.0,
+    154.1
+   ],
+   "rot": [
+    -3.0,
+    91.6
+   ],
+   "pawn": [
+    523.5,
+    -4660.0,
+    90.1
+   ],
+   "prompt": "E — выйти во двор",
+   "hint": ""
+  },
+  {
+   "name": "07_courtyard_rain",
+   "t": 39.14,
+   "cam": [
+    557.0,
+    -4170.1,
+    160.2
+   ],
+   "rot": [
+    -2.0,
+    80.0
+   ],
+   "pawn": [
+    557.0,
+    -4170.1,
+    96.2
+   ],
+   "prompt": "",
+   "hint": ""
+  },
+  {
+   "name": "08_entrance_back",
+   "t": 39.96,
+   "cam": [
+    557.0,
+    -4170.1,
+    160.2
+   ],
+   "rot": [
+    6.0,
+    -95.0
+   ],
+   "pawn": [
+    557.0,
+    -4170.1,
+    96.2
+   ],
+   "prompt": "",
+   "hint": ""
+  }
+ ],
+ "errors": [
+  "stuck before (690, -4880) at [616.5, -4886.0, 770.2]",
+  "stuck before (705, -5200) at [578.3, -5198.0, 770.2]"
+ ],
+ "shelf_hits": [
+  [
+   206.3,
+   "Bookshelf",
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   166.3,
+   "Bookshelf",
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  [
+   127.7,
+   "Bookshelf",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  ],
+  [
+   96.0,
+   "Bookshelf",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  ],
+  [
+   67.2,
+   "Bookshelf",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  ],
+  [
+   39.2,
+   "Bookshelf",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  ],
+  [
+   10.8,
+   "Bookshelf",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  ],
+  [
+   6.3,
+   "Bookshelf",
+   [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  ]
+ ],
+ "books_on": [
+  128,
+  96
+ ],
+ "runtime": {
+  "gamemode": "DvorGameMode",
+  "pawn": "DvorCharacter",
+  "hud": "DvorHUD",
+  "spawn": [
+   560.0,
+   -4790.0,
+   771.0
+  ],
+  "lying": true
+ },
+ "warm_game_time": 4.51,
+ "warm_wall": 6.75,
+ "prompts": {
+  "lying": [
+   "E — встать",
+   ""
+  ],
+  "apt_door": [
+   "E — открыть дверь",
+   "DvorDoor_1"
+  ],
+  "entrance": [
+   "E — выйти во двор",
+   "DvorDoor_2"
+  ]
+ },
+ "getup_seconds": 2.19,
+ "hint_after_getup": "WASD — идти, мышь — осмотреться, Shift — быстрее, E — взаимодействовать",
+ "rain_in_room": {
+  "active": 2561,
+  "respawns": 21418,
+  "in_flat": 0,
+  "in_hall": 0,
+  "in_stair": 0,
+  "in_lobby": 0,
+  "under_canopy": 0,
+  "outside_front": 852
+ },
+ "livetest_W_0p6s_cm": 111.3,
+ "livetest_D_0p3s_cm": 35.4,
+ "livetest_mouse_call": false,
+ "livetest_mouseX40_yaw_delta": 7.0,
+ "route": [
+  [
+   690,
+   -4880,
+   "STUCK",
+   4.31,
+   [
+    616.5,
+    -4886.0,
+    770.2
+   ]
+  ],
+  [
+   702,
+   -4985,
+   "ok",
+   0.33,
+   [
+    700.6,
+    -4958.0,
+    770.1
+   ]
+  ],
+  [
+   560,
+   -5045,
+   "ok",
+   0.51,
+   [
+    573.3,
+    -5020.6,
+    770.1
+   ]
+  ],
+  [
+   560,
+   -5180,
+   "ok",
+   0.49,
+   [
+    558.1,
+    -5151.3,
+    770.2
+   ]
+  ],
+  [
+   705,
+   -5200,
+   "STUCK",
+   4.19,
+   [
+    578.3,
+    -5198.0,
+    770.2
+   ]
+  ],
+  [
+   705,
+   -5535,
+   "ok",
+   1.02,
+   [
+    705.0,
+    -5506.1,
+    630.1
+   ]
+  ],
+  [
+   495,
+   -5545,
+   "ok",
+   0.63,
+   [
+    523.5,
+    -5543.8,
+    630.1
+   ]
+  ],
+  [
+   495,
+   -5185,
+   "ok",
+   1.09,
+   [
+    495.1,
+    -5214.8,
+    490.2
+   ]
+  ],
+  [
+   705,
+   -5185,
+   "ok",
+   0.63,
+   [
+    677.7,
+    -5184.9,
+    490.2
+   ]
+  ],
+  [
+   705,
+   -5535,
+   "ok",
+   1.07,
+   [
+    705.0,
+    -5507.0,
+    350.1
+   ]
+  ],
+  [
+   495,
+   -5545,
+   "ok",
+   0.62,
+   [
+    524.7,
+    -5543.9,
+    350.1
+   ]
+  ],
+  [
+   495,
+   -5185,
+   "ok",
+   1.09,
+   [
+    495.2,
+    -5213.7,
+    210.2
+   ]
+  ],
+  [
+   600,
+   -5080,
+   "ok",
+   0.46,
+   [
+    580.6,
+    -5099.5,
+    205.9
+   ]
+  ],
+  [
+   520,
+   -4640,
+   "ok",
+   1.38,
+   [
+    524.9,
+    -4668.0,
+    90.1
+   ]
+  ],
+  [
+   520,
+   -4410,
+   "ok",
+   0.78,
+   [
+    520.4,
+    -4437.4,
+    102.1
+   ]
+  ],
+  [
+   560,
+   -4150,
+   "ok",
+   0.82,
+   [
+    555.8,
+    -4177.9,
+    96.2
+   ]
+  ]
+ ],
+ "doors": {
+  "apt": {
+   "Door_Room": [
+    true,
+    100.0
+   ],
+   "Door_Apartment": [
+    true,
+    100.0
+   ],
+   "Door_Entrance": [
+    false,
+    0.0
+   ]
+  },
+  "entrance": {
+   "Door_Room": [
+    true,
+    100.0
+   ],
+   "Door_Apartment": [
+    true,
+    100.0
+   ],
+   "Door_Entrance": [
+    true,
+    100.0
+   ]
+  }
+ },
+ "rain_outside": {
+  "active": 2575,
+  "respawns": 83110,
+  "in_flat": 0,
+  "in_hall": 0,
+  "in_stair": 0,
+  "in_lobby": 0,
+  "under_canopy": 0,
+  "outside_front": 1146
+ },
+ "final_pos": [
+  557.0,
+  -4170.1,
+  96.2
+ ]
+}

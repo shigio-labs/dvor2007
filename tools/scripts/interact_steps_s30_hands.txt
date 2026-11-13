@@ -1,0 +1,27 @@
+# s30c: MetaHuman first-person hands - beer and smoking close-ups in the flat (free mode, no story)
+warm
+press;E
+release;E
+wait_stand
+# (no teleport: free mode spawns in the room)
+sleep;;1.0
+shot;s30h_01_room;0.5
+tap;B;0;0;0;start
+sleep;;0.9
+shot;s30h_02_beer_hold;0.0
+sleep;;0.8
+shot;s30h_03_beer_drink;0.0
+sleep;;5.0
+tap;C;0;0;0;start
+sleep;;0.75
+shot;s30h_04_smoke_pack;0.0
+sleep;;0.9
+shot;s30h_05_smoke_take;0.0
+sleep;;1.6
+shot;s30h_06_smoke_light;0.0
+sleep;;2.4
+shot;s30h_07_smoke_hold;0.0
+sleep;;3.0
+shot;s30h_08_smoke_drag;0.0
+sleep;;3
+end

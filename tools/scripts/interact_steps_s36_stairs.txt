@@ -1,0 +1,30 @@
+# s36 stairs: flat cleared -> stairwell -> two wait in the lobby -> entrance door -> loading -> the yard
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.gore.severchance 0
+cmd;dvor.gore.killall
+sleep;;1.5
+expect;story_stage;13;13
+tp;800;600;-5200;180
+sleep;;0.6
+expect;story_stage;14;14
+shot;s36s_01_stairwell;0.0
+tp;300;600;-5200;90
+sleep;;0.8
+expect;horde_spawned;2;2
+expect;horde_alive;2;2
+shot;s36s_02_lower;0.0
+tp;150;470;-4430;90
+sleep;;0.5
+expect;story_stage;15;15
+expect;story_locked;1;1
+shot;s36s_03_loading;0.4
+sleep;;2.2
+expect;story_stage;16;16
+expect;story_locked;0;0
+expect;horde_active;1;1
+shot;s36s_04_yard;0.0
+end

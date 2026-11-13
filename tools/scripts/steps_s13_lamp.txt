@@ -1,0 +1,17 @@
+warm
+sleep;;1
+press;E
+release;E
+wait_stand
+tp;900;765;-4640;90
+aim;S9_Switch_Desk
+sleep;;.3
+tap;E;0;0;0;switch_off
+shot;l_off_a;.6
+tap;E;0;0;0;switch_on
+shot;l_on_a;.6
+tp;900;640;-4650;50
+shot;l_on_b;.8
+tp;900;600;-4800;45
+shot;l_on_c;.8
+end

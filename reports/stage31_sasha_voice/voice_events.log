@@ -1,0 +1,21 @@
+[2026.11.12-01.00.35:932][  8]LogTemp: Display: DVOR_DIALOGUE Серёга: Ну и поспал… Уже вечер. Что там у нас поесть?
+[2026.11.12-01.00.41:979][597]LogTemp: Display: DVOR_SASHA voice_start plays=1 duration=5.4074 sound=SW_Sasha_Hello morphs=7
+[2026.11.12-01.00.41:979][597]LogTemp: Display: DVOR_DIALOGUE Саша: О, привет! Там что, дождь? Блин, а я зонт дома забыла…
+[2026.11.12-01.00.42:263][616]LogTemp: Display: DVOR_AUTO hands check PASS 007_shop_inside shop_inside:=1 expected 1..1
+[2026.11.12-01.00.42:277][617]LogTemp: Display: DVOR_AUTO hands check PASS 008_sasha_plays sasha_plays=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.00.42:287][618]LogTemp: Display: DVOR_AUTO hands check PASS 009_sasha_duration sasha_duration=5.4074 expected 5.4060..5.4090
+[2026.11.12-01.00.42:301][619]LogTemp: Display: DVOR_AUTO hands check PASS 010_sasha_audio sasha_audio=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.00.43:525][667]LogTemp: Display: DVOR_AUTO hands check PASS 012_tap_E got=shop_talking want=shop_talking seat=
+[2026.11.12-01.00.44:957][780]LogTemp: Display: DVOR_AUTO hands check PASS 015_sasha_audio sasha_audio=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.00.47:634][ 12]LogTemp: Display: DVOR_SASHA voice_end finishes=1 clock=audio max_mouth=0.691
+[2026.11.12-01.00.48:127][ 67]LogTemp: Display: DVOR_DIALOGUE Серёга: Да, льёт. Могу потом проводить. Я пока за хлебом и молоком.
+[2026.11.12-01.00.48:933][157]LogTemp: Display: DVOR_AUTO hands check PASS 020_sasha_finishes sasha_finishes=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.00.48:941][158]LogTemp: Display: DVOR_AUTO hands check PASS 021_sasha_audio sasha_audio=0.0000 expected 0.0000..0.0000
+[2026.11.12-01.00.48:952][159]LogTemp: Display: DVOR_AUTO hands check PASS 022_sasha_mouth_max sasha_mouth_max=0.6912 expected 0.2000..0.9000
+[2026.11.12-01.00.48:960][160]LogTemp: Display: DVOR_AUTO hands check PASS 023_sasha_mouth sasha_mouth=0.0000 expected 0.0000..0.0050
+[2026.11.12-01.00.49:910][234]LogTemp: Display: DVOR_AUTO hands check PASS 027_shop_inside shop_inside:=0 expected 0..0
+[2026.11.12-01.00.50:434][290]LogTemp: Display: DVOR_AUTO hands check PASS 030_shop_inside shop_inside:=1 expected 1..1
+[2026.11.12-01.00.50:442][291]LogTemp: Display: DVOR_AUTO hands check PASS 031_sasha_plays sasha_plays=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.00.50:453][292]LogTemp: Display: DVOR_AUTO hands check PASS 032_sasha_audio sasha_audio=0.0000 expected 0.0000..0.0000
+[2026.11.12-01.00.53:336][613]LogTemp: Display: DVOR_DIALOGUE Саша: Хлеб ещё свежий. Молоко у дальней стены. Я здесь, не потеряешь.
+[2026.11.12-01.00.58:468][181]LogTemp: Display: DVOR_AUTO interact summary pass=14 fail=0

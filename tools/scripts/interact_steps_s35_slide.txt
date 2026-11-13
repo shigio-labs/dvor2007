@@ -1,0 +1,27 @@
+# s35: slide on Ctrl while sprinting (free mode, the yard drive), sprint FOV
+warm
+press;E
+release;E
+wait_stand
+sleep;;0.5
+tp;200;300;-3900;0
+sleep;;0.6
+press;LeftShift
+press;W
+sleep;;1.0
+expect;gun_speed;600;720
+expect;gun_fovwide;2;5
+shot;s35s_00_sprint;0.0
+tap;LeftControl
+sleep;;0.1
+expect;gun_sliding;1;1
+expect;gun_speed;700;1150
+shot;s35s_01_slide;0.0
+sleep;;1.6
+expect;gun_sliding;0;0
+expect;gun_slides;1;1
+release;W
+release;LeftShift
+sleep;;0.6
+shot;s35s_02_after;0.0
+end

@@ -1,0 +1,35 @@
+# s16k6: enter the parked Matiz and drive west toward the yard exit
+warm
+press;E
+release;E
+wait_stand
+tp;140;2486;-3545;85
+sleep;;.5
+car_near;;0
+sleep;;.4
+expect;focus;0;0;0;DvorDrivableCar
+tap;E;0;0;0;car_enter
+wait;driving;3
+expect;driving;0;0;0;1
+shot;s16k6_16_matiz_enter;.4
+# clear test-lane start heading west toward the exit gap at ~-1500,-3700
+car_place;;3400;-3700;180
+sleep;;.4
+car_mark
+press;W
+sleep;;4.0
+car_log;drive_west
+expect;car_speed;10
+release;W
+shot;s16k6_17_matiz_drive;.3
+press;S
+sleep;;1.2
+release;S
+wait;car_stop;6
+expect;car_moved;150
+tap;E;0;0;0;car_exit
+wait;afoot;3
+expect;driving;0;0;0;0
+expect;walking;0;0;0;1
+shot;s16k6_18_matiz_exit;.3
+end

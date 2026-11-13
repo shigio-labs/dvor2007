@@ -1,0 +1,16 @@
+warm
+press;E
+release;E
+wait_stand
+expect;story_stage;1;1
+expect;story_enemies;0;0
+tp;140;750;-650;90
+aimp;;493;-45;560
+shot;s29_window0_final;3
+shot;s29_window0_motion;4
+tp;140;900;-490;90
+aimp;;1073;-45;560
+shot;s29_window1_final;3
+tp;140;-900;-490;90
+aimp;;-668;-45;560
+shot;s29_window2_final;3

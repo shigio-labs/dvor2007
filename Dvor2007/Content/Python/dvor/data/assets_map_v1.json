@@ -1,0 +1,48 @@
+{
+  "_doc": "Logical name -> UE asset path. Empty/missing path or asset not imported => grey-box placeholder is built. After importing a real asset (Fab / Sketchfab FBX/GLB / MetaHuman) put its object path here, re-run the step. Optional per entry: yaw_offset (deg), z_offset (cm), scale [x,y,z]. 'src' = recommended source (see Docs/ASSETS_RU.md).",
+  "_use_pcg_leaves": false,
+  "_sign_uv_fix": {"swap": 0, "flip_u": 0, "flip_v": 0, "_doc": "set after checking CAM_Debug_UV: text must read normally; try flip_u=1 or swap=1"},
+
+  "building.Block_A_West":   {"path": "", "src": "Fab: Soviet Panel House Generator / Sketchfab hasped0 'Panel house 9 floors' (CC-BY)"},
+  "building.Block_B_North":  {"path": "", "src": "same kit, other section"},
+  "building.Block_C_East":   {"path": "", "src": "same kit"},
+  "building.Block_Far_1":    {"path": ""}, "building.Block_Far_2": {"path": ""}, "building.Block_Far_3": {"path": ""},
+  "building.Block_Street_S": {"path": ""},
+  "building.Tower_BehindShop": {"path": "", "src": "Sketchfab 'Big Soviet Panel House' a3508b75 (CC-BY)"},
+  "building.shop_pavilion":  {"path": "", "src": "Sketchfab 'Post-Soviet Shop Asset Pack' 8a7a854f or kit-bash"},
+
+  "car.vaz2107":  {"path": "", "yaw_offset": 0, "src": "Sketchfab 'Old Car - VAZ 2107' 91270dab (CC-BY)"},
+  "car.vaz2105":  {"path": "", "src": "Sketchfab 'VAZ Zhiguli 2105' bfc82572 (CC-BY, heavy - decimate)"},
+  "car.vaz2104":  {"path": "", "src": "Sketchfab 'VAZ-2104 FREE' ba563a31 (CC-BY)"},
+  "car.volga24":  {"path": "", "src": "Sketchfab 'Gaz 24' 8492f930 (CC-BY)"},
+  "bus.paz3205":  {"path": "", "src": "Sketchfab 'PAZ 3205' 95fa1547 (CC-BY)"},
+
+  "npc.babushka":       {"path": "", "src": "MetaHuman Creator (UE 5.8 built-in) + Mixamo/UE Mannequin anims"},
+  "npc.man_jacket":     {"path": ""},
+  "npc.woman_coat":     {"path": ""},
+  "npc.teen_tracksuit": {"path": ""},
+  "npc.man_old_cap":    {"path": ""},
+  "fp.arms_glove":          {"path": "", "src": "Sketchfab 'First Person hands rigged' 547a4553 (CC-BY) / template FP arms"},
+  "fp.arms_hand_coin":      {"path": ""},
+  "fp.arms_hand_cigarette": {"path": ""},
+
+  "prop.bench_ussr":        {"path": "", "src": "Sketchfab 'Old Soviet Bench Rework' ec973b24"},
+  "prop.bus_shelter_ussr":  {"path": "", "src": "Sketchfab 'Old Soviet Bus Stop' fe4d1324"},
+  "prop.lamp_post":         {"path": ""},
+  "prop.playground_tower":  {"path": "", "src": "Sketchfab 'Abandoned Soviet Playground' 2769bba3"},
+  "prop.trash_bin":         {"path": "", "src": "Sketchfab 'Old Soviet Trash Can' a2ebe6f9"},
+  "tree.maple_autumn":      {"path": "", "src": "Sketchfab 'Autumn maple' fe8ce41c / Fab free trees"},
+  "tree.birch_autumn":      {"path": "", "src": "Sketchfab 'Birch Tree Proto' f0203eb8"},
+  "tree.bare":              {"path": ""},
+  "sky.cloud_material":     {"path": "", "_doc": "optional overcast MI of /Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud (set layer coverage high)"},
+
+  "surfaces": {
+    "asphalt_wet":   {"cc0_set": "ACG_Asphalt025C", "tile_m": 2.5, "tint": [0.85, 0.85, 0.85], "fallback_color": [0.08, 0.08, 0.085], "rough_min": 0.35, "rough_max": 0.9, "wet": 1.0, "wet_rough": 0.06, "wet_darken": 0.55},
+    "asphalt_old":   {"cc0_set": "PH_asphalt_02", "tile_m": 3.0, "tint": [0.85, 0.85, 0.85], "fallback_color": [0.1, 0.1, 0.1], "wet": 0.9},
+    "ground_mud":    {"cc0_set": "PH_brown_mud_leaves_01", "tile_m": 2.0, "tint": [0.9, 0.85, 0.8], "fallback_color": [0.12, 0.09, 0.06], "wet": 1.0, "wet_rough": 0.15},
+    "curb_concrete": {"cc0_set": "PH_cracked_concrete", "tile_m": 1.5, "tint": [0.9, 0.9, 0.88], "fallback_color": [0.4, 0.4, 0.38], "wet": 0.8},
+    "pavement_old":  {"cc0_set": "PH_concrete_pavement", "tile_m": 2.0, "tint": [0.8, 0.8, 0.8], "fallback_color": [0.3, 0.3, 0.3], "wet": 0.9},
+    "metal_rust":    {"cc0_set": "PH_rusty_metal_02", "tile_m": 1.0, "tint": [1, 1, 1], "fallback_color": [0.25, 0.12, 0.06], "metal": 0.6, "wet": 0.6},
+    "tiles_shop":    {"gen_tex": "T_Tiles_Shop", "tile_m": 1.2, "tint": [1, 1, 1], "rough_min": 0.3, "rough_max": 0.6, "wet": 0.6}
+  }
+}

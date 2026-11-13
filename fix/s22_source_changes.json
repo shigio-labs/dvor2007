@@ -1,0 +1,67 @@
+[
+  {
+    "file": "Dvor2007\\Dvor2007.Build.cs",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorAutoPilot.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorBlendAnim.cpp",
+    "new": true,
+    "mirror_pre_matches": false
+  },
+  {
+    "file": "Dvor2007\\DvorBlendAnim.h",
+    "new": true,
+    "mirror_pre_matches": false
+  },
+  {
+    "file": "Dvor2007\\DvorCharacter.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorCharacter.h",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorEnemy.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorEnemy.h",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorHands.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorHands.h",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorHUD.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorMatrixScreen.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  },
+  {
+    "file": "Dvor2007\\DvorPedestrian.cpp",
+    "new": false,
+    "mirror_pre_matches": true
+  }
+]

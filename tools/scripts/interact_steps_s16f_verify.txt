@@ -1,0 +1,32 @@
+warm
+press;E
+release;E
+wait_stand
+# 1 black area / container / red car (user u02)
+tp;140;2100;-3200;20
+shot;s16f_01_container_black;1.2
+# 2 playground layout (user u04)
+tp;140;600;-2400;-10
+shot;s16f_02_playground;1.2
+# 3 fence/barrel zone
+tp;140;-200;-2000;40
+shot;s16f_03_fence_barrel;1.0
+# 4 parking / former W124 spot
+tp;140;350;-3420;90
+shot;s16f_04_parking_w124gone;1.0
+# 5 road puddles + lights
+tp;140;900;-3600;0
+shot;s16f_05_road_puddles;1.0
+# 6 building facade / windows
+tp;140;500;-1600;-25
+shot;s16f_06_facade_windows;1.5
+# 7 entrance texture unify (user u12-ish)
+tp;140;-200;-900;180
+shot;s16f_07_entrance;1.0
+# 8 matiz door still clear
+tp;140;2500;-3420;90
+shot;s16f_08_matiz_door;1.0
+# 9 overview eye
+tp;140;800;-1600;-30
+shot;s16f_09_overview;1.5
+end

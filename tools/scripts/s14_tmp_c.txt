@@ -1,0 +1,542 @@
+#include "DvorDrivableCar.h"
+#include "DvorCharacter.h"
+#include "DvorPedestrian.h"
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "Camera/CameraComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "CollisionQueryParams.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Kismet/GameplayStatics.h"
+
+static UStaticMesh* DvorVazMesh(const TCHAR* Name)
+{
+	ConstructorHelpers::FObjectFinder<UStaticMesh> F(*FString::Printf(TEXT("/Game/Dvor2007/ThirdParty/car_vaz2104/%s.%s"), Name, Name));
+	return F.Succeeded() ? F.Object : nullptr;
+}
+
+ADvorDrivableCar::ADvorDrivableCar()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickGroup = TG_PrePhysics;
+	Tags.Add(TEXT("DvorDrivable"));
+
+	Box = CreateDefaultSubobject<UBoxComponent>(TEXT("Box"));
+	RootComponent = Box;
+	Box->SetCollisionProfileName(TEXT("Vehicle"));
+	Box->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	Box->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Ignore); // ragdolls of knocked-down pedestrians do not stop the car
+	Box->SetCanEverAffectNavigation(false);
+	Box->SetGenerateOverlapEvents(false);
+	Box->SetBoxExtent(BoxExt);
+
+	Visual = CreateDefaultSubobject<USceneComponent>(TEXT("Visual"));
+	Visual->SetupAttachment(Box);
+	Tilt = CreateDefaultSubobject<USceneComponent>(TEXT("Tilt"));
+	Tilt->SetupAttachment(Visual);
+
+	auto MakeMesh = [this](const FName& N, USceneComponent* Parent)
+	{
+		UStaticMeshComponent* C = CreateDefaultSubobject<UStaticMeshComponent>(N);
+		C->SetupAttachment(Parent);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCanEverAffectNavigation(false);
+		C->SetGenerateOverlapEvents(false);
+		return C;
+	};
+	for (int32 i = 0; i < 6; ++i) BodyParts.Add(MakeMesh(*FString::Printf(TEXT("Body%d"), i), Tilt));
+	for (int32 i = 0; i < 4; ++i)
+	{
+		USceneComponent* S = CreateDefaultSubobject<USceneComponent>(*FString::Printf(TEXT("WheelSteer%d"), i));
+		S->SetupAttachment(Visual);
+		USceneComponent* P = CreateDefaultSubobject<USceneComponent>(*FString::Printf(TEXT("WheelSpin%d"), i));
+		P->SetupAttachment(S);
+		SteerPivots.Add(S);
+		SpinPivots.Add(P);
+		WheelParts.Add(MakeMesh(*FString::Printf(TEXT("Wheel%d"), i), P));
+		CapParts.Add(MakeMesh(*FString::Printf(TEXT("Cap%d"), i), P));
+	}
+
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
+	SpringArm->SetupAttachment(Box);
+	SpringArm->SetUsingAbsoluteRotation(true);
+	SpringArm->bUsePawnControlRotation = false;
+	SpringArm->bDoCollisionTest = true;
+	SpringArm->ProbeSize = 14.f;
+	SpringArm->ProbeChannel = ECC_Camera;
+	SpringArm->bEnableCameraLag = true;
+	SpringArm->bEnableCameraRotationLag = true;
+	SpringArm->CameraLagMaxDistance = 300.f;
+	ChaseCam = CreateDefaultSubobject<UCameraComponent>(TEXT("ChaseCam"));
+	ChaseCam->SetupAttachment(SpringArm, USpringArmComponent::SocketName);
+	ChaseCam->bUsePawnControlRotation = false;
+
+	auto MakeLight = [this](const TCHAR* N)
+	{
+		USpotLightComponent* L = CreateDefaultSubobject<USpotLightComponent>(N);
+		L->SetupAttachment(Box);
+		L->SetIntensityUnits(ELightUnits::Lumens);
+		L->SetIntensity(1100.f);
+		L->SetAttenuationRadius(2600.f);
+		L->SetInnerConeAngle(16.f);
+		L->SetOuterConeAngle(36.f);
+		L->SetLightColor(FLinearColor(1.f, 0.86f, 0.66f));
+		L->SetCastShadows(false);
+		L->SetRelativeRotation(FRotator(-7.f, 0.f, 0.f));
+		L->SetVisibility(false);
+		return L;
+	};
+	LightL = MakeLight(TEXT("HeadlightL"));
+	LightR = MakeLight(TEXT("HeadlightR"));
+
+	// default look: VAZ-2104 pack (same parts as ADvorTrafficCar)
+	for (const TCHAR* N : { TEXT("Plane"), TEXT("glass_1_001"), TEXT("light") }) if (UStaticMesh* M = DvorVazMesh(N)) BodyMeshes.Add(M);
+	for (const TCHAR* N : { TEXT("Wheel_2"), TEXT("Wheel_2_001"), TEXT("Wheel_2_002"), TEXT("Wheel_2_003") }) WheelMeshes.Add(DvorVazMesh(N));
+	for (const TCHAR* N : { TEXT("cap_wheel_001"), TEXT("cap_wheel"), TEXT("cap_wheel_003"), TEXT("cap_wheel_002") }) CapMeshes.Add(DvorVazMesh(N));
+	WheelCenters = { FVector(47.95f, -66.2f, 19.3f), FVector(47.95f, 96.7f, 19.3f), FVector(-47.05f, 96.7f, 19.3f), FVector(-47.05f, -66.2f, 19.3f) };
+}
+
+void ADvorDrivableCar::OnConstruction(const FTransform& Xf)
+{
+	Super::OnConstruction(Xf);
+	ApplyConfig();
+}
+
+void ADvorDrivableCar::ApplyConfig()
+{
+	const FQuat VQ = FRotator(0.f, VisualYaw, 0.f).Quaternion();
+	const float Sc = FMath::Max(VisualScale, 0.01f);
+	const FTransform M(VQ, FVector::ZeroVector, FVector(Sc)); // mesh space -> actor space (before centring)
+	FBox BB(ForceInit);
+	for (int32 i = 0; i < BodyParts.Num(); ++i)
+	{
+		UStaticMesh* Ms = BodyMeshes.IsValidIndex(i) ? BodyMeshes[i].Get() : nullptr;
+		BodyParts[i]->SetStaticMesh(Ms);
+		BodyParts[i]->SetVisibility(Ms != nullptr);
+		if (Ms) BB += Ms->GetBoundingBox().TransformBy(M);
+	}
+	if (!BB.IsValid) BB = FBox(FVector(-200.f, -86.f, 0.f), FVector(200.f, 86.f, 140.f));
+
+	float RMesh = WheelRadiusOverride;
+	FVector Cn[4];
+	WheelActor.SetNum(4);
+	bFront.SetNum(4);
+	for (int32 i = 0; i < 4; ++i)
+	{
+		UStaticMesh* WM = WheelMeshes.Num() > 0 ? WheelMeshes[FMath::Min(i, WheelMeshes.Num() - 1)].Get() : nullptr;
+		UStaticMesh* CM = CapMeshes.Num() > 0 ? CapMeshes[FMath::Min(i, CapMeshes.Num() - 1)].Get() : nullptr;
+		FVector C = WheelCenters.IsValidIndex(i) ? WheelCenters[i] : FVector::ZeroVector;
+		if (bWheelsInBodySpace && WM) C = WM->GetBoundingBox().GetCenter();
+		if (WM && RMesh <= 0.f) RMesh = WM->GetBoundingBox().GetExtent().Z;
+		Cn[i] = C;
+		const bool bRight = M.TransformPosition(C).Y > 0.f;
+		const FVector PartOff = bWheelsInBodySpace ? -C : FVector::ZeroVector;
+		const FRotator PartRot = (!bWheelsInBodySpace && bMirrorRightWheels && bRight) ? FRotator(0.f, 180.f, 0.f) : FRotator::ZeroRotator;
+		SteerPivots[i]->SetRelativeLocation(C);
+		WheelParts[i]->SetStaticMesh(WM);
+		CapParts[i]->SetStaticMesh(CM);
+		WheelParts[i]->SetRelativeLocationAndRotation(PartOff, PartRot);
+		CapParts[i]->SetRelativeLocationAndRotation(PartOff, PartRot);
+		if (WM) BB += WM->GetBoundingBox().ShiftBy(bWheelsInBodySpace ? FVector::ZeroVector : C).TransformBy(M);
+	}
+	if (RMesh <= 0.f) RMesh = 20.7f;
+	WheelR = RMesh * Sc;
+
+	// ground level in actor space = lowest wheel bottom
+	float G = TNumericLimits<float>::Max();
+	for (int32 i = 0; i < 4; ++i) G = FMath::Min(G, M.TransformPosition(Cn[i]).Z - WheelR);
+	if (G > 1e6f) G = BB.Min.Z;
+	const float Bottom = G + GroundClearance;
+	FVector Cm(0.5f * (BB.Min.X + BB.Max.X), 0.5f * (BB.Min.Y + BB.Max.Y), 0.5f * (Bottom + BB.Max.Z));
+	if (CollisionExtent.IsNearlyZero())
+		BoxExt = FVector(FMath::Max(40.f, 0.5f * (BB.Max.X - BB.Min.X) - 2.f), FMath::Max(30.f, 0.5f * (BB.Max.Y - BB.Min.Y) - 2.f), FMath::Max(20.f, 0.5f * (BB.Max.Z - Bottom)));
+	else
+	{
+		BoxExt = CollisionExtent;
+		Cm.Z = Bottom + BoxExt.Z;
+	}
+	RootHeight = Cm.Z - G;
+	HalfLen = BoxExt.X;
+	HalfWid = BoxExt.Y;
+	Box->SetBoxExtent(BoxExt);
+	Visual->SetRelativeLocationAndRotation(-Cm + VisualOffset, FRotator(0.f, VisualYaw, 0.f));
+	Visual->SetRelativeScale3D(FVector(Sc));
+	Tilt->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
+
+	float L = 0.f, R = 0.f; int32 NL = 0, NR = 0;
+	for (int32 i = 0; i < 4; ++i)
+	{
+		WheelActor[i] = M.TransformPosition(Cn[i]) - Cm + VisualOffset;
+		bFront[i] = WheelActor[i].X > 0.f;
+		if (WheelActor[i].Y < 0.f) { L += WheelActor[i].Y; ++NL; } else { R += WheelActor[i].Y; ++NR; }
+	}
+	Track = (NL > 0 && NR > 0) ? FMath::Max(60.f, R / NR - L / NL) : 2.f * HalfWid * 0.8f;
+	AxleLocal = VQ.Inverse().RotateVector(FVector::RightVector);
+
+	SpringArm->SetRelativeLocation(FVector(0.f, 0.f, ArmPivotHeight));
+	SpringArm->TargetArmLength = ArmLength;
+	SpringArm->CameraLagSpeed = CamLagSpeed;
+	SpringArm->CameraRotationLagSpeed = CamRotLagSpeed;
+	ChaseCam->SetFieldOfView(BaseFOV);
+	const float LightZ = -RootHeight + 0.47f * (BB.Max.Z - G);
+	LightL->SetRelativeLocation(FVector(HalfLen + 6.f, -0.62f * HalfWid, LightZ));
+	LightR->SetRelativeLocation(FVector(HalfLen + 6.f, 0.62f * HalfWid, LightZ));
+}
+
+void ADvorDrivableCar::BeginPlay()
+{
+	Super::BeginPlay();
+	ApplyConfig();
+	Yaw = GetActorRotation().Yaw;
+	TArray<AActor*> Found;
+	UGameplayStatics::GetAllActorsWithTag(this, TEXT("DvorPed"), Found);
+	for (AActor* A : Found) GroundIgnore.Add(A);
+	Found.Reset();
+	UGameplayStatics::GetAllActorsWithTag(this, TEXT("DvorCar"), Found);
+	for (AActor* A : Found) GroundIgnore.Add(A);
+	// settle on the ground under the actor (editor placement may be a bit high/low)
+	FVector Loc = GetActorLocation();
+	float Z;
+	if (GroundUnder(Loc + FVector(0.f, 0.f, 150.f - RootHeight), Z)) Loc.Z = Z + RootHeight;
+	SetActorLocationAndRotation(Loc, FRotator(0.f, Yaw, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+	// which spin sign rolls the wheel forward (top of the wheel moves towards the car front)
+	if (SpinPivots.Num() > 0 && SpinPivots[0])
+	{
+		USceneComponent* Pv = SpinPivots[0];
+		const float RM = WheelR / FMath::Max(VisualScale, 0.01f);
+		const FVector Top0 = Pv->GetComponentTransform().TransformPosition(FVector(0.f, 0.f, RM));
+		Pv->SetRelativeRotation(FQuat(AxleLocal, FMath::DegreesToRadians(10.f)));
+		const FVector Top1 = Pv->GetComponentTransform().TransformPosition(FVector(0.f, 0.f, RM));
+		Pv->SetRelativeRotation(FQuat::Identity);
+		SpinSign = FVector::DotProduct(Top1 - Top0, GetActorForwardVector()) > 0.f ? 1.f : -1.f;
+	}
+	bSettled = false;
+}
+
+void ADvorDrivableCar::EndPlay(const EEndPlayReason::Type Reason)
+{
+	Driver = nullptr;
+	Super::EndPlay(Reason);
+}
+
+void ADvorDrivableCar::AddQueryIgnores(FCollisionQueryParams& Q) const
+{
+	Q.AddIgnoredActor(this);
+	if (Driver) Q.AddIgnoredActor(Driver.Get());
+	for (const TWeakObjectPtr<AActor>& A : GroundIgnore) if (A.IsValid()) Q.AddIgnoredActor(A.Get());
+}
+
+bool ADvorDrivableCar::GroundUnder(const FVector& W, float& OutZ) const
+{
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorDriveGround), false);
+	AddQueryIgnores(Q);
+	FHitResult H;
+	if (GetWorld()->LineTraceSingleByChannel(H, W + FVector(0.f, 0.f, 45.f), W - FVector(0.f, 0.f, 220.f), ECC_WorldStatic, Q))
+	{
+		OutZ = H.ImpactPoint.Z;
+		return true;
+	}
+	return false;
+}
+
+float ADvorDrivableCar::ActorWheelBase() const
+{
+	if (WheelBase > 1.f) return WheelBase;
+	float F = 0.f, Rr = 0.f; int32 NF = 0, NR = 0;
+	for (int32 i = 0; i < WheelActor.Num(); ++i) { if (bFront[i]) { F += WheelActor[i].X; ++NF; } else { Rr += WheelActor[i].X; ++NR; } }
+	return (NF > 0 && NR > 0) ? FMath::Max(100.f, F / NF - Rr / NR) : 245.f;
+}
+
+FVector ADvorDrivableCar::GetDriverSeatWorld() const
+{
+	const FVector L = DriverSeat.IsNearlyZero() ? FVector(-0.12f * HalfLen, -0.42f * HalfWid, -RootHeight + 95.f) : DriverSeat;
+	return GetActorTransform().TransformPosition(L);
+}
+
+FVector ADvorDrivableCar::GetDriverDoorWorld() const
+{
+	const FVector L = DriverDoor.IsNearlyZero() ? FVector(-0.08f * HalfLen, -(HalfWid + 40.f), -RootHeight) : DriverDoor;
+	return GetActorTransform().TransformPosition(L);
+}
+
+bool ADvorDrivableCar::IsNearDriverDoor(const FVector& P) const
+{
+	const FVector D = GetDriverDoorWorld();
+	return FVector::Dist2D(P, D) < EnterReach && FMath::Abs(P.Z - D.Z) < 200.f;
+}
+
+FString ADvorDrivableCar::GetPrompt(const AActor* For) const
+{
+	if (Driver) return FString();
+	if (For && IsNearDriverDoor(For->GetActorLocation())) return FString(TEXT("E - сесть за руль"));
+	return FString(TEXT("Водительская дверь - слева"));
+}
+
+bool ADvorDrivableCar::SetDriver(ADvorCharacter* C)
+{
+	if (!C || Driver) return false;
+	Driver = C;
+	if (APlayerController* PC = Cast<APlayerController>(C->GetController())) AddTickPrerequisiteActor(PC); // input first, then the car consumes it
+	InThrottle = InSteer = 0.f;
+	bHandbrake = false;
+	LookYaw = LookPitch = 0.f;
+	bSettled = false;
+	LightL->SetVisibility(bHeadlights);
+	LightR->SetVisibility(bHeadlights);
+	return true;
+}
+
+void ADvorDrivableCar::ClearDriver()
+{
+	if (Driver)
+		if (APlayerController* PC = Cast<APlayerController>(Driver->GetController())) RemoveTickPrerequisiteActor(PC);
+	Driver = nullptr;
+	InThrottle = InSteer = 0.f;
+	bHandbrake = false;
+	LightL->SetVisibility(false);
+	LightR->SetVisibility(false);
+}
+
+bool ADvorDrivableCar::FindExitSpot(const AActor* Who, float Radius, float HalfHeight, FVector& Out) const
+{
+	UWorld* W = GetWorld();
+	if (!W) return false;
+	const float Off = HalfWid + Radius + 14.f;
+	const float DoorX = DriverDoor.IsNearlyZero() ? -0.08f * HalfLen : DriverDoor.X;
+	const FVector2D Cand[] = {
+		FVector2D(DoorX, -Off), FVector2D(-0.45f * HalfLen, -Off), FVector2D(0.4f * HalfLen, -Off),
+		FVector2D(DoorX, Off), FVector2D(-0.45f * HalfLen, Off), FVector2D(0.4f * HalfLen, Off),
+		FVector2D(-(HalfLen + Radius + 22.f), 0.f), FVector2D(HalfLen + Radius + 22.f, 0.f),
+		FVector2D(DoorX, -(Off + 45.f)), FVector2D(DoorX, Off + 45.f) };
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorCarExit), false, this);
+	if (Who) Q.AddIgnoredActor(Who);
+	const FTransform X(FRotator(0.f, Yaw, 0.f), GetActorLocation());
+	const FVector From = GetDriverSeatWorld();
+	for (const FVector2D& C : Cand)
+	{
+		const FVector G = X.TransformPosition(FVector(C.X, C.Y, -RootHeight));
+		FHitResult H;
+		if (!W->LineTraceSingleByChannel(H, G + FVector(0.f, 0.f, 120.f), G - FVector(0.f, 0.f, 160.f), ECC_Visibility, Q)) continue;
+		if (H.ImpactNormal.Z < 0.7f) continue;
+		const FVector P(G.X, G.Y, H.ImpactPoint.Z + HalfHeight + 3.f);
+		if (W->OverlapBlockingTestByChannel(P, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(Radius, HalfHeight), Q)) continue;
+		FHitResult B;
+		if (W->LineTraceSingleByChannel(B, From, P + FVector(0.f, 0.f, 30.f), ECC_Visibility, Q)) continue; // no exiting through a wall
+		Out = P;
+		return true;
+	}
+	return false;
+}
+
+void ADvorDrivableCar::TestPlace(FVector Loc, float NewYaw)
+{
+	float Z;
+	if (GroundUnder(FVector(Loc.X, Loc.Y, Loc.Z + 100.f), Z)) Loc.Z = Z;
+	Yaw = NewYaw;
+	Vel = FVector::ZeroVector; VelZ = 0.f; YawRate = 0.f; SteerDeg = 0.f;
+	TiltPitch = TiltRoll = TiltPitchV = TiltRollV = 0.f;
+	SetActorLocationAndRotation(Loc + FVector(0.f, 0.f, RootHeight), FRotator(0.f, Yaw, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+	bSettled = false;
+}
+
+void ADvorDrivableCar::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	Dt = FMath::Clamp(Dt, 0.0005f, 0.05f);
+	const bool bQuiet = Vel.SizeSquared() < 1.f && FMath::Abs(TiltPitch) + FMath::Abs(TiltRoll) < 0.02f && FMath::Abs(TiltPitchV) + FMath::Abs(TiltRollV) < 0.05f && VelZ == 0.f;
+	if (!Driver && bSettled && bQuiet) { InThrottle = InSteer = 0.f; return; }
+	Simulate(Dt);
+	InThrottle = InSteer = 0.f; // per-frame input consumed
+	if (!Driver) bSettled = bQuiet;
+}
+
+void ADvorDrivableCar::Simulate(float Dt)
+{
+	const FVector Fwd = FRotator(0.f, Yaw, 0.f).Vector();
+	const FVector Right = FRotator(0.f, Yaw + 90.f, 0.f).Vector();
+	const float vF = FVector::DotProduct(Vel, Fwd);
+	float vR = FVector::DotProduct(Vel, Right);
+	const float T = Driver ? InThrottle : 0.f;
+	const float St = Driver ? InSteer : 0.f;
+	const bool bHB = Driver && bHandbrake;
+
+	// steering: smoothed, less lock at speed
+	const float SpeedK = FMath::Clamp(FMath::Abs(vF) / FMath::Max(MaxSpeed, 1.f), 0.f, 1.f);
+	const float SteerTarget = St * MaxSteerAngle * FMath::Lerp(1.f, HighSpeedSteer, SpeedK);
+	SteerDeg = FMath::FInterpTo(SteerDeg, SteerTarget, Dt, FMath::Abs(St) > 0.01f ? SteerRate : SteerReturnRate);
+
+	// longitudinal: engine / brake / reverse, then rolling + air resistance
+	float Acc = 0.f;
+	bool bBraking = false;
+	if (T > 0.05f)
+	{
+		if (vF < -30.f) { Acc = BrakeDecel * T; bBraking = true; }
+		else Acc = EngineAccel * T * FMath::Clamp(1.f - vF / FMath::Max(MaxSpeed, 1.f), 0.f, 1.f);
+	}
+	else if (T < -0.05f)
+	{
+		if (vF > 30.f) { Acc = BrakeDecel * T; bBraking = true; }
+		else Acc = ReverseAccel * T * FMath::Clamp(1.f + vF / FMath::Max(MaxReverseSpeed, 1.f), 0.f, 1.f);
+	}
+	float NewVF = vF + Acc * Dt;
+	if (bBraking && FMath::Sign(NewVF) != FMath::Sign(vF)) NewVF = 0.f;
+	float Res = AirDrag * vF * vF + (FMath::Abs(T) > 0.05f ? 0.3f * CoastDecel : CoastDecel);
+	if (bHB) Res += HandbrakeDecel;
+	if (!Driver) Res += BrakeDecel; // parked: handbrake + gear
+	const float Drop = Res * Dt;
+	NewVF = NewVF > 0.f ? FMath::Max(0.f, NewVF - Drop) : FMath::Min(0.f, NewVF + Drop);
+
+	// lateral grip (handbrake = rear lets go -> drift)
+	vR *= FMath::Exp(-(bHB ? HandbrakeGrip : Grip) * Dt);
+	if (!Driver && FMath::Abs(vR) < 5.f) vR = 0.f;
+
+	// yaw from a bicycle model
+	float TargetRate = NewVF / ActorWheelBase() * FMath::Tan(FMath::DegreesToRadians(SteerDeg));
+	if (bHB && FMath::Abs(NewVF) > 250.f) TargetRate *= DriftYawBoost;
+	YawRate = FMath::FInterpTo(YawRate, TargetRate, Dt, bHB ? 2.5f : 8.f);
+	if (FMath::Abs(NewVF) < 2.f && FMath::Abs(vR) < 2.f) YawRate = 0.f;
+	const float DYaw = FMath::RadiansToDegrees(YawRate * Dt);
+	FVector NewVel = Fwd * NewVF + Right * vR;
+	NewVel = NewVel.RotateAngleAxis(DYaw * (bHB ? HandbrakeAlign : VelocityAlign), FVector::UpVector);
+	NewVel.Z = 0.f;
+	const float LongAcc = (NewVF - vF) / Dt;
+	const float LatAcc = NewVF * YawRate;
+	Vel = NewVel;
+
+	const FVector Loc = GetActorLocation();
+	FVector Target = Loc + Vel * Dt;
+	FollowGround(Dt, Target);
+	MoveSwept(Target - Loc, FRotator(TerrainPitch, Yaw + DYaw, TerrainRoll));
+	WheelAngle += FMath::RadiansToDegrees(FVector::DotProduct(Vel, GetActorForwardVector()) * Dt / FMath::Max(WheelR, 1.f));
+	UpdateVisuals(Dt, LongAcc, LatAcc);
+}
+
+void ADvorDrivableCar::FollowGround(float Dt, FVector& Loc)
+{
+	const FTransform X(FRotator(0.f, Yaw, 0.f), Loc);
+	float Z[4];
+	for (int32 i = 0; i < 4; ++i)
+	{
+		const FVector Wa = WheelActor.IsValidIndex(i) ? WheelActor[i] : FVector::ZeroVector;
+		const FVector W = X.TransformPosition(FVector(Wa.X, Wa.Y, -RootHeight));
+		if (!GroundUnder(W, Z[i])) Z[i] = Loc.Z - RootHeight;
+	}
+	float F = 0.f, Rr = 0.f, L = 0.f, R = 0.f, A = 0.f; int32 NF = 0, NR = 0, NL = 0, NRt = 0;
+	for (int32 i = 0; i < 4; ++i)
+	{
+		A += Z[i];
+		const bool bF = bFront.IsValidIndex(i) && bFront[i];
+		if (bF) { F += Z[i]; ++NF; } else { Rr += Z[i]; ++NR; }
+		if (WheelActor.IsValidIndex(i) && WheelActor[i].Y < 0.f) { L += Z[i]; ++NL; } else { R += Z[i]; ++NRt; }
+	}
+	A /= 4.f;
+	const float TP = (NF > 0 && NR > 0) ? FMath::RadiansToDegrees(FMath::Atan2(F / NF - Rr / NR, ActorWheelBase())) : 0.f;
+	const float TR = (NL > 0 && NRt > 0) ? FMath::RadiansToDegrees(FMath::Atan2(R / NRt - L / NL, Track)) : 0.f;
+	TerrainPitch = FMath::FInterpTo(TerrainPitch, FMath::Clamp(TP, -20.f, 20.f), Dt, 10.f);
+	TerrainRoll = FMath::FInterpTo(TerrainRoll, FMath::Clamp(TR, -20.f, 20.f), Dt, 10.f);
+	const float TargetZ = A + RootHeight;
+	if (TargetZ >= Loc.Z - 2.f) { Loc.Z = FMath::FInterpTo(Loc.Z, TargetZ, Dt, 18.f); VelZ = 0.f; }
+	else
+	{
+		VelZ -= 980.f * Dt;
+		Loc.Z = FMath::Max(TargetZ, Loc.Z + VelZ * Dt);
+		if (Loc.Z <= TargetZ + 0.01f) { TiltPitchV += VelZ * 0.01f; VelZ = 0.f; } // landing bump
+	}
+}
+
+void ADvorDrivableCar::MoveSwept(const FVector& DeltaIn, const FRotator& NewRot)
+{
+	UWorld* W = GetWorld();
+	FQuat NewQ = NewRot.Quaternion();
+	const FQuat OldQ = GetActorQuat();
+	if (!NewQ.Equals(OldQ, 1e-6f))
+	{
+		// rotation is not swept by MoveComponent: refuse a yaw change that would push the box into a wall
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorCarRot), false);
+		AddQueryIgnores(Q);
+		FCollisionResponseParams R;
+		Box->InitSweepCollisionParams(Q, R);
+		const FCollisionShape Sh = Box->GetCollisionShape(-2.f);
+		const ECollisionChannel Ch = Box->GetCollisionObjectType();
+		const FVector L = GetActorLocation();
+		if (W->OverlapBlockingTestByChannel(L, NewQ, Ch, Sh, Q, R) && !W->OverlapBlockingTestByChannel(L, OldQ, Ch, Sh, Q, R))
+		{
+			NewQ = FRotator(NewRot.Pitch, Yaw, NewRot.Roll).Quaternion();
+			YawRate *= -0.3f;
+		}
+		else Yaw = FRotator::NormalizeAxis(NewRot.Yaw);
+	}
+	FVector Delta = DeltaIn;
+	FHitResult Hit;
+	SetActorLocationAndRotation(GetActorLocation() + Delta, NewQ, true, &Hit);
+	for (int32 It = 0; It < 3 && Hit.bBlockingHit; ++It)
+	{
+		AActor* A = Hit.GetActor();
+		if (Hit.bStartPenetrating)
+		{
+			SetActorLocation(GetActorLocation() + Hit.Normal * (Hit.PenetrationDepth + 0.5f), false, nullptr, ETeleportType::None);
+			SetActorLocation(GetActorLocation() + Delta, true, &Hit);
+			continue;
+		}
+		const FVector Remain = Delta * (1.f - Hit.Time);
+		const float Sp = Vel.Size2D();
+		if (ADvorPedestrian* P = Cast<ADvorPedestrian>(A))
+		{
+			if (Sp >= PedHitMinSpeed && !P->IsDown())
+			{
+				const FVector Away = FVector(-Hit.Normal.X, -Hit.Normal.Y, 0.f).GetSafeNormal();
+				const FVector Dir = (Vel.GetSafeNormal2D() * 0.75f + Away * 0.25f).GetSafeNormal();
+				P->Knockdown((Dir * Sp * 1.05f + FVector(0.f, 0.f, 120.f + Sp * 0.28f)) * PedImpulseScale);
+				++PedHits;
+				LastHit = P->GetActorNameOrLabel();
+				Vel *= FMath::Clamp(1.f - 70.f / FMath::Max(Sp, 70.f), 0.75f, 0.95f);
+				TiltPitchV -= 6.f;
+				Delta = Remain;
+				SetActorLocation(GetActorLocation() + Remain, true, &Hit); // its capsule no longer collides
+				continue;
+			}
+		}
+		const FVector N = FVector(Hit.Normal.X, Hit.Normal.Y, 0.f).GetSafeNormal();
+		if (N.IsNearlyZero()) break;
+		const float Vn = FVector::DotProduct(Vel, N);
+		if (Vn < 0.f)
+		{
+			Vel -= (1.f + WallRestitution) * Vn * N;
+			Vel *= 0.92f;
+			YawRate *= 0.5f;
+			TiltPitchV += Vn * FVector::DotProduct(GetActorForwardVector(), N) * -0.02f;
+			TiltRollV += Vn * FVector::DotProduct(GetActorRightVector(), N) * 0.02f;
+			if (-Vn > 120.f) { ++WallHits; LastHit = A ? A->GetActorNameOrLabel() : FString(TEXT("world")); }
+		}
+		const FVector Slide = FVector::VectorPlaneProject(Remain, N);
+		if (Slide.SizeSquared() < 0.01f) break;
+		Delta = Slide;
+		SetActorLocation(GetActorLocation() + Slide, true, &Hit);
+	}
+}
+
+void ADvorDrivableCar::UpdateVisuals(float Dt, float LongAcc, float LatAcc)
+{
+	const FQuat Spin(AxleLocal, SpinSign * FMath::DegreesToRadians(FMath::Fmod(WheelAngle, 360.f)));
+	for (int32 i = 0; i < SteerPivots.Num(); ++i)
+	{
+		SteerPivots[i]->SetRelativeRotation(FRotator(0.f, (bFront.IsValidIndex(i) && bFront[i]) ? SteerDeg : 0.f, 0.f));
+		SpinPivots[i]->SetRelativeRotation(Spin);
+	}
+	// fake suspension: spring towards accel-driven pitch/roll targets
+	const float TP = FMath::Clamp(LongAcc * PitchPerAccel, -MaxTilt, MaxTilt);
+	const float TR = FMath::Clamp(LatAcc * RollPerLatAccel, -MaxTilt, MaxTilt);
+	TiltPitchV += ((TP - TiltPitch) * SpringStiffness - TiltPitchV * SpringDamping) * Dt;
+	TiltRollV += ((TR - TiltRoll) * SpringStiffness - TiltRollV * SpringDamping) * Dt;
+	TiltPitch = FMath::Clamp(TiltPitch + TiltPitchV * Dt, -MaxTilt * 1.6f, MaxTilt * 1.6f);
+	TiltRoll = FMath::Clamp(TiltRoll + TiltRollV * Dt, -MaxTilt * 1.6f, MaxTilt * 1.6f);
+	const FQuat VQ = Visual->GetRelativeRotation().Quaternion();
+	Tilt->SetRelativeRotation(VQ.Inverse() * FRotator(TiltPitch, 0.f, TiltRoll).Quaternion() * VQ);
+	// chase camera
+	SpringArm->SetWorldRotation(FRotator(FMath::Clamp(CamPitch + LookPitch, -70.f, 30.f), Yaw + LookYaw, 0.f));
+	ChaseCam->SetFieldOfView(FMath::Lerp(BaseFOV, MaxSpeedFOV, FMath::Clamp(Vel.Size2D() / FMath::Max(MaxSpeed, 1.f), 0.f, 1.f)));
+}

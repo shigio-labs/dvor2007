@@ -1,0 +1,37 @@
+# s35: craft beer «НЯ!» - the pink world in the flat fight (friends with hearts, provoke by a hit, the end)
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.beer 2 1
+tap;V
+sleep;;0.2
+expect;vice_sel;2;2
+shot;s35k_00_before;0.0
+tap;B;0;0;0;start
+sleep;;2.2
+expect;vice_kawaii;15;22
+sleep;;0.45
+expect;vice_kawaii_w;0.9;1
+expect;vice_friends;1;8
+shot;s35k_01_flip;0.0
+sleep;;1.6
+shot;s35k_02_friends;0.0
+sleep;;2.5
+shot;s35k_03_world;0.0
+tap;LeftMouseButton
+sleep;;0.5
+tap;LeftMouseButton
+sleep;;0.6
+expect;vice_provoked;1;8
+shot;s35k_04_provoked;0.0
+cmd;dvor.gore.killall
+sleep;;10.0
+shot;s35k_04b_world_late;0.0
+sleep;;7.0
+expect;vice_kawaii;0;0
+sleep;;1.6
+expect;vice_kawaii_w;0;0.1
+shot;s35k_05_after;0.0
+end

@@ -1,0 +1,15 @@
+# texture streaming pool measurement for a story jump scene (use with -DvorStory -DvorStoryJump=...)
+warm
+press;E
+release;E
+sleep;;6.0
+stream;t6
+shot;stream_a;0.0
+cmd;ListTextures
+sleep;;4.0
+stream;t10
+look;;180;-10
+sleep;;3.0
+stream;t13_back
+shot;stream_b;0.0
+end

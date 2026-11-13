@@ -1,0 +1,12 @@
+{
+  "steps": [
+    "load_level /Game/Dvor2007/Maps/L_Dvor2007_P -> True",
+    "FAILED Traceback (most recent call last):\n  File \"E:/dvor2007/fix/setup_play.py\", line 147, in <module>\n    setup()\n  File \"E:/dvor2007/fix/setup_play.py\", line 36, in setup\n    REPORT[\"levels\"] = [str(l.get_editor_property(\"world_asset\").get_path_name()) for l in unreal.EditorLevelUtils.get_levels(world)] if hasattr(unreal.EditorLevelUtils, \"get_levels\") else []\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:/dvor2007/fix/setup_play.py\", line 36, in <listcomp>\n    REPORT[\"levels\"] = [str(l.get_editor_property(\"world_asset\").get_path_name()) for l in unreal.EditorLevelUtils.get_levels(world)] if hasattr(unreal.EditorLevelUtils, \"get_levels\") else []\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nException: Level: Failed to find property 'world_asset' for attribute 'world_asset' on 'Level'\n"
+  ],
+  "actors_per_level": {
+    "L_Dvor2007_P": 1,
+    "L_ShopInterior": 192,
+    "L_Courtyard": 1553,
+    "L_Flat": 71
+  }
+}

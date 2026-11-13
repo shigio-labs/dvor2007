@@ -1,0 +1,21 @@
+# s16k8 shots: entrance both sides + wagon (VAZ2104 and Matiz-angle)
+warm
+press;E
+release;E
+wait_stand
+# lobby looking out at Door_Entrance
+tp;200;520;-4640;0
+aimp;;520;-4508;110
+shot;s16k8_10_entrance_in;1.3
+# yard looking back in at the same door
+tp;140;520;-4410;180
+aimp;;520;-4508;110
+shot;s16k8_10_entrance_out;1.3
+# white station wagon S15_Car_VAZ2104, sat on its wheels
+tp;140;3000;-2900;40
+aimp;;3290;-2627;70
+shot;s16k8_14_wagon;1.3
+# same Matiz angle as s16k7_14 (wagon was on the left)
+tp;140;2486;-3545;85
+shot;s16k8_14_matiz;1.3
+end

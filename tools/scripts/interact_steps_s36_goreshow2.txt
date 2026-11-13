@@ -1,0 +1,55 @@
+# s36 showcase 2 (report frames): the room after a rifle fight seen from above - bodies, severed parts, blood
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.hero.god 1
+cmd;dvor.gore.severchance 1
+cmd;dvor.give.akm 30 120
+sleep;;0.6
+press;LeftMouseButton
+sleep;;1.2
+release;LeftMouseButton
+sleep;;0.4
+press;LeftMouseButton
+sleep;;1.6
+release;LeftMouseButton
+sleep;;2.4
+tap;R
+sleep;;2.6
+press;LeftMouseButton
+sleep;;2.2
+release;LeftMouseButton
+sleep;;1.0
+cmd;dvor.gore.killall
+sleep;;2.0
+cmd;dvor.gore.sever 1 0
+sleep;;0.4
+cmd;dvor.gore.sever 7 0
+sleep;;0.4
+cmd;dvor.gore.sever 4 0
+sleep;;0.4
+cmd;dvor.gore.sever 6 0
+sleep;;3.5
+expect;gore_severed;4;40
+expect;gore_gibs;4;200
+tp;772;900;-5010;180
+sleep;;0.4
+gorecam;;238;104;1500
+sleep;;0.7
+shot;s36g2_01_top;0.0
+gorecam;;190;80;1500;-52 0
+sleep;;0.7
+shot;s36g2_02_oblique_a;0.0
+gorecam;;190;80;1500;-52 180
+sleep;;0.7
+shot;s36g2_03_oblique_b;0.0
+gorecam;;150;70;1500;-38 90
+sleep;;0.7
+shot;s36g2_04_oblique_c;0.0
+gorecam;;150;70;1500;-38 270
+sleep;;0.7
+shot;s36g2_05_oblique_d;0.0
+view_player
+end

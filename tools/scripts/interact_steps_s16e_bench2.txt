@@ -1,0 +1,17 @@
+warm
+press;E
+release;E
+wait_stand
+tp;120;-1800;-3000;10
+shot;s16e2_bench_tp;0.8
+aim;S9_Seat_BenchIsland
+tap;E
+wait;seated;3
+shot;s16e2_bench_sit;0.8
+tap;E
+wait;free;2
+tp;140;2500;-3420;90
+shot;s16e2_matiz;0.8
+tp;140;3500;-3700;0
+shot;s16e2_east;0.8
+end

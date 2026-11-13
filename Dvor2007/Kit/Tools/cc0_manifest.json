@@ -1,0 +1,131 @@
+{
+ "_doc": "CC0 surfaces (no login, no attribution required). set = folder/name used by assets_map.json surfaces[*].cc0_set | kit v2: polyhaven_models = CC0 meshes (glTF + textures) -> SourceArt/CC0Models/<id>/, imported by step 'import' and mapped to 'logical'.",
+ "polyhaven": [
+  {
+   "set": "PH_asphalt_02",
+   "id": "asphalt_02"
+  },
+  {
+   "set": "PH_worn_asphalt",
+   "id": "worn_asphalt"
+  },
+  {
+   "set": "PH_brown_mud_leaves_01",
+   "id": "brown_mud_leaves_01"
+  },
+  {
+   "set": "PH_cracked_concrete",
+   "id": "cracked_concrete"
+  },
+  {
+   "set": "PH_concrete_pavement",
+   "id": "concrete_pavement"
+  },
+  {
+   "set": "PH_rusty_metal_02",
+   "id": "rusty_metal_02"
+  },
+  {
+   "set": "PH_square_tiles",
+   "id": "square_tiles"
+  },
+  {
+   "set": "PH_decrepit_wallpaper",
+   "id": "decrepit_wallpaper"
+  },
+  {
+   "set": "PH_precast_concrete_wall",
+   "id": "precast_concrete_wall"
+  },
+  {
+   "set": "PH_old_linoleum_flooring_01",
+   "id": "old_linoleum_flooring_01"
+  },
+  {
+   "set": "PH_rusty_corrugated_iron",
+   "id": "rusty_corrugated_iron"
+  }
+ ],
+ "ambientcg": [
+  {
+   "set": "ACG_Asphalt025C",
+   "id": "Asphalt025C"
+  },
+  {
+   "set": "ACG_Road007",
+   "id": "Road007"
+  },
+  {
+   "set": "ACG_ScatteredLeaves007",
+   "id": "ScatteredLeaves007"
+  },
+  {
+   "set": "ACG_Ground050",
+   "id": "Ground050"
+  }
+ ],
+ "hdri": [
+  {
+   "id": "autumn_road",
+   "res": "2k"
+  },
+  {
+   "id": "farmland_overcast",
+   "res": "2k"
+  }
+ ],
+ "polyhaven_models": [
+  {
+   "id": "russian_food_cans_01",
+   "logical": "groc.can_ph"
+  },
+  {
+   "id": "cigarette_pack",
+   "logical": "groc.cig_ph"
+  },
+  {
+   "id": "long_life_food",
+   "logical": "groc.longlife_ph"
+  },
+  {
+   "id": "metal_trash_can",
+   "logical": "prop.trash_bin"
+  },
+  {
+   "id": "trashbag",
+   "logical": "prop.trashbag_ph"
+  },
+  {
+   "id": "plastic_crate_01",
+   "logical": "shop.crate_ph"
+  },
+  {
+   "id": "steel_frame_shelves_01",
+   "logical": "shop.backroom_shelf_ph"
+  },
+  {
+   "id": "street_lamp_01",
+   "logical": "prop.street_lamp_ph"
+  },
+  {
+   "id": "modular_electricity_poles",
+   "logical": "prop.power_pole_ph"
+  },
+  {
+   "id": "water_manhole_cover",
+   "logical": "prop.manhole_ph"
+  },
+  {
+   "id": "television_02",
+   "logical": "flat.tv_ph"
+  },
+  {
+   "id": "vintage_electric_kettle",
+   "logical": "flat.kettle_ph"
+  },
+  {
+   "id": "desk_lamp_arm_01",
+   "logical": "flat.desk_lamp_ph"
+  }
+ ]
+}

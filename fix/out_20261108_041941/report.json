@@ -1,0 +1,66 @@
+{
+  "steps": [
+    "load_level /Game/Dvor2007/Maps/L_Dvor2007_P -> True",
+    "PlayerStart spawned at [2000.0, -3000.0, 100.0] yaw 89.99999999999999",
+    "GameMode override -> BP_FirstPersonGameMode_C",
+    "save_current_level -> True",
+    "PIE requested",
+    "PIE world=L_Dvor2007_P pawn=BP_FirstPersonCharacter_C",
+    "HighResShot requested (spawn) tick 247",
+    "HighResShot requested (walked) tick 427",
+    "HighResShot requested (wall) tick 1028",
+    "finished"
+  ],
+  "actors_per_level": {
+    "L_Dvor2007_P": 1,
+    "L_Flat": 71,
+    "L_Courtyard": 1553,
+    "L_ShopInterior": 192
+  },
+  "levels": [
+    "/Game/Dvor2007/Maps/L_Dvor2007_P.L_Dvor2007_P:PersistentLevel",
+    "/Game/Dvor2007/Maps/L_Flat.L_Flat:PersistentLevel",
+    "/Game/Dvor2007/Maps/L_Courtyard.L_Courtyard:PersistentLevel",
+    "/Game/Dvor2007/Maps/L_ShopInterior.L_ShopInterior:PersistentLevel"
+  ],
+  "light_actors": [
+    "DirectionalLight",
+    "ExponentialHeightFog",
+    "PointLight",
+    "PostProcessVolume",
+    "RectLight",
+    "SkyAtmosphere",
+    "SkyLight",
+    "SpotLight"
+  ],
+  "playerstarts_before": [],
+  "gamemode_override_before": "None",
+  "ground_collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+  "spawn_trace_hit": [
+    [
+      2000.0,
+      -3000.0,
+      0.0
+    ],
+    "Ground_Asphalt"
+  ],
+  "gamemode_runtime": "BP_FirstPersonGameMode_C",
+  "controller": "BP_FirstPersonPlayerController_C",
+  "pos_spawn_settled": [
+    2000.0,
+    -3000.0,
+    98.1
+  ],
+  "imc_default_active": "err module 'unreal' has no attribute 'SubsystemBlueprintLibrary'",
+  "walk_method": "add_movement_input",
+  "pos_after_walk_forward": [
+    2000.0,
+    -2941.1,
+    98.2
+  ],
+  "pos_after_walk_into_blockA": [
+    1958.2,
+    -4462.9,
+    101.7
+  ]
+}

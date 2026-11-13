@@ -1,0 +1,104 @@
+{
+  "steps": [
+    "load_level /Game/Dvor2007/Maps/L_Dvor2007_P -> True",
+    "PlayerStart moved to [1700,-3100,100] yaw 75 (lamp pole was 93cm in front)",
+    "PPV_Global (L_ShopInterior) auto_exposure_min_brightness 7.5 -> -1.0",
+    "saved ['/Game/Dvor2007/Maps/L_Dvor2007_P', '/Game/Dvor2007/Maps/L_ShopInterior'] -> True",
+    "throttle off failed module 'unreal' has no attribute 'EditorPerformanceSettings'",
+    "PIE requested",
+    "PIE world=L_Dvor2007_P pawn=BP_FirstPersonCharacter_C",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (spawn) tick 907",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (walked) tick 1087",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (wall) tick 1688",
+    "finished"
+  ],
+  "sun": [
+    [
+      "LGT_Sun",
+      2.200000047683716
+    ]
+  ],
+  "ppv": [
+    [
+      "PPV_Global",
+      "L_ShopInterior",
+      {
+        "min": 7.5,
+        "max": 10.5,
+        "bias": 0.0,
+        "ovmin": true,
+        "method": "<AutoExposureMethod.AEM_HISTOGRAM: 0>"
+      }
+    ]
+  ],
+  "traces_z60": {
+    "fwd+Y": null,
+    "back-Y": [
+      [
+        1700.0,
+        -4497.0,
+        60.0
+      ],
+      "Block_A_West_P_PL_0_D"
+    ],
+    "+X": null,
+    "-X": null
+  },
+  "gamemode_runtime": "BP_FirstPersonGameMode_C",
+  "controller": "BP_FirstPersonPlayerController_C",
+  "pos_spawn_settled": [
+    1700.0,
+    -3100.0,
+    98.1
+  ],
+  "imc_default_active": "err module 'unreal' has no attribute 'SubsystemBlueprintLibrary'",
+  "cams": {
+    "spawn": [
+      [
+        1696.5,
+        -3113.0,
+        167.5
+      ],
+      [
+        0.0,
+        75.0
+      ]
+    ],
+    "walked": [
+      [
+        1957.1,
+        -1945.3,
+        167.5
+      ],
+      [
+        0.0,
+        75.0
+      ]
+    ],
+    "wall": [
+      [
+        1958.6,
+        -4449.4,
+        171.0
+      ],
+      [
+        0.0,
+        -90.0
+      ]
+    ]
+  },
+  "walk_method": "add_movement_input",
+  "pos_after_walk_forward": [
+    1960.6,
+    -1932.3,
+    98.1
+  ],
+  "pos_after_walk_into_blockA": [
+    1958.6,
+    -4462.9,
+    101.6
+  ]
+}

@@ -1,0 +1,20 @@
+# Репозиторий кода: без Git LFS. Большие ассеты лежат в отдельном локальном хранилище (tools/README.md).
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ini text eol=crlf
+*.py  text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.fbx binary
+*.glb binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.pdf binary
+*.ttf binary
+*.uasset binary
+*.umap binary

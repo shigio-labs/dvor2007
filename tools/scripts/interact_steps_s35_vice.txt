@@ -1,0 +1,57 @@
+# s35: beer as a resource and the «Гармония» meter (free mode): cure, rage, the craft «НЯ!», empty stock, hangover, the fluffy fail
+warm
+press;E
+release;E
+wait_stand
+sleep;;1.0
+expect;vice_beer;1;1
+cmd;dvor.beer 1 1
+cmd;dvor.beer 2 1
+cmd;dvor.beer 0 3
+expect;vice_beer;3;3
+cmd;dvor.garmonia 70
+sleep;;0.3
+shot;s35v_01_garmonia70;0.0
+tap;B;0;0;0;start
+sleep;;1.6
+expect;vice_head_tilt;10;18
+shot;s35v_02_volga;0.0
+sleep;;3.6
+expect;vice_garmonia;24;26
+expect;vice_buzz;10;20
+expect;vice_beer;2;2
+expect;vice_head_tilt;0;0.5
+expect;vice_sel;1;1
+tap;V
+sleep;;0.3
+expect;vice_sel;2;2
+tap;V
+sleep;;0.3
+expect;vice_sel;1;1
+tap;B;0;0;0;start
+sleep;;2.1
+shot;s35v_03_nine;0.0
+sleep;;3.1
+expect;vice_garmonia;4;6
+expect;vice_rage;1;8
+tap;B;0;0;0;start
+sleep;;2.4
+expect;vice_kawaii;15;22
+expect;vice_garmonia;14;17
+shot;s35v_04_nya;0.0
+sleep;;2.8
+expect;vice_beer;0;0
+expect;vice_rage;8;15
+tap;B;0;0;0;empty
+sleep;;13.5
+expect;vice_hangover;1;15
+shot;s35v_05_hangover;0.0
+cmd;dvor.garmonia 100
+sleep;;1.2
+shot;s35v_06_furry;0.0
+expect;vice_furry_fails;1;1
+sleep;;4.2
+expect;vice_garmonia;34;36
+expect;vice_health;99;100
+expect;vice_kawaii;0;0.1
+end

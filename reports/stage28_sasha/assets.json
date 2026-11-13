@@ -1,0 +1,60 @@
+{
+  "mesh": "/Game/Dvor2007/Characters/Sasha/SK_Sasha.SK_Sasha",
+  "anims": [
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Agree_Gesture.A_Sasha_Agree_Gesture",
+      "length": 13.0,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Chair_Sit_Idle_F.A_Sasha_Chair_Sit_Idle_F",
+      "length": 11.333333015441895,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Checkout.A_Sasha_Checkout",
+      "length": 5.0,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Checkout_Gesture.A_Sasha_Checkout_Gesture",
+      "length": 6.4666666984558105,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Female_Bend_Over_Pick_Up_Inspect.A_Sasha_Female_Bend_Over_Pick_Up_Inspect",
+      "length": 3.8333332538604736,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Finger_Wag_No.A_Sasha_Finger_Wag_No",
+      "length": 5.0,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Idle.A_Sasha_Idle",
+      "length": 4.0,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Short_Breathe_and_Look_Around.A_Sasha_Short_Breathe_and_Look_Around",
+      "length": 7.833333492279053,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Stand_and_Chat.A_Sasha_Stand_and_Chat",
+      "length": 5.166666507720947,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Stand_and_Drink.A_Sasha_Stand_and_Drink",
+      "length": 8.866666793823242,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    },
+    {
+      "path": "/Game/Dvor2007/Characters/Sasha/A_Sasha_Wave_One_Hand.A_Sasha_Wave_One_Hand",
+      "length": 4.099999904632568,
+      "skeleton": "/Game/Dvor2007/Characters/Sasha/SK_Sasha_Skeleton.SK_Sasha_Skeleton"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+$dst='D:\dvor2007_work\buildcheck\Dvor2007\Source\Dvor2007'; robocopy C:\Users\pauul\source\Dvor2007 $dst /MIR /NFL /NDL /NJH /NJS | Out-Null; $env:TEMP='D:\dvor2007_work\tmp'; $env:TMP='D:\dvor2007_work\tmp'; $ts=Get-Date -Format 'yyyyMMdd_HHmmss'
+foreach($t in 'Dvor2007Editor','Dvor2007'){ & D:\UE_5.8\Engine\Build\BatchFiles\Build.bat $t Win64 Development "-Project=D:\dvor2007_work\buildcheck\Dvor2007\Dvor2007.uproject" -WaitMutex -NoHotReload -NoHotReloadFromIDE -MaxParallelActions=3 *> "D:\dvor2007_work\logs\build_s16y_chk2_${t}_$ts.txt"; "$t exit=$LASTEXITCODE"; sls "D:\dvor2007_work\logs\build_s16y_chk2_${t}_$ts.txt" -Pattern ' error |warning C|Result:' | select -First 15 | % Line }
+'DONE'

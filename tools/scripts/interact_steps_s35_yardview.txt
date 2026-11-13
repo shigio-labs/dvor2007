@@ -1,0 +1,23 @@
+# s35: unlit top-down views of the yard to review what stands on the drives
+warm
+press;E
+release;E
+wait_stand
+sleep;;0.5
+overview;4.5;1700;-2300;5600
+sleep;;3.0
+shot;s35y_01_top_all;0.5
+overview;4.5;700;-3500;2600
+sleep;;2.0
+shot;s35y_02_sw;0.5
+overview;4.5;2700;-3500;2600
+sleep;;2.0
+shot;s35y_03_se;0.5
+overview;4.5;700;-1200;2600
+sleep;;2.0
+shot;s35y_04_nw;0.5
+overview;4.5;2700;-1200;2600
+sleep;;2.0
+shot;s35y_05_ne;0.5
+view_player
+end

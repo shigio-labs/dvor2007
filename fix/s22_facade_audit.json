@@ -1,0 +1,2427 @@
+[
+  {
+    "n": "Wall_Back",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "Wall_N",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "Wall_S",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "Wall_Front_A",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "Wall_Front_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "Wall_Front_Door",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShopWallPaintGreen.MI_Col_ShopWallPaintGreen"
+    ]
+  },
+  {
+    "n": "CigWall_Board0",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Board1",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Board2",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Board3",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Board4",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Board5",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfBoardWhite.MI_Col_ShelfBoardWhite"
+    ]
+  },
+  {
+    "n": "CigWall_Back",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ShelfMetalGrey.MI_Col_ShelfMetalGrey"
+    ]
+  },
+  {
+    "n": "CAM_PanelFacade",
+    "mesh": "/Engine/EditorMeshes/Camera/SM_CineCam.SM_CineCam",
+    "m": [
+      "/Engine/EditorMaterials/Camera/MI_CineMat_CameraBody.MI_CineMat_CameraBody",
+      "/Engine/EditorMaterials/Camera/MI_CineMat_CamViewFinder.MI_CineMat_CamViewFinder"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core0",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core3",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Roof",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_RoofBitumen.MI_Col_RoofBitumen"
+    ]
+  },
+  {
+    "n": "Block_A_West_Parapet",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_AC",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_ACUnitWhite.MI_Col_ACUnitWhite"
+    ]
+  },
+  {
+    "n": "Block_A_West_AntennaMast",
+    "mesh": "/Engine/BasicShapes/Cylinder.Cylinder",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_Antenna.MI_Col_Antenna"
+    ]
+  },
+  {
+    "n": "Block_A_West_AntennaX",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_Antenna.MI_Col_Antenna"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalClad0",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_BalconyCorrugated.M_BalconyCorrugated"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalClad1",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_BalconyCorrugated.M_BalconyCorrugated"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalFrameP",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_GlazingFramePVC.MI_Col_GlazingFramePVC"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalFrameW",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_GlazingFrameWood.MI_Col_GlazingFrameWood"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalGlass",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Glass_BalconyGlass.MI_Glass_BalconyGlass"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalMullP",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_GlazingFramePVC.MI_Col_GlazingFramePVC"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalMullW",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_GlazingFrameWood.MI_Col_GlazingFrameWood"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalParapet",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalRailBar",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_BalconyRust.M_BalconyRust"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalRailTop",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_BalconyRust.M_BalconyRust"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalRoof",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_BalconyCorrugated.M_BalconyCorrugated"
+    ]
+  },
+  {
+    "n": "Block_A_West_BalSlab",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Canopy",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Dish",
+    "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_SatDishGrey.MI_Col_SatDishGrey"
+    ]
+  },
+  {
+    "n": "Block_A_West_Door",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_EntranceDoor.MI_Col_EntranceDoor"
+    ]
+  },
+  {
+    "n": "Block_A_West_HoleFill",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_LiftRoom",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_0_D.MI_Panel_515_BD_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_0_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_0_L0.MI_Panel_515_BD_0_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_0_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_0_L1.MI_Panel_515_BD_0_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_0_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_0_L2.MI_Panel_515_BD_0_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_0_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_0_L3.MI_Panel_515_BD_0_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_1_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_1_D.MI_Panel_515_BD_1_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_1_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_1_L0.MI_Panel_515_BD_1_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_1_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_1_L1.MI_Panel_515_BD_1_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_1_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_1_L2.MI_Panel_515_BD_1_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_1_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_1_L3.MI_Panel_515_BD_1_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_2_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_2_D.MI_Panel_515_BD_2_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_2_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_2_L0.MI_Panel_515_BD_2_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_2_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_2_L1.MI_Panel_515_BD_2_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_2_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_2_L2.MI_Panel_515_BD_2_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BD_2_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BD_2_L3.MI_Panel_515_BD_2_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BL_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BL_0_D.MI_Panel_515_BL_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_BL_1_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_BL_1_D.MI_Panel_515_BL_1_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_PL_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_PL_0_D.MI_Panel_515_PL_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_ST_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_ST_0_D.MI_Panel_515_ST_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_ST_0_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_ST_0_L0.MI_Panel_515_ST_0_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_ST_0_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_ST_0_L1.MI_Panel_515_ST_0_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_ST_0_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_ST_0_L2.MI_Panel_515_ST_0_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_ST_0_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_ST_0_L3.MI_Panel_515_ST_0_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_0_D.MI_Panel_515_W1_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_0_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_0_L0.MI_Panel_515_W1_0_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_0_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_0_L1.MI_Panel_515_W1_0_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_0_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_0_L2.MI_Panel_515_W1_0_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_1_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_1_D.MI_Panel_515_W1_1_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_1_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_1_L0.MI_Panel_515_W1_1_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_1_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_1_L1.MI_Panel_515_W1_1_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_1_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_1_L2.MI_Panel_515_W1_1_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_1_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_1_L3.MI_Panel_515_W1_1_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_2_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_2_D.MI_Panel_515_W1_2_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_2_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_2_L0.MI_Panel_515_W1_2_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_2_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_2_L1.MI_Panel_515_W1_2_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_2_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_2_L2.MI_Panel_515_W1_2_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_2_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_2_L3.MI_Panel_515_W1_2_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_3_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_3_D.MI_Panel_515_W1_3_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_3_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_3_L0.MI_Panel_515_W1_3_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_3_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_3_L1.MI_Panel_515_W1_3_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_3_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_3_L2.MI_Panel_515_W1_3_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W1_3_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W1_3_L3.MI_Panel_515_W1_3_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_0_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_0_D.MI_Panel_515_W2_0_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_0_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_0_L0.MI_Panel_515_W2_0_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_0_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_0_L1.MI_Panel_515_W2_0_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_0_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_0_L2.MI_Panel_515_W2_0_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_0_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_0_L3.MI_Panel_515_W2_0_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_1_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_1_D.MI_Panel_515_W2_1_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_1_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_1_L0.MI_Panel_515_W2_1_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_1_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_1_L1.MI_Panel_515_W2_1_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_1_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_1_L2.MI_Panel_515_W2_1_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_1_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_1_L3.MI_Panel_515_W2_1_L3"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_2_D",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_2_D.MI_Panel_515_W2_2_D"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_2_L0",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_2_L0.MI_Panel_515_W2_2_L0"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_2_L1",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_2_L1.MI_Panel_515_W2_2_L1"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_2_L2",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_2_L2.MI_Panel_515_W2_2_L2"
+    ]
+  },
+  {
+    "n": "Block_A_West_P_W2_2_L3",
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Panel_515_W2_2_L3.MI_Panel_515_W2_2_L3"
+    ]
+  },
+  {
+    "n": "Shop_Facade_A",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Shop_Facade_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Shop_Facade_C",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Shop_Facade_DoorTop",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Shop_Facade_WinBot",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Shop_Facade_WinTop",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Surf_tiles_shop_13p5x3p5.MI_Surf_tiles_shop_13p5x3p5"
+    ]
+  },
+  {
+    "n": "Op_Stair_Wall_R",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_S7_Whitewash_2p5x4p75.MI_S7_Whitewash_2p5x4p75"
+    ]
+  },
+  {
+    "n": "Op_Stair_Wall_L",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_S7_Whitewash_2p5x4p75.MI_S7_Whitewash_2p5x4p75"
+    ]
+  },
+  {
+    "n": "Op_Lobby_Wall_R",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_S7_Whitewash_3x2.MI_S7_Whitewash_3x2"
+    ]
+  },
+  {
+    "n": "Op_Lobby_Wall_L",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_S7_Whitewash_3x2.MI_S7_Whitewash_3x2"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core1a",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core1b",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core1c",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S7_KFacadeFill_L",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S7_KFacadeFill_R",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S7_KFacadeFill_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S7_KFacadeFill_T",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_EntranceLamp0_WallLamp",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_CagedLampOn.SM_CagedLampOn",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_MilkyGlass.MI_MilkyGlass",
+      "/Game/PostSovietWorld/Materials/MI_CagedLamp_On.MI_CagedLamp_On",
+      "/Game/PostSovietWorld/Materials/M_GlassLampOn.M_GlassLampOn"
+    ]
+  },
+  {
+    "n": "Block_A_West_EntranceLamp1_WallLamp",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_CagedLampOn.SM_CagedLampOn",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_MilkyGlass.MI_MilkyGlass",
+      "/Game/PostSovietWorld/Materials/MI_CagedLamp_On.MI_CagedLamp_On",
+      "/Game/PostSovietWorld/Materials/M_GlassLampOn.M_GlassLampOn"
+    ]
+  },
+  {
+    "n": "Block_A_West_EntranceLamp2_WallLamp",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_CagedLampOn.SM_CagedLampOn",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_MilkyGlass.MI_MilkyGlass",
+      "/Game/PostSovietWorld/Materials/MI_CagedLamp_On.MI_CagedLamp_On",
+      "/Game/PostSovietWorld/Materials/M_GlassLampOn.M_GlassLampOn"
+    ]
+  },
+  {
+    "n": "Block_A_West_EntranceLamp3_WallLamp",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_CagedLampOn.SM_CagedLampOn",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_MilkyGlass.MI_MilkyGlass",
+      "/Game/PostSovietWorld/Materials/MI_CagedLamp_On.MI_CagedLamp_On",
+      "/Game/PostSovietWorld/Materials/M_GlassLampOn.M_GlassLampOn"
+    ]
+  },
+  {
+    "n": "S9_Bath_Core_W",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S9_Bath_Core_E",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S9_Bath_Core_Back",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S9_Bath_Core_Floor",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S18/MI_S18_Bath_TileFloor.MI_S18_Bath_TileFloor"
+    ]
+  },
+  {
+    "n": "S9_Bath_Core_Top",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WallBalcony02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony02.SM_WallBalcony02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallBalcony02.MI_WallBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WallPlain02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallPlain02.SM_WallPlain02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallPlain01_WallOutside01.MI_WallPlain01_WallOutside01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WallPlainHalf02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallPlainHalf02.SM_WallPlainHalf02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallPlainHalf01.MI_WallPlainHalf01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WallWindowNarrow02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WindowNarrow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WallWindowWide02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowWide02.SM_WallWindowWide02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowWide01.MI_WallWindowWide01",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_A_West_SM_WindowWide01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowWide01_Glass.SM_WindowWide01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowWide03.MI_WindowWide03",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_WallBalcony01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony01.SM_WallBalcony01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallOutside02.MI_WallOutside02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01",
+      "/Game/PostSovietWorld/Materials/MI_WallOutsidePoundedAsphalt.MI_WallOutsidePoundedAsphalt"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_B_North_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_WallBalcony02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony02.SM_WallBalcony02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallBalcony02.MI_WallBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_C_East_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_WallBalcony02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony02.SM_WallBalcony02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallBalcony02.MI_WallBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Street_S_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_WallBalcony01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony01.SM_WallBalcony01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallOutside02.MI_WallOutside02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01",
+      "/Game/PostSovietWorld/Materials/MI_WallOutsidePoundedAsphalt.MI_WallOutsidePoundedAsphalt"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_S9_Block_D_West_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core0_S12Attic",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Block_A_West_Core1a_S12Attic",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_WallBalcony01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony01.SM_WallBalcony01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallOutside02.MI_WallOutside02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01",
+      "/Game/PostSovietWorld/Materials/MI_WallOutsidePoundedAsphalt.MI_WallOutsidePoundedAsphalt"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_1_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_WallBalcony02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony02.SM_WallBalcony02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallBalcony02.MI_WallBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_2_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_WallBalcony01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony01.SM_WallBalcony01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallOutside02.MI_WallOutside02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01",
+      "/Game/PostSovietWorld/Materials/MI_WallOutsidePoundedAsphalt.MI_WallOutsidePoundedAsphalt"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Block_Far_3_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_WallBalcony02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallBalcony02.SM_WallBalcony02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallBalcony02.MI_WallBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_BalconyDoorWindow01_Glass",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_BalconyDoorWindow01_Glass.SM_BalconyDoorWindow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowDoorBalcony02.MI_WindowDoorBalcony02",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var02.SM_Balcony02_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var02",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var02.SM_Balcony01_Var02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var06.SM_Balcony02_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var05.SM_Balcony02_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var03.SM_Balcony02_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var2_Colored.MI_Balcony02_Var2_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var07",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var07.SM_Balcony01_Var07",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var06",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var06.SM_Balcony01_Var06",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var04.SM_Balcony02_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var3_Colored.MI_Balcony02_Var3_Colored",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var03",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var03.SM_Balcony01_Var03",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony02_Var01",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony02_Var01.SM_Balcony02_Var01",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01",
+      "/Game/PostSovietWorld/Materials/MI_GlassDusty.MI_GlassDusty",
+      "/Game/PostSovietWorld/Materials/MI_Balcony02_Var01.MI_Balcony02_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var05",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var05.SM_Balcony01_Var05",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S12_Tower_BehindShop_SM_Balcony01_Var04",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_Balcony01_Var04.SM_Balcony01_Var04",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_Balcony01_Var01.MI_Balcony01_Var01"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_warm",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_warm.MI_S13_Win_warm"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_dark",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_RoomDark.MI_Col_MI_S12_RoomDark"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_tulle",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_tulle.MI_S13_Win_tulle"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_curtB",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_CurtBeige.MI_Col_MI_S12_CurtBeige"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_tv",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_tv.MI_S13_Win_tv"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_curtBr",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_CurtBrown.MI_Col_MI_S12_CurtBrown"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_dim",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_dim.MI_S13_Win_dim"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_dark2",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_RoomDark2.MI_Col_MI_S12_RoomDark2"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_warmc",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_warmc.MI_S13_Win_warmc"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_tulleD",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_Tulle.MI_Col_MI_S12_Tulle"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_curtG",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_CurtGreen.MI_Col_MI_S12_CurtGreen"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_fluor",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_fluor.MI_S13_Win_fluor"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_curtR",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_MI_S12_CurtRed.MI_Col_MI_S12_CurtRed"
+    ]
+  },
+  {
+    "n": "S13_Block_A_West_WIN_red",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S13/MI_S13_Win_red.MI_S13_Win_red"
+    ]
+  },
+  {
+    "n": "S18_PodProp_MeterBox_Facade",
+    "mesh": "/Game/Dvor2007/ThirdParty/Meshy/Podyezd/meterbox_window/meterbox_window/StaticMeshes/SM_meterbox_window.SM_meterbox_window",
+    "m": [
+      "/Game/Dvor2007/Materials/Meshy/M_meterbox_window.M_meterbox_window"
+    ]
+  },
+  {
+    "n": "S20_Facade_3_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_3_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_3_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_3_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_4_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_4_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_4_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_4_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_5_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_5_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_5_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_5_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_6_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_6_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_6_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_6_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_7_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_7_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_7_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_7_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_8_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_8_0",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Facade_8_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WallWindowNarrow02.SM_WallWindowNarrow02",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WallInside.MI_WallInside",
+      "/Game/PostSovietWorld/Materials/MI_WallWindowNarrow_WallOutsideWindowNarrow_BC.MI_WallWindowNarrow_WallOutsideWindowNarrow_BC",
+      "/Game/PostSovietWorld/Materials/MI_Ceiling01.MI_Ceiling01"
+    ]
+  },
+  {
+    "n": "S20_FacadeGlass_8_1",
+    "mesh": "/Game/PostSovietWorld/Meshes/SM_WindowNarrow01_Glass.SM_WindowNarrow01_Glass",
+    "m": [
+      "/Game/PostSovietWorld/Materials/MI_WindowNarrow01.MI_WindowNarrow01",
+      "/Game/PostSovietWorld/Materials/MI_GlassMaster04.MI_GlassMaster04"
+    ]
+  },
+  {
+    "n": "S20_Exterior_WinWall_Left",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S20_Exterior_WinWall_Right",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S20_Exterior_WinWall_Below",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "S20_Exterior_WinWall_Above",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S20/M_FacadeWeatheredConcrete.M_FacadeWeatheredConcrete"
+    ]
+  },
+  {
+    "n": "Wall_Left_Calendar",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_YZ.M_S16K_WpBeige_YZ"
+    ]
+  },
+  {
+    "n": "Wall_Right",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_YZ.M_S16K_WpBeige_YZ"
+    ]
+  },
+  {
+    "n": "WinWall_Left",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "WinWall_Right",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "WinWall_Below",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "WinWall_Above",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "RoomWall_Back_A",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "RoomWall_Back_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "RoomWall_Back_Top",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_R",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_YZ.M_S16K_WpGreen_YZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_Stair_A",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_XZ.M_S16K_WpGreen_XZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_Stair_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_XZ.M_S16K_WpGreen_XZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_Stair_Top",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_XZ.M_S16K_WpGreen_XZ"
+    ]
+  },
+  {
+    "n": "K_Wall_E",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_S7_KitchenPaint.MI_Col_S7_KitchenPaint"
+    ]
+  },
+  {
+    "n": "K_WinWall_L",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "K_WinWall_R",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/Instances/MI_Col_S7_KitchenPaint.MI_Col_S7_KitchenPaint"
+    ]
+  },
+  {
+    "n": "K_WinWall_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "K_WinWall_T",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_L_A",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_YZ.M_S16K_WpGreen_YZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_L_B",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_XZ.M_S16K_WpGreen_XZ"
+    ]
+  },
+  {
+    "n": "Hall_Wall_L_Top",
+    "mesh": "/Engine/BasicShapes/Cube.Cube",
+    "m": [
+      "/Game/Dvor2007/Materials/S19/M_S16K_WpGreen_YZ.M_S16K_WpGreen_YZ"
+    ]
+  }
+]

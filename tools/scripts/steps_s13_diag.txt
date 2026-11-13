@@ -1,0 +1,21 @@
+warm
+sleep;;1
+press;E
+release;E
+wait_stand
+# s13 facade diagnosis shots
+tp;220;1000;-2000;-90
+shot;d13_A;.8
+look;;90
+shot;d13_C;.8
+look;;0
+shot;d13_B;.8
+look;;180
+shot;d13_D;.8
+tp;220;1000;-2600;-90
+shot;d13_A_near;.8
+tp;220;6000;-1500;0
+shot;d13_Far1;.8
+tp;220;4000;2500;90
+shot;d13_Far2;.8
+end

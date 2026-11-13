@@ -1,0 +1,27 @@
+# s17b interior retakes (normal exposure)
+# tp;Z;X;Y;Yaw
+warm
+press;E
+release;E
+wait_stand
+# 1 garland on the window wall
+tp;800;620;-4850;10
+aimp;;540;-4506;1040
+shot;s17b_01_room_garland;1.3
+# 2 desk relayout
+tp;800;640;-4650;20
+aimp;;720;-4533;770
+shot;s17b_02_desk;1.3
+# 3 desk close (keyboard clear, mug on surface)
+tp;800;620;-4660;18
+aimp;;720;-4568;760
+shot;s17b_03_desk_close;1.2
+# 4 coat rack + sneakers on hall wall
+tp;800;560;-4980;180
+aimp;;412;-5008;780
+shot;s17b_04_hall_coatrack;1.3
+# 5 fridge (new Soviet body + hinged door)
+tp;800;1020;-4820;200
+aimp;;840;-4862;760
+shot;s17b_05_fridge;1.3
+end

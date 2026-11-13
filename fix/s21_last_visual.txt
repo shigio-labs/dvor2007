@@ -1,0 +1,14 @@
+warm
+press;E
+release;E
+wait_stand
+tp;560;650;-5180;180
+aimp;;740;-5180;665
+shot;s21_damp_landing;2
+tp;140;2300;2300;90
+aimp;;500;3260;200
+shot;s21_garages_verified;3
+tp;140;6000;2100;90
+aimp;;5900;3300;200
+shot;s21_utility_verified;2
+end

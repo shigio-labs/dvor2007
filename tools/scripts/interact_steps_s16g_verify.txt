@@ -1,0 +1,35 @@
+warm
+press;E
+release;E
+wait_stand
+# flat hallway interior light
+tp;90;600;-4500;90
+shot;s16g_01_flat_hallway;1.0
+# courtyard eye overview (mood)
+tp;140;800;-1600;-25
+shot;s16g_02_yard_mood;1.5
+# playground readable
+tp;140;400;-2400;0
+shot;s16g_03_playground;1.2
+# road puddles / lamps / trees
+tp;140;900;-3600;10
+shot;s16g_04_road_puddles_trees;1.2
+# entrance canopy
+tp;140;-200;-900;180
+shot;s16g_05_entrance;1.0
+# matiz door clear
+tp;140;2500;-3420;90
+shot;s16g_06_matiz_door;1.0
+# east exit open
+tp;140;3400;-3700;0
+shot;s16g_07_east_exit;1.2
+# corridor 700
+tp;140;700;-2900;0
+shot;s16g_08_corridor700;1.0
+# cars parking
+tp;140;400;-3400;90
+shot;s16g_09_parking_cars;1.0
+# stairwell door sample
+tp;140;0;-1200;0
+shot;s16g_10_stair_area;1.0
+end

@@ -1,0 +1,150 @@
+Courtyard/Benches                        n=  35 x[ -3126..  8880] y[ -4330..  1730]
+Courtyard/Buildings/Block_A_West         n=  86 x[ -2305..  3905] y[ -5100..     0]
+Courtyard/Buildings/Block_B_North        n=  83 x[     0..  9500] y[     0..  1000]
+Courtyard/Buildings/Block_C_East         n=  82 x[     0..  3500] y[     0..  7500]
+Courtyard/Buildings/Block_Far_1          n=  76 x[     0.. 16000] y[ -2000..     0]
+Courtyard/Buildings/Block_Far_2          n=  68 x[     0..  6000] y[     0.. 15000]
+Courtyard/Buildings/Block_Far_3          n=  75 x[     0.. 17000] y[     0..  9000]
+Courtyard/Buildings/Block_Street_S       n=  77 x[-12500..     0] y[ -9000..     0]
+Courtyard/Buildings/Tower_BehindShop     n=  61 x[-13000..     0] y[  -500..     0]
+Courtyard/Cars                           n=  47 x[ -1800..  3400] y[ -4112.. -1200]
+Courtyard/Curbs                          n=   5 x[  1000..  4715] y[ -4140..  3365]
+Courtyard/Decals                         n= 140 x[ -9397..  8037] y[ -6400..  6317]
+Courtyard/Errands                        n=   8 x[ -8700..  8800] y[ -6000..  6800]
+Courtyard/Ground                         n=   5 x[-16000.. 18000] y[ -4300..  2600]
+Courtyard/Instanced                      n=   2 x[     0..     0] y[     0..     0]
+Courtyard/LampPosts                      n=  76 x[ -8440.. 10280] y[ -9000..  9000]
+Courtyard/Laundry                        n=  29 x[ -3800.. -1400] y[ -4250.. -4250]
+Courtyard/Leaves                         n=   4 x[     0..     0] y[     0..     0]
+Courtyard/People                         n= 148 x[ -3106..  6504] y[ -4319..  4221]
+Courtyard/Playground                     n=  13 x[  3270..  4250] y[  2440..  2930]
+Courtyard/Puddles                        n=  75 x[ -9099..  7325] y[-11466.. 14456]
+Courtyard/SmartObjects                   n=   5 x[ -3100..  8800] y[ -4250..  1650]
+Courtyard/Street                         n=   5 x[ -8400.. -6600] y[     0..     0]
+Courtyard/Traffic                        n=  54 x[ -7850..  7600] y[-18000.. 18000]
+Courtyard/Trees                          n= 151 x[ -6631..  8822] y[-13962.. 13069]
+Courtyard/Volumes                        n=   1 x[ -1000.. -1000] y[   500..   500]
+Opening/Opening                          n= 150 x[   395..   805] y[ -5650.. -4435]
+ShopExterior/Bus                         n=  42 x[ -7850.. -7850] y[ -8600.. -8600]
+ShopExterior/BusStop                     n=   7 x[ -6775.. -6650] y[ -6270.. -6000]
+ShopExterior/Cars                        n=  16 x[ -9708.. -8900] y[  2600..  4515]
+ShopExterior/Shop                        n=  23 x[ -9710.. -9140] y[  -565..   720]
+ShopExterior/ShopProps                   n=   4 x[ -9150.. -9130] y[  -600..   900]
+ShopExterior/SmartObjects                n=   4 x[ -9710.. -9500] y[   250..   250]
+ShopExterior/Street                      n=  13 x[-10200.. -8275] y[  1400.. 10700]
+ShopExterior/Traffic                     n=   1 x[ -7150.. -7150] y[ -6000.. -6000]
+ShopExterior/Trees                       n=  30 x[-10500.. -8700] y[ -3500..  8000]
+---- cars
+Car_Parked_00 StaticMeshActor [-1800, -3900, 0] [208, 89, 74]
+Car_Parked_01_Body StaticMeshActor [-1100, -3900, 58] [81, 206, 33]
+Car_Parked_02 StaticMeshActor [-300, -3880, 0] [211, 96, 74]
+Car_Parked_03 StaticMeshActor [500, -3900, 0] [241, 102, 62]
+Car_Parked_04_Body StaticMeshActor [2600, -3900, 58] [81, 206, 33]
+Car_Parked_05 StaticMeshActor [3400, -3900, 0] [139, 59, 42]
+Car_Parked_06 StaticMeshActor [900, -1200, 0] [89, 208, 74]
+Car_Shop_Beige StaticMeshActor [-8900, 2600, 0] [208, 89, 74]
+Car_Shop_Brown_Body StaticMeshActor [-9600, 4300, 58] [132, 220, 33]
+BusShelter StaticMeshActor [-6650, -6000, 0] [50, 124, 92]
+BusStop_Pamyatka StaticMeshActor [-6715, -6204, 225] [60, 0, 40]
+BusStop_SignPole StaticMeshActor [-6775, -6270, 160] [4, 4, 160]
+BusStop_Sign StaticMeshActor [-6775, -6265, 270] [30, 0, 45]
+BusStop_Sign_Back StaticMeshActor [-6775, -6267, 270] [32, 2, 47]
+BusStop_Raspisanie StaticMeshActor [-6775, -6265, 175] [28, 0, 35]
+BusStop_Raspisanie_Back StaticMeshActor [-6775, -6267, 175] [30, 2, 37]
+PAZ_52 StaticMeshActor [-7850, -8600, 0] [109, 307, 111]
+PAZ_52_part01 StaticMeshActor [-7850, -8600, 0] [105, 303, 50]
+PAZ_52_part02 StaticMeshActor [-7850, -8600, 0] [110, 28, 29]
+PAZ_52_part03 StaticMeshActor [-7850, -8600, 0] [100, 24, 24]
+PAZ_52_part04 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part05 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part06 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part07 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part08 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part09 StaticMeshActor [-7850, -8600, 0] [15, 46, 46]
+PAZ_52_part10 StaticMeshActor [-7850, -8600, 0] [99, 5, 23]
+PAZ_52_part11 StaticMeshActor [-7850, -8600, 0] [96, 5, 22]
+PAZ_52_part12 StaticMeshActor [-7850, -8600, 0] [52, 4, 37]
+PAZ_52_part13 StaticMeshActor [-7850, -8600, 0] [132, 3, 18]
+PAZ_52_part14 StaticMeshActor [-7850, -8600, 0] [7, 26, 26]
+PAZ_52_part15 StaticMeshActor [-7850, -8600, 0] [7, 26, 26]
+PAZ_52_part16 StaticMeshActor [-7850, -8600, 0] [123, 1, 29]
+PAZ_52_part17 StaticMeshActor [-7850, -8600, 0] [80, 4, 9]
+PAZ_52_part18 StaticMeshActor [-7850, -8600, 0] [96, 3, 4]
+PAZ_52_part19 StaticMeshActor [-7850, -8600, 0] [96, 3, 3]
+PAZ_52_part20 StaticMeshActor [-7850, -8600, 0] [79, 1, 9]
+PAZ_52_part21 StaticMeshActor [-7850, -8600, 0] [79, 2, 3]
+PAZ_52_part22 StaticMeshActor [-7850, -8600, 0] [18, 2, 11]
+PAZ_52_part23 StaticMeshActor [-7850, -8600, 0] [88, 2, 3]
+PAZ_52_part24 StaticMeshActor [-7850, -8600, 0] [79, 2, 3]
+PAZ_52_part25 StaticMeshActor [-7850, -8600, 0] [80, 2, 2]
+PAZ_52_part26 StaticMeshActor [-7850, -8600, 0] [70, 2, 3]
+PAZ_52_part27 StaticMeshActor [-7850, -8600, 0] [14, 2, 10]
+PAZ_52_part28 StaticMeshActor [-7850, -8600, 0] [89, 0, 3]
+PAZ_52_part29 StaticMeshActor [-7850, -8600, 0] [23, 0, 7]
+PAZ_52_part30 StaticMeshActor [-7850, -8600, 0] [23, 0, 7]
+PAZ_52_part31 StaticMeshActor [-7850, -8600, 0] [23, 0, 5]
+PAZ_52_part32 StaticMeshActor [-7850, -8600, 0] [16, 1, 1]
+PAZ_52_part33 StaticMeshActor [-7850, -8600, 0] [5, 0, 1]
+PAZ_52_part34 StaticMeshActor [-7850, -8600, 0] [5, 0, 1]
+PAZ_52_part35 StaticMeshActor [-7850, -8600, 0] [0, 0, 0]
+PAZ_52_part36 StaticMeshActor [-7850, -8600, 0] [0, 0, 0]
+PAZ_52_part37 StaticMeshActor [-7850, -8600, 0] [0, 0, 0]
+PAZ_52_part38 StaticMeshActor [-7850, -8600, 0] [0, 0, 0]
+PAZ_52_part39 StaticMeshActor [-7850, -8600, 0] [36, 0, 23]
+PAZ_52_part40 StaticMeshActor [-7850, -8600, 0] [131, 0, 17]
+PAZ_52_part41 StaticMeshActor [-7850, -8600, 0] [23, 0, 5]
+---- Block_C/B face props sample (y>3000 or x>6000), non-building
+('Xband', 'Bench', 8500) 7
+('Xband', 'Block', 6500) 4
+('Xband', 'ERRAND', 8500) 1
+('Xband', 'LampPost', 6500) 4
+('Xband', 'LampPost', 7500) 4
+('Xband', 'LampPost', 8000) 4
+('Xband', 'LeafDecal', 5000) 5
+('Xband', 'LeafDecal', 5500) 5
+('Xband', 'LeafDecal', 6000) 6
+('Xband', 'LeafDecal', 6500) 3
+('Xband', 'LeafDecal', 7000) 3
+('Xband', 'LeafDecal', 7500) 2
+('Xband', 'LeafDecal', 8000) 1
+('Xband', 'Puddle', 5000) 2
+('Xband', 'Puddle', 5500) 3
+('Xband', 'Puddle', 6000) 2
+('Xband', 'Puddle', 6500) 2
+('Xband', 'Puddle', 7000) 3
+('Xband', 'ROUTE', 7500) 5
+('Xband', 'SO', 8500) 1
+('Xband', 'Tree', 5000) 8
+('Xband', 'Tree', 6000) 5
+('Xband', 'Tree', 7500) 4
+('Xband', 'Tree', 8500) 19
+('Xband', 'Walker', 6000) 5
+('Xband', 'Walker', 6500) 10
+('Yband', 'Block', 6500) 8
+('Yband', 'Curb', 2500) 2
+('Yband', 'Curb', 3000) 1
+('Yband', 'ERRAND', 6500) 1
+('Yband', 'LampPost', 5000) 8
+('Yband', 'LeafDecal', 2500) 2
+('Yband', 'LeafDecal', 3000) 4
+('Yband', 'LeafDecal', 3500) 9
+('Yband', 'LeafDecal', 4000) 8
+('Yband', 'LeafDecal', 4500) 6
+('Yband', 'LeafDecal', 5000) 1
+('Yband', 'LeafDecal', 5500) 5
+('Yband', 'LeafDecal', 6000) 1
+('Yband', 'PG', 2500) 10
+('Yband', 'Playground', 2500) 1
+('Yband', 'Puddle', 2500) 1
+('Yband', 'Puddle', 3500) 3
+('Yband', 'Puddle', 4000) 4
+('Yband', 'Puddle', 4500) 2
+('Yband', 'Puddle', 5000) 2
+('Yband', 'Puddle', 5500) 2
+('Yband', 'ROUTE', 3500) 2
+('Yband', 'ROUTE', 5500) 5
+('Yband', 'Tree', 3000) 1
+('Yband', 'Tree', 4000) 4
+('Yband', 'Tree', 4500) 8
+('Yband', 'Tree', 6500) 26
+('Yband', 'Walker', 4000) 15

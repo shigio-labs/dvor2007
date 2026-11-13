@@ -1,0 +1,1033 @@
+{
+ "meshes": {
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/cap_wheel.cap_wheel": {
+   "min": [
+    51.6,
+    82.3,
+    4.8
+   ],
+   "max": [
+    54.2,
+    111.3,
+    33.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Cap_.Cap_"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/cap_wheel_001.cap_wheel_001": {
+   "min": [
+    51.6,
+    -80.6,
+    4.8
+   ],
+   "max": [
+    54.2,
+    -51.7,
+    33.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Cap_.Cap_"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/cap_wheel_002.cap_wheel_002": {
+   "min": [
+    -53.3,
+    -80.7,
+    4.8
+   ],
+   "max": [
+    -50.7,
+    -51.8,
+    33.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Cap_.Cap_"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/cap_wheel_003.cap_wheel_003": {
+   "min": [
+    -53.3,
+    82.2,
+    4.8
+   ],
+   "max": [
+    -50.7,
+    111.1,
+    33.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Cap_.Cap_"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Door_1_001.Door_1_001": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Door_interior_2_001.Door_interior_2_001"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/glass_1_001.glass_1_001": {
+   "min": [
+    -48.0,
+    -117.4,
+    64.6
+   ],
+   "max": [
+    48.0,
+    67.2,
+    92.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Glass.Glass"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/light.light": {
+   "min": [
+    -48.5,
+    132.9,
+    40.8
+   ],
+   "max": [
+    48.5,
+    137.3,
+    52.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Glass.Glass"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Plane.Plane": {
+   "min": [
+    -59.5,
+    -138.0,
+    12.3
+   ],
+   "max": [
+    59.5,
+    140.8,
+    96.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Body.Body"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel_2.Wheel_2": {
+   "min": [
+    42.2,
+    -86.9,
+    -1.4
+   ],
+   "max": [
+    53.7,
+    -45.5,
+    40.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel.Wheel"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel_2_001.Wheel_2_001": {
+   "min": [
+    42.2,
+    76.0,
+    -1.4
+   ],
+   "max": [
+    53.7,
+    117.4,
+    40.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel.Wheel"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel_2_002.Wheel_2_002": {
+   "min": [
+    -52.8,
+    76.0,
+    -1.4
+   ],
+   "max": [
+    -41.3,
+    117.4,
+    40.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel.Wheel"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel_2_003.Wheel_2_003": {
+   "min": [
+    -52.8,
+    -86.9,
+    -1.4
+   ],
+   "max": [
+    -41.3,
+    -45.5,
+    40.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2104/Wheel.Wheel"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_volga24/gaz24_low.gaz24_low": {
+   "min": [
+    -93.8,
+    -238.3,
+    28.5
+   ],
+   "max": [
+    93.8,
+    237.8,
+    151.9
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_volga24/gaz24.gaz24"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_volga24/wheel_01.wheel_01": {
+   "min": [
+    -85.3,
+    -195.5,
+    -0.6
+   ],
+   "max": [
+    81.1,
+    143.9,
+    67.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_volga24/Material__12.Material__12"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/car_vaz2107/Car.Car": {
+   "min": [
+    -89.0,
+    -233.2,
+    -0.0
+   ],
+   "max": [
+    89.0,
+    183.2,
+    148.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/car_vaz2107/Interior.Interior",
+    "/Game/Dvor2007/ThirdParty/car_vaz2107/Bottom.Bottom",
+    "/Game/Dvor2007/ThirdParty/car_vaz2107/Windows.Windows",
+    "/Game/Dvor2007/ThirdParty/car_vaz2107/Details.Details"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/rendercar1.rendercar1": {
+   "min": [
+    304.9,
+    -8.7,
+    109.2
+   ],
+   "max": [
+    305.0,
+    1.4,
+    110.2
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/rendercar.rendercar"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/rendercar_001.rendercar_001": {
+   "min": [
+    -306.6,
+    -8.9,
+    46.8
+   ],
+   "max": [
+    -306.5,
+    1.2,
+    47.8
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/rendercar.rendercar"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_000.\u041f\u0430\u0437_000": {
+   "min": [
+    -303.0,
+    -83.0,
+    72.3
+   ],
+   "max": [
+    -301.3,
+    75.3,
+    89.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0445_\u0444\u0430\u0440.\u0441\u0442\u0435\u043a\u043b\u0430_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0445_\u0444\u0430\u0440"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_004.\u041f\u0430\u0437_004": {
+   "min": [
+    -301.8,
+    -83.9,
+    71.4
+   ],
+   "max": [
+    -293.0,
+    76.1,
+    90.2
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043e\u0442\u0440\u0430\u0436\u0430\u0442\u0435\u043b\u0438_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0435.\u043e\u0442\u0440\u0430\u0436\u0430\u0442\u0435\u043b\u0438_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0435"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_005.\u041f\u0430\u0437_005": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430.\u0441\u0442\u0435\u043a\u043b\u0430",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Translucent_Glass_Gray.Translucent_Glass_Gray",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_004.Color_004",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_006.\u041f\u0430\u0437_006": {
+   "min": [
+    299.4,
+    -81.8,
+    73.0
+   ],
+   "max": [
+    303.8,
+    75.9,
+    79.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f.\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_007.\u041f\u0430\u0437_007": {
+   "min": [
+    -306.0,
+    -102.1,
+    68.7
+   ],
+   "max": [
+    -296.1,
+    90.8,
+    112.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_008.\u041f\u0430\u0437_008": {
+   "min": [
+    -307.6,
+    -113.1,
+    35.9
+   ],
+   "max": [
+    307.3,
+    105.3,
+    257.2
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Translucent_Glass_Gray.Translucent_Glass_Gray",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_004.Color_004",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_009.\u041f\u0430\u0437_009": {
+   "min": [
+    -302.2,
+    68.0,
+    71.4
+   ],
+   "max": [
+    -298.3,
+    95.6,
+    91.4
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_010.\u041f\u0430\u0437_010": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430.\u0441\u0442\u0435\u043a\u043b\u0430",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Translucent_Glass_Gray.Translucent_Glass_Gray",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_004.Color_004",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_011.\u041f\u0430\u0437_011": {
+   "min": [
+    -304.4,
+    -99.5,
+    68.8
+   ],
+   "max": [
+    -299.9,
+    -62.6,
+    91.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_012.\u041f\u0430\u0437_012": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430.\u0441\u0442\u0435\u043a\u043b\u0430",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Translucent_Glass_Gray.Translucent_Glass_Gray",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_004.Color_004",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_013.\u041f\u0430\u0437_013": {
+   "min": [
+    -304.8,
+    -85.2,
+    67.0
+   ],
+   "max": [
+    -303.5,
+    -54.1,
+    69.4
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_014.\u041f\u0430\u0437_014": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430.\u0441\u0442\u0435\u043a\u043b\u0430",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Translucent_Glass_Gray.Translucent_Glass_Gray",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_004.Color_004",
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u041f\u0430\u0437_015.\u041f\u0430\u0437_015": {
+   "min": [
+    -292.2,
+    26.0,
+    95.4
+   ],
+   "max": [
+    -292.2,
+    98.7,
+    142.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/FrontColor.FrontColor"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0432\u0435\u0440\u0445\u043d\u0438\u0435_\u0441\u0442\u043e\u043f_\u0444\u0430\u043d\u0430\u0440\u0438.\u0432\u0435\u0440\u0445\u043d\u0438\u0435_\u0441\u0442\u043e\u043f_\u0444\u0430\u043d\u0430\u0440\u0438": {
+   "min": [
+    294.2,
+    -84.2,
+    234.9
+   ],
+   "max": [
+    298.5,
+    76.1,
+    239.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0432\u0435\u0440\u0445\u043d\u0438\u0439_\u0441\u0442\u043e\u043f.\u0432\u0435\u0440\u0445\u043d\u0438\u0439_\u0441\u0442\u043e\u043f"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0432\u043e\u0440\u043d\u0438\u043a\u04381.\u0434\u0432\u043e\u0440\u043d\u0438\u043a\u04381": {
+   "min": [
+    -305.9,
+    -55.6,
+    136.6
+   ],
+   "max": [
+    -297.1,
+    47.5,
+    210.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0432\u043e\u0440\u043d\u0438\u043a\u0438.\u0434\u0432\u043e\u0440\u043d\u0438\u043a\u0438"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u04391.\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u04391": {
+   "min": [
+    98.4,
+    87.0,
+    20.0
+   ],
+   "max": [
+    150.5,
+    100.7,
+    72.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439.\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439_001.\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439_001": {
+   "min": [
+    98.4,
+    -107.8,
+    20.0
+   ],
+   "max": [
+    150.5,
+    -94.0,
+    72.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439.\u0434\u0438\u0441\u043a_\u0437\u0430\u0434\u043d\u0438\u0439"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u043c\u043e\u0441\u0442.\u0437\u0430\u0434\u043d\u0438\u0439_\u043c\u043e\u0441\u0442": {
+   "min": [
+    99.0,
+    -105.9,
+    22.0
+   ],
+   "max": [
+    147.8,
+    95.0,
+    69.3
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043c\u043e\u0441\u0442_\u0437\u0430\u0434\u043d\u0438\u0439.\u043c\u043e\u0441\u0442_\u0437\u0430\u0434\u043d\u0438\u0439"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f1.\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f1": {
+   "min": [
+    298.7,
+    -82.9,
+    94.2
+   ],
+   "max": [
+    302.4,
+    75.5,
+    99.8
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f.\u0437\u0430\u0434\u043d\u0438\u0439_\u043d\u0438\u0436\u043d\u0438\u0439_\u0441\u0442\u043e\u043f"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434_.\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434_": {
+   "min": [
+    298.7,
+    -73.7,
+    94.2
+   ],
+   "max": [
+    302.4,
+    66.3,
+    99.8
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434.\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0435\u0440\u043a\u0430\u043b\u0430.\u0437\u0435\u0440\u043a\u0430\u043b\u0430": {
+   "min": [
+    -267.3,
+    -134.7,
+    169.1
+   ],
+   "max": [
+    -267.3,
+    126.8,
+    203.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0435\u0440\u043a\u0430\u043b\u0430_\u0437\u0430\u0434\u043d\u0435\u0433\u043e_\u0432\u0438\u0434\u0430.\u0437\u0435\u0440\u043a\u0430\u043b\u0430_\u0437\u0430\u0434\u043d\u0435\u0433\u043e_\u0432\u0438\u0434\u0430"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043a\u043e\u0440\u043f\u0443\u0441.\u043a\u043e\u0440\u043f\u0443\u0441": {
+   "min": [
+    304.4,
+    -27.0,
+    108.4
+   ],
+   "max": [
+    304.9,
+    19.9,
+    121.4
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043b\u0430\u0441\u0442\u0438\u043a.\u043f\u043b\u0430\u0441\u0442\u0438\u043a"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043a\u043e\u0440\u043f\u0443\u0441_001.\u043a\u043e\u0440\u043f\u0443\u0441_001": {
+   "min": [
+    -306.6,
+    -27.4,
+    45.9
+   ],
+   "max": [
+    -305.7,
+    19.5,
+    58.9
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043b\u0430\u0441\u0442\u0438\u043a.\u043f\u043b\u0430\u0441\u0442\u0438\u043a"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043d\u043e\u043c\u0435\u04401.\u043d\u043e\u043c\u0435\u04401": {
+   "min": [
+    304.8,
+    -26.3,
+    110.7
+   ],
+   "max": [
+    304.8,
+    19.2,
+    120.9
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043d\u043e\u043c\u0435\u0440.\u043d\u043e\u043c\u0435\u0440"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043d\u043e\u043c\u0435\u0440_001.\u043d\u043e\u043c\u0435\u0440_001": {
+   "min": [
+    -306.4,
+    -26.7,
+    48.3
+   ],
+   "max": [
+    -306.0,
+    18.8,
+    58.4
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043d\u043e\u043c\u0435\u0440.\u043d\u043e\u043c\u0435\u0440"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u0433\u0430\u0431\u0430\u0440\u0438\u0442.\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u0433\u0430\u0431\u0430\u0440\u0438\u0442": {
+   "min": [
+    -300.1,
+    -99.6,
+    73.1
+   ],
+   "max": [
+    -294.6,
+    91.8,
+    78.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434.\u0437\u0430\u0434\u043d\u0438\u0439_\u0445\u043e\u0434"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u043c\u043e\u0441\u0442.\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u043c\u043e\u0441\u0442": {
+   "min": [
+    -226.0,
+    -114.4,
+    18.9
+   ],
+   "max": [
+    -169.6,
+    106.6,
+    76.1
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043c\u043e\u0441\u0442_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439.\u043c\u043e\u0441\u0442_\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u043f\u043e\u0432\u043e\u0440\u043e\u0442.\u043f\u0435\u0440\u0435\u0434\u043d\u0438\u0439_\u043f\u043e\u0432\u043e\u0440\u043e\u0442": {
+   "min": [
+    -300.1,
+    -99.7,
+    79.7
+   ],
+   "max": [
+    -294.6,
+    91.9,
+    87.7
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u0435.\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u0435"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043b\u0430\u0441\u0442\u0438\u043a_\u0437\u0435\u0440\u043a\u0430\u043b.\u043f\u043b\u0430\u0441\u0442\u0438\u043a_\u0437\u0435\u0440\u043a\u0430\u043b": {
+   "min": [
+    -273.3,
+    -135.9,
+    167.9
+   ],
+   "max": [
+    -266.9,
+    128.0,
+    204.8
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0447\u0435\u0440\u043d\u044b\u0439_\u043f\u043b\u0430\u0441\u0442\u0438\u043a.\u0447\u0435\u0440\u043d\u044b\u0439_\u043f\u043b\u0430\u0441\u0442\u0438\u043a"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u04351.\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u04351": {
+   "min": [
+    298.7,
+    -92.1,
+    94.2
+   ],
+   "max": [
+    302.4,
+    84.7,
+    99.8
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u0435.\u043f\u043e\u0432\u043e\u0440\u043e\u0442\u043d\u0438\u043a\u0438_\u0437\u0430\u0434\u043d\u0438\u0435"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_000.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_000": {
+   "min": [
+    -245.5,
+    -109.3,
+    -0.3
+   ],
+   "max": [
+    -153.6,
+    -79.7,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_001.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_001": {
+   "min": [
+    -245.5,
+    72.3,
+    -0.3
+   ],
+   "max": [
+    -153.6,
+    101.9,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_003.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_003": {
+   "min": [
+    78.4,
+    42.3,
+    -0.3
+   ],
+   "max": [
+    170.3,
+    71.9,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_004.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_004": {
+   "min": [
+    78.4,
+    72.7,
+    -0.3
+   ],
+   "max": [
+    170.3,
+    102.4,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_005.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_005": {
+   "min": [
+    78.4,
+    -78.9,
+    -0.3
+   ],
+   "max": [
+    170.3,
+    -49.2,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_006.\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430_006": {
+   "min": [
+    78.4,
+    -109.3,
+    -0.3
+   ],
+   "max": [
+    170.3,
+    -79.7,
+    91.6
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/Color_008.Color_008"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0440\u0435\u0448\u043e\u0442\u043a\u04301.\u0440\u0435\u0448\u043e\u0442\u043a\u04301": {
+   "min": [
+    -306.0,
+    -103.3,
+    67.0
+   ],
+   "max": [
+    -296.1,
+    95.6,
+    113.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0440\u0435\u0448\u043e\u0442\u043a\u0430.\u0440\u0435\u0448\u043e\u0442\u043a\u0430"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u04301.\u0441\u0442\u0435\u043a\u043b\u04301": {
+   "min": [
+    -303.5,
+    -108.9,
+    134.2
+   ],
+   "max": [
+    302.6,
+    101.0,
+    233.9
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u0435\u043a\u043b\u0430.\u0441\u0442\u0435\u043a\u043b\u0430"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u043e\u043f\u0430\u043a_\u0436\u0435\u043b\u0442\u044b\u0439.\u0441\u0442\u043e\u043f\u0430\u043a_\u0436\u0435\u043b\u0442\u044b\u0439": {
+   "min": [
+    301.1,
+    -92.0,
+    72.2
+   ],
+   "max": [
+    301.6,
+    86.1,
+    79.2
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0441\u0442\u043e\u043f\u0430\u043a.\u0441\u0442\u043e\u043f\u0430\u043a"
+   ],
+   "nanite": true
+  },
+  "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0443\u0448\u0438_\u0437\u0435\u0440\u043a\u0430\u043b1.\u0443\u0448\u0438_\u0437\u0435\u0440\u043a\u0430\u043b1": {
+   "min": [
+    -275.5,
+    -127.2,
+    160.9
+   ],
+   "max": [
+    -273.3,
+    119.2,
+    219.0
+   ],
+   "mats": [
+    "/Game/Dvor2007/ThirdParty/bus_paz3205/\u0443\u0448\u0438_\u0437\u0435\u0440\u043a\u0430\u043b.\u0443\u0448\u0438_\u0437\u0435\u0440\u043a\u0430\u043b"
+   ],
+   "nanite": true
+  }
+ },
+ "cars": {
+  "Car_Parked_00": {
+   "loc": "<Struct 'Vector' (0x000001B85F532310) {x: -1800.000000, y: -3900.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B85F532310) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B85F532310) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_vaz2107/Car.Car",
+     "w": "<Struct 'Vector' (0x000001B85F532310) {x: -1800.000000, y: -3900.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B85F532310) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B85F532310) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": []
+  },
+  "Car_Parked_02": {
+   "loc": "<Struct 'Vector' (0x000001B85F532310) {x: -300.000000, y: -3880.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B85F532310) {pitch: 0.000000, yaw: 92.000000, roll: -0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B85F532310) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_vaz2107/Car.Car",
+     "w": "<Struct 'Vector' (0x000001B85F532310) {x: -300.000000, y: -3880.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B85F532310) {pitch: 0.000000, yaw: 92.000000, roll: -0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B85F532310) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": []
+  },
+  "Car_Parked_03": {
+   "loc": "<Struct 'Vector' (0x000001B86A67BA80) {x: 500.000000, y: -3900.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B86A67BA80) {pitch: 0.000000, yaw: 88.000000, roll: -0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B86A67BA80) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_volga24/gaz24_low.gaz24_low",
+     "w": "<Struct 'Vector' (0x000001B85F532310) {x: 500.000000, y: -3900.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B85F532310) {pitch: 0.000000, yaw: 88.000000, roll: -0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B85F532310) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": [
+    "Car_Parked_03_part01"
+   ]
+  },
+  "Car_Parked_05": {
+   "loc": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 3400.000000, y: -3900.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B86A6A1B40) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_vaz2104/Plane.Plane",
+     "w": "<Struct 'Vector' (0x000001B86A67BA80) {x: 3400.000000, y: -3900.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B86A67BA80) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B86A67BA80) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": [
+    "Car_Parked_05_part11",
+    "Car_Parked_05_part10",
+    "Car_Parked_05_part09",
+    "Car_Parked_05_part08",
+    "Car_Parked_05_part07",
+    "Car_Parked_05_part06",
+    "Car_Parked_05_part05",
+    "Car_Parked_05_part04",
+    "Car_Parked_05_part03",
+    "Car_Parked_05_part02",
+    "Car_Parked_05_part01"
+   ]
+  },
+  "Car_Parked_06": {
+   "loc": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 726.506020, y: -1200.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B86A6A1B40) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_vaz2107/Car.Car",
+     "w": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 726.506020, y: -1200.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B86A6A1B40) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": []
+  },
+  "Car_Shop_Beige": {
+   "loc": "<Struct 'Vector' (0x000001B86A6A1B40) {x: -8900.000000, y: 2600.000000, z: 0.000000}>",
+   "rot": "<Struct 'Rotator' (0x000001B86A6A1B40) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}>",
+   "scale": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "comps": [
+    {
+     "mesh": "/Game/Dvor2007/ThirdParty/car_vaz2107/Car.Car",
+     "w": "<Struct 'Vector' (0x000001B86A6A1B40) {x: -8900.000000, y: 2600.000000, z: 0.000000}>",
+     "rot": "<Struct 'Rotator' (0x000001B86A6A1B40) {pitch: 0.000000, yaw: 90.000000, roll: -0.000000}>",
+     "scale": "<Struct 'Vector' (0x000001B86A6A1B40) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+   ],
+   "attached": []
+  }
+ }
+}

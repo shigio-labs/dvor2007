@@ -1,0 +1,36 @@
+# s17b yard retakes ? launched with temporary higher exposure (not saved to the map)
+warm
+press;E
+release;E
+wait_stand
+# 6 cars in a row along playground curb (gaps at ~700 and ~3550)
+tp;140;0;-3600;90
+aimp;;0;-3280;80
+shot;s17b_06_cars_row;1.4
+# 7 W124 in the row
+tp;140;-1300;-3600;90
+aimp;;-1300;-3280;80
+shot;s17b_07_w124;1.3
+# 8 walk-route gap at x~700
+tp;140;700;-3650;90
+aimp;;700;-3300;80
+shot;s17b_08_gap700;1.3
+# 9 road / Matiz facing west in the drive lane
+tp;140;2500;-3720;90
+aimp;;2500;-3550;70
+shot;s17b_09_matiz_west;1.3
+# 10 UAZ khaki + 2104 (not blocking x=3550)
+tp;140;2700;-3600;70
+aimp;;2700;-3280;80
+shot;s17b_10_uaz_2104;1.3
+# 11 playground (no cars, no lime glow)
+tp;140;400;-2500;90
+shot;s17b_11_playground;1.4
+# 12 playground from the other side (goal / lime area)
+tp;140;2000;-1600;180
+aimp;;2500;-1750;100
+shot;s17b_12_playground_goal;1.3
+# 13 looking west along the drive lane toward the yard exit
+tp;140;800;-3550;180
+shot;s17b_13_lane_west;1.3
+end

@@ -1,0 +1,217 @@
+{
+  "date": "2026-11-11",
+  "engine": "Unreal Engine 5.8.4",
+  "project": "E:/dvor2007/Dvor2007/Dvor2007.uproject",
+  "map": "/Game/Dvor2007/Maps/L_Dvor2007_P",
+  "modified_maps": [
+    "L_Courtyard",
+    "L_ShopInterior"
+  ],
+  "tests": {
+    "walk": {
+      "pass": 30,
+      "fail": 0
+    },
+    "edges": {
+      "pass": 49,
+      "fail": 0
+    },
+    "return": {
+      "pass": 58,
+      "fail": 0
+    }
+  },
+  "pass": 137,
+  "fail": 0,
+  "routes": {
+    "walk": [
+      {
+        "name": "entry",
+        "metres": 5.12,
+        "seconds": 1.68
+      },
+      {
+        "name": "front_aisle",
+        "metres": 3.77,
+        "seconds": 1.41
+      },
+      {
+        "name": "south_cross",
+        "metres": 4.5,
+        "seconds": 1.42
+      },
+      {
+        "name": "beer_approach",
+        "metres": 0.63,
+        "seconds": 0.2
+      },
+      {
+        "name": "milk_approach",
+        "metres": 2.08,
+        "seconds": 0.73
+      },
+      {
+        "name": "north_cross",
+        "metres": 6.08,
+        "seconds": 2.12
+      },
+      {
+        "name": "checkout_approach",
+        "metres": 5.49,
+        "seconds": 1.73
+      },
+      {
+        "name": "checkout",
+        "metres": 0.73,
+        "seconds": 0.24
+      },
+      {
+        "name": "exit_lane",
+        "metres": 4.5,
+        "seconds": 1.63
+      },
+      {
+        "name": "exit_approach",
+        "metres": 1.26,
+        "seconds": 0.4
+      },
+      {
+        "name": "exit",
+        "metres": 3.32,
+        "seconds": 1.05
+      }
+    ],
+    "edges": [
+      {
+        "name": "cancel_checkout",
+        "metres": 2.47,
+        "seconds": 0.99
+      },
+      {
+        "name": "back_checkout",
+        "metres": 2.35,
+        "seconds": 0.81
+      }
+    ],
+    "return": [
+      {
+        "name": "stockroom",
+        "metres": 1.86,
+        "seconds": 0.66
+      },
+      {
+        "name": "stockroom_exit",
+        "metres": 1.78,
+        "seconds": 0.68
+      },
+      {
+        "name": "second_door_exit",
+        "metres": 2.95,
+        "seconds": 1.0
+      },
+      {
+        "name": "store_corner",
+        "metres": 11.34,
+        "seconds": 3.58
+      },
+      {
+        "name": "west_corner",
+        "metres": 12.15,
+        "seconds": 3.81
+      },
+      {
+        "name": "west_gap",
+        "metres": 14.95,
+        "seconds": 4.68
+      },
+      {
+        "name": "return_sidewalk",
+        "metres": 2.9,
+        "seconds": 0.93
+      },
+      {
+        "name": "home_entrance",
+        "metres": 25.9,
+        "seconds": 8.54
+      },
+      {
+        "name": "entrance_door",
+        "metres": 1.05,
+        "seconds": 0.35
+      },
+      {
+        "name": "lobby",
+        "metres": 2.67,
+        "seconds": 0.92
+      },
+      {
+        "name": "stair_approach",
+        "metres": 4.43,
+        "seconds": 1.39
+      },
+      {
+        "name": "stair_bottom",
+        "metres": 1.43,
+        "seconds": 0.46
+      },
+      {
+        "name": "stair1",
+        "metres": 3.52,
+        "seconds": 1.11
+      },
+      {
+        "name": "landing1",
+        "metres": 2.0,
+        "seconds": 0.64
+      },
+      {
+        "name": "stair2",
+        "metres": 3.39,
+        "seconds": 1.07
+      },
+      {
+        "name": "landing2",
+        "metres": 2.0,
+        "seconds": 0.64
+      },
+      {
+        "name": "stair3",
+        "metres": 3.49,
+        "seconds": 1.11
+      },
+      {
+        "name": "landing3",
+        "metres": 1.99,
+        "seconds": 0.64
+      },
+      {
+        "name": "stair4",
+        "metres": 3.27,
+        "seconds": 1.03
+      },
+      {
+        "name": "apartment_approach",
+        "metres": 1.37,
+        "seconds": 0.44
+      },
+      {
+        "name": "inside_apartment",
+        "metres": 1.12,
+        "seconds": 0.43
+      }
+    ]
+  },
+  "walk_round_metres_xy": 37.48,
+  "return_home_metres_xy": 101.92,
+  "source_sha256": {
+    "DvorShop.h": "4833a85946b66e5a18c74655e52eb818eb104c67620e2da6c78b09eb3667fb8b",
+    "DvorShop.cpp": "c3ef7c34cea6d776a655ac476cf4d0e3b66da84765849bc81936e65e36685d56",
+    "DvorCharacter.h": "d240ebce87b1a7cdfcc07da33519614661015316016fc5e591dd79c805addd48",
+    "DvorCharacter.cpp": "ca20ff787bd71c77d8f78c1d396a1e555885e31bf5ae7c6af0ddac1e89045058",
+    "DvorHands.h": "aba61695f0ad1298ef4fd30f5aa69581e673a500b939a378878aa5494dd5da3d",
+    "DvorHUD.cpp": "a344063acb7caeb89f02c07b11657b63c7dd144dfdcb4d90035402fc2e034593",
+    "DvorAutoPilot.cpp": "e007b3c39322979c74527a7f806d7e5af1bb9a8f0fd2eab767b8d72cb8df790b"
+  },
+  "backup": "D:/dvor2007_work/backups/stage26_pre_20261111_120246",
+  "session_only_economy": true
+}

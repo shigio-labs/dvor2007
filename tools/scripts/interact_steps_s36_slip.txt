@@ -1,0 +1,36 @@
+# s36 slippery blood: the hero's slide carries further over blood, runners of the yard horde slip in the pools
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+expect;story_stage;16;16
+tp;200;300;-3900;0
+sleep;;0.3
+expect;gore_slippery;0;0
+# the hero first, before the wave arrives: a slide across a pool placed ahead
+cmd;dvor.gore.pool 130 1 0 520
+press;LeftShift
+press;W
+sleep;;0.55
+tap;LeftControl
+sleep;;0.1
+expect;gun_sliding;1;1
+sleep;;0.25
+shot;s36p_00_slide_blood;0.0
+sleep;;1.4
+expect;gore_blood_slides;1;6
+release;W
+release;LeftShift
+sleep;;0.3
+# then a ring of pools around him: whoever runs in, slips
+cmd;dvor.gore.pool 120 10 330
+cmd;dvor.gore.pool 120 6 520
+sleep;;0.2
+expect;gore_decals;8;400
+shot;s36p_01_pools;0.0
+sleep;;14.0
+expect;horde_spawned;4;40
+expect;gore_slips;1;40
+shot;s36p_02_slipped;0.0
+end

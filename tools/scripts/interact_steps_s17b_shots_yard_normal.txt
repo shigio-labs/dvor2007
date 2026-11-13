@@ -1,0 +1,11 @@
+# s17b two normal-exposure yard shots (no ExecCmds)
+warm
+press;E
+release;E
+wait_stand
+tp;140;0;-3600;90
+aimp;;0;-3280;80
+shot;s17b_14_cars_row_normal;1.4
+tp;140;400;-2500;90
+shot;s17b_15_playground_normal;1.4
+end

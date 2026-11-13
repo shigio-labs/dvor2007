@@ -1,0 +1,21 @@
+# s18 debug: street door focus/prompt, north-road blocker
+warm
+press;E
+release;E
+wait_stand
+tp;140;520;-4640;90
+aimp;;520;-4508;150
+log;entr_before
+shot;s18_dbg_entr;0.5
+tap;E
+sleep;1.5
+log;entr_after_E
+shot;s18_dbg_entr_open;0.5
+tp;140;650;-930;0
+aimp;;900;-915;100
+log;road
+shot;s18_dbg_road;0.5
+tp;140;560;-5045;-90
+aimp;;560;-5108;150
+log;aptdoor
+end

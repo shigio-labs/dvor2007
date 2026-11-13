@@ -1,0 +1,74 @@
+# s36 dismember: parts come off dead bodies, the rifle tears corpses apart, parts fly, rest and stay
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.gore.severchance 0
+cmd;dvor.gore.killall
+sleep;;2.6
+expect;gore_down_enemies;4;4
+expect;gore_severed;0;0
+shot;s36d_00_corpses;0.0
+# head off the nearest body: one part, one stump
+cmd;dvor.gore.sever 0 0
+sleep;;0.35
+shot;s36d_01_head_off;0.0
+expect;gore_severed;1;1
+expect;gore_parts;1;1
+expect;gore_stumps;1;1
+expect;gore_cut_bodies;1;1
+expect;gore_sever_stretch;0;6
+# arm at the shoulder: upper arm + forearm fly apart
+cmd;dvor.gore.sever 1 0
+sleep;;0.3
+shot;s36d_02_arm_off;0.0
+expect;gore_severed;2;2
+expect;gore_parts;3;3
+# a shin, then the other leg at the hip
+cmd;dvor.gore.sever 6 0
+cmd;dvor.gore.sever 7 0
+sleep;;0.4
+shot;s36d_03_legs_off;0.0
+expect;gore_parts;5;6
+expect;gore_stumps;4;4
+expect;gore_sever_stretch;0;6
+expect;gore_gibs;5;40
+sleep;;5.0
+expect;gore_gibs_resting;4;60
+expect;gore_sever_stretch;0;6
+shot;s36d_04_rest;0.0
+# bullets into a dead body (synthetic, exact): two rounds burst the head
+cmd;dvor.gore.corpsehit 0 1 34 1
+sleep;;0.2
+expect;gore_exploded;0;0
+cmd;dvor.gore.corpsehit 0 1 34 1
+sleep;;0.4
+shot;s36d_05_head_burst;0.0
+expect;gore_exploded;1;1
+expect;gore_chunks;8;40
+expect;gore_corpse_hits;2;40
+# the real rifle: a burst into a body that still has its head, then into a severed part
+cmd;dvor.give.akm 30 60
+sleep;;0.5
+aim_corpse;Spine01;1
+press;LeftMouseButton
+sleep;;0.55
+release;LeftMouseButton
+shot;s36d_06_rifle_corpse;0.0
+expect;gore_corpse_shots;2;12
+aim_gib
+press;LeftMouseButton
+sleep;;0.4
+release;LeftMouseButton
+sleep;;0.3
+shot;s36d_07_rifle_gib;0.0
+expect;gore_gib_shots;1;12
+sleep;;6.0
+expect;gore_gibs_resting;6;80
+expect;gore_frozen;3;4
+expect;gore_sever_stretch;0;6
+look;;0;-35
+sleep;;0.3
+shot;s36d_08_after;0.0
+end

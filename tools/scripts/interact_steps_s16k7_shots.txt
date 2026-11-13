@@ -1,0 +1,16 @@
+# s16k7 retakes: 04b, 11, Matiz yard, entrance after door flip
+warm
+press;E
+release;E
+wait_stand
+tp;800;620;-4700;-90
+aimp;;500;-4855;720
+shot;s16k7_04b_bed_clear;1.3
+tp;140;400;-3400;90
+shot;s16k7_11_cars_playground;1.5
+tp;140;2486;-3545;85
+shot;s16k7_14_matiz;1.3
+tp;200;520;-4640;0
+aimp;;520;-4508;110
+shot;s16k7_10_entrance;1.3
+end

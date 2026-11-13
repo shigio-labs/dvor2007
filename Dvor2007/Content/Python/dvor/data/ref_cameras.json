@@ -1,0 +1,14 @@
+{
+  "_doc": "World-space CineCamera shots matched to the user's references. loc/target in cm. Flat shot uses world coords of the room (see config.FLAT_ORIGIN). preset = build_lighting.PRESETS key. fp = first-person placeholder prop in front of the lens (hidden in game).",
+  "shots": [
+    {"name": "CAM_Ref1_Flat",      "ref": "ref1_room.jpg",         "loc": [470, -4870, 820],   "target": [665, -4515, 785],   "focal": 19, "preset": "flat_evening", "fp": null},
+    {"name": "CAM_Ref2_Courtyard", "ref": "ref2_courtyard.jpg",    "loc": [-2500, 150, 165],   "target": [6000, -900, 120],   "focal": 17, "preset": "overcast_day", "fp": "glove"},
+    {"name": "CAM_Ref3_Shop",      "ref": "ref3_shop.jpg",         "loc": [-7650, -650, 165],  "target": [-9200, 250, 290],   "focal": 21, "preset": "overcast_day", "fp": "hand_coin"},
+    {"name": "CAM_Ref4_BusStop",   "ref": "ref4_busstop_hand.jpg", "loc": [-6680, -5880, 165], "target": [-7750, -9000, 175], "focal": 23, "preset": "overcast_day", "fp": "hand_cigarette"},
+    {"name": "CAM_ShopInterior",   "ref": null,                    "loc": [-28800, -520, 165], "target": [-29750, 330, 120],  "focal": 18, "preset": "flat_evening", "fp": "hand_coin", "_doc": "kit v2: L_ShopInterior (SHOP_INTERIOR_ORIGIN -30000,0,0)"},
+    {"name": "CAM_PanelFacade",    "ref": null,                    "loc": [600, -1200, 900],   "target": [600, -4500, 1300],  "focal": 24, "preset": "dusk_evening", "fp": null, "_doc": "kit v2: procedural panel facade check (Block_A, lit windows)"},
+    {"name": "CAM_Overview",       "ref": null,                    "loc": [-6000, -9000, 6000], "target": [2500, 1500, 0],    "focal": 18, "preset": "overcast_day", "fp": null},
+    {"name": "CAM_Debug_UV",       "ref": null,                    "loc": [-1650, 1000, 300],  "target": [-2000, 1000, 300],  "focal": 35, "preset": "overcast_day", "fp": null}
+  ],
+  "render": {"width": 3072, "height": 2048, "warmup_ticks": 150, "after_ticks": 45}
+}

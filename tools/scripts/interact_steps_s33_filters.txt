@@ -1,0 +1,26 @@
+# s33: every screen look in turn (dvor.filter N), one screenshot each; use with any -DvorStoryJump scene
+warm
+press;E
+release;E
+sleep;;4.0
+cmd;dvor.filter 0
+sleep;;0.8
+shot;f0_none;0.0
+cmd;dvor.filter 1
+sleep;;0.8
+shot;f1_kino;0.0
+cmd;dvor.filter 2
+sleep;;0.8
+shot;f2_phone;0.0
+cmd;dvor.filter 3
+sleep;;1.2
+shot;f3_ps1;0.0
+cmd;dvor.filter 4
+sleep;;0.8
+shot;f4_vhs;0.0
+cmd;dvor.filter 5
+sleep;;0.8
+shot;f5_noir;0.0
+cmd;dvor.filter 0
+sleep;;0.5
+end

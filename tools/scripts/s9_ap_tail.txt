@@ -1,0 +1,220 @@
+
+// ---------------------------------------------------------------- stage 9: interact scenario (switches, doors, seats, hands while seated)
+static AActor* DvorFindLabel(UWorld* W, const FString& L)
+{
+	for (TActorIterator<AActor> It(W); It; ++It) if (It->GetActorNameOrLabel() == L) return *It;
+	return nullptr;
+}
+
+void ADvorAutoPilot::BuildInteract()
+{
+	FString Path = TEXT("D:/dvor2007_work/scripts/interact_steps.txt");
+	FParse::Value(FCommandLine::Get(), TEXT("DvorSteps="), Path);
+	TArray<FString> Ls;
+	Report->SetStringField(TEXT("steps_file"), Path);
+	if (!FFileHelper::LoadFileToStringArray(Ls, *Path)) { Log(TEXT("ERROR no steps file ") + Path); FWp E; E.Op = TEXT("end"); Wps.Add(E); return; }
+	for (FString L : Ls)
+	{
+		L.TrimStartAndEndInline();
+		if (L.IsEmpty() || L.StartsWith(TEXT("#"))) continue;
+		TArray<FString> F; L.ParseIntoArray(F, TEXT(";"), false);
+		FWp X; X.Op = F[0].TrimStartAndEnd();
+		if (F.IsValidIndex(1)) X.S = F[1].TrimStartAndEnd();
+		if (F.IsValidIndex(2)) X.A = FCString::Atof(*F[2]);
+		if (F.IsValidIndex(3)) X.B = FCString::Atof(*F[3]);
+		if (F.IsValidIndex(4)) X.C = FCString::Atof(*F[4]);
+		if (F.IsValidIndex(5)) X.X = F[5].TrimStartAndEnd();
+		Wps.Add(X);
+	}
+	if (Wps.Num() == 0 || Wps.Last().Op != TEXT("end")) { FWp E; E.Op = TEXT("end"); Wps.Add(E); }
+	Log(FString::Printf(TEXT("interact steps=%d from %s"), Wps.Num(), *Path));
+}
+
+void ADvorAutoPilot::TickInteract(float RealDt)
+{
+	ADvorCharacter* P = Pawn();
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	if (!P || !PC || !P->Hands) return;
+	UDvorHandsComponent* H = P->Hands;
+	if (Wps.Num() == 0) BuildInteract();
+	if (Wi >= Wps.Num()) return;
+	const FWp& X = Wps[Wi];
+	UWorld* W = GetWorld();
+	const FVector L = P->GetActorLocation();
+	const FVector Cam = P->Camera->GetComponentLocation();
+	const FString Id = FString::Printf(TEXT("%03d_"), Wi);
+	if (X.Op == TEXT("warm")) { if (Warm(RealDt, 10.f, 300.f)) { Report->SetNumberField(TEXT("warm_s"), PhaseT); NextWp(); } return; }
+	if (X.Op == TEXT("sleep")) { if (StepT >= X.A) NextWp(); return; }
+	if (X.Op == TEXT("shot")) { if (StepT >= X.A) { Shot(X.S); NextWp(); } return; }
+	if (X.Op == TEXT("log")) { Log(FString::Printf(TEXT("note %s pos=%s cam=%s focus=%s prompt=%s seat=%s"), *X.S, *L.ToString(), *Cam.ToString(), *P->GetFocusedName(), *P->GetPromptString(), *P->GetSeatName())); NextWp(); return; }
+	if (X.Op == TEXT("tap"))
+	{
+		if (Step == 0) { P->LastHandsResult = TEXT("<none>"); P->LastInteract = TEXT("<none>"); P->DvorTestKey(FName(*X.S), true); Step = 1; return; }
+		if (Step == 1) { P->DvorTestKey(FName(*X.S), false); Step = 2; return; }
+		if (Step < 4) { ++Step; return; }
+		if (!X.X.IsEmpty())
+		{
+			const FString Got = X.S == TEXT("E") ? P->LastInteract : P->LastHandsResult;
+			HRecord(Id + TEXT("tap_") + X.S, Got == X.X, FString::Printf(TEXT("got=%s want=%s seat=%s"), *Got, *X.X, *P->GetSeatName()));
+		}
+		NextWp(); return;
+	}
+	if (X.Op == TEXT("press")) { P->DvorTestKey(FName(*X.S), true); NextWp(); return; }
+	if (X.Op == TEXT("release")) { P->DvorTestKey(FName(*X.S), false); NextWp(); return; }
+	if (X.Op == TEXT("spam")) { if (Step < int32(X.A) * 2) { P->DvorTestKey(FName(*X.S), (Step % 2) == 0); ++Step; return; } P->DvorTestKey(FName(*X.S), false); NextWp(); return; }
+	if (X.Op == TEXT("mouse")) { P->DvorTestMouse(X.A, X.B); NextWp(); return; }
+	if (X.Op == TEXT("look")) { PC->SetControlRotation(FRotator(X.B, X.A, 0.f)); NextWp(); return; }
+	if (X.Op == TEXT("wait_stand"))
+	{
+		if (!P->IsLying()) { Report->SetNumberField(TEXT("getup_s"), StepT); Log(FString::Printf(TEXT("stood up after %.2fs"), StepT)); NextWp(); }
+		else if (StepT > 10.f) { HRecord(Id + TEXT("getup"), false, TEXT("still lying")); NextWp(); }
+		return;
+	}
+	if (X.Op == TEXT("tp"))
+	{
+		// test-only relocation; floor found by a downward trace from the hint height (S)
+		const float Zh = X.S.IsEmpty() ? L.Z : FCString::Atof(*X.S);
+		float Z = Zh;
+		FHitResult Hit; FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorTp), false, P);
+		if (W->LineTraceSingleByChannel(Hit, FVector(X.A, X.B, Zh), FVector(X.A, X.B, Zh - 500.f), ECC_Visibility, Q))
+			Z = Hit.ImpactPoint.Z + P->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.f;
+		const bool bOk = P->TeleportTo(FVector(X.A, X.B, Z), FRotator(0.f, X.C, 0.f));
+		P->GetCharacterMovement()->StopMovementImmediately();
+		PC->SetControlRotation(FRotator(0.f, X.C, 0.f));
+		Log(FString::Printf(TEXT("tp %.0f,%.0f,%.0f ok=%d -> %s"), X.A, X.B, Z, bOk ? 1 : 0, *P->GetActorLocation().ToString()));
+		if (!bOk) HRecord(Id + TEXT("tp"), false, TEXT("teleport rejected"));
+		NextWp(); return;
+	}
+	if (X.Op == TEXT("aim") || X.Op == TEXT("aimp"))
+	{
+		FVector T(X.A, X.B, X.C);
+		if (X.Op == TEXT("aim"))
+		{
+			AActor* A = DvorFindLabel(W, X.S);
+			if (!A) { HRecord(Id + TEXT("aim_") + X.S, false, TEXT("actor not found")); NextWp(); return; }
+			FVector O, E; A->GetActorBounds(true, O, E); T = O + FVector(X.A, X.B, X.C);
+		}
+		PC->SetControlRotation((T - Cam).Rotation());
+		if (StepT > 0.3f) NextWp();
+		return;
+	}
+	if (X.Op == TEXT("reserve"))
+	{
+		ADvorSeat* S = Cast<ADvorSeat>(DvorFindLabel(W, X.S));
+		if (S) S->bReserved = X.A != 0.f; else HRecord(Id + TEXT("reserve_") + X.S, false, TEXT("seat not found"));
+		NextWp(); return;
+	}
+	if (X.Op == TEXT("walk"))
+	{
+		if (Step == 0) { IFrom = L; P->DvorTestKey(TEXT("W"), true); Step = 1; return; }
+		if (StepT < X.A) return;
+		P->DvorTestKey(TEXT("W"), false);
+		const float Moved = FVector::Dist2D(L, IFrom);
+		HRecord(Id + TEXT("walk"), Moved >= X.B, FString::Printf(TEXT("moved=%.0f want>=%.0f"), Moved, X.B));
+		NextWp(); return;
+	}
+	if (X.Op == TEXT("wait"))
+	{
+		bool b = false;
+		if (X.S == TEXT("seated")) b = P->IsSeated();
+		else if (X.S == TEXT("free")) b = !P->IsInSeat();
+		else if (X.S == TEXT("idle")) b = !H->IsBusy();
+		if (b) { Log(FString::Printf(TEXT("wait %s done after %.2fs"), *X.S, StepT)); NextWp(); }
+		else if (StepT > X.A) { HRecord(Id + TEXT("wait_") + X.S, false, FString::Printf(TEXT("timeout %.1fs act=%s seat=%s"), X.A, *H->GetActName(), *P->GetSeatName())); NextWp(); }
+		return;
+	}
+	if (X.Op == TEXT("switches"))
+	{
+		TSharedPtr<FJsonObject> O = MakeShared<FJsonObject>();
+		for (TActorIterator<ADvorSwitch> It(W); It; ++It)
+			O->SetStringField(It->GetActorNameOrLabel(), FString::Printf(TEXT("on=%d lights=%d/%d room=%s"), It->IsOn() ? 1 : 0, It->CountVisibleLights(), It->CountLights(), *It->RoomName));
+		Report->SetObjectField(TEXT("switches_") + X.S, O); Log(TEXT("switches ") + X.S + TEXT(" ") + DvorJson(O)); NextWp(); return;
+	}
+	if (X.Op == TEXT("expect"))
+	{
+		FString K, Arg;
+		if (!X.S.Split(TEXT(":"), &K, &Arg)) { K = X.S; Arg.Empty(); }
+		const bool bWant = X.X == TEXT("1");
+		bool b = false; FString D;
+		if (K == TEXT("focus")) { D = P->GetFocusedName(); b = X.X.IsEmpty() ? D.IsEmpty() : D.Contains(X.X); }
+		else if (K == TEXT("prompt")) { D = P->GetPromptString(); b = X.X.IsEmpty() ? D.IsEmpty() : D.Contains(X.X); }
+		else if (K == TEXT("last")) { D = P->LastInteract; b = D == X.X; }
+		else if (K == TEXT("hands")) { D = P->LastHandsResult; b = D == X.X; }
+		else if (K == TEXT("seated")) { D = FString::Printf(TEXT("seated=%d in=%d seat=%s"), P->IsSeated() ? 1 : 0, P->IsInSeat() ? 1 : 0, *P->GetSeatName()); b = bWant ? P->IsSeated() : !P->IsInSeat(); }
+		else if (K == TEXT("seat_name")) { D = P->GetSeatName(); b = D == X.X; }
+		else if (K == TEXT("sw"))
+		{
+			ADvorSwitch* S = Cast<ADvorSwitch>(DvorFindLabel(W, Arg));
+			if (!S) D = TEXT("switch not found");
+			else
+			{
+				D = FString::Printf(TEXT("on=%d lights=%d/%d"), S->IsOn() ? 1 : 0, S->CountVisibleLights(), S->CountLights());
+				b = S->IsOn() == bWant && S->CountLights() > 0 && (bWant ? S->CountVisibleLights() == S->CountLights() : S->CountVisibleLights() == 0);
+			}
+		}
+		else if (K == TEXT("door"))
+		{
+			ADvorDoor* Dr = Cast<ADvorDoor>(DvorFindLabel(W, Arg));
+			if (!Dr) D = TEXT("door not found"); else { D = FString::Printf(TEXT("open=%d angle=%.1f"), Dr->IsOpen() ? 1 : 0, Dr->GetCurrentAngle()); b = Dr->IsOpen() == bWant; }
+		}
+		else if (K == TEXT("door_angle"))
+		{
+			ADvorDoor* Dr = Cast<ADvorDoor>(DvorFindLabel(W, Arg));
+			if (!Dr) D = TEXT("door not found"); else { D = FString::Printf(TEXT("angle=%.1f want>=%.1f"), FMath::Abs(Dr->GetCurrentAngle()), X.A); b = FMath::Abs(Dr->GetCurrentAngle()) >= X.A; }
+		}
+		else if (K == TEXT("occupied"))
+		{
+			ADvorSeat* S = Cast<ADvorSeat>(DvorFindLabel(W, Arg));
+			if (!S) D = TEXT("seat not found"); else { D = FString::Printf(TEXT("occupied=%d reserved=%d"), S->IsOccupied() ? 1 : 0, S->bReserved ? 1 : 0); b = S->IsOccupied() == bWant; }
+		}
+		else if (K == TEXT("busy")) { D = H->GetActName(); b = H->IsBusy() == bWant; }
+		else if (K == TEXT("beer_on")) { D = FString::Printf(TEXT("left=%.1f"), H->GetBeerTimeLeft()); b = H->GetBeerTimeLeft() > 0.f; }
+		else if (K == TEXT("pos_kept")) { const float Dd = FVector::Dist2D(L, P->GetSeatStandLoc()); D = FString::Printf(TEXT("drift=%.1f"), Dd); b = Dd < 5.f; }
+		else if (K == TEXT("cam_seat"))
+		{
+			ADvorSeat* S = P->GetSeat();
+			if (!S) D = TEXT("no seat");
+			else { const float Dd = FVector::Dist(Cam, S->GetEyeWorld()); D = FString::Printf(TEXT("cam=%s eye=%s d=%.1f standing_eye_z=%.0f"), *Cam.ToString(), *S->GetEyeWorld().ToString(), Dd, L.Z + P->EyeHeight); b = Dd < 3.f && Cam.Z < L.Z + P->EyeHeight - 15.f; }
+		}
+		else if (K == TEXT("cam_clear"))
+		{
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorCam), false, P);
+			if (AActor* S = P->GetSeat()) Q.AddIgnoredActor(S);
+			FHitResult Hit;
+			const bool bHit = W->SweepSingleByChannel(Hit, Cam, Cam + FVector(0, 0, 0.1f), FQuat::Identity, ECC_Camera, FCollisionShape::MakeSphere(X.A > 0 ? X.A : 8.f), Q);
+			D = bHit ? FString::Printf(TEXT("overlaps %s"), Hit.GetActor() ? *Hit.GetActor()->GetActorNameOrLabel() : TEXT("?")) : TEXT("clear");
+			b = !bHit;
+		}
+		else if (K == TEXT("capsule_clear"))
+		{
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorCap), false, P);
+			const UCapsuleComponent* C = P->GetCapsuleComponent();
+			TArray<FOverlapResult> Ov;
+			W->OverlapMultiByChannel(Ov, L, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(C->GetScaledCapsuleRadius() - 2.f, C->GetScaledCapsuleHalfHeight() - 4.f), Q);
+			int32 N = 0; for (const FOverlapResult& R : Ov) if (R.bBlockingHit) { ++N; D += (R.GetActor() ? R.GetActor()->GetActorNameOrLabel() : TEXT("?")) + TEXT(" "); }
+			b = N == 0; if (b) D = TEXT("clear");
+		}
+		else if (K == TEXT("walking")) { D = FString::Printf(TEXT("mode=%d"), int32(P->GetCharacterMovement()->MovementMode)); b = P->GetCharacterMovement()->MovementMode == MOVE_Walking; }
+		else if (K == TEXT("consistent"))
+		{
+			int32 Mine = 0; for (TActorIterator<ADvorSeat> It(W); It; ++It) if (It->Occupant == P) ++Mine;
+			D = FString::Printf(TEXT("in=%d seated=%d claimed=%d mode=%d"), P->IsInSeat() ? 1 : 0, P->IsSeated() ? 1 : 0, Mine, int32(P->GetCharacterMovement()->MovementMode));
+			b = P->IsInSeat() ? (Mine == 1) : (Mine == 0 && P->GetCharacterMovement()->MovementMode == MOVE_Walking);
+		}
+		else if (K == TEXT("lying")) { D = FString::Printf(TEXT("lying=%d"), P->IsLying() ? 1 : 0); b = P->IsLying() == bWant; }
+		else D = TEXT("unknown expect ") + K;
+		HRecord(Id + X.S + (X.X.IsEmpty() ? FString() : TEXT("=") + X.X), b, D);
+		NextWp(); return;
+	}
+	if (X.Op == TEXT("end"))
+	{
+		P->DvorTestKey(TEXT("W"), false);
+		Report->SetArrayField(TEXT("checks"), HChecks);
+		Report->SetNumberField(TEXT("pass"), HPass);
+		Report->SetNumberField(TEXT("fail"), HFail);
+		Log(FString::Printf(TEXT("interact summary pass=%d fail=%d"), HPass, HFail));
+		Finish();
+		return;
+	}
+	HRecord(Id + TEXT("unknown_op_") + X.Op, false, TEXT("")); NextWp();
+}

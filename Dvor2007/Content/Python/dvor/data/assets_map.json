@@ -1,0 +1,354 @@
+{
+ "_doc": "Logical name -> UE asset path. Empty/missing path or asset not imported => grey-box placeholder is built. After importing a real asset (Fab / Sketchfab FBX/GLB / MetaHuman) put its object path here, re-run the step. Optional per entry: yaw_offset (deg), z_offset (cm), scale [x,y,z]. 'src' = recommended source (see Docs/ASSETS_RU.md). kit v2: 'uid' = recommended FREE Sketchfab model(s) (CC-BY/CC0): unzip its glTF into SourceArt/ThirdPartyRaw/<uid or logical name>/ and run step 'import' -> mapped automatically via assets_map.auto.json.",
+ "_use_pcg_leaves": false,
+ "_sign_uv_fix": {
+  "swap": 0,
+  "flip_u": 0,
+  "flip_v": 0,
+  "_doc": "set after checking CAM_Debug_UV: text must read normally; try flip_u=1 or swap=1"
+ },
+ "building.Block_A_West": {
+  "path": "",
+  "src": "FREE: procedural panel_blocks.py (series in config.BLOCKS). Optional CC-BY mesh: Sketchfab hasped0 'Panel house, 9 floors' c3025d76 / Tim0 'Russian panel house (asset)' d537595d"
+ },
+ "building.Block_B_North": {
+  "path": "",
+  "src": "FREE: procedural panel_blocks.py"
+ },
+ "building.Block_C_East": {
+  "path": "",
+  "src": "FREE: procedural panel_blocks.py"
+ },
+ "building.Block_Far_1": {
+  "path": ""
+ },
+ "building.Block_Far_2": {
+  "path": ""
+ },
+ "building.Block_Far_3": {
+  "path": ""
+ },
+ "building.Block_Street_S": {
+  "path": ""
+ },
+ "building.Tower_BehindShop": {
+  "path": "",
+  "src": "FREE: procedural panel_blocks.py (P-44, 16 fl). Optional CC-BY: 'Big Soviet Panel House' a3508b75"
+ },
+ "building.shop_pavilion": {
+  "path": "",
+  "src": "kit-bash (build_shop_exterior.py) / CC-BY 'Post-Soviet Shop Asset Pack' 8a7a854f",
+  "uid": "8a7a854f35f74cf6aae9000d3a9c6ea4"
+ },
+ "car.vaz2107": {
+  "path": "",
+  "yaw_offset": 0,
+  "src": "CC-BY Sketchfab 'Old Car - VAZ 2107' (prephonat, 19.9k tris)",
+  "uid": "91270dab9d1a47c7ba7ffaaf8c8b0beb"
+ },
+ "car.vaz2105": {
+  "path": "",
+  "src": "CC-BY Sketchfab tnikita 'Vaz 2107' as stand-in (2105 by niev is 808k tris)",
+  "uid": "4315e4d4f2aa48a7afe22ae759931f23"
+ },
+ "car.vaz2104": {
+  "path": "",
+  "src": "CC-BY Sketchfab 'VAZ-2104 FREE'",
+  "uid": "ba563a31b4754a66a5f0e7f893145922"
+ },
+ "car.volga24": {
+  "path": "",
+  "src": "CC-BY Sketchfab egelsky 'Gaz 24'",
+  "uid": "8492f930a3b64b52a24b7c4dff9f7b4f"
+ },
+ "bus.paz3205": {
+  "path": "",
+  "src": "CC-BY Sketchfab tnikita 'PAZ 3205'",
+  "uid": "95fa1547a7c845bfb9106a5c65a2a15c"
+ },
+ "npc.babushka": {
+  "path": "",
+  "src": "MetaHuman Creator (free with UE) + Game Animation Sample anims; fallback Quaternius Universal Base Characters (CC0)"
+ },
+ "npc.man_jacket": {
+  "path": ""
+ },
+ "npc.woman_coat": {
+  "path": ""
+ },
+ "npc.teen_tracksuit": {
+  "path": ""
+ },
+ "npc.man_old_cap": {
+  "path": ""
+ },
+ "fp.arms_glove": {
+  "path": "",
+  "src": "CC-BY Sketchfab 'First Person hands rigged'",
+  "uid": "547a45535f0c4fe787948f7a7a6a88db"
+ },
+ "fp.arms_hand_coin": {
+  "path": ""
+ },
+ "fp.arms_hand_cigarette": {
+  "path": ""
+ },
+ "prop.bench_ussr": {
+  "path": "",
+  "src": "CC-BY Sketchfab 'Old Soviet Bench Rework'",
+  "uid": "ec973b24addb4e738486f4d3fb6d2eb8"
+ },
+ "prop.bus_shelter_ussr": {
+  "path": "",
+  "src": "CC-BY Sketchfab 'Old Soviet Bus Stop'",
+  "uid": "fe4d132434c24e1c8447a6d1190e8c6d"
+ },
+ "prop.lamp_post": {
+  "path": ""
+ },
+ "prop.playground_tower": {
+  "path": "",
+  "src": "CC-BY Sketchfab 'Rusty Soviet Slide' (992 tris) / 'Abandoned Soviet Playground' (805k, heavy)",
+  "uid": [
+   "ed352ad8725a47c79c786ddc398936ed",
+   "2769bba339a04e2d893be183b421df86"
+  ]
+ },
+ "prop.trash_bin": {
+  "path": "",
+  "src": "CC0 Poly Haven metal_trash_can (auto via fetch_cc0) / CC-BY 'Old Soviet Trash Can'",
+  "uid": "a2ebe6f94ecb43e19d45e1ac7376672b"
+ },
+ "tree.maple_autumn": {
+  "path": "",
+  "src": "FREE Fab 'Megaplants: Norway Maple Saplings' (Fab Std, UE5.8 PVE) or CC-BY Sketchfab atrodler 'Maple tree' 4b27adcf",
+  "uid": [
+   "4b27adcf92f644bdabf8ecc6c5bef399",
+   "fe8ce41c430140c1bf125ea830fe5907"
+  ]
+ },
+ "tree.birch_autumn": {
+  "path": "",
+  "src": "FREE Fab 'Megaplants: Silver Birch' or CC-BY 'Birch Tree - Proto Series - Free'",
+  "uid": "f0203eb84beb4d638d148e2116f5dbf7"
+ },
+ "tree.bare": {
+  "path": ""
+ },
+ "sky.cloud_material": {
+  "path": "",
+  "_doc": "optional overcast MI of /Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud (set layer coverage high)"
+ },
+ "surfaces": {
+  "asphalt_wet": {
+   "cc0_set": "ACG_Asphalt025C",
+   "tile_m": 2.5,
+   "tint": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "fallback_color": [
+    0.08,
+    0.08,
+    0.085
+   ],
+   "rough_min": 0.35,
+   "rough_max": 0.9,
+   "wet": 1.0,
+   "wet_rough": 0.06,
+   "wet_darken": 0.55
+  },
+  "asphalt_old": {
+   "cc0_set": "PH_asphalt_02",
+   "tile_m": 3.0,
+   "tint": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "fallback_color": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "wet": 0.9
+  },
+  "ground_mud": {
+   "cc0_set": "PH_brown_mud_leaves_01",
+   "tile_m": 2.0,
+   "tint": [
+    0.9,
+    0.85,
+    0.8
+   ],
+   "fallback_color": [
+    0.12,
+    0.09,
+    0.06
+   ],
+   "wet": 1.0,
+   "wet_rough": 0.15
+  },
+  "curb_concrete": {
+   "cc0_set": "PH_cracked_concrete",
+   "tile_m": 1.5,
+   "tint": [
+    0.9,
+    0.9,
+    0.88
+   ],
+   "fallback_color": [
+    0.4,
+    0.4,
+    0.38
+   ],
+   "wet": 0.8
+  },
+  "pavement_old": {
+   "cc0_set": "PH_concrete_pavement",
+   "tile_m": 2.0,
+   "tint": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "fallback_color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "wet": 0.9
+  },
+  "metal_rust": {
+   "cc0_set": "PH_rusty_metal_02",
+   "tile_m": 1.0,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "fallback_color": [
+    0.25,
+    0.12,
+    0.06
+   ],
+   "metal": 0.6,
+   "wet": 0.6
+  },
+  "tiles_shop": {
+   "gen_tex": "T_Tiles_Shop",
+   "tile_m": 1.2,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "rough_min": 0.3,
+   "rough_max": 0.6,
+   "wet": 0.6
+  },
+  "tiles_shop_in": {
+   "gen_tex": "T_Tiles_Shop",
+   "tile_m": 1.2,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "rough_min": 0.25,
+   "rough_max": 0.55,
+   "wet": 0.0
+  },
+  "concrete_precast": {
+   "cc0_set": "PH_precast_concrete_wall",
+   "tile_m": 3.0,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "fallback_color": [
+    0.4,
+    0.39,
+    0.36
+   ],
+   "wet": 0.7
+  }
+ },
+ "_procedural_panels": true,
+ "groc.milk": {
+  "path": "",
+  "src": "generated label on cube (grocery.py); optional CC-BY 'Milk Carton' cebbi",
+  "uid": "713643151cce41798f6dfb98bbff09cb"
+ },
+ "groc.kefir": {
+  "path": ""
+ },
+ "groc.bread": {
+  "path": "",
+  "src": "CC-BY 'Bread Loaf / Буханка хлеба' Igrodev",
+  "uid": "daf4801f72ae4f9eba9c338afbbb2926"
+ },
+ "groc.bread_dark": {
+  "path": ""
+ },
+ "groc.can_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven russian_food_cans_01 (auto)"
+ },
+ "groc.cig_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven cigarette_pack (auto) - generated fictional packs are used if empty"
+ },
+ "groc.longlife_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven long_life_food (auto)"
+ },
+ "shop.cash_register": {
+  "path": "",
+  "src": "CC0 Sketchfab 'Cash register with a counting machine'",
+  "uid": "6b6ecc33993d49939bd4c7633c795577"
+ },
+ "shop.crate_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven plastic_crate_01 (auto)"
+ },
+ "shop.backroom_shelf_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven steel_frame_shelves_01 (auto)"
+ },
+ "prop.street_lamp_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven street_lamp_01 (auto, not placed automatically)"
+ },
+ "prop.power_pole_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven modular_electricity_poles (auto)"
+ },
+ "prop.manhole_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven water_manhole_cover (auto)"
+ },
+ "prop.trashbag_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven trashbag (auto)"
+ },
+ "flat.tv_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven television_02 (auto)"
+ },
+ "flat.kettle_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven vintage_electric_kettle (auto)"
+ },
+ "flat.desk_lamp_ph": {
+  "path": "",
+  "src": "CC0 Poly Haven desk_lamp_arm_01 (auto)"
+ },
+ "flat.crt_pc": {
+  "path": "",
+  "src": "CC-BY Sketchfab MadeByYeshe 'Retro CRT Computer (1990s Desktop PC)' (imported, not yet placed by build_flat)",
+  "uid": "ea9faf1298d24497b916c27a4ea38636"
+ }
+}

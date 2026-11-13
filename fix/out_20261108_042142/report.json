@@ -1,0 +1,88 @@
+{
+  "steps": [
+    "throttle off failed module 'unreal' has no attribute 'EditorPerformanceSettings'",
+    "PIE requested",
+    "PIE world=L_Dvor2007_P pawn=BP_FirstPersonCharacter_C",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (spawn) tick 902",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (walked) tick 1082",
+    "capture failed type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'",
+    "HighResShot requested (wall) tick 1683",
+    "finished"
+  ],
+  "traces_z60": {
+    "fwd+Y": [
+      [
+        2000.0,
+        -2907.0,
+        60.0
+      ],
+      "LampPost_01_Pole"
+    ],
+    "back-Y": [
+      [
+        2000.0,
+        -4497.0,
+        60.0
+      ],
+      "Block_A_West_P_PL_0_D"
+    ],
+    "+X": null,
+    "-X": null
+  },
+  "gamemode_runtime": "BP_FirstPersonGameMode_C",
+  "controller": "BP_FirstPersonPlayerController_C",
+  "pos_spawn_settled": [
+    2000.0,
+    -3000.0,
+    98.1
+  ],
+  "imc_default_active": "err module 'unreal' has no attribute 'SubsystemBlueprintLibrary'",
+  "cams": {
+    "spawn": [
+      [
+        2000.0,
+        -3013.5,
+        167.5
+      ],
+      [
+        0.0,
+        90.0
+      ]
+    ],
+    "walked": [
+      [
+        2000.0,
+        -2954.6,
+        167.5
+      ],
+      [
+        0.0,
+        90.0
+      ]
+    ],
+    "wall": [
+      [
+        1958.6,
+        -4449.4,
+        171.0
+      ],
+      [
+        0.0,
+        -90.0
+      ]
+    ]
+  },
+  "walk_method": "add_movement_input",
+  "pos_after_walk_forward": [
+    2000.0,
+    -2941.1,
+    98.1
+  ],
+  "pos_after_walk_into_blockA": [
+    1958.6,
+    -4462.9,
+    101.6
+  ]
+}

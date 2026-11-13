@@ -1,0 +1,146 @@
+{
+ "load": true,
+ "flat": "ok",
+ "hall": "ok",
+ "building": "ok",
+ "facade": "ok",
+ "gameplay": "ok",
+ "checks": {
+  "up_from_bed": [
+   560,
+   -4790,
+   945,
+   "Ceiling"
+  ],
+  "up_from_hall": [
+   600,
+   -5018,
+   945,
+   "Hall_Ceiling"
+  ],
+  "up_from_stair": [
+   700,
+   -5300,
+   317,
+   "Op_FlightA2_Step2"
+  ],
+  "up_from_lobby": [
+   600,
+   -4800,
+   380,
+   "Op_Lobby_Ceiling"
+  ],
+  "up_outside_pad": null,
+  "floor_room": [
+   560,
+   -4790,
+   680,
+   "Floor"
+  ],
+  "floor_hall": [
+   560,
+   -5040,
+   680,
+   "Hall_Floor"
+  ],
+  "floor_FA1_mid": [
+   705,
+   -5360,
+   592,
+   "Op_FlightA1_Step4"
+  ],
+  "floor_FB1_mid": [
+   495,
+   -5360,
+   470,
+   "Op_FlightB1_Step3"
+  ],
+  "floor_lobby": [
+   520,
+   -4700,
+   0,
+   "Ground_Asphalt"
+  ],
+  "floor_outside": [
+   520,
+   -4420,
+   12,
+   "Op_Entrance_Pad"
+  ],
+  "room_to_door_knee": [
+   650,
+   -4878,
+   720,
+   "Door_Room"
+  ],
+  "hall_to_aptdoor": [
+   560,
+   -5105,
+   820,
+   "Door_Apartment"
+  ],
+  "lobby_to_entrance": [
+   520,
+   -4511,
+   140,
+   "Door_Entrance"
+  ],
+  "entrance_from_outside": [
+   520,
+   -4506,
+   140,
+   "Door_Entrance"
+  ]
+ },
+ "log": [
+  "current level -> L_Flat (True)",
+  "destroy L_Flat/Wall_Back_Door at <Struct 'Vector' (0x0000020163FADB40) {x: 600.000000, y: -4928.000000, z: 812.500000}> (solid wall) -> 3 pieces with doorway x660..745",
+  "destroy L_Flat/CRT_Body (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 704.000000, y: -4530.000000, z: 776.000000}>",
+  "destroy L_Flat/CRT_Front (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 704.000000, y: -4552.000000, z: 777.000000}>",
+  "destroy L_Flat/CRT_Base (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 704.000000, y: -4540.000000, z: 757.500000}>",
+  "destroy L_Flat/CRT_Screen (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 704.500000, y: -4556.400000, z: 778.000000}>",
+  "destroy L_Flat/Lamp_Base (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 743.000000, y: -4530.000000, z: 757.500000}>",
+  "destroy L_Flat/Lamp_Arm1 (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 743.000000, y: -4532.000000, z: 778.000000}>",
+  "destroy L_Flat/Lamp_Arm2 (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 733.000000, y: -4536.000000, z: 802.000000}>",
+  "destroy L_Flat/Lamp_Shade (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 721.000000, y: -4540.000000, z: 806.000000}>",
+  "destroy L_Flat/Chair_Base (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 689.000000, y: -4630.000000, z: 686.000000}>",
+  "destroy L_Flat/Chair_Post (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 689.000000, y: -4630.000000, z: 705.000000}>",
+  "destroy L_Flat/Chair_Seat (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 689.000000, y: -4630.000000, z: 727.000000}>",
+  "destroy L_Flat/Chair_Back (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 689.000000, y: -4654.000000, z: 760.000000}>",
+  "destroy L_Flat/Plant_Pot (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 465.000000, y: -4516.000000, z: 774.000000}>",
+  "destroy L_Flat/Plant_Leaves_0 (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 465.000000, y: -4516.000000, z: 795.000000}>",
+  "destroy L_Flat/Plant_Leaves_1 (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 459.000000, y: -4516.000000, z: 807.000000}>",
+  "destroy L_Flat/Plant_Leaves_2 (box placeholder) at <Struct 'Vector' (0x0000020163FAFDA0) {x: 472.000000, y: -4516.000000, z: 805.000000}>",
+  "collision: box added to old_bed_frame_1k",
+  "collision: box added to painted_wooden_nightstand1",
+  "collision: box added to painted_wooden_cabinet1",
+  "collision: box added to wooden_bookshelf_worn_1k",
+  "collision: box added to painted_wooden_chair_01_1k",
+  "collision: box added to WoodenTable_01_1k",
+  "bed: end heights y+ 83.7 / y- 120.2 -> head at local -y; inner frame top 49.7 (n=616)",
+  "bookshelf vertex z-clusters (>=8 verts): []",
+  "books placed on shelf heights []",
+  "chair backrest at local -y",
+  "crt: end areas +y 3762 / -y 235 -> front +y, yaw 180",
+  "L_Flat/LGT_Ceiling_Off: intensity 0 -> 90 cd, moved into the lamp shade, renamed LGT_Ceiling_On",
+  "current level -> L_Flat (True)",
+  "current level -> L_Courtyard (True)",
+  "destroy L_Courtyard/Block_A_West_Core2 at <Struct 'Vector' (0x0000020148FA6CC0) {x: 600.000000, y: -5100.000000, z: 332.500000}> scale <Struct 'Vector' (0x0000020148FA6CC0) {x: 4.200000, y: 12.000000, z: 6.650000}> (solid core box; replaced by solids with voids)",
+  "destroy L_Courtyard/Block_A_West_Core4 at <Struct 'Vector' (0x0000020148FA6CC0) {x: 600.000000, y: -5320.000000, z: 812.500000}> scale <Struct 'Vector' (0x0000020148FA6CC0) {x: 4.200000, y: 7.600000, z: 2.950000}> (solid core box; replaced by solids with voids)",
+  "facade: remove Door#1 <Struct 'Vector' (0x0000020163F8E510) {x: 500.000000, y: -4496.000000, z: 110.000000}>, P_PL_0_D#15 <Struct 'Vector' (0x0000020163F8E480) {x: 636.363636, y: -4497.000000, z: 60.000000}>, P_ST_0_D#8 <Struct 'Vector' (0x0000020163F8E630) {x: 636.363636, y: -4497.000000, z: 260.000000}>",
+  "facade: added PL pieces x 454.5-470 and 570-818.2 (z 0-220), ST piece z 220-400 (squashed 280->180 cm)",
+  "moved L_Courtyard/Block_A_West_EntranceLamp1_Pole x 500 -> 670",
+  "moved L_Courtyard/Block_A_West_EntranceLamp1_Arm x 500 -> 670",
+  "moved L_Courtyard/Block_A_West_EntranceLamp1_Head x 500 -> 670",
+  "moved L_Courtyard/Block_A_West_EntranceLamp1_LGT x 500 -> 670",
+  "current level -> L_Dvor2007_P (True)",
+  "created /Game/Dvor2007/Materials/Master/M_Dvor_RainDrop",
+  "WorldSettings GameMode override BP_FirstPersonGameMode_C -> DvorGameMode",
+  "spawned PlayerStart_Wake in level L_Dvor2007_P at <Struct 'Vector' (0x0000020163FADAF0) {x: 560.000000, y: -4790.000000, z: 772.000000}>",
+  "spawned DvorWakeCam in level L_Dvor2007_P at <Struct 'Vector' (0x0000020163FAFDA0) {x: 457.000000, y: -4885.000000, z: 766.652817}>",
+  "spawned Rain_Runtime in level L_Dvor2007_P at <Struct 'Vector' (0x0000020163FAFDA0) {x: 600.000000, y: -4300.000000, z: 0.000000}>"
+ ],
+ "actors_spawned": 239,
+ "save_dirty": true,
+ "still_dirty_maps": []
+}

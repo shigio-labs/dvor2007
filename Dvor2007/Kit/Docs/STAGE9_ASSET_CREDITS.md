@@ -1,0 +1,3 @@
+﻿
+## Stage9 local subset note (2026-11-09)
+Added/used local PostSovietWorld Panelki bed (SM_Bed_Base,SM_Bed_Mattress,SM_Blanket01,SM_Pillow01), bathroom fixtures (SM_Bathtub01,SM_Sink01,SM_Toilet01,SM_BathroomMirror01,SM_ShowersTowel,SM_Door01_Bathroom), lamps and existing scene panel-block components. The selective62-package258MB copy was logged in D:\dvor2007_work\inventory\stage9_copy_log.txt. Pack licence remains UNKNOWN; no redistribution or commercial-use clearance inferred. No suspected Flat4.26/Graffiti content used, no web downloads, no activation/purchase. Existing individual CC-BY asset credits remain unchanged.

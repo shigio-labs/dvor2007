@@ -1,0 +1,60 @@
+# s16k3 QA shots: flat rooms, stairwell, yard, matiz, LCD close-up
+# tp;Z;X;Y;Yaw
+warm
+press;E
+release;E
+wait_stand
+# --- flat ---
+tp;820;600;-4800;10
+shot;s16k3_01_room;1.2
+tp;800;640;-4650;20
+shot;s16k3_02_desk;1.2
+tp;800;610;-4690;70
+aim;CRT_Monitor
+sleep;;4.5
+shot;s16k3_03_lcd_matrix;1.0
+tp;800;700;-4620;160
+shot;s16k3_04_chair;1.0
+tp;900;540;-4700;90
+shot;s16k3_05_curtain;1.0
+tp;900;800;-5000;90
+shot;s16k3_06_hall;1.2
+tp;900;700;-5050;90
+shot;s16k3_07_posters;1.0
+tp;900;985;-4862;180
+shot;s16k3_08_fridge;1.0
+tp;900;1000;-4760;90
+shot;s16k3_09_kitchen;1.0
+tp;900;940;-5038;-90
+shot;s16k3_10_bathdoor;1.0
+tp;900;978;-5120;-90
+shot;s16k3_11_bath;1.0
+# --- stairwell ---
+tp;620;560;-5195;90
+shot;s16k3_12_stair_landing;1.2
+tp;680;700;-5170;180
+shot;s16k3_13_landing3_west;1.0
+tp;400;700;-5170;160
+shot;s16k3_14_stair_mid;1.0
+tp;220;560;-5010;-90
+shot;s16k3_15_stair_low;1.0
+tp;200;500;-4520;0
+shot;s16k3_16_podyezd_exit;1.5
+# --- yard / matiz / route ---
+tp;140;500;-4300;0
+shot;s16k3_17_porch;1.2
+tp;140;2486;-3545;-10
+shot;s16k3_18_matiz_door;1.2
+tp;140;2500;-3200;180
+shot;s16k3_19_matiz_front;1.2
+tp;140;400;-3400;90
+shot;s16k3_20_cars;1.2
+tp;140;800;-1600;180
+shot;s16k3_21_facade;1.5
+tp;140;600;-2400;0
+shot;s16k3_22_playground;1.2
+tp;140;520;-4410;0
+shot;s16k3_23_route520;1.0
+tp;140;-1500;-3700;0
+shot;s16k3_24_exit_gap;1.0
+end

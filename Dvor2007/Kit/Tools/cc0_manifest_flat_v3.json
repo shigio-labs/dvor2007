@@ -1,0 +1,76 @@
+{
+  "hdri": [],
+  "_doc": "flat_start v3 (2026-11-08): Poly Haven CC0 furniture for L_Flat/stairwell. License CC0 1.0, no attribution required. Fetched by Grok Bot.",
+  "polyhaven_models": [
+    {
+      "logical": "flat3.old_bed_frame",
+      "id": "old_bed_frame"
+    },
+    {
+      "logical": "flat3.painted_wooden_nightstand",
+      "id": "painted_wooden_nightstand"
+    },
+    {
+      "logical": "flat3.alarm_clock_01",
+      "id": "alarm_clock_01"
+    },
+    {
+      "logical": "flat3.painted_wooden_cabinet",
+      "id": "painted_wooden_cabinet"
+    },
+    {
+      "logical": "flat3.vintage_cabinet_01",
+      "id": "vintage_cabinet_01"
+    },
+    {
+      "logical": "flat3.painted_wooden_chair_01",
+      "id": "painted_wooden_chair_01"
+    },
+    {
+      "logical": "flat3.wooden_bookshelf_worn",
+      "id": "wooden_bookshelf_worn"
+    },
+    {
+      "logical": "flat3.book_encyclopedia_set_01",
+      "id": "book_encyclopedia_set_01"
+    },
+    {
+      "logical": "flat3.potted_plant_02",
+      "id": "potted_plant_02"
+    },
+    {
+      "logical": "flat3.hanging_picture_frame_03",
+      "id": "hanging_picture_frame_03"
+    },
+    {
+      "logical": "flat3.wall_clock",
+      "id": "wall_clock"
+    },
+    {
+      "logical": "flat3.rubber_boots",
+      "id": "rubber_boots"
+    },
+    {
+      "logical": "flat3.vintage_suitcase",
+      "id": "vintage_suitcase"
+    },
+    {
+      "logical": "flat3.modern_ceiling_lamp_01",
+      "id": "modern_ceiling_lamp_01"
+    },
+    {
+      "logical": "flat3.pull_chain_light_socket",
+      "id": "pull_chain_light_socket"
+    },
+    {
+      "logical": "flat3.WoodenTable_01",
+      "id": "WoodenTable_01"
+    },
+    {
+      "logical": "flat3.jug_01",
+      "id": "jug_01"
+    }
+  ],
+  "ambientcg": [],
+  "polyhaven": []
+}

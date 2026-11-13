@@ -1,0 +1,23 @@
+# Unreal
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.sln
+.vs/
+.idea/
+# kit / tools
+__pycache__/
+*.pyc
+SourceArt/CC0/
+SourceArt/HDRI/
+SourceArt/Downloads/
+# never commit raw third-party downloads that forbid redistribution (Fab/Megascans/Mixamo raw files)
+SourceArt/ThirdPartyRaw/
+SourceArt/CC0Models/
+Content/Python/dvor/data/assets_map.auto.json

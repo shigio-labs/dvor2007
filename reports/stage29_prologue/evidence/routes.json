@@ -1,0 +1,326 @@
+{
+  "method": "Actual XY pawn displacement, ordinary W walking at 320 cm/s; no teleport, no sprint. Active walking time excludes dialogue, doors, checkout and screenshot pauses.",
+  "groups": [
+    {
+      "route": "Кровать → холодильник",
+      "meters": 8.91,
+      "seconds": 2.95
+    },
+    {
+      "route": "Холодильник → выход во двор",
+      "meters": 39.83,
+      "seconds": 13.3
+    },
+    {
+      "route": "Двор → лавочка → ремонт машины → аптека → магазин",
+      "meters": 83.77,
+      "seconds": 27.51
+    },
+    {
+      "route": "Вход в магазин → хлеб → молоко → касса",
+      "meters": 23.38,
+      "seconds": 7.81
+    },
+    {
+      "route": "Касса → двор → вход в подъезд",
+      "meters": 83.76,
+      "seconds": 26.95
+    }
+  ],
+  "segments": [
+    {
+      "step": 7,
+      "name": "room_door",
+      "meters": 1.22,
+      "seconds": 0.46
+    },
+    {
+      "step": 8,
+      "name": "room_exit",
+      "meters": 1.41,
+      "seconds": 0.45
+    },
+    {
+      "step": 9,
+      "name": "kitchen_hall",
+      "meters": 2.16,
+      "seconds": 0.7
+    },
+    {
+      "step": 10,
+      "name": "kitchen_door",
+      "meters": 1.46,
+      "seconds": 0.47
+    },
+    {
+      "step": 11,
+      "name": "kitchen",
+      "meters": 1.63,
+      "seconds": 0.53
+    },
+    {
+      "step": 12,
+      "name": "fridge",
+      "meters": 1.03,
+      "seconds": 0.34
+    },
+    {
+      "step": 18,
+      "name": "kitchen_back",
+      "meters": 0.82,
+      "seconds": 0.55
+    },
+    {
+      "step": 19,
+      "name": "kitchen_hall_back",
+      "meters": 1.6,
+      "seconds": 0.51
+    },
+    {
+      "step": 20,
+      "name": "hall_back",
+      "meters": 3.67,
+      "seconds": 1.16
+    },
+    {
+      "step": 21,
+      "name": "apartment_door",
+      "meters": 1.39,
+      "seconds": 0.45
+    },
+    {
+      "step": 25,
+      "name": "landing680",
+      "meters": 1.49,
+      "seconds": 0.55
+    },
+    {
+      "step": 26,
+      "name": "stairsA1",
+      "meters": 1.35,
+      "seconds": 0.44
+    },
+    {
+      "step": 27,
+      "name": "down540",
+      "meters": 3.52,
+      "seconds": 1.13
+    },
+    {
+      "step": 28,
+      "name": "landing540",
+      "meters": 2.01,
+      "seconds": 0.64
+    },
+    {
+      "step": 29,
+      "name": "down400",
+      "meters": 3.52,
+      "seconds": 1.12
+    },
+    {
+      "step": 30,
+      "name": "stairsA2",
+      "meters": 2.01,
+      "seconds": 0.64
+    },
+    {
+      "step": 31,
+      "name": "down260",
+      "meters": 3.52,
+      "seconds": 1.12
+    },
+    {
+      "step": 32,
+      "name": "landing260",
+      "meters": 2.0,
+      "seconds": 0.64
+    },
+    {
+      "step": 33,
+      "name": "down120",
+      "meters": 3.5,
+      "seconds": 1.11
+    },
+    {
+      "step": 34,
+      "name": "lobby_top",
+      "meters": 0.97,
+      "seconds": 0.32
+    },
+    {
+      "step": 35,
+      "name": "lobby",
+      "meters": 3.63,
+      "seconds": 1.16
+    },
+    {
+      "step": 36,
+      "name": "entrance",
+      "meters": 1.32,
+      "seconds": 0.43
+    },
+    {
+      "step": 40,
+      "name": "courtyard",
+      "meters": 3.51,
+      "seconds": 1.33
+    },
+    {
+      "step": 43,
+      "name": "bench",
+      "meters": 4.39,
+      "seconds": 1.55
+    },
+    {
+      "step": 46,
+      "name": "courtyard_lane",
+      "meters": 5.83,
+      "seconds": 2.11
+    },
+    {
+      "step": 47,
+      "name": "repair_approach",
+      "meters": 17.99,
+      "seconds": 5.76
+    },
+    {
+      "step": 48,
+      "name": "repair",
+      "meters": 2.51,
+      "seconds": 0.8
+    },
+    {
+      "step": 53,
+      "name": "repair_exit",
+      "meters": 2.28,
+      "seconds": 1.01
+    },
+    {
+      "step": 54,
+      "name": "courtyard_west",
+      "meters": 28.07,
+      "seconds": 8.79
+    },
+    {
+      "step": 55,
+      "name": "pharmacy",
+      "meters": 3.52,
+      "seconds": 1.11
+    },
+    {
+      "step": 58,
+      "name": "shop_front",
+      "meters": 12.93,
+      "seconds": 4.33
+    },
+    {
+      "step": 59,
+      "name": "shop_door",
+      "meters": 1.02,
+      "seconds": 0.33
+    },
+    {
+      "step": 63,
+      "name": "shop_entry",
+      "meters": 5.23,
+      "seconds": 1.72
+    },
+    {
+      "step": 66,
+      "name": "bread",
+      "meters": 3.68,
+      "seconds": 1.44
+    },
+    {
+      "step": 71,
+      "name": "south_cross",
+      "meters": 4.64,
+      "seconds": 1.53
+    },
+    {
+      "step": 72,
+      "name": "milk",
+      "meters": 2.78,
+      "seconds": 0.89
+    },
+    {
+      "step": 76,
+      "name": "north_cross",
+      "meters": 6.09,
+      "seconds": 1.99
+    },
+    {
+      "step": 77,
+      "name": "till_approach",
+      "meters": 5.48,
+      "seconds": 1.73
+    },
+    {
+      "step": 78,
+      "name": "till",
+      "meters": 0.71,
+      "seconds": 0.23
+    },
+    {
+      "step": 91,
+      "name": "till_exit",
+      "meters": 0.48,
+      "seconds": 0.23
+    },
+    {
+      "step": 92,
+      "name": "shop_north",
+      "meters": 0.87,
+      "seconds": 0.28
+    },
+    {
+      "step": 93,
+      "name": "shop_aisle",
+      "meters": 4.96,
+      "seconds": 1.57
+    },
+    {
+      "step": 94,
+      "name": "shop_exit",
+      "meters": 5.26,
+      "seconds": 1.66
+    },
+    {
+      "step": 95,
+      "name": "return_sidewalk",
+      "meters": 1.07,
+      "seconds": 0.35
+    },
+    {
+      "step": 96,
+      "name": "return_pharmacy",
+      "meters": 14.3,
+      "seconds": 4.78
+    },
+    {
+      "step": 97,
+      "name": "return_courtyard",
+      "meters": 31.49,
+      "seconds": 9.86
+    },
+    {
+      "step": 98,
+      "name": "return_home",
+      "meters": 20.59,
+      "seconds": 6.59
+    },
+    {
+      "step": 99,
+      "name": "return_entrance",
+      "meters": 1.61,
+      "seconds": 0.51
+    },
+    {
+      "step": 102,
+      "name": "enter_home",
+      "meters": 3.13,
+      "seconds": 1.12
+    }
+  ]
+}

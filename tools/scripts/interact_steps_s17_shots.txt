@@ -1,0 +1,98 @@
+# s17 shots: player-height, user's complaint angles
+# tp;Z;X;Y;Yaw
+warm
+press;E
+release;E
+wait_stand
+# 1 room + garland on window wall
+tp;800;620;-4850;10
+aimp;;720;-4536;900
+shot;s17_01_room_garland;1.3
+# 2 chair at desk
+tp;800;640;-4720;10
+aimp;;689;-4632;720
+shot;s17_02_chair;1.3
+# 3 desk
+tp;800;640;-4650;20
+aimp;;720;-4533;770
+shot;s17_03_desk;1.3
+# 4 desk close (no dark strip, papers sat)
+tp;800;620;-4660;18
+aimp;;720;-4535;760
+shot;s17_04_desk_close;1.2
+# 5 hall toward ironing / west wall
+tp;800;700;-4985;180
+aimp;;404;-5075;800
+shot;s17_05_hall_wall;1.2
+# 6 coat rack + sneakers
+tp;800;560;-4980;180
+aimp;;404;-5008;760
+shot;s17_06_hall_coatrack;1.3
+# 7 kitchen sideboard (desk stuff should not be here)
+tp;900;1000;-4760;90
+shot;s17_07_kitchen;1.1
+# 8 fridge
+tp;800;1020;-4820;200
+aimp;;840;-4862;760
+shot;s17_08_fridge;1.3
+# 9 from kitchen looking into the room (garland should not show through the wall)
+tp;800;1000;-4760;-90
+aimp;;720;-4536;900
+shot;s17_09_kitchen_to_room;1.2
+# 10 bathroom
+tp;900;978;-5180;-90
+shot;s17_10_bath;1.1
+# 11 bathroom door from hall
+tp;800;978;-5050;-90
+aimp;;978;-5120;780
+shot;s17_11_bath_door;1.2
+# 12 apartment door (stairwell side)
+tp;200;520;-5050;0
+aimp;;520;-5108;780
+shot;s17_12_apt_door;1.3
+# 13 stair railings
+tp;200;600;-4700;90
+aimp;;600;-4550;200
+shot;s17_13_stair_rail;1.3
+# 14 lobby entrance door + panel/mailbox
+tp;200;520;-4640;0
+aimp;;470.5;-4508;110
+shot;s17_14_entrance_in;1.3
+# 15 entrance from yard
+tp;140;520;-4410;180
+aimp;;520;-4508;110
+shot;s17_15_entrance_out;1.3
+# 16 porch
+tp;140;520;-4410;0
+shot;s17_16_porch;1.0
+# 17 cars in a row along playground south curb
+tp;140;0;-3550;90
+aimp;;0;-3280;80
+shot;s17_17_cars_row;1.4
+# 18 W124 in the row
+tp;140;-1000;-3550;90
+aimp;;-1000;-3280;80
+shot;s17_18_w124;1.3
+# 19 road looking east (fence should not be mid-road)
+tp;140;800;-3420;0
+shot;s17_19_road_east;1.3
+# 20 Matiz in the drive lane
+tp;140;2486;-3545;85
+shot;s17_20_matiz;1.3
+# 21 UAZ khaki + 2104 beside it
+tp;140;3200;-3500;70
+aimp;;3300;-3280;80
+shot;s17_21_uaz_2104;1.3
+# 22 playground (no cars, no barrels/chairs)
+tp;140;400;-2500;90
+shot;s17_22_playground;1.4
+# 23 playground from other side
+tp;140;1500;-2000;180
+shot;s17_23_playground_n;1.3
+# 24 east yard exit / fence gap
+tp;140;3600;-3420;0
+shot;s17_24_east_exit;1.3
+# 25 yard wide from south
+tp;140;800;-4000;90
+shot;s17_25_yard_wide;1.4
+end

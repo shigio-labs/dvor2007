@@ -1,0 +1,15 @@
+warm
+press;E
+release;E
+wait_stand
+tp;120;-450;-2950;-90
+aim;S9_Seat_BenchIsland
+sleep;;.5
+expect;focus;0;0;0;DvorSeat
+tap;E
+wait;seated;3
+expect;seated;1;0;0;1
+shot;s16e4_sit;0.6
+tap;E
+wait;free;2
+end

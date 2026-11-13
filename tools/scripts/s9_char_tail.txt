@@ -1,0 +1,95 @@
+	if (SeatSt != 0) { TickSeat(DeltaSeconds); return; }
+	ApplySpeed();
+	UpdateFocus();
+	Prompt.Empty();
+	if (ADvorDoor* D = Cast<ADvorDoor>(Focused)) Prompt = D->GetPrompt();
+	else if (ADvorSwitch* W = Cast<ADvorSwitch>(Focused)) Prompt = W->GetPrompt();
+	else if (ADvorSeat* S = Cast<ADvorSeat>(Focused)) Prompt = S->GetPrompt(this);
+}
+
+// ---------------------------------------------------------------- stage 9: seats
+FString ADvorCharacter::GetSeatName() const { return Seat ? Seat->GetActorNameOrLabel() : FString(); }
+
+void ADvorCharacter::SitOn(ADvorSeat* S)
+{
+	if (!S) { LastInteract = TEXT("none"); return; }
+	const FVector D = S->GetActorLocation() - GetActorLocation();
+	if (FVector(D.X, D.Y, 0.f).Size() > S->MaxReach) { LastInteract = TEXT("too_far"); ShowHint(TEXT("Подойди ближе."), 1.5f); return; }
+	if (GetCharacterMovement()->IsFalling()) { LastInteract = TEXT("busy"); return; }
+	if (!S->Claim(this)) { LastInteract = TEXT("occupied"); ShowHint(TEXT("Здесь занято."), 1.5f); return; }
+	Seat = S;
+	SeatSt = 1; SeatT = 0.f;
+	SeatStandLoc = GetActorLocation();
+	SeatFromLoc = Camera->GetComponentLocation();
+	SeatFromRot = Camera->GetComponentQuat();
+	const FRotator CR = Controller ? Controller->GetControlRotation() : GetActorRotation();
+	SeatLook = FRotator(FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch), -40.f, 30.f), FMath::Clamp(FRotator::NormalizeAxis(CR.Yaw - S->GetActorRotation().Yaw), -S->YawRange, S->YawRange), 0.f);
+	bSprinting = false;
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	Camera->bUsePawnControlRotation = false;
+	Prompt.Empty();
+	Focused = nullptr;
+	LastInteract = TEXT("sit");
+}
+
+bool ADvorCharacter::StandFromSeat()
+{
+	if (SeatSt != 2 || SeatT < 0.35f) return false;
+	SeatSt = 3; SeatT = 0.f;
+	SeatFromLoc = Camera->GetComponentLocation();
+	SeatFromRot = Camera->GetComponentQuat();
+	return true;
+}
+
+void ADvorCharacter::TickSeat(float Dt)
+{
+	SeatT += Dt;
+	const FRotator SeatYaw(0.f, Seat ? Seat->GetActorRotation().Yaw : GetActorRotation().Yaw, 0.f);
+	const FQuat Look = (SeatYaw + FRotator(SeatLook.Pitch, SeatLook.Yaw, 0.f)).Quaternion();
+	const FVector Eye = Seat ? Seat->GetEyeWorld() : GetActorLocation() + FVector(0.f, 0.f, EyeHeight);
+	if (SeatSt == 1)
+	{
+		const float A = FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp(SeatT / SitSeconds, 0.f, 1.f), 2.f);
+		Camera->SetWorldLocationAndRotation(FMath::Lerp(SeatFromLoc, Eye, A), FQuat::Slerp(SeatFromRot, Look, A));
+		if (SeatT >= SitSeconds) { SeatSt = 2; SeatT = 0.f; }
+		Prompt.Empty();
+		return;
+	}
+	if (SeatSt == 2)
+	{
+		const float Breath = FMath::Sin(SinceStart * 1.1f) * 0.35f;
+		Camera->SetWorldLocationAndRotation(Eye + FVector(0.f, 0.f, Breath), Look);
+		Prompt = TEXT("E - встать");
+		ApplySpeed();
+		return;
+	}
+	if (SeatSt == 3)
+	{
+		const FVector To = GetActorLocation() + FVector(0.f, 0.f, EyeHeight);
+		const FRotator EndRot(SeatLook.Pitch, SeatYaw.Yaw + SeatLook.Yaw, 0.f);
+		const float A = FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp(SeatT / StandSeconds, 0.f, 1.f), 2.f);
+		Camera->SetWorldLocationAndRotation(FMath::Lerp(SeatFromLoc, To, A), FQuat::Slerp(SeatFromRot, EndRot.Quaternion(), A));
+		Prompt.Empty();
+		if (SeatT >= StandSeconds) FinishStand();
+	}
+}
+
+void ADvorCharacter::FinishStand()
+{
+	const FRotator SeatYaw(0.f, Seat ? Seat->GetActorRotation().Yaw : GetActorRotation().Yaw, 0.f);
+	if (Seat) Seat->Release(this);
+	Seat = nullptr;
+	SeatSt = 0; SeatT = 0.f;
+	if (Controller) Controller->SetControlRotation(FRotator(SeatLook.Pitch, SeatYaw.Yaw + SeatLook.Yaw, 0.f));
+	Camera->SetRelativeLocationAndRotation(FVector(0.f, 0.f, EyeHeight), FRotator::ZeroRotator);
+	Camera->bUsePawnControlRotation = true;
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+}
+
+void ADvorCharacter::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Seat) Seat->Release(this);
+	Seat = nullptr;
+	Super::EndPlay(Reason);
+}

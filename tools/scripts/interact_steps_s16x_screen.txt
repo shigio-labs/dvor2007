@@ -1,0 +1,13 @@
+warm
+press;E
+release;E
+wait_stand
+sleep;;3
+tp;760;610;-4690;70
+aim;CRT_Monitor
+sleep;;5
+shot;s16x_screen_close;.3
+expect;screen;19
+sleep;;6
+shot;s16z_screen_after6s;.3
+expect;screen;19

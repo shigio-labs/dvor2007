@@ -1,0 +1,22 @@
+# s36 yard death: beaten down in the yard -> comes to at the entrance door, the wave starts over, the dead stay
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+expect;story_stage;16;16
+tp;200;300;-3900;0
+sleep;;9.0
+expect;horde_spawned;4;40
+cmd;dvor.hero.hurt 999
+sleep;;4.2
+expect;horde_deaths;1;1
+expect;horde_door_dist;0;120
+expect;horde_alive;0;0
+expect;story_stage;16;16
+expect;story_health;99;100
+shot;s36x_01_respawn;0.0
+sleep;;7.0
+expect;horde_alive;1;30
+expect;horde_active;1;1
+end

@@ -1,0 +1,119 @@
+# stage 16x: Matrix CRT, picture removed, leaf collision off, parkour (vault/mantle), kicking props,
+# Matiz over the lawn curb + knocking props, comic pedestrian hit + test blood + slow-mo.
+# op;S;A;B;C;expected
+warm
+press;E
+release;E
+wait_stand
+sleep;;3
+expect;screen;5
+expect;absent:Picture_OverBed
+expect;absent:Picture_OverBed_part01
+aim;CRT_Monitor
+sleep;;.6
+shot;s16x_00_matrix_screen;.3
+expect;leaf_nocol;1
+expect;nocol:Leaves_ISM_0
+expect;knockables;20
+# --- vault the lawn fence (FenceA1_07, ~1 m) from the walkway
+tp;200;2284;-4080;-90
+sleep;;.5
+tap;SpaceBar
+expect;parkour;1;0;0;vault
+wait;parkour_idle;3
+expect;pos_y;-4600;-4180
+expect;walking;0;0;0;1
+expect;capsule_clear
+shot;s16x_01_after_fence_vault;.2
+# --- vault the bench Bench_A1
+tp;200;899;-4205;-90
+sleep;;.5
+tap;SpaceBar
+wait;parkour_idle;3
+expect;parkour;2;0;0;vault
+expect;pos_y;-4800;-4330
+expect;capsule_clear
+# --- mantle onto the round flowerbed (~1.2 m)
+tp;300;-1500;-2476;90
+sleep;;.5
+tap;SpaceBar
+wait;parkour_idle;3
+expect;parkour;3;0;0;mantle
+expect;pos_z;170;420
+expect;capsule_clear
+shot;s16x_02_after_mantle;.2
+# --- jump + hold Space next to it = air mantle path
+tp;300;-1500;-2476;90
+sleep;;.5
+press;SpaceBar
+sleep;;.9
+release;SpaceBar
+wait;parkour_idle;3
+expect;parkour;4
+# --- walk into a light bin: kicked
+tp;200;1070;-4205;-90
+sleep;;.5
+walk;;1.2;20
+sleep;;1
+expect;kicks;1
+expect;knocked:Bench_A1_Trash;15
+shot;s16x_03_kicked_bin;.2
+# --- car: drive from the road over the 14 cm lawn curb, through the fence
+car_near;;0
+sleep;;.4
+tap;E;0;0;0;car_enter
+wait;driving;3
+car_place;;2200;-3880;-90
+sleep;;.6
+car_mark
+press;W
+sleep;;1.7
+release;W
+press;SpaceBar
+wait;car_stop;6
+release;SpaceBar
+car_log;curb
+expect;car_y;-4800;-4230
+expect;car_stepups;1
+expect;car_knocks;1
+expect;knocked;2
+shot;s16x_04_curb_fence;.2
+# --- heavy props: shove the dumpsters
+car_place;;3350;-3830;0
+sleep;;.6
+press;W
+sleep;;1.6
+release;W
+press;SpaceBar
+wait;car_stop;6
+release;SpaceBar
+car_log;dumpster
+expect;knocked:S10_Yard_Dumpster;10
+shot;s16x_05_dumpster;.2
+# --- comic pedestrian hit + blood + slow-mo
+car_place;;3000;-3700;180
+sleep;;.6
+car_mark
+ped_spawn;;650;0
+sleep;;.3
+press;W
+sleep;;2.4
+release;W
+sleep;;.3
+shot;s16x_06_ped_flying;0
+car_log;ped
+expect;ped_down;1
+expect;car_slowmo;1
+sleep;;2
+expect;blood;3
+expect;dilation;0.99;1.01
+shot;s16x_07_blood;.2
+press;SpaceBar
+wait;car_stop;8
+release;SpaceBar
+tap;E;0;0;0;car_exit
+wait;afoot;3
+sleep;;.8
+expect;walking;0;0;0;1
+expect;capsule_clear
+end

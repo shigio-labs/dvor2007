@@ -1,0 +1,56 @@
+[
+  {
+    "file": "DvorPrologue.h",
+    "sha256_E": "75f85bdfac37acf74b7c1fe9784e9e930d98004021b9cfadb4bc670e6a207287",
+    "sha256_C": "75f85bdfac37acf74b7c1fe9784e9e930d98004021b9cfadb4bc670e6a207287",
+    "same": true
+  },
+  {
+    "file": "DvorPrologue.cpp",
+    "sha256_E": "d28a1001d1c8e157e6590a2a22ec093e39721f304c3d0fed9cae6e1703fa462e",
+    "sha256_C": "d28a1001d1c8e157e6590a2a22ec093e39721f304c3d0fed9cae6e1703fa462e",
+    "same": true
+  },
+  {
+    "file": "DvorCharacter.h",
+    "sha256_E": "c751fa088e73deb15b3bf2383fd5b6184fefa1f9f324f52b38402c4aef7f7c12",
+    "sha256_C": "c751fa088e73deb15b3bf2383fd5b6184fefa1f9f324f52b38402c4aef7f7c12",
+    "same": true
+  },
+  {
+    "file": "DvorCharacter.cpp",
+    "sha256_E": "95aaa297aa08ea5d958a7dd94b63d5d6c8aa8631f915b689a826bd8bb48b1cb7",
+    "sha256_C": "95aaa297aa08ea5d958a7dd94b63d5d6c8aa8631f915b689a826bd8bb48b1cb7",
+    "same": true
+  },
+  {
+    "file": "DvorShop.cpp",
+    "sha256_E": "c8485617177198ee47d6cec51a17a653a8a20467b301e9731ec9efa8234434ec",
+    "sha256_C": "c8485617177198ee47d6cec51a17a653a8a20467b301e9731ec9efa8234434ec",
+    "same": true
+  },
+  {
+    "file": "DvorHUD.cpp",
+    "sha256_E": "c26d4b972b6c4feabdc49246db6d87d89817c6492c9e0c01e583bbf5f57c39c7",
+    "sha256_C": "c26d4b972b6c4feabdc49246db6d87d89817c6492c9e0c01e583bbf5f57c39c7",
+    "same": true
+  },
+  {
+    "file": "DvorAutoPilot.cpp",
+    "sha256_E": "d9564c72541321d17e37f25cedf0b28fde12369f6e761232fde6c2f3bcafb0e1",
+    "sha256_C": "d9564c72541321d17e37f25cedf0b28fde12369f6e761232fde6c2f3bcafb0e1",
+    "same": true
+  },
+  {
+    "file": "DvorAssetRepair.h",
+    "sha256_E": "72a39d2a4dfaaee4e555db7019f9e2ab7d1cdf56ca9acbbf593abc41c6234b9a",
+    "sha256_C": "72a39d2a4dfaaee4e555db7019f9e2ab7d1cdf56ca9acbbf593abc41c6234b9a",
+    "same": true
+  },
+  {
+    "file": "DvorAssetRepair.cpp",
+    "sha256_E": "79f8aff567b1c1323cd9228b68b2a53965c976a21ac35379fe2f66765119012c",
+    "sha256_C": "79f8aff567b1c1323cd9228b68b2a53965c976a21ac35379fe2f66765119012c",
+    "same": true
+  }
+]

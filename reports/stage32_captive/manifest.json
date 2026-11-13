@@ -1,0 +1,35 @@
+{
+  "project": "E:\\dvor2007\\Dvor2007\\Dvor2007.uproject",
+  "engine": "Unreal Engine 5.8.4",
+  "backup": "D:\\dvor2007_work\\backups\\s32_captive_pre_20261112_053722",
+  "source": "E:\\dvor2007\\Dvor2007\\Source\\Dvor2007",
+  "mirror": "C:\\Users\\pauul\\source\\Dvor2007",
+  "sha256": {
+    "DvorAutoPilot.cpp": "65ddfd057ea65cc4179da8bed20c10a984f01bd2af3ad079d397b7b343b42bd3",
+    "DvorCharacter.cpp": "7e849e98a2b76eae4f5cf57e628c6ec8b715e929b4126de98ff9606aafd7ab57",
+    "DvorHands.cpp": "12646505f0d10efe6a8d43fdfdbfd718519686a4bac3d10e1244424495a30ddf",
+    "DvorHands.h": "825009df8d5586974fb9c93584dba9baac0db120a4cdc10383c1d5a4450cf0db",
+    "DvorMeleeKit.cpp": "23517808b19c59df0e1c6ac5c5eae190f3769fa1c04d060650f00070990702db",
+    "DvorMeleeKit.h": "c26987276091f7e0a60e8be53f63d8c349b96733922dc2bf74131658d38cd984",
+    "DvorPrologue.cpp": "30257a5c69bbfcc3ce5576848efb3a9c8a26d1017876a86768bb1a54ce7d89eb",
+    "DvorPrologue.h": "22c26a24ebacd0dc9faaca9f19251d7d475d0f993c198e38f19f45a2b493eee6"
+  },
+  "tests": {
+    "fight": {
+      "pass_count": 36,
+      "fail_count": 0
+    },
+    "retry_right": {
+      "pass_count": 34,
+      "fail_count": 0
+    }
+  },
+  "scene_seconds": {
+    "floor_impact": 0.72,
+    "auto_pickup": 1.9,
+    "rise_start": 2.6,
+    "standing": 4.15,
+    "gameplay": 4.5
+  },
+  "scope": "Apartment captivity, scripted fall, automatic chair-leg pickup, handoff to four-enemy fight"
+}

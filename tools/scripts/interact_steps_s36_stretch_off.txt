@@ -1,0 +1,17 @@
+# s36 diagnosis check: with the fix switched off the engine throws the bones of a severed limb to the world origin - the metric must see it
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.gore.severchance 0
+cmd;dvor.gore.localkin 0
+cmd;dvor.gore.killall
+sleep;;2.6
+cmd;dvor.gore.sever 0 0
+sleep;;0.5
+expect;gore_sever_stretch;200;1000000
+cmd;dvor.gore.sever 6 0
+sleep;;0.5
+expect;gore_sever_stretch;200;1000000
+end

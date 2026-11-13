@@ -1,0 +1,18 @@
+# s34: captivity without rocking - the calm staging, the raccoon's preparation, walk-in and needle (no twitching)
+warm
+press;E
+release;E
+sleep;;4.5
+shot;s34_cap_a_wake;0.0
+sleep;;5.0
+shot;s34_cap_b_flick;0.0
+sleep;;4.0
+shot;s34_cap_c_talk;0.0
+sleep;;7.5
+shot;s34_cap_d_walk;0.0
+sleep;;4.0
+shot;s34_cap_e_close;0.0
+sleep;;3.0
+shot;s34_cap_f_needle;0.0
+sleep;;5.0
+end

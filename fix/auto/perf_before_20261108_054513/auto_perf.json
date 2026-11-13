@@ -1,0 +1,71 @@
+{
+	"scenario": "perf",
+	"settings":
+	{
+		"overall_scalability": -1,
+		"screen_resolution": "X=1280 Y=720",
+		"r.ScreenPercentage": "0",
+		"r.AntiAliasingMethod": "4",
+		"r.DynamicGlobalIlluminationMethod": "1",
+		"r.Lumen.HardwareRayTracing": "1",
+		"r.Shadow.Virtual.Enable": "1",
+		"r.Nanite": "1",
+		"sg.ShadowQuality": "3",
+		"sg.GlobalIlluminationQuality": "3",
+		"sg.PostProcessQuality": "3",
+		"r.VSync": "0",
+		"t.MaxFPS": "0",
+		"r.VolumetricFog": "1",
+		"rhi": "D3D12",
+		"adapter": "NVIDIA GeForce RTX 4070"
+	},
+	"warm_flat_s": 13.143096923828125,
+	"flat":
+	{
+		"frames": 3759,
+		"seconds": 40.006067898124456,
+		"avg_fps": 93.960746394079564,
+		"median_ms": 10.427799224853516,
+		"p95_ms": 12.469399452209473,
+		"p99_ms": 13.293299674987793,
+		"max_ms": 30.289798736572266,
+		"avg_game_ms": 2.4782227182616641,
+		"avg_render_ms": 10.631270820899795,
+		"avg_rhi_ms": 3.6367339449824407,
+		"avg_gpu_ms": 10.09071822266656,
+		"pawn_loc": "X=560.000 Y=-4790.000 Z=770.950",
+		"shader_jobs_end": 0
+	},
+	"warm_yard_s": 10.000754356384277,
+	"yard":
+	{
+		"frames": 4237,
+		"seconds": 40.00175379961729,
+		"avg_fps": 105.92035592300797,
+		"median_ms": 9.2039966583251953,
+		"p95_ms": 11.404600143432617,
+		"p99_ms": 12.364897727966309,
+		"max_ms": 15.75409984588623,
+		"avg_game_ms": 2.5726131238210361,
+		"avg_render_ms": 9.4333532424307336,
+		"avg_rhi_ms": 3.6329043437659756,
+		"avg_gpu_ms": 8.849243138628184,
+		"pawn_loc": "X=555.000 Y=-4178.000 Z=96.150",
+		"shader_jobs_end": 0
+	},
+	"log": [
+		"start scenario=perf adapter=NVIDIA GeForce RTX 4070",
+		"phase 0 -> 1 after 13.1s (shader jobs 0)",
+		"shot perf_flat",
+		"phase 1 -> 2 after 8.0s (shader jobs 0)",
+		"measure begin flat",
+		"phase 2 -> 3 after 3.0s (shader jobs 0)",
+		"measure flat {\r\n\t\"frames\": 3759,\r\n\t\"seconds\": 40.006067898124456,\r\n\t\"avg_fps\": 93.960746394079564,\r\n\t\"median_ms\": 10.427799224853516,\r\n\t\"p95_ms\": 12.469399452209473,\r\n\t\"p99_ms\": 13.293299674987793,\r\n\t\"max_ms\": 30.289798736572266,\r\n\t\"avg_game_ms\": 2.4782227182616641,\r\n\t\"avg_render_ms\": 10.631270820899795,\r\n\t\"avg_rhi_ms\": 3.6367339449824407,\r\n\t\"avg_gpu_ms\": 10.09071822266656,\r\n\t\"pawn_loc\": \"X=560.000 Y=-4790.000 Z=770.950\",\r\n\t\"shader_jobs_end\": 0\r\n}",
+		"phase 3 -> 4 after 40.0s (shader jobs 0)",
+		"shot perf_yard",
+		"phase 4 -> 5 after 10.0s (shader jobs 0)",
+		"measure begin yard",
+		"phase 5 -> 6 after 3.0s (shader jobs 0)",
+		"measure yard {\r\n\t\"frames\": 4237,\r\n\t\"seconds\": 40.00175379961729,\r\n\t\"avg_fps\": 105.92035592300797,\r\n\t\"median_ms\": 9.2039966583251953,\r\n\t\"p95_ms\": 11.404600143432617,\r\n\t\"p99_ms\": 12.364897727966309,\r\n\t\"max_ms\": 15.75409984588623,\r\n\t\"avg_game_ms\": 2.5726131238210361,\r\n\t\"avg_render_ms\": 9.4333532424307336,\r\n\t\"avg_rhi_ms\": 3.6329043437659756,\r\n\t\"avg_gpu_ms\": 8.849243138628184,\r\n\t\"pawn_loc\": \"X=555.000 Y=-4178.000 Z=96.150\",\r\n\t\"shader_jobs_end\": 0\r\n}"
+	]
+}

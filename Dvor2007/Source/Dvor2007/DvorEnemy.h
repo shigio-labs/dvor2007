@@ -1,0 +1,119 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "DvorPedestrian.h"
+#include "DvorEnemy.generated.h"
+
+/** Local melee encounter: sight, approach/flank, readable wind-up, hit recovery and ragdoll. */
+UCLASS()
+class DVOR2007_API ADvorEnemy : public ADvorPedestrian
+{
+ GENERATED_BODY()
+public:
+ ADvorEnemy();
+ virtual void BeginPlay() override;
+ virtual void Tick(float Dt) override;
+ virtual float TakeDamage(float Damage, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer) override;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float MaxHealth=90.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AggroRange=1300.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackDamage=12.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackRange=145.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float Windup=.65f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackCooldown=1.8f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") int32 EnemyRole=0;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> AttackAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> HitAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackStartTime=0.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackEndTime=1.3f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackContactTime=.5f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float AttackPlayRate=1.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> RetreatAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> SpecialAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> ChargeAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") TObjectPtr<UAnimSequence> DodgeAnim;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float SpecialStart=0.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float SpecialEnd=2.f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float SpecialContact=.7f;
+ UPROPERTY(EditAnywhere, Category="Dvor|Combat") float SpecialRate=1.f;
+ float Health=90.f;
+ int32 HitsGiven=0,HitsTaken=0;
+ int32 Specials=0,Projectiles=0,Calls=0,Dodges=0,PathQueries=0,LocomotionChanges=0;
+ float ActualSpeed=0.f,AnimationRate=1.f,BuffRemaining=0.f;
+ float MaxMeshOffset=0.f,MaxSpeedChange=0.f;
+ FVector LastKnown=FVector::ZeroVector;
+ FString CombatState=TEXT("idle");
+ void RelocateForTest(const FVector& P);
+ void AlertAt(const FVector& Position,bool bRally=false);
+ void BreakHold();
+ bool IsAlerted() const { return Alert; }
+ bool IsBusyAttacking() const;
+ /** Stage 35 reactions: L4D shove (interrupts, staggers), parried blow (long stun, open for a finisher), kick into the
+  *  environment (wall slam / over a railing / down a drop / long push) and a procedural flinch of the torso and head. */
+ void Shove(const FVector& PushDir,bool bStrong);
+ void Parried(const FVector& PushDir);
+ void Kicked(const FVector& PushDir);
+ void AddFlinch(const FVector& WorldDir,float Degrees);
+ bool IsStunned() const { return !IsDown()&&StaggerT>.45f; }
+ /** The raccoon doctor: his paws carry the syringe (a lot of «Гармония» per touch). */
+ bool IsDoctor() const { return BodyMesh&&BodyMesh->GetName().Contains(TEXT("raccoon")); }
+ /** Seconds until a committed melee blow lands (-1 when none is coming). Tests time the parry with it. */
+ float TimeToContact() const { return Action==EAction::Melee&&!bActionHit?ContactT-ActionT:-1.f; }
+ int32 ShovedCount=0,ParriedCount=0,WallSlams=0,KickedOver=0;
+ /** Stage 36 "скользкая кровь": a runner that steps into a big blood mark loses his feet - slides on, arms out, open for a blow. */
+ void Slip();
+ int32 Slips=0;float SlipCool=0.f,SlipT=0.f;
+ /** Stage 35: under the craft beer the furries take the hero for one of their own; a blow in front of them ends it for the witnesses. */
+ bool bKawaiiProvoked=false;
+ /** Stage 35 knife takedown: the victim is held in front of the hero (no AI, bent by the grip) until the last stab. */
+ void BeginHeld(const FVector& TowardHero);
+ void EndHeld();
+ bool IsHeld() const { return bHeld; }
+ bool IsHeavy() const { return IsBear(); }
+ /** True when the hero at Point is outside the victim's field of attention (behind or to the side, or it is not alerted). */
+ bool IsUnawareOf(const FVector& Point) const;
+ FVector BoneWorld(const TCHAR* Bone,float FallbackZ) const;
+ bool bHeld=false;
+ bool IsKawaiiFriend() const { return !IsDown()&&CombatState==TEXT("friend"); }
+ float MaxFlinch=0.f;
+protected:
+ float AttackT=-1.f,CoolT=0.f,StaggerT=0.f,LostT=0.f;
+ bool Alert=false,Delivered=false;
+ float AttackDuration=1.2f;
+ FVector RecoilVelocity=FVector::ZeroVector,MoveVelocity=FVector::ZeroVector;
+ float AttackYaw=0;
+ UAnimSequence* Playing=nullptr;
+ enum class EAction : uint8 { None,Melee,Pounce,Throw,Scream,Charge,Grab,Slam,Dodge };
+ EAction Action=EAction::None;
+ float ActionT=0.f,ActionLength=0.f,ContactT=0.f,SpecialCool=0.f,DodgeCool=0.f;
+ float PathT=0.f,SenseT=0.f,StuckT=0.f,CloseT=0.f,IdleT=0.f,AimT=0.f,ReflankT=0.f;
+ float DodgeSide=1.f,PreviousSpeed=0.f;
+ bool CanSee=false,bMoving=false,bBackpedal=false,bRangedRetreat=false,bPackAlerted=false;
+ bool bActionHit=false,bReleased=false;
+ FVector ActionFrom,ActionDir,ActionTarget,TacticDir;
+ TArray<FVector> Route;
+ int32 RouteIndex=1;
+ TWeakObjectPtr<class ADvorCharacter> TargetPlayer;
+ UPROPERTY(Transient) TObjectPtr<class UStaticMeshComponent> HeldBottle;
+ FVector FlinchDirW=FVector::ZeroVector;float FlinchDeg=0.f,FlinchVel=0.f;
+ bool bSlamming=false;float SlamT=0.f;
+ void SlamImpact();
+ void TickFlinch(float Dt);
+ bool IsBear() const { return EnemyRole==3||EnemyRole==8; }
+ bool IsCat() const { return EnemyRole==6||EnemyRole==7; }
+ void Play(UAnimSequence* Anim,bool Loop,float Rate=1.f,float Start=0.f,float Blend=.12f,bool Force=false);
+ bool Sight(const AActor* Target) const;
+ bool ClearTravel(const FVector& From,const FVector& To) const;
+ FVector NavigationDirection(const FVector& Goal,float Dt);
+ void MoveGround(const FVector& Velocity,float Dt);
+ void AnimateMovement(float Dt,const FVector& Facing);
+ void StartAction(EAction New,UAnimSequence* Anim,float Start,float End,float Contact,float Rate=1.f);
+ void FinishAction(float Recovery=.45f);
+ void TickAction(float Dt,class ADvorCharacter* Player);
+ bool StrikePlayer(float Damage,float Reach,float Push=0.f,bool Radial=false);
+ int32 AttackersNearPlayer() const;
+ void ReleaseBottle(class ADvorCharacter* Player);
+ void RallyPack();
+ void TickVehicle(float Dt,class ADvorDrivableCar* Car,class ADvorCharacter* Player);
+ bool TryHeavyThrow(class ADvorCharacter* Player);
+ TWeakObjectPtr<class ADvorKnockable> HeavyProp;
+ float CarAttackT=-1.f;bool CarContact=false;
+};

@@ -1,0 +1,9 @@
+# s35: dump the small props of the yard and the surface under each
+warm
+press;E
+release;E
+wait_stand
+sleep;;1.0
+cmd;dvor.yard.dump D:/dvor2007_work/auto/s35_yard_dump.tsv 260
+sleep;;0.5
+end

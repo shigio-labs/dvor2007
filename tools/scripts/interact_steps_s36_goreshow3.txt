@@ -1,0 +1,70 @@
+# s36 showcase 3 (report frames): the open yard - a wave cut down, parts torn off, a corpse shot; first person, then cameras from above
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+cmd;dvor.hero.god 1
+cmd;dvor.gore.severchance 1
+cmd;dvor.give.akm 30 240
+tp;200;300;-3900;0
+sleep;;15.5
+cmd;dvor.horde.max 1
+cmd;dvor.gore.killall
+sleep;;1.6
+cmd;dvor.gore.sever 0 1
+sleep;;0.35
+cmd;dvor.gore.sever 0 0
+sleep;;0.35
+cmd;dvor.gore.sever 1 0
+sleep;;0.35
+cmd;dvor.gore.sever 3 0
+sleep;;0.35
+cmd;dvor.gore.sever 7 0
+sleep;;0.35
+cmd;dvor.gore.sever 6 0
+sleep;;0.35
+cmd;dvor.gore.sever 4 0
+sleep;;0.35
+cmd;dvor.gore.sever 8 0
+sleep;;2.6
+cmd;dvor.gore.killall
+expect;gore_severed;6;60
+expect;gore_gibs;6;200
+expect;gore_sever_stretch;0;6
+# first person: a burst into a dead body
+aim_corpse;Spine01;0
+sleep;;0.2
+shot;s36g3_01_fp_bodies;0.0
+press;LeftMouseButton
+sleep;;0.3
+shot;s36g3_02_fp_shoot_dead;0.0
+sleep;;0.45
+release;LeftMouseButton
+sleep;;1.2
+shot;s36g3_03_fp_after;0.0
+aim_gib
+sleep;;0.3
+shot;s36g3_04_fp_part;0.0
+expect;gore_corpse_shots;1;60
+# cameras over the scene (exposure raised by 1 EV: the yard is dark)
+cmd;dvor.gore.killall
+tp;200;300;-3380;-90
+sleep;;0.3
+gorecam;1.0;430;70;1100
+sleep;;0.8
+shot;s36g3_05_top;0.0
+gorecam;1.0;300;72;1100;-48 0
+sleep;;0.8
+shot;s36g3_06_oblique_a;0.0
+gorecam;1.0;300;72;1100;-48 120
+sleep;;0.8
+shot;s36g3_07_oblique_b;0.0
+gorecam;1.0;300;72;1100;-48 240
+sleep;;0.8
+shot;s36g3_08_oblique_c;0.0
+gorecam;0.0;300;72;1100;-48 0
+sleep;;0.8
+shot;s36g3_09_oblique_noev;0.0
+view_player
+end

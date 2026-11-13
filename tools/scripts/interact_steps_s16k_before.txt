@@ -1,0 +1,11 @@
+warm
+press;E
+release;E
+wait_stand
+tp;140;800;-1600;180
+shot;s16k_before_facade;1.5
+tp;140;400;-3400;90
+shot;s16k_before_lane;1.2
+tp;140;600;-2400;0
+shot;s16k_before_pg;1.2
+end

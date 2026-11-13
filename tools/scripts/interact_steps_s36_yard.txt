@@ -1,0 +1,51 @@
+# s36 yard: loading at the entrance door, the horde director, the «НЯ!» tasting table, the pink yard, the shop door
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+expect;story_stage;16;16
+expect;horde_active;1;1
+shot;s36y_00_yard;0.0
+sleep;;7.0
+expect;horde_spawned;3;40
+expect;horde_waves;1;3
+expect;horde_spawn_dist;1150;4300
+shot;s36y_01_wave;0.0
+# the tasting table
+tp;200;-1250;-4020;-90
+sleep;;0.5
+expect;horde_stand_dist;0;240
+expect;horde_stand_left;6;6
+shot;s36y_02_stand;0.0
+tap;E
+sleep;;0.25
+tap;E
+sleep;;0.25
+tap;E
+sleep;;0.25
+expect;horde_stand_taken;2;2
+expect;horde_stand_left;4;4
+expect;vice_beer_brand:2;2;2
+# a sip: the whole yard turns pink
+tap;V
+sleep;;0.2
+expect;vice_sel;2;2
+tap;B;0;0;0;start
+sleep;;2.8
+expect;vice_kawaii_w;0.9;1
+look;;-120;-8
+sleep;;0.4
+shot;s36y_03_pink_yard;0.0
+look;;150;-4
+sleep;;2.2
+shot;s36y_04_pink_yard2;0.0
+expect;horde_announcements;1;9
+expect;horde_max_alive;3;22
+# to the shop
+tp;200;-4480;-2650;180
+sleep;;0.7
+expect;story_ended;1;1
+expect;horde_active;0;0
+shot;s36y_05_end;0.0
+end

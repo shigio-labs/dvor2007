@@ -1,0 +1,14 @@
+# s36: top-down views of the way from the home entrance to the shop (to place the tasting table and the spawn points)
+warm
+press;E
+release;E
+wait_stand
+sleep;;0.5
+overview;4.5;-700;-3600;3400
+sleep;;3.0
+shot;s36r_01_east;0.5
+overview;4.5;-3300;-3000;3400
+sleep;;2.5
+shot;s36r_02_west;0.5
+view_player
+end

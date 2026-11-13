@@ -1,0 +1,73 @@
+# s16k8 continuous: wake -> lobby -> out Door_Entrance -> back in -> out -> walk to Matiz -> drive west
+# no tp, no car_place
+warm
+press;E
+release;E
+wait_stand
+log;wake
+# to hall / apt door (south, -Y)
+look;;-90;-2
+walk;;3.0;200
+log;hall
+aimp;;560;-5108;90
+sleep;;0.5
+tap;E;0;0;0;door
+sleep;;1.4
+look;;-90;-2
+walk;;2.0;120
+log;past_apt
+# down toward stairs then lobby (route uses 705/-5535 then 495 then 520/-4640)
+look;;-90;-8
+walk;;2.0;120
+look;;90;0
+walk;;1.5;80
+look;;-90;-10
+walk;;3.0;150
+look;;90;0
+walk;;2.0;100
+look;;0;-4
+walk;;3.0;150
+log;lobbyish
+# face entrance and open
+aimp;;520;-4508;110
+sleep;;0.6
+log;pre_out
+tap;E;0;0;0;door
+sleep;;1.5
+look;;0;-2
+walk;;4.0;200
+log;outside
+# turn around, walk back in
+aimp;;520;-4508;110
+sleep;;0.6
+log;pre_in
+# door already open (toggle once); just walk back
+look;;180;-2
+walk;;4.0;200
+log;back_in
+# out again toward the yard, then east toward the Matiz
+look;;0;-2
+walk;;4.0;200
+log;outside2
+look;;90;-2
+walk;;8.0;400
+look;;45;-2
+walk;;6.0;300
+log;near_matiz
+car_near;;0
+sleep;;0.5
+tap;E;0;0;0;car_enter
+wait;driving;4
+log;driving
+press;W
+sleep;;5.0
+release;W
+car_log;drive_west
+press;S
+sleep;;1.5
+release;S
+wait;car_stop;6
+tap;E;0;0;0;car_exit
+wait;afoot;3
+log;done
+end

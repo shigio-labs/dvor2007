@@ -1,0 +1,3 @@
+$A=Get-Content D:\dvor2007_work\auto\ed_S9PROBE_20261109_002744\actors.json -Raw | ConvertFrom-Json
+function sh($r){ "{0} [{1}] {2} loc={3} rot={4} s={5} b={6} hid={7} m={8}" -f $r.label,$r.cls,$r.lvl,($r.loc -join ','),($r.rot -join ','),($r.scl -join ','),($r.b -join ','),$r.hid,(($r.meshes|%{ if($_ -and $_[1]){ ($_[1] -split '\.')[-1] } }) -join '|') }
+function mn($r){ ($r.meshes | % { if($_ -and $_[1]){ $_[1] } }) -join '|' }

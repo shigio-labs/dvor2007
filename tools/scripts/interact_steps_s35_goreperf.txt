@@ -1,0 +1,27 @@
+# s35: gore budget perf - baseline, 60 fresh ragdolls + 1200 splats settling, then all frozen (must cost ~ nothing)
+warm
+press;E
+release;E
+wait_stand
+sleep;;7.0
+cmd;dvor.gore.killall
+sleep;;7.0
+measure_start;s35_base
+sleep;;5.0
+measure_stop
+cmd;dvor.gore.stress 60 1200
+sleep;;0.5
+measure_start;s35_settling
+sleep;;4.0
+measure_stop
+sleep;;13.0
+expect;gore_ticking_corpses;0;0
+expect;gore_frozen;60;200
+expect;gore_decals;100;1600
+measure_start;s35_frozen
+sleep;;5.0
+measure_stop
+look;;-60;-75
+sleep;;0.5
+shot;s35p_01_pile;0.0
+end

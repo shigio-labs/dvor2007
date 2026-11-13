@@ -1,0 +1,34 @@
+[2026.11.12-01.03.08:067][106]LogTemp: Display: DVOR_DIALOGUE Серёга: Ну и поспал… Уже вечер. Что там у нас поесть?
+[2026.11.12-01.03.14:392][725]LogTemp: Display: DVOR_AUTO hands check PASS 007_sasha_plays sasha_plays=0.0000 expected 0.0000..0.0000
+[2026.11.12-01.03.14:442][730]LogTemp: Display: DVOR_AUTO hands check PASS 008_tap_E got=door want=door seat=
+[2026.11.12-01.03.16:175][897]LogTemp: Display: DVOR_SASHA voice_start plays=1 duration=5.4074 sound=SW_Sasha_Hello morphs=7
+[2026.11.12-01.03.16:175][897]LogTemp: Display: DVOR_DIALOGUE Саша: О, привет! Там что, дождь? Блин, а я зонт дома забыла…
+[2026.11.12-01.03.16:978][981]LogTemp: Display: DVOR_AUTO hands check PASS 010_route_shop_entry distance_m=5.11 seconds=1.33 remaining_cm=23.8 walk_speed=400
+[2026.11.12-01.03.16:987][982]LogTemp: Display: DVOR_AUTO hands check PASS 011_story_stage story_stage=3 expected 3..3
+[2026.11.12-01.03.16:996][983]LogTemp: Display: DVOR_AUTO hands check PASS 012_sasha_plays sasha_plays=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.03.17:006][984]LogTemp: Display: DVOR_AUTO hands check PASS 013_sasha_audio sasha_audio=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.03.19:147][153]LogTemp: Display: DVOR_AUTO hands check PASS 016_route_bread distance_m=3.70 seconds=1.53 remaining_cm=21.8 walk_speed=400
+[2026.11.12-01.03.19:493][186]LogTemp: Display: DVOR_AUTO hands check PASS 018_tap_E got=shop_add want=shop_add seat=
+[2026.11.12-01.03.19:503][187]LogTemp: Display: DVOR_AUTO hands check PASS 019_shop_basket shop_basket:=1 expected 1..1
+[2026.11.12-01.03.20:719][328]LogTemp: Display: DVOR_AUTO hands check PASS 020_route_south_cross distance_m=4.65 seconds=1.22 remaining_cm=22.4 walk_speed=400
+[2026.11.12-01.03.21:423][400]LogTemp: Display: DVOR_AUTO hands check PASS 021_route_milk distance_m=2.77 seconds=0.70 remaining_cm=23.8 walk_speed=400
+[2026.11.12-01.03.21:701][430]LogTemp: Display: DVOR_SASHA voice_end finishes=1 clock=audio max_mouth=0.714
+[2026.11.12-01.03.21:775][438]LogTemp: Display: DVOR_AUTO hands check PASS 023_tap_E got=shop_add want=shop_add seat=
+[2026.11.12-01.03.21:786][439]LogTemp: Display: DVOR_AUTO hands check PASS 024_shop_basket shop_basket:=2 expected 2..2
+[2026.11.12-01.03.22:130][474]LogTemp: Display: DVOR_DIALOGUE Серёга: Да, льёт. Могу потом проводить. Я пока за хлебом и молоком.
+[2026.11.12-01.03.23:362][612]LogTemp: Display: DVOR_AUTO hands check PASS 025_route_north_cross distance_m=6.10 seconds=1.58 remaining_cm=23.1 walk_speed=400
+[2026.11.12-01.03.24:750][736]LogTemp: Display: DVOR_AUTO hands check PASS 026_route_till_approach distance_m=5.49 seconds=1.39 remaining_cm=21.8 walk_speed=400
+[2026.11.12-01.03.24:930][755]LogTemp: Display: DVOR_AUTO hands check PASS 027_route_till distance_m=0.69 seconds=0.18 remaining_cm=23.7 walk_speed=400
+[2026.11.12-01.03.24:941][756]LogTemp: Display: DVOR_AUTO hands check PASS 028_sasha_finishes sasha_finishes=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.03.24:950][757]LogTemp: Display: DVOR_AUTO hands check PASS 029_sasha_plays sasha_plays=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.03.24:959][758]LogTemp: Display: DVOR_AUTO hands check PASS 030_sasha_mouth sasha_mouth=0.0000 expected 0.0000..0.0050
+[2026.11.12-01.03.25:306][796]LogTemp: Display: DVOR_AUTO hands check PASS 032_tap_E got=shop_scan want=shop_scan seat=
+[2026.11.12-01.03.27:332][ 19]LogTemp: Display: DVOR_DIALOGUE Саша: Хлеб ещё свежий. Молоко у дальней стены. Я здесь, не потеряешь.
+[2026.11.12-01.03.31:317][458]LogTemp: Display: DVOR_AUTO hands check PASS 034_shop_receipts shop_receipts:=1 expected 1..1
+[2026.11.12-01.03.31:324][459]LogTemp: Display: DVOR_AUTO hands check PASS 035_shop_balance shop_balance:=16100 expected 16100..16100
+[2026.11.12-01.03.31:334][460]LogTemp: Display: DVOR_AUTO hands check PASS 036_shop_inventory:bread shop_inventory:bread=1 expected 1..1
+[2026.11.12-01.03.31:342][461]LogTemp: Display: DVOR_AUTO hands check PASS 037_shop_inventory:milk shop_inventory:milk=1 expected 1..1
+[2026.11.12-01.03.31:351][462]LogTemp: Display: DVOR_AUTO hands check PASS 038_story_appointment story_appointment=1 expected 1..1
+[2026.11.12-01.03.31:360][463]LogTemp: Display: DVOR_AUTO hands check PASS 039_story_stage story_stage=4 expected 4..4
+[2026.11.12-01.03.31:370][464]LogTemp: Display: DVOR_AUTO hands check PASS 040_sasha_plays sasha_plays=1.0000 expected 1.0000..1.0000
+[2026.11.12-01.03.31:801][488]LogTemp: Display: DVOR_AUTO interact summary pass=27 fail=0
