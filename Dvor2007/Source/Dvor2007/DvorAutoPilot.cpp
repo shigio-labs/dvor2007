@@ -58,6 +58,8 @@
 #include "DvorAnimal.h"
 #include "DvorYardLife.h"
 #include "DvorHUD.h"
+#include "DvorCaptiveRig.h"
+#include "DvorStake.h"
 #include "Animation/SkeletalMeshActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMeshActor.h"
@@ -863,6 +865,18 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	 else if(bLate){HRecord(Id+TEXT("wait_s37_")+X.S,false,FString::Printf(TEXT("timeout at phase=%d"),Reached));NextWp();}
 	 return;
 	}
+	// stage 38: wait for a moment of the new scenes. S = what: "lines" (A lines of the talk said), "needle" (the doctor is on
+	// his way), "bound" (A = 1 tied / 0 free); C = timeout, s
+	if(X.Op==TEXT("wait_s38")){
+	 auto* S=P->Prologue.Get();const UDvorCaptiveRig* Tie=S?S->Rig.Get():nullptr;
+	 bool bDone=false;FString Got;
+	 if(X.S==TEXT("lines")){bDone=S&&S->LinesShown>=int32(X.A);Got=FString::Printf(TEXT("lines=%d"),S?S->LinesShown:-1);}
+	 else if(X.S==TEXT("needle")){bDone=S&&S->IsNeedle();Got=FString::Printf(TEXT("needle=%d t=%.1f"),bDone?1:0,S?S->GetSceneTime():-1.f);}
+	 else if(X.S==TEXT("bound")){bDone=(Tie&&Tie->IsBound())==(X.A>.5f);Got=FString::Printf(TEXT("bound=%d"),Tie&&Tie->IsBound()?1:0);}
+	 else if(X.S==TEXT("stake")){const UDvorStake* St=S?S->Stake.Get():nullptr;bDone=St&&int32(St->Phase)>=int32(X.A);Got=FString::Printf(TEXT("phase=%d"),St?int32(St->Phase):-1);}   // A = phase of UDvorStake
+	 if(bDone||StepT>(X.C>0?X.C:60.f)){HRecord(Id+TEXT("wait_s38_")+X.S,bDone,FString::Printf(TEXT("%s waited=%.2f"),*Got,StepT));NextWp();}
+	 return;
+	}
 	if(X.Op==TEXT("s37_blood")){
 	 // blood on the screen as a close hit makes it: A = strength, B = sprays
 	 if(P->MeleeKit){P->MeleeKit->ScreenBlood=FMath::Max(P->MeleeKit->ScreenBlood,X.A);P->MeleeKit->AddScreenSplat(X.A,FMath::Max(1,int32(X.B)));}
@@ -959,6 +973,8 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	if (X.Op == TEXT("mouse")) { P->DvorTestMouse(X.A, X.B); NextWp(); return; }
 	if (X.Op == TEXT("wheel")) { P->DvorTestWheel(X.A); NextWp(); return; }
 	if (X.Op == TEXT("look")) { PC->SetControlRotation(FRotator(X.B, X.A, 0.f)); NextWp(); return; }
+	// stage 38: turn the look to a point of the world (A, B, C = X, Y, Z)
+	if (X.Op == TEXT("look_at")) { PC->SetControlRotation((FVector(X.A, X.B, X.C) - P->Camera->GetComponentLocation()).Rotation()); NextWp(); return; }
 	if (X.Op == TEXT("wait_stand"))
 	{
 		if (!P->IsLying()) { Report->SetNumberField(TEXT("getup_s"), StepT); Log(FString::Printf(TEXT("stood up after %.2fs"), StepT)); NextWp(); }
@@ -1054,6 +1070,17 @@ void ADvorAutoPilot::TickInteract(float RealDt)
   auto* A=W->SpawnActor<ACameraActor>(Pos,Rot);A->GetCameraComponent()->SetFieldOfView(74);
   // stage 35: optional exposure bias in S (EV) - review shots of the dark yard
   if(X.Op==TEXT("overview")&&!X.S.IsEmpty()){auto& PS=A->GetCameraComponent()->PostProcessSettings;PS.bOverride_AutoExposureBias=true;PS.AutoExposureBias=FCString::Atof(*X.S);A->GetCameraComponent()->PostProcessBlendWeight=1.f;}
+  PC->SetViewTarget(A);NextWp();return;
+ }
+ if(X.Op==TEXT("worldcam")){
+  // stage 38 (report frames): a camera at a point of the world looking at another point. S = exposure bias (EV, optional),
+  // A, B, C = where it stands, X = "TX TY TZ [FOV]" = what it looks at
+  TArray<FString> T;X.X.ParseIntoArrayWS(T);
+  const FVector Pos(X.A,X.B,X.C);
+  const FVector At=T.Num()>2?FVector(FCString::Atof(*T[0]),FCString::Atof(*T[1]),FCString::Atof(*T[2])):P->GetActorLocation();
+  auto* A=W->SpawnActor<ACameraActor>(Pos,(At-Pos).Rotation());
+  A->GetCameraComponent()->SetFieldOfView(T.Num()>3?FCString::Atof(*T[3]):60.f);A->GetCameraComponent()->bConstrainAspectRatio=false;
+  if(!X.S.IsEmpty()){auto& PS=A->GetCameraComponent()->PostProcessSettings;PS.bOverride_AutoExposureBias=true;PS.AutoExposureBias=FCString::Atof(*X.S);A->GetCameraComponent()->PostProcessBlendWeight=1.f;}
   PC->SetViewTarget(A);NextWp();return;
  }
  if(X.Op==TEXT("handcam")){
@@ -1406,6 +1433,45 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("s37c_stroke_gap"))N=Sc?Sc->StrokeGap:-1;else if(K==TEXT("s37c_stroke_far"))N=Sc?Sc->StrokeFar:-1;else if(K==TEXT("s37c_path"))N=Beast&&Beast->HasStrokePath()?1:0;
    else if(K==TEXT("s37c_scratches"))N=Sc?Sc->Scratches:-1;else if(K==TEXT("s37c_cig_way"))N=P->Hands?P->Hands->CigWay():-2;
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f"),*K,N,X.A,X.B);
+  }
+		else if(K.StartsWith(TEXT("s38_"))){
+   // stage 38: the tied hero (body, ropes, the chair facing the captors), the talk of the captors, the stake on the stairs
+   float N=-1.f;auto* S=P->Prologue.Get();const UDvorCaptiveRig* Tie=S?S->Rig.Get():nullptr;
+   auto Lash=[](const FString& Name)->int32{return Name==TEXT("wrists")?0:(Name==TEXT("thighs")?1:(Name==TEXT("belly")?2:(Name==TEXT("chest")?3:(Name==TEXT("shin_l")?4:(Name==TEXT("shin_r")?5:-1)))));};
+   if(K==TEXT("s38_bound"))N=Tie&&Tie->IsBound()?1:0;else if(K==TEXT("s38_lashings"))N=Tie?Tie->Lashings:-1;else if(K==TEXT("s38_rope_cm"))N=Tie?Tie->RopeLength:-1;
+   else if(K==TEXT("s38_wrist_gap"))N=Tie?Tie->WristGap:-1;else if(K==TEXT("s38_rope_err"))N=Tie?Tie->MaxWristRopeError:-1;else if(K==TEXT("s38_loose"))N=Tie?Tie->LooseCoils:-1;
+   else if(K==TEXT("s38_seen"))N=Tie?(Arg==TEXT("body")?Tie->BodySeenSeconds:(Lash(Arg)>=0?Tie->SeenSeconds[Lash(Arg)]:-1.f)):-1;
+   else if(K==TEXT("s38_inview"))N=Tie&&Lash(Arg)>=0&&Tie->InView(Lash(Arg))?1:0;
+   else if(K==TEXT("s38_chair_error"))N=S?S->ChairFacingError:-1;
+   else if(K==TEXT("s38_chair_front")){N=-1;if(S&&Tie){const FVector Front=FRotator(0,S->GetChairYaw(),0).RotateVector(FVector(0,1,0));N=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(float(Front|Tie->Front()),-1.f,1.f)));}}
+   else if(K==TEXT("s38_lines"))N=S?S->LinesShown:-1;else if(K==TEXT("s38_script"))N=S?S->ScriptLines:-1;else if(K==TEXT("s38_needle"))N=S&&S->IsNeedle()?1:0;
+   else if(K==TEXT("s38_body_visible"))N=(P->GetMesh()->IsVisible()&&!P->GetMesh()->bOwnerNoSee)?1:0;
+   else if(K==TEXT("s38_pitch"))N=FRotator::NormalizeAxis(P->Camera->GetComponentRotation().Pitch);
+   else if(K==TEXT("s38_sheet_cm")||K==TEXT("s38_sheet_off"))
+   {
+    FVector At;
+    if(S&&S->SheetPoint(At))
+    {
+     const FVector To=At-P->Camera->GetComponentLocation();
+     if(K==TEXT("s38_sheet_cm"))N=To.Size();
+     else N=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(float(To.GetSafeNormal()|FRotator(0,S->GetChairFacing(),0).Vector()),-1.f,1.f)));
+    }
+   }
+   else if(K.StartsWith(TEXT("s38_stake_")))
+   {
+    const UDvorStake* St=S?S->Stake.Get():nullptr;
+    if(K==TEXT("s38_stake_phase"))N=St?St->Phase:-1;else if(K==TEXT("s38_stake_hit"))N=St&&St->bHit?1:0;else if(K==TEXT("s38_stake_leg_left"))N=St&&St->bLegLeft?1:0;
+    else if(K==TEXT("s38_stake_victim_down"))N=St&&St->bVictimDown?1:0;else if(K==TEXT("s38_stake_tip_error"))N=St?St->TipError:-1;
+    else if(K==TEXT("s38_stake_flight"))N=St?St->FlightSeconds:-1;else if(K==TEXT("s38_stake_leap"))N=St?St->LeapCm:-1;else if(K==TEXT("s38_stake_drop"))N=St?St->DropCm:-1;
+    else if(K==TEXT("s38_stake_tugs"))N=St?St->Tugs:-1;else if(K==TEXT("s38_stake_bursts"))N=St?St->BloodBursts:-1;else if(K==TEXT("s38_stake_leg_gap"))N=St?St->LegHeadGap():-1;
+    else if(K==TEXT("s38_stake_victim"))N=St&&St->Victim.IsValid()?(St->Victim->IsDown()?2:1):0;
+    else if(K==TEXT("s38_stake_owns"))N=St&&St->Owns()?1:0;else if(K==TEXT("s38_stake_peek"))N=St?St->PeekSeconds:-1;
+   }
+   else if(K==TEXT("s38_knife"))N=P->MeleeKit&&P->MeleeKit->GetWeapon()==EDvorKitWeapon::Knife?1:0;
+   else if(K==TEXT("s38_has_knife"))N=P->MeleeKit&&P->MeleeKit->HasKnife()?1:0;
+   else if(K==TEXT("s38_prompt_key"))N=P->PromptKey;else if(K==TEXT("s38_prompt_icon"))N=P->PromptIcon;
+   else if(K==TEXT("s38_z"))N=P->GetActorLocation().Z;else if(K==TEXT("s38_y"))N=P->GetActorLocation().Y;
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s%s%s=%.2f expected %.2f..%.2f"),*K,Arg.IsEmpty()?TEXT(""):TEXT(":"),*Arg,N,X.A,X.B);
   }
 		else if(K.StartsWith(TEXT("s37b_"))){
    // stage 37b: the scenes (street door, computer, stroking), the living animals, the sliding doors of the shop

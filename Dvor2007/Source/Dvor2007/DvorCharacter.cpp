@@ -258,7 +258,8 @@ void ADvorCharacter::EndOpening(const FRotator& ViewRot)
 void ADvorCharacter::TickBodyView(float Dt)
 {
 	USkeletalMeshComponent* M = GetMesh();
-	if (!M || !M->GetSkeletalMeshAsset() || (Opening && Opening->Owns())) return;
+	// stage 38: the tied hero's body sits on the chair - the story places it
+	if (!M || !M->GetSkeletalMeshAsset() || (Opening && Opening->Owns()) || (Prologue && Prologue->OwnsBody())) return;
 	APlayerController* PC = Cast<APlayerController>(Controller);
 	const bool OwnView = PC && PC->GetViewTarget() == this;
 	const float Pitch = PC ? FRotator::NormalizeAxis(PC->GetControlRotation().Pitch) : 0.f;
@@ -502,7 +503,8 @@ void ADvorCharacter::Tick(float DeltaSeconds)
  if(LegendT>0.f)LegendT-=DeltaSeconds;
  if(ParryMarkT>0.f)ParryMarkT-=DeltaSeconds;
  // Captivity / breakout: the story owns the camera and the prompt, presentation still runs (camera offsets).
- if(Prologue&&Prologue->CaptiveView()){Prompt.Empty();Hint.Empty();TickPresentation(DeltaSeconds);return;}
+ // (stage 38: the stake scene on the stairs shows its own key - F with the club)
+ if(Prologue&&Prologue->CaptiveView()){Prompt.Empty();Hint.Empty();Prologue->StakePrompt(PromptKey,PromptIcon,PromptRing);TickPresentation(DeltaSeconds);return;}
  if(Prologue&&Prologue->LookLocked()){Prompt.Empty();Hint.Empty();return;}
 	TickCombat(DeltaSeconds);
  TickMoveFeel(DeltaSeconds);
@@ -1384,7 +1386,8 @@ void ADvorCharacter::TickPresentation(float Dt)
  {
   // Stage 37: the body is in the first-person frame. The awakening poses it itself; the kick has its own leg, the slide
   // drops the camera into the chest - for these two the owner does not see the body (its shadow stays).
-  const bool OpeningBody=Opening&&Opening->Owns();
+  // Stage 38: tied to the chair he sees his own body with the ropes on it (the story poses it).
+  const bool OpeningBody=(Opening&&Opening->Owns())||(Prologue&&Prologue->OwnsBody());
   GetMesh()->SetVisibility(OpeningBody||(Active&&!(Prologue&&Prologue->HideBody())&&!(Scenes&&Scenes->HideBody())));
   GetMesh()->SetOwnerNoSee(!OpeningBody&&(bSliding||SlideDrop>1.f||(StrikeTime>=0&&StrikeKind==2)));
   TickBodyView(Dt);

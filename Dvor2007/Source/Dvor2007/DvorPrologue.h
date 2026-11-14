@@ -7,6 +7,8 @@ class ADvorCharacter;
 class ASkeletalMeshActor;
 class AStaticMeshActor;
 class ADvorEnemy;
+class UDvorCaptiveRig;
+class UDvorStake;
 
 /** Story stages. Old numbers kept (tests read them); stage 30 values are appended, use Order() to compare. */
 UENUM()
@@ -50,6 +52,25 @@ public:
  bool InputLocked() const { return MoveLocked(); }
  bool CaptiveView() const;
  bool HideBody() const;
+ /** Stage 38: the tied hero sees his own body on the chair - the story places it (not the character's body view). */
+ bool OwnsBody() const;
+ UPROPERTY(Transient) TObjectPtr<UDvorCaptiveRig> Rig;
+ /** Stage 38, the talk in captivity: lines said so far in this run of the scene, lines of the whole script, the scene
+  *  time the doctor started toward the hero with the needle (-1 before that). */
+ int32 LinesShown=0,ScriptLines=0;
+ /** Stage 38 «Осиновый кол»: the scene on the stairs between the cleared flat and the way down (see DvorStake.h). */
+ UPROPERTY(Transient) TObjectPtr<UDvorStake> Stake;
+ bool StakeOwns() const;
+ /** The prompt of the scene for the character (pictures). */
+ void StakePrompt(int32& Key,int32& Icon,float& Ring) const;
+ float NeedleAt=-1.f;
+ bool IsNeedle() const { return NeedleAt>=0.f; }
+ /** Degrees between the front of the chair and the way to the middle of the captors (0 = the chair faces them). */
+ float ChairFacingError=0.f;
+ float GetChairYaw() const { return ChairYaw; }
+ // stage 38 (autotest): where the consent form the cat holds out is
+ bool SheetPoint(FVector& Out) const { if(!Sheet.IsValid())return false; Out=Sheet->GetActorLocation(); return true; }
+ float GetChairFacing() const { return ChairFacing; }
  bool InCaptivity() const { return Enabled&&Stage==EDvorPrologue::Captive; }
  bool GetCameraOffset(FRotator& R,FVector& L) const;
  bool TryInteract();
@@ -129,7 +150,7 @@ private:
  void BuildStand(const FVector& At,float Yaw);
  void Announce(const FString& Text,float Seconds=4.8f);
  struct FLine {FString Who,Text;float Seconds;FName Cue;};
- struct FPuppet { TWeakObjectPtr<ASkeletalMeshActor> A; FString Species; FVector Stand=FVector::ZeroVector; FRotator Facing=FRotator::ZeroRotator;
+ struct FPuppet { TWeakObjectPtr<ASkeletalMeshActor> A; FString Species; FVector Stand=FVector::ZeroVector,Home=FVector::ZeroVector; FRotator Facing=FRotator::ZeroRotator;
   FVector SmL=FVector::ZeroVector,SmR=FVector::ZeroVector,SmLook=FVector::ZeroVector; bool bSm=false,bWalking=false; };
  TArray<FLine> Pending;
  TWeakObjectPtr<ADvorCharacter> Player;
@@ -173,6 +194,15 @@ private:
  void ClearCaptiveFocus();
  FVector ViewFrom;FRotator ViewRotation;
  FVector ChairSpot=FVector(600,-4700,680);float ChairFacing=-90.f;
+ // stage 38: the chair stands the way the tied man looks (it used to stand sideways); the doctor acts on his own clock
+ float ChairYaw=180.f,RaccoonT=0.f,NextLineAt=0.f,InjectAt=0.f,SheetAt=-1.f,TalkW[4]={0.f,0.f,0.f,0.f};
+ bool bPrep=false,bRockEver=false;
+ TWeakObjectPtr<AActor> Sheet;
+ void PlaceChair();
+ void UpdateRig(float Dt,bool bCamera,float Strain);
+ void CreateSheet();
+ void TickStakeScene(float Dt);
+ bool bStakeDone=false;
  TWeakObjectPtr<AActor> SceneCamera;
  void SetStage(EDvorPrologue Value,const FString& Task);
  void PrepareWorld();

@@ -3,7 +3,12 @@
 warm
 press;E
 release;E
-sleep;;14.2
+# stage 38: while the captors talk there is no pendulum; it comes up when the doctor walks in with the needle
+sleep;;6.0
+expect;s37_hud_text;0;0
+expect;s37_hud_icons;0;1
+wait_s38;needle;0;0;120
+sleep;;0.7
 expect;story_stage;10;10
 expect;s37_hud_text;0;0
 expect;s37_hud_icons;2;12

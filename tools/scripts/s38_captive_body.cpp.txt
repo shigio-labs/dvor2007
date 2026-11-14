@@ -1,0 +1,177 @@
+void UDvorPrologue::CreateSheet()
+{
+ // the consent form the cat holds out: a sheet of paper with lines of print, a box with a tick and a place for the signature
+ if(AActor* Old=Sheet.Get())Old->Destroy();
+ AActor* A=GetWorld()->SpawnActor<AActor>();if(!A)return;
+ auto* Root=NewObject<USceneComponent>(A);A->SetRootComponent(Root);Root->RegisterComponent();
+ A->Tags.Add(TEXT("DvorCaptiveSheet"));Spawned.Add(A);
+ UStaticMesh* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+ UMaterialInterface* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Dvor2007/Materials/Instances/MI_Col_CigPaper.MI_Col_CigPaper"));
+ // the sheet faces -X of the actor (toward the hero when the actor looks at him): X = thickness, Y = across, Z = up
+ auto Part=[&](const FVector& L,const FVector& Size,const FLinearColor& Tint)
+ {
+  auto* C=NewObject<UStaticMeshComponent>(A);C->SetupAttachment(Root);C->SetStaticMesh(Cube);
+  C->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->SetCanEverAffectNavigation(false);C->SetCastShadow(false);
+  if(Mat)if(auto* MID=UMaterialInstanceDynamic::Create(Mat,C)){MID->SetVectorParameterValue(TEXT("Tint"),Tint);C->SetMaterial(0,MID);}
+  C->SetRelativeLocation(L);C->SetRelativeScale3D(Size/100.f);C->RegisterComponent();
+ };
+ const FLinearColor Paper(.78f,.76f,.7f),Ink(.03f,.03f,.035f),Pink(.85f,.25f,.5f);
+ Part(FVector(0,0,0),FVector(.12f,21.f,29.7f),Paper);
+ Part(FVector(.1f,0,12.2f),FVector(.1f,13.f,1.5f),Pink);                       // the heading of «Гармония»
+ for(int32 I=0;I<9;++I)Part(FVector(.1f,(I%3==2)?2.f:0.f,8.6f-I*1.75f),FVector(.1f,(I%3==2)?13.f:17.f,.42f),Ink);
+ // the box with the tick and the line for the signature
+ Part(FVector(.1f,-7.2f,-9.6f),FVector(.1f,2.2f,.22f),Ink);Part(FVector(.1f,-7.2f,-11.6f),FVector(.1f,2.2f,.22f),Ink);
+ Part(FVector(.1f,-8.2f,-10.6f),FVector(.1f,.22f,2.2f),Ink);Part(FVector(.1f,-6.2f,-10.6f),FVector(.1f,.22f,2.2f),Ink);
+ Part(FVector(.14f,-7.3f,-10.5f),FVector(.1f,1.5f,.5f),Pink);
+ Part(FVector(.1f,1.8f,-11.4f),FVector(.1f,11.f,.2f),Ink);
+ Sheet=A;
+}
+
+void UDvorPrologue::PlaceChair()
+{
+ // the rocking chair: tips about the line of its legs on the side it leans to
+ const FQuat Q=FQuat(FVector(0,1,0),FMath::DegreesToRadians(RockAngle))*FRotator(0,ChairYaw,0).Quaternion();
+ for(auto* A:{ChairBody.Get(),ChairLeg.Get()})if(A)A->SetActorLocationAndRotation(ChairSpot+FVector(RockAngle*.6f,0,FMath::Abs(RockAngle)*.25f),Q);
+}
+
+void UDvorPrologue::UpdateRig(float Dt,bool bCamera,float Strain)
+{
+ if(!Rig||!Rig->IsBound())return;
+ FRotator Look(-6.f,0.f,0.f);
+ if(auto* C=PC()){const FRotator CR=C->GetControlRotation();Look=FRotator(FRotator::NormalizeAxis(CR.Pitch),FRotator::NormalizeAxis(CR.Yaw-ChairFacing),0.f);}
+ const FTransform Now=ChairBody.IsValid()?ChairBody->GetActorTransform():FTransform(FRotator(0,ChairYaw,0),ChairSpot);
+ Rig->Update(Dt,Now,Look,bCamera,Strain);
+}
+
+void UDvorPrologue::StartCaptive()
+{
+ auto* P=Player.Get();if(!P)return;
+ SceneTime=0;ScriptLine=0;RockAngle=RockVel=0;RockSign=0;bRockUsed=false;RockMeter=0;DangerMeter=0;bTipped=false;bInjected=false;Title.Empty();SubTitle.Empty();StoryPrompt.Empty();
+ RockBufDir=RockBufT=0.f;RockCueDir=RockCueGlow=RockPushFlash=RockPushQuality=0.f;ClearCaptiveFocus();EndSlowMo();HitTime=-1.f;
+ for(auto& C:ChairChunks)if(C.IsValid())C->Destroy();ChairChunks.Reset();
+ CaptorDrift=ChairFloorError=ChairTravel=PickupHandError=0.f;LowestFallEye=10000.f;AutoLegPickups=0;bLegGripped=false;
+ Pending.Empty();LineLeft=0;CreakCool=PrevRockVel=0;
+ for(auto* A:{ChairBroken.Get(),LegPickup.Get()})if(A)A->Destroy();
+ ChairBroken.Reset();LegPickup.Reset();
+ if(AActor* Old=Sheet.Get())Old->Destroy();Sheet.Reset();
+ // stage 38: the talk and the doctor's clock. A second try starts at the fox's last word, not from the awakening.
+ ScriptLines=int32(UE_ARRAY_COUNT(CaptiveScript));LinesShown=0;NeedleAt=-1.f;SheetAt=-1.f;InjectAt=0.f;bRockEver=false;
+ bPrep=CaptiveTries>0;RaccoonT=CaptiveTries>0?14.f:0.f;
+ ScriptLine=CaptiveTries>0?CaptiveNeedleLine-1:0;NextLineAt=CaptiveTries>0?1.6f:1.8f;
+ for(float& W:TalkW)W=0.f;
+ SetStage(EDvorPrologue::Captive,TEXT(""));
+ if(SceneCamera.IsValid())SceneCamera->Destroy();
+ if(auto* C=PC())C->SetViewTargetWithBlend(P,0.f);
+ P->GetMesh()->SetHiddenInGame(false);
+ // The desk chair is the one they tied him to.
+ if(HiddenDeskChair.Num()==0)for(TActorIterator<AActor> It(GetWorld());It;++It)
+  if(It->GetActorNameOrLabel().StartsWith(TEXT("S16K_Mesh_Chair"))){It->SetActorHiddenInGame(true);It->SetActorEnableCollision(false);HiddenDeskChair.Add(*It);}
+ // stage 38: the chair looks where the tied man looks - at the captors (it stood a quarter turn off: he sat across it)
+ ChairYaw=ChairFacing+CvChairYaw.GetValueOnGameThread();
+ const FTransform ChairXf(FRotator(0,ChairYaw,0),ChairSpot,FVector(.01f));
+ if(!ChairBody.IsValid())ChairBody=SpawnProp(TEXT("/Game/Dvor2007/ThirdParty/Meshy/Room/chair_wooden_breakable/chair_body.chair_body"),ChairXf,false,TEXT("DvorCaptiveChair"));
+ if(!ChairLeg.IsValid())ChairLeg=SpawnProp(TEXT("/Game/Dvor2007/ThirdParty/Meshy/Room/chair_wooden_breakable/chair_leg_FL.chair_leg_FL"),ChairXf,false,TEXT("DvorCaptiveChair"));
+ for(auto* A:{ChairBody.Get(),ChairLeg.Get()})if(A){A->SetActorTransform(ChairXf);A->SetActorHiddenInGame(false);}
+ P->GetCharacterMovement()->StopMovementImmediately();P->GetCharacterMovement()->DisableMovement();
+ P->SetActorLocation(ChairSpot+FVector(0,6,92),false,nullptr,ETeleportType::TeleportPhysics);
+ P->SetActorRotation(FRotator(0,ChairFacing,0));
+ P->Camera->bUsePawnControlRotation=true;P->Camera->SetRelativeRotation(FRotator::ZeroRotator);P->Camera->ClearAdditiveOffset();
+ P->Camera->SetRelativeLocation(FVector(0,0,P->EyeHeight-38.f));
+ // he comes to with his head down: the first thing he sees is his own tied hands
+ if(auto* C=PC())C->SetControlRotation(FRotator(-56,ChairFacing,0));
+ if(P->MeleeKit)P->MeleeKit->TakeAll();
+ if(P->Hands){P->Hands->AddTickPrerequisiteComponent(this);P->Hands->Interrupt(TEXT("captivity"));P->Hands->SetStoryPose(FVector::ZeroVector,FQuat::Identity,FVector::ZeroVector,FQuat::Identity,0,0,0);}
+ PrepareWorld();SetupPuppets();
+ // stage 38: his own body on the chair and the ropes (the clothes line from his balcony)
+ if(!Rig){Rig=NewObject<UDvorCaptiveRig>(P);Rig->RegisterComponent();}
+ const bool bTied=Rig->Begin(P,FTransform(FRotator(0,ChairYaw,0),ChairSpot),ChairFacing);
+ UpdateRig(0.f,true,0.f);
+ // how the chair stands to the captors: its front against the way to the middle of them
+ {
+  FVector Mid=FVector::ZeroVector;int32 N=0;
+  for(const FPuppet& Pp:Puppets)if(Pp.A.IsValid()){Mid+=Pp.Stand;++N;}
+  ChairFacingError=0.f;
+  if(N>0)
+  {
+   const FVector To=(Mid/float(N)-ChairSpot).GetSafeNormal2D();
+   // the model's front is its +Y
+   const FVector Front=FRotator(0,ChairYaw,0).RotateVector(FVector(0,1,0));
+   ChairFacingError=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(float(Front|To),-1.f,1.f)));
+  }
+ }
+ Black=1;
+ UE_LOG(LogTemp,Display,TEXT("DVOR_STORY captive start tries=%d puppets=%d tied=%d chair_yaw=%.0f facing_error=%.1f lines=%d"),CaptiveTries,Puppets.Num(),bTied?1:0,ChairYaw,ChairFacingError,ScriptLines);
+}
+void UDvorPrologue::TickCaptive(float Dt)
+{
+ auto* P=Player.Get();if(!P)return;SceneTime+=Dt;const float T=SceneTime;
+ // Waking up: two heavy blinks.
+ if(!bInjected)Black=FMath::Clamp(1.f-Ease(T/1.7f)+.55f*Bump(T,.85f,1.3f),0.f,1.f);
+ // The talk: one line after another, each stays as long as it takes to read; the cues move the doctor and the cat.
+ if(!bInjected&&ScriptLine<ScriptLines&&T>=NextLineAt)
+ {
+  const FCaptiveLine& L=CaptiveScript[ScriptLine];
+  const float Sec=FMath::Max(1.5f,FCString::Strlen(L.Text)/FMath::Max(8.f,CvTalkPace.GetValueOnGameThread())+.8f);
+  Say(L.Who,L.Text,Sec);
+  NextLineAt=T+Sec+.15f;++ScriptLine;++LinesShown;
+  if(L.Cue==1)bPrep=true;
+  if(L.Cue==2){NeedleAt=T;RaccoonT=FMath::Max(RaccoonT,19.f);}
+  if(L.Cue==3){SheetAt=T;CreateSheet();}
+ }
+ // the doctor's clock: draws the serum (up to 8), shows the syringe from his first words (8..19), walks in and brings the needle (19..30)
+ if(IsNeedle())RaccoonT+=Dt;
+ else RaccoonT=FMath::Min(RaccoonT+Dt,bPrep?18.9f:7.9f);
+ if(bPrep&&RaccoonT<8.f)RaccoonT=8.f;
+ if((IsNeedle()||bRockEver||CaptiveTries>0)&&!bInjected)StoryPrompt=TEXT("A / D — раскачать стул: жми туда, куда он идёт, сильнее всего — на середине маха");
+ // The cast stays planted throughout captivity; preparation is a hand gesture, never a patrol.
+ DangerMeter=FMath::Clamp((RaccoonT-19.f)/NeedleSeconds,0.f,1.f);
+ TickPuppets(Dt);
+ // Look stays free but limited to what a tied man can turn to. He comes to with the head down on his own tied hands.
+ if(auto* C=PC()){const FRotator CR=C->GetControlRotation();
+  const float Wake=CaptiveTries>0?0.f:1.f-Ease((T-1.5f)/1.7f);
+  const float Y=FMath::Clamp(FRotator::NormalizeAxis(CR.Yaw-ChairFacing),-78.f,78.f)*(1.f-Wake);
+  const float Pi=FMath::Lerp(FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch),CvPitchMin.GetValueOnGameThread(),32.f),-56.f,Wake);
+  // once he has lifted the head the look is the player's; it starts level
+  C->SetControlRotation(FRotator((Wake>0.f&&Wake<.02f)?-6.f:Pi,ChairFacing+Y,0));}
+ // Rocking: a damped pendulum pumped by A/D in time with the swing.
+ if(!bInjected&&T>.5f)
+ {
+  // Stage 34: a press is kept for 0.35 s and lands as soon as the chair swings that way (early presses are no longer
+  // lost or turned into a brake). One push per half swing; it is strongest through the middle of the swing and weak at the
+  // ends, so a rhythm tips the chair in ~3 s while mashing at the ends stalls. A retry gives a wider margin.
+  if(auto* C=PC())
+  {
+   if(C->WasInputKeyJustPressed(EKeys::A)||C->WasInputKeyJustPressed(EKeys::Left)){RockBufDir=-1.f;RockBufT=.35f;UE_LOG(LogTemp,Display,TEXT("DVOR_ROCK press A t=%.2f ang=%.1f vel=%.1f used=%d"),T,RockAngle,RockVel,bRockUsed?1:0);}
+   if(C->WasInputKeyJustPressed(EKeys::D)||C->WasInputKeyJustPressed(EKeys::Right)){RockBufDir=1.f;RockBufT=.35f;UE_LOG(LogTemp,Display,TEXT("DVOR_ROCK press D t=%.2f ang=%.1f vel=%.1f used=%d"),T,RockAngle,RockVel,bRockUsed?1:0);}
+  }
+  RockBufT-=Dt;
+  const float Omega=4.58f;   // sqrt(21): ~1.37 s swing period
+  const float Amp=FMath::Sqrt(FMath::Square(RockAngle)+FMath::Square(RockVel/Omega));
+  const bool AtRest=Amp<1.5f;
+  if(RockBufT>0.f&&!bRockUsed&&(AtRest||RockVel*RockBufDir>3.f))
+  {
+   const float Q=AtRest?1.f:FMath::Clamp(1.f-FMath::Abs(RockAngle)/FMath::Max(4.f,Amp),CaptiveTries>0?.6f:.5f,1.f);
+   RockVel+=RockBufDir*(26.f+.12f*FMath::Abs(RockVel))*Q*(CaptiveTries>0?1.15f:1.f);
+   bRockUsed=true;RockSign=RockBufDir>0.f?1:-1;RockBufT=0.f;RockPushFlash=1.f;RockPushQuality=Q;bRockEver=true;
+   UE_LOG(LogTemp,Display,TEXT("DVOR_ROCK push dir=%.0f q=%.2f t=%.2f ang=%.1f vel=%.1f amp=%.1f"),RockBufDir,Q,T,RockAngle,RockVel,Amp);
+   if(P->MeleeHard)UGameplayStatics::PlaySoundAtLocation(this,P->MeleeHard,ChairSpot,.16f+.22f*Q,.48f+.25f*Q);
+  }
+  RockPushFlash=FMath::Max(0.f,RockPushFlash-Dt*3.f);
+  RockCueDir=RockVel>3.f?1.f:(RockVel<-3.f?-1.f:0.f);
+  RockCueGlow=AtRest?1.f:FMath::Clamp(1.f-FMath::Abs(RockAngle)/FMath::Max(4.f,Amp),0.f,1.f);
+  // ~1.37 s swing period.
+  RockVel+=(-21.f*RockAngle-.3f*RockVel)*Dt;RockAngle+=RockVel*Dt;
+  {const int32 Sg=RockVel>6.f?1:(RockVel<-6.f?-1:RockSign);if(Sg!=RockSign){RockSign=Sg;bRockUsed=false;}}
+  CreakCool-=Dt;
+  if(FMath::Sign(RockVel)!=FMath::Sign(PrevRockVel)&&FMath::Abs(RockAngle)>5.f&&CreakCool<=0.f&&P->MeleeHard){UGameplayStatics::PlaySoundAtLocation(this,P->MeleeHard,ChairSpot,.25f,.55f);CreakCool=.3f;}
+  PrevRockVel=RockVel;
+  RockMeter=FMath::Max(FMath::Abs(RockAngle)/15.f,RockMeter-Dt*.6f);
+  PlaceChair();
+  if(FMath::Abs(RockAngle)>15.f){UpdateRig(Dt,true,1.f);StartBreakout();return;}
+ }
+ // stage 38: the body, the eyes and the ropes go with the chair; a push strains the wrists against the rope
+ UpdateRig(Dt,true,RockPushFlash);
+ // Too slow: the vaccine goes in, the scene restarts.
+ if(RaccoonT>19.f+NeedleSeconds&&!bTipped&&!bInjected){bInjected=true;InjectAt=T;Flash=1.f;StoryPrompt.Empty();Title=TEXT("ВАКЦИНА ВВЕДЕНА…");SubTitle=TEXT("Раскачивай стул: один толчок на каждый мах, в ту сторону, куда он идёт");LineLeft=0;}
+ if(bInjected){Black=Ease((T-InjectAt)/.7f);if(T>InjectAt+3.5f){++CaptiveTries;StartCaptive();}}
+}

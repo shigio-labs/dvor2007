@@ -32,6 +32,8 @@ public:
  void Give(EDvorKitWeapon W,bool bEquip=true);
  void Equip(EDvorKitWeapon W);
  void TakeAll();
+ /** Stage 38: a weapon is gone for good (the chair leg left in a head). The hand is empty until another is equipped. */
+ void Lose(EDvorKitWeapon W);
  /** Cinematic pickup: pose the actual viewmodel without input, sway or equip pop. Normal TickKit resumes from here. */
  void SetCinematicGrip(const FVector& Location,const FRotator& Rotation);
  bool IsArmed() const { return Weapon!=EDvorKitWeapon::None; }

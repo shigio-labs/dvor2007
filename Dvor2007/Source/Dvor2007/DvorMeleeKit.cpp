@@ -175,6 +175,15 @@ void UDvorMeleeKit::TakeAll()
  // Hide the old weapon and clear the equip recoil in this frame, not on the next gameplay tick.
  SetCinematicGrip(CurL,CurR);
 }
+void UDvorMeleeKit::Lose(EDvorKitWeapon W)
+{
+ if(W==EDvorKitWeapon::ChairLeg)bHasLeg=false;
+ if(W==EDvorKitWeapon::Knife)bHasKnife=false;
+ if(Weapon==W){Weapon=EDvorKitWeapon::None;MoveT=-1.f;MoveId=-1;bCharging=false;Buffered=-1;bPrevTip=false;}
+ if(LegMesh)LegMesh->SetVisibility(Weapon==EDvorKitWeapon::ChairLeg);
+ if(KnifeMesh)KnifeMesh->SetVisibility(Weapon==EDvorKitWeapon::Knife);
+ Shown=Weapon;LastEvent=TEXT("lost");
+}
 void UDvorMeleeKit::SetCinematicGrip(const FVector& Location,const FRotator& Rotation)
 {
  CurL=Location;CurR=Rotation;EquipT=1.f;MoveT=-1.f;MoveId=-1;Buffered=-1;bCharging=false;bPrevTip=false;

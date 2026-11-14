@@ -1,7 +1,15 @@
 # Stage 37 regression: the scenarios of the new opening (stages 37, 37b, 37c) + the whole stage 36 list (17 scenarios).
+# Stage 38 added two: "tied" (the hero tied to the chair, the whole talk of the captors, the ropes left on the floor) and
+# "stake" (the chair leg driven into the head of the furry on the landing below).
 # The shop scenario runs with -DvorQuickWake: it checks the shop, not the awakening (the awakening has its own scenarios).
-# Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...]
-param([string[]]$Only=@())
+# Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...] [-NeedGb 18 [-WaitMin 240]]
+# Stage 38, -NeedGb: the test game takes 12-15 GB of memory at once, and the author runs other heavy things on this PC
+# (an Android emulator, a game launcher). With -NeedGb the list is patient: before every scenario it waits (up to -WaitMin
+# minutes) until Windows has that much to give (free commit + the room the page file has left on C:), and until no other
+# -game instance runs (the author playing). A scenario the memory watchdog ended is run again, up to three times.
+param([string[]]$Only=@(),[double]$NeedGb=0,[int]$WaitMin=240)
+function MemGb { $os=Get-CimInstance Win32_OperatingSystem; [math]::Round($os.FreeVirtualMemory/1MB + [math]::Max(0,((Get-PSDrive C).Free/1GB)-0.9),1) }
+function GameRuns { [bool](Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | ? { $_.CommandLine -match '-game' }) }
 $R='D:\dvor2007_work\scripts\run_auto_s30.ps1'
 $S='D:\dvor2007_work\scripts'
 $fight='-DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup -DvorStoryAutoAim'
@@ -11,6 +19,8 @@ $list=@(
  @{n='hud';     e="-DvorSteps=`"$S\interact_steps_s37_hud.txt`" -DvorStory -DvorQuickWake"},
  @{n='fighthud';e="-DvorSteps=`"$S\interact_steps_s37_fight.txt`" $fight"},
  @{n='captive'; e="-DvorSteps=`"$S\interact_steps_s37_captive.txt`" -DvorStory -DvorStoryJump=captive"},
+ @{n='tied';    e="-DvorSteps=`"$S\interact_steps_s38_captive.txt`" -DvorStory -DvorStoryJump=captive"},
+ @{n='stake';   e="-DvorSteps=`"$S\interact_steps_s38_stake.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
  @{n='desk';    e="-DvorSteps=`"$S\interact_steps_s37b_desk.txt`" -DvorStory -DvorQuickWake"},
  @{n='pets';    e="-DvorSteps=`"$S\interact_steps_s37b_pets.txt`" -DvorStory -DvorQuickWake"},
  @{n='door';    e="-DvorSteps=`"$S\interact_steps_s37b_door.txt`" -DvorStory -DvorQuickWake"},
@@ -36,11 +46,24 @@ $list=@(
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }
- $o = & $R -Scenario interact -Tag ("s37r_"+$t.n) -ResX 1600 -ResY 900 -TimeoutSec 600 -Extra $t.e 2>&1
+ for($try=1;$try -le 3;$try++){
+  if($NeedGb -gt 0){
+   $dl=(Get-Date).AddMinutes($WaitMin); $told=$false
+   while(((MemGb) -lt $NeedGb -or (GameRuns)) -and (Get-Date) -lt $dl){
+    if(-not $told){ "          ($(Get-Date -Format 'HH:mm') waiting: memory $(MemGb) of $NeedGb GB, other game running: $(GameRuns))"; $told=$true }
+    Start-Sleep -Seconds 30 }
+   if($told){ "          ($(Get-Date -Format 'HH:mm') going on: memory $(MemGb) GB)" }
+  }
+  $o = & $R -Scenario interact -Tag ("s37r_"+$t.n) -ResX 1600 -ResY 900 -TimeoutSec 600 -Extra $t.e 2>&1
+  if($NeedGb -le 0 -or -not ($o | Select-String -Pattern 'WATCHDOG|BLOCKER')){ break }
+  "          (try $try of $($t.n) was ended for memory or refused: $(($o | Select-String -Pattern 'WATCHDOG|BLOCKER' | Select-Object -First 1).Line)"
+  Start-Sleep -Seconds 15
+ }
  $sum = ($o | Select-String -Pattern 'interact summary' | Select-Object -Last 1)
  $fails = ($o | Select-String -Pattern 'check FAIL' | ForEach-Object { ($_.Line -replace '^.*DVOR_AUTO hands check ','') -replace ' \| corpses=.*$','' })
- $fatal = ($o | Select-String -Pattern 'Fatal|TIMEOUT|WATCHDOG|BLOCKER' | Select-Object -First 2)
- $outDir = (($o | Select-String -Pattern 'out=(\S+)' | Select-Object -First 1).Matches.Groups[1].Value)
+ $fatal = ($o | Select-String -Pattern 'Fatal|TIMEOUT|WATCHDOG|BLOCKER|unanswered message box' | Select-Object -First 2)
+ $om = ($o | Select-String -Pattern 'out=(\S+)' | Select-Object -First 1)
+ $outDir = $(if($om){ $om.Matches.Groups[1].Value } else { '' })   # a refused start prints no out=
  "{0,-9} {1}  {2}" -f $t.n, ($(if($sum){ ($sum.Line -replace '^.*interact summary ','') } else { 'NO SUMMARY' })), $outDir
  if($fails){ $fails | ForEach-Object { "          $_" } }
  if($fatal){ $fatal | ForEach-Object { "          !! $($_.Line.Substring(0,[Math]::Min(200,$_.Line.Length)))" } }

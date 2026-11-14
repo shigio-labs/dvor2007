@@ -16,6 +16,9 @@
 #include "DvorYardLife.h"
 #include "DvorHudAtlas.h"
 #include "DvorAudio.h"
+#include "DvorCaptiveRig.h"
+#include "DvorStake.h"
+#include "HAL/IConsoleManager.h"
 #include "Engine/Texture.h"
 #include "Engine/PointLight.h"
 #include "Components/PointLightComponent.h"
@@ -59,6 +62,51 @@ namespace
   return X;
  }
  constexpr float FallHit=.72f,GripTime=1.9f,RiseStart=2.6f,RiseEnd=4.15f,ControlTime=4.5f;
+ // ---- stage 38: the captivity
+ // The model of the desk chair looks along its own +Y, so it is turned a quarter back from the way the tied man looks.
+ TAutoConsoleVariable<float> CvChairYaw(TEXT("dvor.captive.chairyaw"),-90.f,TEXT("Captive: yaw of the chair model relative to the way the hero looks, degrees."));
+ TAutoConsoleVariable<float> CvPitchMin(TEXT("dvor.captive.pitchmin"),-66.f,TEXT("Captive: how far down the tied hero can look, degrees."));
+ TAutoConsoleVariable<float> CvTalkPace(TEXT("dvor.captive.pace"),21.f,TEXT("Captive: letters per second a line stays on the screen (plus 0.8 s)."));
+ // The talk of the captors (the author's choice of 15.11: the raccoon is the hero's district doctor, the hero swears the way
+ // people do, about a minute before the needle, the shop with Sasha is next on their list). Furries are polite, caring and
+ // never swear. Cues: 1 = the doctor shows the syringe, 2 = he starts toward the hero (the needle; a retry begins one line
+ // before it), 3 = the cat holds out the consent form.
+ struct FCaptiveLine{const TCHAR* Who;const TCHAR* Text;uint8 Cue;};
+ const FCaptiveLine CaptiveScript[]={
+  {TEXT("Лис"),TEXT("Очнулся. Добрый вечер. Не волнуйтесь: вы дома, на своём стуле."),0},
+  {TEXT("Серёга"),TEXT("Вы кто такие, блядь? Развяжите!"),0},
+  {TEXT("Лис"),TEXT("Выездная бригада «Гармонии». Прививаем ваш дом — квартира за квартирой."),0},
+  {TEXT("Лис"),TEXT("В подъезде вы последний. Остальные уже с нами. И, заметьте, никто не жалуется."),0},
+  {TEXT("Гиена"),TEXT("Некому! Хи-хи."),0},
+  {TEXT("Енот"),TEXT("Один укол, Серёжа, — и ты больше никогда не один. И не злишься. Шерсть — это побочное."),1},
+  {TEXT("Серёга"),TEXT("…Серёжа?"),0},
+  {TEXT("Енот"),TEXT("Не узнал. Борис Семёнович, третий участок. Я тебя с пяти лет веду: гланды, ветрянка, справка в военкомат."),0},
+  {TEXT("Серёга"),TEXT("Борис Семёныч?.. Ёб твою мать. Вы же… енот."),0},
+  {TEXT("Енот"),TEXT("Енот. Зато спина прошла. Тридцать лет на участке — ни одного «спасибо». А теперь мне все рады."),0},
+  {TEXT("Гиена"),TEXT("А верёвка ваша, с балкона! Бельё я снял и сложил. Носки — по парам."),0},
+  {TEXT("Кот"),TEXT("Молоко ваше я убрал в холодильник. Почти всё."),0},
+  {TEXT("Лис"),TEXT("Мы ведь вам не просто укол предлагаем. Должность: старший по подъезду."),0},
+  {TEXT("Кот"),TEXT("Соцпакет. Шерсть казённая, хвост на выбор, за квартиру платить не надо."),0},
+  {TEXT("Серёга"),TEXT("Хвост себе в жопу засунь. На выбор."),0},
+  {TEXT("Кот"),TEXT("Командир, время. В десять у нас «Сиксеновочка». Там кассирша — славная девушка. Ей пойдут ушки."),0},
+  {TEXT("Серёга"),TEXT("Сашу не трогайте, суки! Слышите?!"),0},
+  {TEXT("Лис"),TEXT("Вот видите, вам есть ради кого. Доктор, прошу."),0},
+  {TEXT("Енот"),TEXT("Сейчас будет комарик. Пушистый."),2},
+  {TEXT("Кот"),TEXT("И согласие подпишите. Вот тут, где галочка."),3},
+  {TEXT("Серёга"),TEXT("У меня руки связаны, мудила!"),0},
+  {TEXT("Кот"),TEXT("Ничего. Потом. Лапой."),0}};
+ constexpr int32 CaptiveNeedleLine=18;
+ constexpr float NeedleWalk=5.f,NeedleSeconds=11.f;      // the doctor walks in, then the needle rises; the shot lands at the end
+ // the cat with the consent form: how long it walks and where it stops, from the chair along the hero's look / to his right
+ constexpr float CatWalk=1.7f,CatAhead=149.f,CatSide=-13.f;
+ int32 TalkerOf(const FString& Who)
+ {
+  return Who==TEXT("Лис")?0:(Who==TEXT("Енот")?1:(Who==TEXT("Кот")?2:(Who==TEXT("Гиена")?3:-1)));
+ }
+ int32 TalkerOfSpecies(const FString& Sp)
+ {
+  return Sp==TEXT("fox")?0:(Sp==TEXT("raccoon")?1:(Sp.StartsWith(TEXT("cat"))?2:(Sp==TEXT("hyena")?3:-1)));
+ }
 }
 
 UDvorPrologue::UDvorPrologue(){PrimaryComponentTick.bCanEverTick=true;}
@@ -86,11 +134,20 @@ bool UDvorPrologue::LookLocked() const
 {
  if(!Enabled)return false;
  switch(Stage){case EDvorPrologue::Loading:case EDvorPrologue::Encounter:case EDvorPrologue::Blackout:case EDvorPrologue::Title:case EDvorPrologue::Complete:case EDvorPrologue::YardLoading:return true;
- case EDvorPrologue::Breakout:return !bControlBack;default:return false;}
+ case EDvorPrologue::Breakout:return !bControlBack;
+ case EDvorPrologue::Cleared:return Stake&&Stake->LookLocked();     // stage 38: from the run-up to the railing on
+ default:return false;}
 }
-bool UDvorPrologue::MoveLocked() const {return Enabled&&(LookLocked()||Stage==EDvorPrologue::Captive);}
-bool UDvorPrologue::CaptiveView() const {return Enabled&&(Stage==EDvorPrologue::Captive||(Stage==EDvorPrologue::Breakout&&!bControlBack));}
-bool UDvorPrologue::HideBody() const {return CaptiveView();}
+bool UDvorPrologue::StakeOwns() const {return Enabled&&Stage==EDvorPrologue::Cleared&&Stake&&Stake->Owns();}
+void UDvorPrologue::StakePrompt(int32& Key,int32& Icon,float& Ring) const
+{
+ if(StakeOwns()){Key=Stake->PromptKey;Icon=Stake->PromptIcon;Ring=Stake->PromptRing;}
+}
+bool UDvorPrologue::MoveLocked() const {return Enabled&&(LookLocked()||Stage==EDvorPrologue::Captive||StakeOwns());}
+// the story has the camera and the hands: captivity, the fall with the chair, the stake on the stairs
+bool UDvorPrologue::CaptiveView() const {return Enabled&&(Stage==EDvorPrologue::Captive||(Stage==EDvorPrologue::Breakout&&!bControlBack)||StakeOwns());}
+bool UDvorPrologue::OwnsBody() const {return Enabled&&Rig&&Rig->IsBound();}
+bool UDvorPrologue::HideBody() const {return CaptiveView()&&!OwnsBody();}
 
 void UDvorPrologue::BeginPlay()
 {
@@ -121,6 +178,8 @@ void UDvorPrologue::Queue(const FString& Who,const FString& Text,float Seconds,F
 void UDvorPrologue::OnDoor(AActor* Door,bool Open)
 {
  if(!Enabled||!Door||!Open)return;
+ // Stage 38: the flat is cleared and the hero opens his own door - on the landing below a furry does not see him.
+ if(Stage==EDvorPrologue::Cleared&&Stake&&Stake->IsArmed()&&Door->GetActorNameOrLabel().Contains(TEXT("Door_Apartment"))){Stake->Begin();return;}
  // Back from the shop: the street door of the podyezd cuts to black, as if loading.
  if(Stage==EDvorPrologue::ReturnHome&&bWasOutside&&Door->GetActorNameOrLabel().Contains(TEXT("Door_Entrance"))){StartLoading();return;}
  // Stage 35: after the captivity the fridge still holds the stash - two bottles for the way out.
@@ -470,7 +529,7 @@ void UDvorPrologue::SetupPuppets()
   else if(Pp.Species==TEXT("hyena"))Want=FVector(440,-4960,ChairSpot.Z);
   else if(Pp.Species==TEXT("cat_v2_fursuit"))Want=FVector(760,-4930,ChairSpot.Z);
   const FVector Floor=FreeFloorNear(Want,Taken);Taken.Add(Floor);
-  Pp.Stand=FVector(Floor.X,Floor.Y,ChairSpot.Z);
+  Pp.Stand=FVector(Floor.X,Floor.Y,ChairSpot.Z);Pp.Home=Pp.Stand;
   Pp.Facing=FRotator(0,(ChairSpot-Pp.Stand).Rotation().Yaw-90.f,0);
   A->SetActorLocationAndRotation(Pp.Stand,Pp.Facing,false,nullptr,ETeleportType::TeleportPhysics);
   A->SetActorHiddenInGame(false);A->SetActorEnableCollision(false);
@@ -488,34 +547,59 @@ void UDvorPrologue::TickPuppets(float Dt)
  // Stage 34: a calm, cinematic captivity. Clips are frozen on a neutral frame (the looping Meshy idles popped), every pose
  // target is spring-smoothed, bodies breathe slowly and only the raccoon acts: he prepares the shot at his spot, walks in as
  // the danger grows and brings the needle to the hero's neck.
- const FVector Eye=ChairSpot+FVector(0,0,124),Neck=ChairSpot+FVector(0,0,106);
+ // Stage 38: the doctor acts on his own clock RT (he shows the syringe when he first speaks, walks in on the fox's word);
+ // whoever speaks nods and moves a paw; the cat holds out the consent form.
+ const bool bRig=Rig&&Rig->IsBound();
+ const FVector Eye=bRig?Rig->EyeUpright():ChairSpot+FVector(0,0,124),Neck=bRig?Rig->NeckUpright():ChairSpot+FVector(0,0,106);
  const bool Captive=Stage==EDvorPrologue::Captive;const float T=SceneTime;
+ const float RT=Captive?RaccoonT:T;
+ const int32 Talker=HasDialogue()?TalkerOf(Speaker):-1;
  for(int32 I=0;I<Puppets.Num();++I)
  {
   FPuppet& Pp=Puppets[I];
   ASkeletalMeshActor* A=Pp.A.Get();if(!A)continue;
   auto* M=A->GetSkeletalMeshComponent();auto* B=Cast<UDvorBlendAnim>(M->GetAnimInstance());if(!B)continue;
-  const bool Raccoon=Pp.Species==TEXT("raccoon");
+  const bool Raccoon=Pp.Species==TEXT("raccoon"),Cat=Pp.Species.StartsWith(TEXT("cat"));
+  const int32 Me=TalkerOfSpecies(Pp.Species);
+  const float CatGo=(Cat&&Captive&&SheetAt>=0.f)?T-SheetAt:-1.f;     // the cat is on its way with the form
+  float Talk=0.f;
+  if(Me>=0){TalkW[Me]=FMath::FInterpTo(TalkW[Me],(Captive&&Talker==Me)?1.f:0.f,Dt,7.f);Talk=TalkW[Me];}
   FVector Base=A->GetActorLocation();
-  const bool Moving=Raccoon&&Captive&&T>19.f&&T<24.f;
-  if(Moving!=Pp.bWalking){Pp.bWalking=Moving;PlayPuppet(A,Pp.Species,Moving?TEXT("walk"):TEXT("idle"),true,Moving?.55f:0.f);}
+  const bool Moving=(Raccoon&&Captive&&RT>19.f&&RT<19.f+NeedleWalk)||(CatGo>=0.f&&CatGo<CatWalk);
+  if(Moving!=Pp.bWalking){Pp.bWalking=Moving;PlayPuppet(A,Pp.Species,Moving?TEXT("walk"):TEXT("idle"),true,Moving?(Cat?.85f:.55f):0.f);}
   if(Raccoon&&Captive)
   {
-   // Walk in between 19 s and 24 s, stop ~75 cm in front of the chair.
+   // Walk in on the fox's word, stop ~75 cm in front of the chair.
    const FVector ToChair=(ChairSpot-Pp.Stand).GetSafeNormal2D();
    const FVector Close(ChairSpot.X-ToChair.X*95.f,ChairSpot.Y-ToChair.Y*95.f,Pp.Stand.Z);
-   const FVector Want=FMath::Lerp(Pp.Stand,Close,Ease((T-19.f)/5.f));
+   const FVector Want=FMath::Lerp(Pp.Stand,Close,Ease((RT-19.f)/NeedleWalk));
    A->SetActorLocation(Want);Base=Want;
   }
-  else if(!Raccoon)CaptorDrift=FMath::Max(CaptorDrift,float(FVector::Dist(Base,Pp.Stand)));
+  else if(CatGo>=0.f)
+  {
+   // stage 38: the cat comes up with the consent form and stops behind the fox's and the doctor's shoulders: the sheet
+   // is held out between the two, in front of the tied man's face
+   const FVector Fwd=FRotator(0,ChairFacing,0).Vector(),Side=FVector::CrossProduct(FVector::UpVector,Fwd);
+   const FVector Close=FVector(ChairSpot.X,ChairSpot.Y,Pp.Stand.Z)+Fwd*CatAhead+Side*CatSide;
+   const float K=Ease(CatGo/CatWalk);
+   const FVector Want=FMath::Lerp(Pp.Stand,Close,K);
+   // it turns the way it goes, then to the chair
+   const float YawGo=(Close-Pp.Stand).Rotation().Yaw-90.f,YawChair=(ChairSpot-Want).Rotation().Yaw-90.f;
+   float Yaw=Pp.Facing.Yaw+FMath::FindDeltaAngleDegrees(Pp.Facing.Yaw,YawGo)*Ease(K/.2f);
+   Yaw+=FMath::FindDeltaAngleDegrees(Yaw,YawChair)*Ease((K-.55f)/.45f);
+   A->SetActorLocationAndRotation(Want,FRotator(0,Yaw,0));Base=Want;Pp.Home=Want;
+  }
+  else if(!Raccoon)CaptorDrift=FMath::Max(CaptorDrift,float(FVector::Dist(Base,Pp.Home)));
   const FVector F=A->GetActorRightVector(),R=FVector::CrossProduct(FVector::UpVector,F);
   // Stage 34: the crash startles everyone: half a step back, paws up for a moment.
   const float Startle=(Stage==EDvorPrologue::Breakout&&HitTime>=0.f)?Ease((T-HitTime)/.35f):0.f;
   const float PawsUp=(Stage==EDvorPrologue::Breakout&&HitTime>=0.f)?Bump(T,HitTime,HitTime+1.3f):0.f;
-  if(Startle>0.f&&!Raccoon){A->SetActorLocation(Pp.Stand-F*14.f*Startle);Base=A->GetActorLocation();}
+  if(Startle>0.f&&!Raccoon){A->SetActorLocation(Pp.Home-F*14.f*Startle);Base=A->GetActorLocation();}
   // Slow breathing and a little weight shift: never a twitch.
   const float Breath=FMath::Sin(Elapsed*1.3f+I*1.7f),Shift=FMath::Sin(Elapsed*.21f+I*2.3f);
-  B->BendForward=FVector(.12f*Shift,1.f,0.f);B->BendDegrees=3.f+1.2f*Breath;B->BendAlpha=1.f;
+  // the hyena's giggle shakes its shoulders; whoever speaks leans in a little
+  const float Giggle=(Me==3?Talk:0.f)*FMath::Sin(Elapsed*23.f);
+  B->BendForward=FVector(.12f*Shift,1.f,0.f);B->BendDegrees=3.f+1.2f*Breath+2.2f*Talk+2.4f*Giggle;B->BendAlpha=1.f;
   FVector LH,RH,Look=Eye,PL,PR;
   const FVector Up(0,0,1);
   // Pose targets hang off the body (chest / hips bones), so they fit each fursuit's proportions.
@@ -539,19 +623,36 @@ void UDvorPrologue::TickPuppets(float Dt)
    LH=Chest+F*22.f-R*8.f-Up*6.f;                       // vial at the chest
    RH=Chest+F*24.f+R*2.f-Up*1.f;                       // drawing the serum
    Look=(LH+RH)*.5f;
-   if(T>8.f){RH=Chest+F*26.f+R*8.f+Up*12.f;            // syringe up, two deliberate flicks, a test squirt
-    RH.Z+=3.f*(Bump(T,8.6f,8.9f)+Bump(T,9.3f,9.6f));Look=RH;}
-   if(T>11.f){LH=Hips+F*8.f-R*18.f;Look=Eye;}          // vial away, attention on the hero
-   if(T>19.f){RH=Chest+F*22.f+R*10.f-Up*8.f;}          // carried low in front while walking in
-   if(T>24.f)
+   if(RT>8.f){RH=Chest+F*26.f+R*8.f+Up*12.f;           // syringe up, two deliberate flicks, a test squirt
+    RH.Z+=3.f*(Bump(RT,8.6f,8.9f)+Bump(RT,9.3f,9.6f));Look=RH;}
+   if(RT>11.f){LH=Hips+F*8.f-R*18.f;Look=Eye;}         // vial away, attention on the hero
+   if(RT>19.f){RH=Chest+F*22.f+R*10.f-Up*8.f;}         // carried low in front while walking in
+   if(RT>19.f+NeedleWalk)
    {   // the needle comes to the neck; the free paw steadies the hero's shoulder
-    const float N=Ease((T-24.f)/4.5f);
+    const float N=Ease((RT-19.f-NeedleWalk)/(NeedleSeconds-NeedleWalk-.5f));
     const FVector Side=FVector::CrossProduct(Up,(Neck-Base).GetSafeNormal2D());
     RH=FMath::Lerp(RH,Neck+Side*10.f-(Neck-Base).GetSafeNormal2D()*22.f-Up*6.f,N);   // the needle rises into view under the chin
     LH=FMath::Lerp(LH,Chest+F*30.f-R*6.f,N*.6f);
     Look=FMath::Lerp(Eye,Neck,N*.6f);
     SetCaptiveFocus(FVector::Dist(Eye,RH),FMath::Lerp(4.f,1.6f,N));
    }
+  }
+  // stage 38: whoever speaks nods and opens a paw toward the hero; the hyena looks at the one who speaks
+  if(Talk>.01f&&!(Raccoon&&RT>19.f))
+  {
+   const float Beat=FMath::Sin(Elapsed*5.2f+I);
+   if(!Raccoon)RH+=(F*9.f+R*7.f+Up*(9.f+2.5f*Beat))*Talk;
+   Look+=Up*(2.6f*Beat*Talk);
+  }
+  else if(Me==3&&Talker>=0&&Talker!=3)for(const FPuppet& Other:Puppets)if(Other.A.IsValid()&&TalkerOfSpecies(Other.Species)==Talker)
+   Look=Other.A->GetActorLocation()+Up*150.f;
+  // the cat holds the consent form out to the tied man: arm straight, the sheet upright at the height of his eyes
+  if(Cat&&Captive&&SheetAt>=0.f)
+  {
+   const float Hold=Ease((T-SheetAt-CatWalk*.5f)/.8f);
+   const float Lift=FMath::Clamp(float(Eye.Z-17.f-Chest.Z),-28.f,12.f);    // the sheet stands 13 cm above the paw
+   RH=FMath::Lerp(RH,Chest+F*46.f+R*4.f+Up*Lift,Hold);
+   LH=FMath::Lerp(LH,Chest+F*30.f-R*10.f-Up*10.f,Hold*.7f);Look=Eye;
   }
   if(PawsUp>0.f){LH+=FVector(0,0,22.f*PawsUp)+F*8.f*PawsUp;RH+=FVector(0,0,22.f*PawsUp)+F*8.f*PawsUp;Look=FallFloorEye;}
   if(!Pp.bSm){Pp.SmL=LH;Pp.SmR=RH;Pp.SmLook=Look;Pp.bSm=true;}
@@ -567,8 +668,14 @@ void UDvorPrologue::TickPuppets(float Dt)
   if(Raccoon)
   {
    const FQuat PropQ=FRotationMatrix::MakeFromXZ(F,FVector::UpVector).ToQuat();
-   if(Syringe.IsValid())Syringe->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("RightHand"))+F*12.f+R*2.f+FVector(0,0,7),PropQ*FQuat(FVector::RightVector,FMath::DegreesToRadians(T>24.f?-70.f:-18.f)));
+   if(Syringe.IsValid())Syringe->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("RightHand"))+F*12.f+R*2.f+FVector(0,0,7),PropQ*FQuat(FVector::RightVector,FMath::DegreesToRadians(RT>19.f+NeedleWalk?-70.f:-18.f)));
    if(Vial.IsValid())Vial->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("LeftHand"))+F*3.f+FVector(0,0,3),PropQ);
+  }
+  if(Cat&&Sheet.IsValid())
+  {
+   // the sheet stands on the paw, its face to the hero, leaning back a little
+   const FQuat SheetQ=FRotationMatrix::MakeFromXZ(F,FVector::UpVector).ToQuat()*FQuat(FVector::RightVector,FMath::DegreesToRadians(-12.f));
+   Sheet->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("RightHand"))+F*7.f+FVector(0,0,13),SheetQ);
   }
  }
 }
@@ -619,6 +726,51 @@ void UDvorPrologue::CreateVaccineProps()
  };
  Syringe=Make(true);Vial=Make(false);
 }
+void UDvorPrologue::CreateSheet()
+{
+ // the consent form the cat holds out: a sheet of paper with lines of print, a box with a tick and a place for the signature
+ if(AActor* Old=Sheet.Get())Old->Destroy();
+ AActor* A=GetWorld()->SpawnActor<AActor>();if(!A)return;
+ auto* Root=NewObject<USceneComponent>(A);A->SetRootComponent(Root);Root->RegisterComponent();
+ A->Tags.Add(TEXT("DvorCaptiveSheet"));Spawned.Add(A);
+ UStaticMesh* Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+ UMaterialInterface* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Dvor2007/Materials/Instances/MI_Col_CigPaper.MI_Col_CigPaper"));
+ // the sheet faces -X of the actor (toward the hero when the actor looks at him): X = thickness, Y = across, Z = up
+ auto Part=[&](const FVector& L,const FVector& Size,const FLinearColor& Tint)
+ {
+  auto* C=NewObject<UStaticMeshComponent>(A);C->SetupAttachment(Root);C->SetStaticMesh(Cube);
+  C->SetCollisionEnabled(ECollisionEnabled::NoCollision);C->SetCanEverAffectNavigation(false);C->SetCastShadow(false);
+  if(Mat)if(auto* MID=UMaterialInstanceDynamic::Create(Mat,C)){MID->SetVectorParameterValue(TEXT("Tint"),Tint);C->SetMaterial(0,MID);}
+  C->SetRelativeLocation(L);C->SetRelativeScale3D(Size/100.f);C->RegisterComponent();
+ };
+ const FLinearColor Paper(.78f,.76f,.7f),Ink(.03f,.03f,.035f),Pink(.85f,.25f,.5f);
+ Part(FVector(0,0,0),FVector(.12f,21.f,29.7f),Paper);
+ Part(FVector(.1f,0,12.2f),FVector(.1f,13.f,1.5f),Pink);                       // the heading of «Гармония»
+ for(int32 I=0;I<9;++I)Part(FVector(.1f,(I%3==2)?2.f:0.f,8.6f-I*1.75f),FVector(.1f,(I%3==2)?13.f:17.f,.42f),Ink);
+ // the box with the tick and the line for the signature
+ Part(FVector(.1f,-7.2f,-9.6f),FVector(.1f,2.2f,.22f),Ink);Part(FVector(.1f,-7.2f,-11.6f),FVector(.1f,2.2f,.22f),Ink);
+ Part(FVector(.1f,-8.2f,-10.6f),FVector(.1f,.22f,2.2f),Ink);Part(FVector(.1f,-6.2f,-10.6f),FVector(.1f,.22f,2.2f),Ink);
+ Part(FVector(.14f,-7.3f,-10.5f),FVector(.1f,1.5f,.5f),Pink);
+ Part(FVector(.1f,1.8f,-11.4f),FVector(.1f,11.f,.2f),Ink);
+ Sheet=A;
+}
+
+void UDvorPrologue::PlaceChair()
+{
+ // the rocking chair: tips about the line of its legs on the side it leans to
+ const FQuat Q=FQuat(FVector(0,1,0),FMath::DegreesToRadians(RockAngle))*FRotator(0,ChairYaw,0).Quaternion();
+ for(auto* A:{ChairBody.Get(),ChairLeg.Get()})if(A)A->SetActorLocationAndRotation(ChairSpot+FVector(RockAngle*.6f,0,FMath::Abs(RockAngle)*.25f),Q);
+}
+
+void UDvorPrologue::UpdateRig(float Dt,bool bCamera,float Strain)
+{
+ if(!Rig||!Rig->IsBound())return;
+ FRotator Look(-6.f,0.f,0.f);
+ if(auto* C=PC()){const FRotator CR=C->GetControlRotation();Look=FRotator(FRotator::NormalizeAxis(CR.Pitch),FRotator::NormalizeAxis(CR.Yaw-ChairFacing),0.f);}
+ const FTransform Now=ChairBody.IsValid()?ChairBody->GetActorTransform():FTransform(FRotator(0,ChairYaw,0),ChairSpot);
+ Rig->Update(Dt,Now,Look,bCamera,Strain);
+}
+
 void UDvorPrologue::StartCaptive()
 {
  auto* P=Player.Get();if(!P)return;
@@ -629,6 +781,12 @@ void UDvorPrologue::StartCaptive()
  Pending.Empty();LineLeft=0;CreakCool=PrevRockVel=0;
  for(auto* A:{ChairBroken.Get(),LegPickup.Get()})if(A)A->Destroy();
  ChairBroken.Reset();LegPickup.Reset();
+ if(AActor* Old=Sheet.Get())Old->Destroy();Sheet.Reset();
+ // stage 38: the talk and the doctor's clock. A second try starts at the fox's last word, not from the awakening.
+ ScriptLines=int32(UE_ARRAY_COUNT(CaptiveScript));LinesShown=0;NeedleAt=-1.f;SheetAt=-1.f;InjectAt=0.f;bRockEver=false;
+ bPrep=CaptiveTries>0;RaccoonT=CaptiveTries>0?14.f:0.f;
+ ScriptLine=CaptiveTries>0?CaptiveNeedleLine-1:0;NextLineAt=CaptiveTries>0?1.6f:1.8f;
+ for(float& W:TalkW)W=0.f;
  SetStage(EDvorPrologue::Captive,TEXT(""));
  if(SceneCamera.IsValid())SceneCamera->Destroy();
  if(auto* C=PC())C->SetViewTargetWithBlend(P,0.f);
@@ -636,44 +794,73 @@ void UDvorPrologue::StartCaptive()
  // The desk chair is the one they tied him to.
  if(HiddenDeskChair.Num()==0)for(TActorIterator<AActor> It(GetWorld());It;++It)
   if(It->GetActorNameOrLabel().StartsWith(TEXT("S16K_Mesh_Chair"))){It->SetActorHiddenInGame(true);It->SetActorEnableCollision(false);HiddenDeskChair.Add(*It);}
- const FTransform ChairXf(FRotator(0,90,0),ChairSpot,FVector(.01f));
+ // stage 38: the chair looks where the tied man looks - at the captors (it stood a quarter turn off: he sat across it)
+ ChairYaw=ChairFacing+CvChairYaw.GetValueOnGameThread();
+ const FTransform ChairXf(FRotator(0,ChairYaw,0),ChairSpot,FVector(.01f));
  if(!ChairBody.IsValid())ChairBody=SpawnProp(TEXT("/Game/Dvor2007/ThirdParty/Meshy/Room/chair_wooden_breakable/chair_body.chair_body"),ChairXf,false,TEXT("DvorCaptiveChair"));
  if(!ChairLeg.IsValid())ChairLeg=SpawnProp(TEXT("/Game/Dvor2007/ThirdParty/Meshy/Room/chair_wooden_breakable/chair_leg_FL.chair_leg_FL"),ChairXf,false,TEXT("DvorCaptiveChair"));
  for(auto* A:{ChairBody.Get(),ChairLeg.Get()})if(A){A->SetActorTransform(ChairXf);A->SetActorHiddenInGame(false);}
  P->GetCharacterMovement()->StopMovementImmediately();P->GetCharacterMovement()->DisableMovement();
  P->SetActorLocation(ChairSpot+FVector(0,6,92),false,nullptr,ETeleportType::TeleportPhysics);
+ P->SetActorRotation(FRotator(0,ChairFacing,0));
  P->Camera->bUsePawnControlRotation=true;P->Camera->SetRelativeRotation(FRotator::ZeroRotator);P->Camera->ClearAdditiveOffset();
  P->Camera->SetRelativeLocation(FVector(0,0,P->EyeHeight-38.f));
- if(auto* C=PC())C->SetControlRotation(FRotator(-6,ChairFacing,0));
+ // he comes to with his head down: the first thing he sees is his own tied hands
+ if(auto* C=PC())C->SetControlRotation(FRotator(CaptiveTries>0?-6.f:CvPitchMin.GetValueOnGameThread()+2.f,ChairFacing,0));
  if(P->MeleeKit)P->MeleeKit->TakeAll();
  if(P->Hands){P->Hands->AddTickPrerequisiteComponent(this);P->Hands->Interrupt(TEXT("captivity"));P->Hands->SetStoryPose(FVector::ZeroVector,FQuat::Identity,FVector::ZeroVector,FQuat::Identity,0,0,0);}
  PrepareWorld();SetupPuppets();
+ // stage 38: his own body on the chair and the ropes (the clothes line from his balcony)
+ if(!Rig){Rig=NewObject<UDvorCaptiveRig>(P);Rig->RegisterComponent();}
+ const bool bTied=Rig->Begin(P,FTransform(FRotator(0,ChairYaw,0),ChairSpot),ChairFacing);
+ UpdateRig(0.f,true,0.f);
+ // how the chair stands to the captors: its front against the way to the middle of them
+ {
+  FVector Mid=FVector::ZeroVector;int32 N=0;
+  for(const FPuppet& Pp:Puppets)if(Pp.A.IsValid()){Mid+=Pp.Stand;++N;}
+  ChairFacingError=0.f;
+  if(N>0)
+  {
+   const FVector To=(Mid/float(N)-ChairSpot).GetSafeNormal2D();
+   // the model's front is its +Y
+   const FVector Front=FRotator(0,ChairYaw,0).RotateVector(FVector(0,1,0));
+   ChairFacingError=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(float(Front|To),-1.f,1.f)));
+  }
+ }
  Black=1;
- UE_LOG(LogTemp,Display,TEXT("DVOR_STORY captive start tries=%d puppets=%d"),CaptiveTries,Puppets.Num());
+ UE_LOG(LogTemp,Display,TEXT("DVOR_STORY captive start tries=%d puppets=%d tied=%d chair_yaw=%.0f facing_error=%.1f lines=%d"),CaptiveTries,Puppets.Num(),bTied?1:0,ChairYaw,ChairFacingError,ScriptLines);
 }
 void UDvorPrologue::TickCaptive(float Dt)
 {
  auto* P=Player.Get();if(!P)return;SceneTime+=Dt;const float T=SceneTime;
  // Waking up: two heavy blinks.
  if(!bInjected)Black=FMath::Clamp(1.f-Ease(T/1.7f)+.55f*Bump(T,.85f,1.3f),0.f,1.f);
- // Script.
- struct FS{float At;const TCHAR* Who;const TCHAR* Text;float Sec;};
- static const FS S[]={
-  {1.8f,TEXT("Лис"),TEXT("Очнулся. Не волнуйтесь, гражданин, вы дома. Просто у нас тут выездная процедура."),4.8f},
-  {7.0f,TEXT("Серёга"),TEXT("Это мой стул. Кто вам разрешил меня к моему стулу привязывать?"),3.6f},
-  {11.0f,TEXT("Лис"),TEXT("Стул мы вернём. Вас — тоже. Чуть позже и немного другим."),4.f},
-  {15.5f,TEXT("Енот"),TEXT("Два часа ждали, пока вы протрезвеете. На спирт вакцина не ложится, а у нас план по подъезду."),5.4f},
-  {21.2f,TEXT("Серёга"),TEXT("Какой ещё, нахрен, план по подъезду?"),2.8f},
-  {24.2f,TEXT("Лис"),TEXT("Девятый этаж — готов, восьмой — готов. Вы последний. Не портите нам статистику."),4.3f},
-  {28.0f,TEXT("Енот"),TEXT("Сейчас будет комарик. Пушистый."),1.6f}};
- while(ScriptLine<int32(UE_ARRAY_COUNT(S))&&T>=S[ScriptLine].At){Say(S[ScriptLine].Who,S[ScriptLine].Text,S[ScriptLine].Sec);++ScriptLine;}
- if(T>12.f&&!bInjected)StoryPrompt=TEXT("A / D — раскачать стул: жми туда, куда он идёт, сильнее всего — на середине маха");
+ // The talk: one line after another, each stays as long as it takes to read; the cues move the doctor and the cat.
+ if(!bInjected&&ScriptLine<ScriptLines&&T>=NextLineAt)
+ {
+  const FCaptiveLine& L=CaptiveScript[ScriptLine];
+  const float Sec=FMath::Max(1.5f,FCString::Strlen(L.Text)/FMath::Max(8.f,CvTalkPace.GetValueOnGameThread())+.8f);
+  Say(L.Who,L.Text,Sec);
+  NextLineAt=T+Sec+.15f;++ScriptLine;++LinesShown;
+  if(L.Cue==1)bPrep=true;
+  if(L.Cue==2){NeedleAt=T;RaccoonT=FMath::Max(RaccoonT,19.f);}
+  if(L.Cue==3){SheetAt=T;CreateSheet();}
+ }
+ // the doctor's clock: draws the serum (up to 8), shows the syringe from his first words (8..19), walks in and brings the needle (19..30)
+ if(IsNeedle())RaccoonT+=Dt;
+ else RaccoonT=FMath::Min(RaccoonT+Dt,bPrep?18.9f:7.9f);
+ if(bPrep&&RaccoonT<8.f)RaccoonT=8.f;
+ if((IsNeedle()||bRockEver||CaptiveTries>0)&&!bInjected)StoryPrompt=TEXT("A / D — раскачать стул: жми туда, куда он идёт, сильнее всего — на середине маха");
  // The cast stays planted throughout captivity; preparation is a hand gesture, never a patrol.
- DangerMeter=FMath::Clamp((T-19.f)/10.f,0.f,1.f);
+ DangerMeter=FMath::Clamp((RaccoonT-19.f)/NeedleSeconds,0.f,1.f);
  TickPuppets(Dt);
- // Look stays free but limited to what a tied man can turn to.
+ // Look stays free but limited to what a tied man can turn to. He comes to with the head down on his own tied hands.
  if(auto* C=PC()){const FRotator CR=C->GetControlRotation();
-  const float Y=FMath::Clamp(FRotator::NormalizeAxis(CR.Yaw-ChairFacing),-78.f,78.f),Pi=FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch),-55.f,32.f);
+  const float Wake=CaptiveTries>0?0.f:1.f-Ease((T-2.7f)/1.9f);
+  float Y=FMath::Clamp(FRotator::NormalizeAxis(CR.Yaw-ChairFacing),-78.f,78.f);
+  float Pi=FMath::Clamp(FRotator::NormalizeAxis(CR.Pitch),CvPitchMin.GetValueOnGameThread(),32.f);
+  // while he lifts the head the look is led from his hands to the captors; then it is the player's
+  if(Wake>0.f){Pi=FMath::Lerp(-6.f,CvPitchMin.GetValueOnGameThread()+2.f,Wake);Y*=1.f-Wake;}
   C->SetControlRotation(FRotator(Pi,ChairFacing+Y,0));}
  // Rocking: a damped pendulum pumped by A/D in time with the swing.
  if(!bInjected&&T>.5f)
@@ -694,7 +881,7 @@ void UDvorPrologue::TickCaptive(float Dt)
   {
    const float Q=AtRest?1.f:FMath::Clamp(1.f-FMath::Abs(RockAngle)/FMath::Max(4.f,Amp),CaptiveTries>0?.6f:.5f,1.f);
    RockVel+=RockBufDir*(26.f+.12f*FMath::Abs(RockVel))*Q*(CaptiveTries>0?1.15f:1.f);
-   bRockUsed=true;RockSign=RockBufDir>0.f?1:-1;RockBufT=0.f;RockPushFlash=1.f;RockPushQuality=Q;
+   bRockUsed=true;RockSign=RockBufDir>0.f?1:-1;RockBufT=0.f;RockPushFlash=1.f;RockPushQuality=Q;bRockEver=true;
    UE_LOG(LogTemp,Display,TEXT("DVOR_ROCK push dir=%.0f q=%.2f t=%.2f ang=%.1f vel=%.1f amp=%.1f"),RockBufDir,Q,T,RockAngle,RockVel,Amp);
    if(P->MeleeHard)UGameplayStatics::PlaySoundAtLocation(this,P->MeleeHard,ChairSpot,.16f+.22f*Q,.48f+.25f*Q);
   }
@@ -708,15 +895,14 @@ void UDvorPrologue::TickCaptive(float Dt)
   if(FMath::Sign(RockVel)!=FMath::Sign(PrevRockVel)&&FMath::Abs(RockAngle)>5.f&&CreakCool<=0.f&&P->MeleeHard){UGameplayStatics::PlaySoundAtLocation(this,P->MeleeHard,ChairSpot,.25f,.55f);CreakCool=.3f;}
   PrevRockVel=RockVel;
   RockMeter=FMath::Max(FMath::Abs(RockAngle)/15.f,RockMeter-Dt*.6f);
-  for(auto* A:{ChairBody.Get(),ChairLeg.Get()})if(A){
-   const FQuat Q=FQuat(FVector(0,1,0),FMath::DegreesToRadians(RockAngle))*FRotator(0,90,0).Quaternion();
-   A->SetActorLocationAndRotation(ChairSpot+FVector(RockAngle*.6f,0,FMath::Abs(RockAngle)*.25f),Q);
-  }
-  if(FMath::Abs(RockAngle)>15.f)StartBreakout();
+  PlaceChair();
+  if(FMath::Abs(RockAngle)>15.f){UpdateRig(Dt,true,1.f);StartBreakout();return;}
  }
+ // stage 38: the body, the eyes and the ropes go with the chair; a push strains the wrists against the rope
+ UpdateRig(Dt,true,RockPushFlash);
  // Too slow: the vaccine goes in, the scene restarts.
- if(T>29.f&&!bTipped&&!bInjected){bInjected=true;Flash=1.f;StoryPrompt.Empty();Title=TEXT("ВАКЦИНА ВВЕДЕНА…");SubTitle=TEXT("Раскачивай стул: один толчок на каждый мах, в ту сторону, куда он идёт");LineLeft=0;}
- if(bInjected){Black=Ease((T-29.f)/.7f);if(T>32.5f){++CaptiveTries;StartCaptive();}}
+ if(RaccoonT>19.f+NeedleSeconds&&!bTipped&&!bInjected){bInjected=true;InjectAt=T;Flash=1.f;StoryPrompt.Empty();Title=TEXT("ВАКЦИНА ВВЕДЕНА…");SubTitle=TEXT("Раскачивай стул: один толчок на каждый мах, в ту сторону, куда он идёт");LineLeft=0;}
+ if(bInjected){Black=Ease((T-InjectAt)/.7f);if(T>InjectAt+3.5f){++CaptiveTries;StartCaptive();}}
 }
 void UDvorPrologue::StartBreakout()
 {
@@ -725,12 +911,14 @@ void UDvorPrologue::StartBreakout()
  ClearCaptiveFocus();RockCueDir=RockCueGlow=RockPushFlash=0.f;
  StoryPrompt.Empty();DangerMeter=RockMeter=0;Pending.Empty();LineLeft=0;
  P->CancelStrike();P->GetCharacterMovement()->StopMovementImmediately();P->GetCharacterMovement()->DisableMovement();
+ // stage 38: the chair and the tied man on it stand as the rocking left them (also when automation jumps straight here)
+ PlaceChair();UpdateRig(0.f,true,1.f);
  // Capture the rendered view, including the last rocking offset: no snap when the cutscene takes over.
  FMinimalViewInfo View;P->Camera->GetCameraView(0.f,View);
  FallEyeFrom=View.Location;FallViewFrom=View.Rotation.Quaternion();
  P->Camera->bUsePawnControlRotation=false;P->Camera->ClearAdditiveOffset();
  P->Camera->SetWorldLocationAndRotation(FallEyeFrom,FallViewFrom);
- FallChairFrom=ChairBody.IsValid()?ChairBody->GetActorTransform():FTransform(FRotator(0,90,0),ChairSpot,FVector(.01f));
+ FallChairFrom=ChairBody.IsValid()?ChairBody->GetActorTransform():FTransform(FRotator(0,ChairYaw,0),ChairSpot,FVector(.01f));
  FallFloorEye=ChairSpot+FVector(FallSide*30.f,-18.f,30.f);
  // Stage 34: the fall starts from the rocking tilt and its speed, around the floor edge on the falling side.
  FallTheta0=FallTheta=FMath::Clamp(FMath::Abs(RockAngle),8.f,20.f);FallOmega=FMath::Clamp(FMath::Abs(RockVel)*.35f,10.f,40.f);HitTime=-1.f;
@@ -773,8 +961,10 @@ void UDvorPrologue::TickBreakout(float Dt)
 {
  auto* P=Player.Get();if(!P||!P->Camera)return;const float Prev=SceneTime;SceneTime+=Dt;const float T=SceneTime;
  if(bSlowMo&&FPlatformTime::Seconds()>=SlowMoUntil)EndSlowMo();
- const FQuat Upright=FRotator(0,90,0).Quaternion();
+ const FQuat Upright=FRotator(0,ChairYaw,0).Quaternion();
  auto ChairQ=[&](float Theta){return FQuat(FVector::RightVector,FMath::DegreesToRadians(FallSide*Theta))*Upright;};
+ // stage 38: while he is still tied the body and the ropes fall with the chair, and the eyes fall exactly with them
+ const bool bTied=Rig&&Rig->IsBound();
  // --- the fall: a short teeter on two legs, then gravity tips it over the floor edge (inverted pendulum) ---
  constexpr float Teeter=.3f;
  if(HitTime<0.f)
@@ -784,7 +974,7 @@ void UDvorPrologue::TickBreakout(float Dt)
   FallTheta=FMath::Min(88.f,FallTheta+FallOmega*Dt);
  }
  // The view starts at the rocking tilt and ends lying flat: the remaining rotation is stretched to the full 88 degrees.
- const float Rot=(FallTheta-FallTheta0)*88.f/FMath::Max(1.f,88.f-FallTheta0);
+ const float Rot=bTied?FallTheta-FallTheta0:(FallTheta-FallTheta0)*88.f/FMath::Max(1.f,88.f-FallTheta0);
  const FQuat ArcQ(FVector::RightVector,FMath::DegreesToRadians(FallSide*Rot));
  const FQuat ChairArcQ(FVector::RightVector,FMath::DegreesToRadians(FallSide*(FallTheta-FallTheta0)));
  // Chair: rotates about the pivot edge, the bottom stays on the floor.
@@ -808,6 +998,8 @@ void UDvorPrologue::TickBreakout(float Dt)
   if(P->MeleeFlesh)UGameplayStatics::PlaySoundAtLocation(this,P->MeleeFlesh,Eye,.35f,.6f);
   const FTransform ChairXf=ChairBody.IsValid()?ChairBody->GetActorTransform():FTransform(ChairQ(88.f),ChairSpot,FVector(.01f));
   for(auto* C:{ChairBody.Get(),ChairLeg.Get()})if(C)C->SetActorHiddenInGame(true);
+  // stage 38: the chair is in pieces - the ropes go slack and stay on the floor, the hands are free
+  if(Rig&&Rig->IsBound()){UpdateRig(0.f,false,1.f);Rig->Release();if(P->Hands)P->Hands->SetStoryPose(FVector::ZeroVector,FQuat::Identity,FVector::ZeroVector,FQuat::Identity,0,0,0);}
   BreakChair(ChairXf,Eye);
   if(ChairChunks.Num()==0)
   {   // fallback when the chunk meshes are missing: the old single broken chair
@@ -859,6 +1051,9 @@ void UDvorPrologue::TickBreakout(float Dt)
  }
  LowestFallEye=FMath::Min(LowestFallEye,float(Eye.Z-ChairSpot.Z));
  P->Camera->ClearAdditiveOffset();P->Camera->SetWorldLocationAndRotation(Eye,Look);
+ // stage 38: still tied - the body, the ropes and the tied hands go down with the chair
+ const bool bStillTied=Rig&&Rig->IsBound();
+ if(bStillTied)UpdateRig(Dt,false,1.f);
  Black=HitTime>=0.f?.22f*Bump(T,H,H+.25f):0.f;
  const FTransform Cam(Look,Eye);
  FVector GripCam=Cam.InverseTransformPosition(FloorGrip);
@@ -892,7 +1087,7 @@ void UDvorPrologue::TickBreakout(float Dt)
  const FVector LH=FMath::Lerp(Brace,FVector(31,-19,-17),Rise);
  const FQuat PalmDown=FRotator(-18,0,75).Quaternion(),Guard=FRotator(80,0,0).Quaternion();
  const float GripCurl=FMath::Lerp(.15f,.65f,Ease((T-(GripT-.25f))/.25f));
- if(P->Hands)P->Hands->SetStoryPose(RH,GripQ,LH,FQuat::Slerp(PalmDown,Guard,Rise),FMath::Lerp(GripCurl,1.18f,Lift),FMath::Lerp(.12f,1.25f,Rise),
+ if(P->Hands&&!bStillTied)P->Hands->SetStoryPose(RH,GripQ,LH,FQuat::Slerp(PalmDown,Guard,Rise),FMath::Lerp(GripCurl,1.18f,Lift),FMath::Lerp(.12f,1.25f,Rise),
   HitTime>=0.f?Ease((T-H-.11f)/.3f):0.f,HitTime>=0.f?Ease((T-H-.13f)/.55f)*(1.f-Rise):0.f);
  if(T>=CtrlT)
  {
@@ -901,10 +1096,10 @@ void UDvorPrologue::TickBreakout(float Dt)
   if(auto* C=PC())C->SetControlRotation(FRotator(-6,ChairFacing,0));
   P->Camera->SetRelativeLocationAndRotation(FVector(0,0,P->EyeHeight),FRotator::ZeroRotator);P->Camera->bUsePawnControlRotation=true;
   if(P->Hands)P->Hands->ClearStoryPose();
-  for(auto* A:{Syringe.Get(),Vial.Get()})if(A)A->Destroy();Syringe.Reset();Vial.Reset();
+  for(auto* A:{Syringe.Get(),Vial.Get(),Sheet.Get()})if(A)A->Destroy();Syringe.Reset();Vial.Reset();Sheet.Reset();
   P->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
   SetStage(EDvorPrologue::Fight,TEXT("Отбиться"));SpawnFighters();bFightAlerted=true;SceneTime=0;
-  Say(TEXT("Лис"),TEXT("Держите его!"),1.8f);
+  Say(TEXT("Лис"),TEXT("Держите его! Нежно!"),2.f);
   P->ShowLegend(7.f);
   UE_LOG(LogTemp,Display,TEXT("DVOR_CAPTIVE handoff armed=%d pickups=%d drift=%.2f floor_error=%.2f chair_travel=%.1f eye_min=%.1f"),P->MeleeKit&&P->MeleeKit->HasLeg(),AutoLegPickups,CaptorDrift,ChairFloorError,ChairTravel,LowestFallEye);
  }
@@ -1152,7 +1347,7 @@ void UDvorPrologue::SpawnFighters()
   E->AttackCooldown=1.05f;E->AggroRange=3000.f;E->AttackDamage=FMath::Min(E->AttackDamage,11.f);
   E->SetActorHiddenInGame(false);E->SetActorEnableCollision(true);E->SetActorTickEnabled(true);
   // Revalidate the staged floor position before replacing each puppet with its live fighter.
-  const FVector Want=Pp.Stand;
+  const FVector Want=Pp.Home;
   const FVector Spot=FreeFloorNear(Want,Taken);Taken.Add(Spot);
   E->RelocateForTest(Spot);E->SetActorRotation(FRotator(0,(P->GetActorLocation()-Spot).Rotation().Yaw,0));
   E->AlertAt(P->GetActorLocation(),true);
@@ -1192,13 +1387,32 @@ void UDvorPrologue::TickFight(float Dt)
   {
    SetStage(EDvorPrologue::Cleared,TEXT("Выбраться из квартиры в подъезд"));SceneTime=0;
    Queue(TEXT("Серёга"),TEXT("Ну и вечерок. Где мои ключи…"),3.4f);
+   // stage 38: while he looks for the keys a furry pastes up a notice on the landing below his door
+   if(!Stake){Stake=NewObject<UDvorStake>(P);Stake->RegisterComponent();}
+   bStakeDone=false;Stake->Arm(P);
   }
   return;
  }
- if(Stage==EDvorPrologue::Cleared)
+ if(Stage==EDvorPrologue::Cleared)TickStakeScene(Dt);
+}
+void UDvorPrologue::TickStakeScene(float Dt)
+{
+ auto* P=Player.Get();if(!P)return;
+ const FVector L=P->GetActorLocation();
+ if(Stake&&Stake->Phase!=UDvorStake::Off&&!bStakeDone)
  {
-  const FVector L=P->GetActorLocation();
-  if(L.Y<-5125.f&&L.Z>600.f&&L.Z<1000.f)StartStairs();   // stage 36: the story goes on down the stairwell
+  // the door may already stand open (it was opened during the fight): then the doorway itself starts the scene
+  if(Stake->IsArmed()&&FMath::Abs(L.X-560.f)<46.f&&L.Y<-5078.f&&L.Y>-5150.f&&L.Z>600.f&&L.Z<1000.f)
+   for(TActorIterator<ADvorDoor> It(GetWorld());It;++It)if(It->IsOpen()&&It->GetCurrentAngle()>60.f&&It->GetActorNameOrLabel().Contains(TEXT("Door_Apartment"))){Stake->Begin();break;}
+  Stake->TickStake(Dt);
+  if(Stake->Phase==UDvorStake::Done){bStakeDone=true;StartStairs();return;}
+  if(Stake->Owns())return;
+ }
+ if(L.Y<-5125.f&&L.Z>600.f&&L.Z<1000.f)
+ {
+  // stage 36: the story goes on down the stairwell. Whoever got there past the door (automation) has not met the furry.
+  if(Stake&&Stake->IsArmed())Stake->Cancel();
+  StartStairs();
  }
 }
 void UDvorPrologue::DebugJump(const FString& To)
@@ -1223,7 +1437,8 @@ void UDvorPrologue::DebugJump(const FString& To)
 bool UDvorPrologue::GetCameraOffset(FRotator& R,FVector& L) const
 {
  if(!Enabled)return false;
- if(Stage==EDvorPrologue::Captive){R=FRotator(0,0,RockAngle*1.1f);L=FVector(0,RockAngle*.8f,0);return true;}
+ // stage 38: the tied hero's eyes ride on the chair with his body (the rig places the camera); without the rig - the old sway
+ if(Stage==EDvorPrologue::Captive&&!OwnsBody()){R=FRotator(0,0,RockAngle*1.1f);L=FVector(0,RockAngle*.8f,0);return true;}
 
  return false;
 }
