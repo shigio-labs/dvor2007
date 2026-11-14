@@ -6,6 +6,7 @@
 #include "DvorRain.h"
 #include "DvorTrafficCar.h"
 #include "DvorPedestrian.h"
+#include "DvorAnimal.h"
 #include "Components/PointLightComponent.h"
 #include "Components/LightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -70,7 +71,10 @@ void ADvorYardLife::AddVoice(AActor* Point)
  }
  const bool Window=YlNum(Point,TEXT("Window"),0.f)>0.f;
  V.bLpf=YlNum(Point,TEXT("Lpf"),1.f)>0.f;
- V.bOutdoor=Window||V.At.Y>YlHouseWallY;
+ // stage 37b: Room=1 - a sound of a room away from the house (fridges and lamps of the shop): it is short-ranged and never
+ // treated as a yard sound heard through a wall
+ const bool Room=YlNum(Point,TEXT("Room"),0.f)>0.f;
+ V.bOutdoor=!Room&&(Window||V.At.Y>YlHouseWallY);
  // what people make: gone when the peaceful chapter ends
  V.bHuman=Window||V.Name.Contains(TEXT("Quarrel"))||V.Name.Contains(TEXT("Stairs"))||V.Name.Contains(TEXT("Football"))||V.Name.Contains(TEXT("Radio"))||V.Name.Contains(TEXT("Music"))||V.Name.Contains(TEXT("DoorSlam"));
  V.Audio=DvorAudio::Make(this,V.Sounds[0],V.At,V.Vol,V.Inner,V.Fall,false);
@@ -94,7 +98,7 @@ void ADvorYardLife::Scan()
    }
    else if(A->ActorHasTag(TEXT("S37Cat")))
    {
-    FCat C;C.Cat=A;C.Idx=int32(YlNum(A,TEXT("Idx"),0.f));C.Near=YlNum(A,TEXT("Near"),0.f);C.Home=A->GetActorLocation();C.MeowT=FMath::FRandRange(4.f,16.f);
+    FCat C;C.Cat=A;C.Idx=int32(YlNum(A,TEXT("Idx"),0.f));C.Near=YlNum(A,TEXT("Near"),0.f);
     YlMovable(A);if(!bCalm)YlHide(A);Cats.Add(C);bMine=true;
    }
    else if(A->ActorHasTag(TEXT("S37CatFlee"))){FleePts.Add(int32(YlNum(A,TEXT("Idx"),0.f)),A->GetActorLocation());bMine=true;}
@@ -167,7 +171,36 @@ void ADvorYardLife::Scan()
   }
   if(bMine)Seen.Add(A);
  }
- for(FCat& C:Cats)if(!C.bFlee)if(const FVector* To=FleePts.Find(C.Idx)){C.Flee=*To;C.bFlee=true;}
+ // stage 37b: the static cats and the dog are only stand-ins - a living animal takes each one's place
+ if(bCalm)
+ {
+  for(FCat& C:Cats)
+  {
+   AActor* StandIn=C.Cat.Get();if(!StandIn)continue;
+   const FVector* To=FleePts.Find(C.Idx);
+   if(!C.bTried)
+   {
+    C.bTried=true;
+    bool bWalker=false;
+    if(const AStaticMeshActor* Mesh=Cast<AStaticMeshActor>(StandIn))if(const UStaticMeshComponent* Comp=Mesh->GetStaticMeshComponent())if(Comp->GetStaticMesh())
+     bWalker=Comp->GetStaticMesh()->GetName().Contains(TEXT("loaf"));
+    if(ADvorAnimal* Cat=World->SpawnActor<ADvorAnimal>(StandIn->GetActorLocation(),FRotator::ZeroRotator))
+    {
+     if(Cat->Setup(bWalker?ADvorAnimal::CatWalk:ADvorAnimal::CatSit,StandIn,C.Near,To!=nullptr,To?*To:FVector::ZeroVector)){C.Live=Cat;C.bFlee=To!=nullptr;}
+     else Cat->Destroy();
+    }
+   }
+   else if(!C.bFlee&&To)if(ADvorAnimal* Cat=C.Live.Get()){Cat->SetAway(*To);C.bFlee=true;}
+  }
+  if(!bDogTried)if(AActor* StandIn=Dog.Get())
+  {
+   bDogTried=true;
+   if(ADvorAnimal* Hound=World->SpawnActor<ADvorAnimal>(StandIn->GetActorLocation(),FRotator::ZeroRotator))
+   {
+    if(Hound->Setup(ADvorAnimal::Dog,StandIn,0.f,false,FVector::ZeroVector))DogLive=Hound;else Hound->Destroy();
+   }
+  }
+ }
  auto ByIndex=[](const TPair<int32,FVector>& A,const TPair<int32,FVector>& B){return A.Key<B.Key;};
  FigurePts.Sort(ByIndex);PathA.Sort(ByIndex);PathB.Sort(ByIndex);
  UE_LOG(LogTemp,Display,TEXT("DVOR_YARD scan=%d voices=%d crows=%d cats=%d dog=%d smoker=%d lamp=%d tv_windows=%d sway=%d figure_pts=%d drive=%d/%d alarm_car=%d"),
@@ -180,6 +213,27 @@ int32 ADvorYardLife::CountLoops() const
  for(const FVoice& V:Voices)if(V.bLoop)if(const UAudioComponent* Voice=V.Audio.Get())if(Voice->IsPlaying())++N;
  return N;
 }
+int32 ADvorYardLife::CountCats() const
+{
+ int32 N=0;
+ for(const FCat& C:Cats)if(const ADvorAnimal* Cat=C.Live.Get()){if(!Cat->IsHidden())++N;}else if(const AActor* StandIn=C.Cat.Get()){if(!StandIn->IsHidden())++N;}
+ return N;
+}
+
+int32 ADvorYardLife::CountDogs() const
+{
+ if(const ADvorAnimal* Hound=DogLive.Get())return Hound->IsHidden()?0:1;
+ const AActor* StandIn=Dog.Get();
+ return StandIn&&!StandIn->IsHidden()?1:0;
+}
+
+ADvorAnimal* ADvorYardLife::FindAnimal(const FString& Label) const
+{
+ if(Label.Contains(TEXT("Dog")))return DogLive.Get();
+ for(const FCat& C:Cats)if(const AActor* StandIn=C.Cat.Get())if(StandIn->GetActorNameOrLabel().Contains(Label))return C.Live.Get();
+ return nullptr;
+}
+
 int32 ADvorYardLife::CountVisible(FName Tag) const
 {
  int32 N=0;
@@ -354,59 +408,18 @@ void ADvorYardLife::TickAnimals(float Dt,const FVector& Hero,float HeroSpeed)
    C.HopT=.5f;Bird->SetActorRotation(C.HomeRot+FRotator(0.f,FMath::FRandRange(-50.f,50.f),0.f));
   }
  }
- // ---- cats: they let the hero come so close and no closer
- for(FCat& C:Cats)
+ // ---- cats and the dog: living animals in place of the static models (stage 37b)
+ CatsFled=0;Pets=0;CatWalked=0.f;CatLegTurn=0.f;AnimalLook=0.f;
+ for(FCat& C:Cats)if(ADvorAnimal* Cat=C.Live.Get())
  {
-  AActor* Cat=C.Cat.Get();if(!Cat||Cat->IsHidden())continue;
-  const FVector At=Cat->GetActorLocation();const float Dist=FVector::Dist(At,Hero);
-  if(C.State==0)
-  {
-   C.MeowT-=Dt;
-   if(C.Near>0.f&&Dist<C.Near)
-   {
-    C.State=1;C.T=0.f;++CatsFled;
-    if(!C.bFlee){C.Flee=At+(At-Hero).GetSafeNormal2D()*520.f;C.Flee.Z=Hero.Z-86.f;}
-    C.Dur=FMath::Max(.45f,float(FVector::Dist(C.Home,C.Flee))/560.f);
-    OneShot(HeroSpeed>250.f?TEXT("S37_CatHiss"):(FMath::RandBool()?TEXT("S37_CatMeow1"):TEXT("S37_CatMeow2")),At,.7f,200.f,2500.f);
-   }
-   else if(Dist<750.f&&C.MeowT<=0.f)
-   {
-    C.MeowT=FMath::FRandRange(16.f,34.f);
-    OneShot(FMath::RandBool()?TEXT("S37_CatMeow1"):TEXT("S37_CatMeow2"),At,.45f,200.f,2200.f,FMath::FRandRange(.95f,1.1f));
-   }
-  }
-  else if(C.State==1)
-  {
-   C.T+=Dt;
-   const float U=FMath::Clamp(C.T/C.Dur,0.f,1.f),Ease=U*U*(3.f-2.f*U),Down=FMath::Min(1.f,U*2.2f);
-   const FVector Flat=FMath::Lerp(C.Home,C.Flee,Ease);
-   // off the bench or the bonnet first (a jump), then low bounds along the ground
-   const float Jump=C.Home.Z>C.Flee.Z+20.?18.f*FMath::Sin(PI*Down):0.f;
-   const float Bound=9.f*FMath::Abs(FMath::Sin(C.T*PI*3.2f))*(1.f-U);
-   Cat->SetActorLocationAndRotation(FVector(Flat.X,Flat.Y,FMath::Lerp(C.Home.Z,C.Flee.Z,double(Down))+Jump+Bound),FRotator(0.f,float((C.Flee-C.Home).Rotation().Yaw)-90.f,0.f));
-   if(U>=1.f){C.State=2;Cat->SetActorRotation(FRotator(0.f,float((Hero-C.Flee).Rotation().Yaw)-90.f,0.f));}
-  }
-  else if(Dist<170.f)YlHide(Cat);   // followed: gone under a car, into a basement window
+  Cat->bHeroInside=bInside;
+  CatsFled+=Cat->WalkAways;Pets+=Cat->PetCount;CatWalked+=Cat->GaitTravel;
+  CatLegTurn=FMath::Max(CatLegTurn,Cat->MaxLegTurn);AnimalLook=FMath::Max(AnimalLook,Cat->MaxLook);
  }
- // ---- the dog on the chain: lies quiet until somebody walks past its corner
- if(AActor* Hound=Dog.Get())if(!Hound->IsHidden())
+ if(ADvorAnimal* Hound=DogLive.Get())
  {
-  if(!bDogHome){bDogHome=true;DogHome=Hound->GetActorLocation();DogRot=Hound->GetActorRotation();DogYaw=float(DogRot.Yaw);}
-  const bool Angry=!bInside&&Hero.Z<300.f&&FVector::Dist2D(DogHome,Hero)<950.f;
-  if(Angry)
-  {
-   BarkT-=Dt;
-   if(BarkT<=0.f)
-   {
-    BarkT=FMath::FRandRange(1.f,2.3f);JerkT=.38f;++DogBarks;
-    OneShot(TEXT("S37_DogNear"),DogHome,.9f,350.f,5200.f,FMath::FRandRange(.94f,1.06f));
-    if(FMath::RandBool())OneShot(TEXT("S37_Chain"),DogHome,.5f,250.f,2500.f);
-   }
-   DogYaw=FMath::FixedTurn(DogYaw,float((Hero-DogHome).Rotation().Yaw)-90.f,160.f*Dt);
-  }
-  JerkT=FMath::Max(0.f,JerkT-Dt);
-  const float Lunge=JerkT>0.f?FMath::Sin(PI*(1.f-JerkT/.38f)):0.f;
-  Hound->SetActorLocationAndRotation(DogHome+(Hero-DogHome).GetSafeNormal2D()*(24.f*Lunge)+FVector(0.f,0.f,7.f*Lunge),FRotator(float(DogRot.Pitch),DogYaw,float(DogRot.Roll)));
+  Hound->bHeroInside=bInside;
+  DogBarks=Hound->Barks;Pets+=Hound->PetCount;AnimalLook=FMath::Max(AnimalLook,Hound->MaxLook);
  }
 }
 
@@ -526,9 +539,9 @@ void ADvorYardLife::TickAlarm(float Dt)
   for(auto& Light:AlarmLights)if(Light)Light->SetIntensity(Blink?55.f:0.f);
   if(AlarmAudio)AlarmAudio->SetVolumeMultiplier(bInside?.45f:1.f);
   const FVector YellAt=bYell?AlarmYellAt:Origin+FVector(0.f,-900.f,800.f);
-  if(AlarmState==2&&AlarmT>4.5f){AlarmState=3;OneShot(TEXT("S37_AlarmYell1"),YellAt,1.f,450.f,6500.f);}
-  if(AlarmState==3&&AlarmT>9.f){AlarmState=4;OneShot(TEXT("S37_AlarmYell2"),YellAt,1.f,450.f,6500.f);}
-  if(AlarmState==4&&AlarmT>12.5f)
+  if(AlarmState==2&&AlarmT>AlarmSeconds*.33f){AlarmState=3;OneShot(TEXT("S37_AlarmYell1"),YellAt,1.f,450.f,6500.f);}
+  if(AlarmState==3&&AlarmT>AlarmSeconds*.68f){AlarmState=4;OneShot(TEXT("S37_AlarmYell2"),YellAt,1.f,450.f,6500.f);}
+  if(AlarmState==4&&AlarmT>AlarmSeconds)
   {
    AlarmState=5;++AlarmsDone;
    if(AlarmAudio)AlarmAudio->Stop();
@@ -544,8 +557,9 @@ void ADvorYardLife::EndCalm()
 {
  // the peaceful chapter is over: no animals, nobody far away, no evening routine
  for(FCrow& C:Crows)YlHide(C.Bird.Get());
- for(FCat& C:Cats)YlHide(C.Cat.Get());
+ for(FCat& C:Cats){YlHide(C.Cat.Get());if(ADvorAnimal* Cat=C.Live.Get())Cat->EndCalm();}
  YlHide(Dog.Get());YlHide(Smoker.Get());
+ if(ADvorAnimal* Hound=DogLive.Get())Hound->EndCalm();
  if(Ember)Ember->SetVisibility(false);
  if(EmberLight)EmberLight->SetVisibility(false);
  UE_LOG(LogTemp,Display,TEXT("DVOR_YARD peaceful life ends (crows=%d cats=%d)"),Crows.Num(),Cats.Num());

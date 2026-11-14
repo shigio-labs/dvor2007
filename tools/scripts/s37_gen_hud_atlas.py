@@ -267,6 +267,21 @@ def mouse(which):
     return im
 ICONS['MouseL'] = (mouse('L'), 1); ICONS['MouseR'] = (mouse('R'), 1)
 
+# stage 37b: at the computer - "type" (a little keyboard) and Enter. New pictures go to the end: the indices of the old ones stay.
+def keyboard():
+    im, d = canvas(2)
+    k = CELL * SS / 100.0
+    def rr(x0, y0, x1, y1, r, fill): d.rounded_rectangle((x0 * k, y0 * k, x1 * k, y1 * k), r * k, fill=fill)
+    rr(8, 20, 192, 86, 10, (30, 30, 34, 255)); rr(11, 22, 189, 80, 8, (118, 118, 124, 255))
+    for r in range(2):
+        for i in range(10):
+            x0 = 16 + i * 17.2 + (3 if r == 1 else 0); y0 = 28 + r * 16
+            rr(x0, y0, x0 + 13, y0 + 12, 3, (236, 234, 226, 255))
+    rr(52, 60, 148, 72, 3, (236, 234, 226, 255))
+    return im
+ICONS['Keyboard'] = (keyboard(), 2)
+ICONS['KeyEnter'] = (keycap('Enter', 2, True), 2)
+
 # ------------------------------------------------------------------ pack
 atlas = Image.new('RGBA', (COLS * CELL, ROWS * CELL), (0, 0, 0, 0))
 table = []; col = row = 0

@@ -75,6 +75,8 @@ namespace DvorHud
   KeySpace,
   MouseL,
   MouseR,
+  Keyboard,
+  KeyEnter,
   IconCount
  };
  struct FCell { uint8 Col,Row,Wide; };
@@ -147,6 +149,8 @@ namespace DvorHud
   {4,4,2},   // KeySpace
   {6,4,1},   // MouseL
   {7,4,1},   // MouseR
+  {8,4,2},   // Keyboard
+  {10,4,2},   // KeyEnter
  };
  inline const TCHAR* const IconNames[IconCount]=
  {
@@ -217,5 +221,7 @@ namespace DvorHud
   TEXT("KeySpace"),
   TEXT("MouseL"),
   TEXT("MouseR"),
+  TEXT("Keyboard"),
+  TEXT("KeyEnter"),
  };
 }

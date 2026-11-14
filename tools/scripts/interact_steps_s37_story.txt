@@ -35,8 +35,13 @@ tp;770;690;-4650;90
 aim;S16K_Mesh_Keyboard
 sleep;;0.2
 expect;s37_prompt_icon;40;40
-tap;E;0;0;0;joy
-sleep;;0.4
+# stage 37b: the computer is a scene of its own (see the desk scenario): sit down, get up
+tap;E;0;0;0;desk
+sleep;;1.3
+expect;s37b_scene;2;2
+press;E
+release;E
+wait_scene;desk_up;0;0;4
 expect;s37_joys;2;2
 tp;770;560;-4600;90
 aim;F8_RoomRadiator
@@ -94,6 +99,8 @@ expect;s37_smoked;1;1
 expect;story_stage;2;2
 expect;s37_goal_icon;26;26
 sleep;;7.5
+# stage 37b: the alarm is a real six-tone siren and blares longer (17 s)
+sleep;;5.0
 expect;s37_alarm;5;5
 expect;s37_alarms_done;1;1
 tap;C;0;0;0;story
@@ -131,7 +138,8 @@ sleep;;1.0
 release;W
 sleep;;0.6
 # the yard reacted to the hero walking through it
-expect;s37_cats_fled;1;4
+# stage 37b: only the bench cat walks away, and only from somebody who runs at it
+expect;s37_cats_fled;0;2
 expect;s37_crows_flown;4;12
 expect;s37_cars;1;2
 expect;s37_figures;1;1
@@ -147,8 +155,10 @@ tp;140;-4760;-2740;180
 aimp;;-4934;-2740;140
 sleep;;0.4
 shot;s37s_14_shop_front;0.0
-tap;E;0;0;0;door
-sleep;;1.2
+sleep;;1.6
+# stage 37b: the doors of the shop slide apart by themselves (nothing to press)
+expect;focus;;;;
+expect;s37b_shop_door;120;150
 walk_to;shop_entry;-5295;-2740;9
 expect;story_stage;3;3
 expect;sasha_plays;1;1

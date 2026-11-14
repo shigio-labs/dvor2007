@@ -25,7 +25,7 @@ static TAutoConsoleVariable<FString> CVarKitRest(TEXT("dvor.kit.rest"), TEXT("")
 
 namespace
 {
- inline float Smooth(float X){X=FMath::Clamp(X,0.f,1.f);return X*X*(3.f-2.f*X);}
+ inline float KitSmooth(float X){X=FMath::Clamp(X,0.f,1.f);return X*X*(3.f-2.f*X);}
  inline FVector CatmullRom(const FVector& P0,const FVector& P1,const FVector& P2,const FVector& P3,float T)
  {
   const float T2=T*T,T3=T2*T;
@@ -159,7 +159,7 @@ void UDvorMeleeKit::SamplePose(int32 Id,float T,FVector& L,FRotator& R) const
  const FVector P0=I==0?MoveStartL:At(I-1),P1=I==0?MoveStartL:At(I),P2=At(I+1),P3=At(I+2);
  L=CatmullRom(I==0?MoveStartL:P0,P1,P2,P3,U);
  const FQuat A=(I==0?MoveStartR:K[I].R).Quaternion(),B=K[I+1].R.Quaternion();
- R=FQuat::Slerp(A,B,Smooth(U)).Rotator();
+ R=FQuat::Slerp(A,B,KitSmooth(U)).Rotator();
 }
 
 void UDvorMeleeKit::Give(EDvorKitWeapon W,bool bEquip)
@@ -327,7 +327,7 @@ void UDvorMeleeKit::ApplyVisual()
  FRotator AddR(FMath::Abs(FMath::Cos(BobPhase))*.6f*Bs+Sway.Y+FMath::Sin(Time*1.7f+.5f)*.35f,Sway.X,FMath::Sin(BobPhase)*1.2f*Bs+Sway.X*.6f);
  // Sprint: carried low and to the side. Equip: raised from below.
  Add+=FVector(-3,4,-7)*SprintW;AddR+=FRotator(-22,12,0)*SprintW;
- const float Up=Smooth(EquipT);Add.Z-=24.f*(1.f-Up);AddR.Pitch-=50.f*(1.f-Up);
+ const float Up=KitSmooth(EquipT);Add.Z-=24.f*(1.f-Up);AddR.Pitch-=50.f*(1.f-Up);
  const FVector L=CurL+Add;const FRotator R=(FQuat(AddR)*FQuat(CurR)).Rotator();
  Pivot->SetRelativeLocationAndRotation(L,R);
 }
@@ -445,7 +445,7 @@ void UDvorMeleeKit::TickKit(float Dt,APlayerController* PC,bool bActive)
  if(FinT>=0)TickFinisher(Dt,PC);
  else if(bCharging)
  {
-  ChargeT+=Dt;const float A=Smooth(ChargeT/.22f);
+  ChargeT+=Dt;const float A=KitSmooth(ChargeT/.22f);
   const FVector CL(19,12,5);const FRotator CR(118,8,-12);
   BaseL=FMath::Lerp(MoveStartL,CL,A)+FVector(0,0,FMath::Sin(Time*24.f)*.25f*A);
   BaseR=FQuat::Slerp(MoveStartR.Quaternion(),CR.Quaternion(),A).Rotator();
@@ -702,7 +702,7 @@ void UDvorMeleeKit::TickFinisher(float Dt,APlayerController* PC)
  {
   // the victim is pulled in and kept chest to chest, facing the hero
   FVector Want=C->GetActorLocation()+Fwd*88.f;Want.Z=FinFrom.Z;   // an arm's length: the whole upper body and the knife work stay in frame
-  E->SetActorLocation(FMath::Lerp(FinFrom,Want,Smooth(FinT/.18f)),false,nullptr,ETeleportType::TeleportPhysics);
+  E->SetActorLocation(FMath::Lerp(FinFrom,Want,KitSmooth(FinT/.18f)),false,nullptr,ETeleportType::TeleportPhysics);
   FRotator Face=(-Fwd).Rotation();Face.Pitch=0;Face.Roll=0;
   E->SetActorRotation(FMath::RInterpTo(E->GetActorRotation(),Face,Dt,16.f));
  }
@@ -719,10 +719,10 @@ void UDvorMeleeKit::TickFinisher(float Dt,APlayerController* PC)
   const FTransform Cam=C->Camera->GetComponentTransform();
   FVector Collar=Cam.InverseTransformPosition(E->BoneWorld(TEXT("Spine02"),38.f)+FVector(0,0,14))+FVector(-10,-9,0);
   Collar.X=FMath::Clamp(Collar.X,30.f,56.f);Collar.Y=FMath::Clamp(Collar.Y,-22.f,2.f);Collar.Z=FMath::Clamp(Collar.Z,-20.f,4.f);
-  if(FinT>=TShove)Collar=FMath::Lerp(Collar,FVector(54,-7,-9),Smooth((FinT-TShove)/.09f));
+  if(FinT>=TShove)Collar=FMath::Lerp(Collar,FVector(54,-7,-9),KitSmooth((FinT-TShove)/.09f));
   TakeL=Collar;
   TakeLQ=FRotationMatrix::MakeFromXY(FVector(-.14f,.97f,-.06f),FinT>=TShove?FVector(1.f,.05f,-.1f):FVector(.9f,.1f,-.4f)).ToQuat();
-  TakeLW=FinT<TShove+.12f?Smooth(FinT/TGrab):FMath::Max(0.f,1.f-Smooth((FinT-TShove-.12f)/.25f));
+  TakeLW=FinT<TShove+.12f?KitSmooth(FinT/TGrab):FMath::Max(0.f,1.f-KitSmooth((FinT-TShove-.12f)/.25f));
  }
  else TakeLW=0.f;
  if(Holding)

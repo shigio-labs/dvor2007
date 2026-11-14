@@ -8,6 +8,7 @@
 #include "DvorMeleeKit.h"
 #include "DvorScreenFilter.h"
 #include "DvorOpening.h"
+#include "DvorScenes.h"
 #include "DvorHudAtlas.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -236,6 +237,14 @@ void ADvorHUD::DrawHUD()
  const bool Waking=Open&&Open->Owns();
  APlayerController* PC=GetOwningPlayerController();
  const bool TabDown=PC&&PC->IsInputKeyDown(EKeys::Tab);
+ // stage 37b: the street door of the stairwell - black with the loading mark, as a change of location
+ const UDvorScenes* Scn=P->Scenes.Get();
+ if(Scn&&Scn->Fade>=.999f)
+ {
+  DrawRect(FLinearColor::Black,0,0,SW,SH);
+  if(Scn->bSpinner){const float Turn=FMath::Fmod(GetWorld()->GetRealTimeSeconds()*300.f,360.f);Arc(SW-72.f*U,SH-66.f*U,17.f*U,4.5f*U,Turn,Turn+250.f,FLinearColor(.62f,.62f,.58f,.9f));}
+  return;
+ }
 	if(Peace&&Story->Black>=.999f){
   DrawRect(FLinearColor::Black,0,0,SW,SH);
   if(!Story->Title.IsEmpty()){
@@ -522,7 +531,17 @@ void ADvorHUD::DrawHUD()
   }
  }
  // ---- stage 37: the action prompt - a key cap, what it does, a ring for the hold ----
- if(!(Story&&Story->InCaptivity())&&(P->PromptKey>=0||P->PromptIcon>=0))
+ if(Scn&&Scn->Scene==UDvorScenes::Desk)
+ {
+  // at the computer the screen is the picture: the hints sit in the corners (what the hand does now; how to get up)
+  if(P->PromptKey>=0)KeyPrompt(SW-120.f*U,SH*.6f,50.f*U*(1.f+.03f*FMath::Sin(Tm*4.2f)),P->PromptKey,-1,-1.f,FLinearColor::White,.92f);
+  if(Scn->CornerKey>=0)KeyPrompt(84.f*U,SH*.6f,44.f*U,Scn->CornerKey,Scn->CornerIcon,-1.f,FLinearColor::White,.8f);
+ }
+ else if(Scn&&Scn->Scene==UDvorScenes::Pet)
+ {
+  if(P->PromptKey>=0)KeyPrompt(SW*.5f,SH*.86f,48.f*U,P->PromptKey,P->PromptIcon,-1.f,FLinearColor::White,.8f);
+ }
+ else if(!(Story&&Story->InCaptivity())&&(P->PromptKey>=0||P->PromptIcon>=0))
   KeyPrompt(SW*.5f,SH*(Waking?.68f:.61f),56.f*U*(1.f+.03f*FMath::Sin(Tm*4.2f)),P->PromptKey,P->PromptIcon,P->PromptRing,FLinearColor(1.f,.76f,.32f,1.f),1.f);
  if(KitC&&!P->IsLying())
  {
@@ -536,7 +555,7 @@ void ADvorHUD::DrawHUD()
  }
  // ---- stage 37: the legend of keys - pictures, for a few seconds after a change or while Tab is held ----
  {
-  const bool Want=(P->LegendT>0.f||TabDown)&&!Waking&&!P->IsLying()&&!(Story&&(Story->LookLocked()||Story->CaptiveView()))&&P->CombatHealth>0.f;
+  const bool Want=(P->LegendT>0.f||TabDown)&&!Waking&&!(Scn&&Scn->Owns())&&!P->IsLying()&&!(Story&&(Story->LookLocked()||Story->CaptiveView()))&&P->CombatHealth>0.f;
   LegendW=FMath::FInterpTo(LegendW,Want?1.f:0.f,Dt,9.f);
   if(LegendW>.02f)
   {
@@ -573,6 +592,7 @@ void ADvorHUD::DrawHUD()
   }
  }
  if(Story&&Story->Black>0)DrawRect(FLinearColor(0,0,0,Story->Black),0,0,SW,SH);
+ if(Scn&&Scn->Fade>0.f)DrawRect(FLinearColor(0,0,0,Scn->Fade),0,0,SW,SH);
  if(Story&&Story->Black>.05f&&Story->Black<.999f&&!Story->Title.IsEmpty()){
   WordsCentered(Story->Title,SH*.43f,2.1f*U,FLinearColor(.86f,.82f,.74f,Story->Black),true);
   if(!Story->SubTitle.IsEmpty())WordsCentered(Story->SubTitle,SH*.51f,1.15f*U,FLinearColor(.6f,.6f,.57f,Story->Black),true);

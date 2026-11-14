@@ -97,6 +97,8 @@ public:
  /** Counted goals (enemies to beat): the HUD draws them as pips, not as numbers. */
  int32 GoalTotal=0,GoalDone=0;
  int32 JoysFound=0,HiddenResidents=0,VisibleResidents=0;
+ /** Stage 37b: a small joy found by one of the scenes (the computer, a cat, the dog). */
+ void NoteJoy(const FString& Kind){if(!JoysSeen.Contains(Kind)){JoysSeen.Add(Kind);++JoysFound;}}
  bool bSmoked=false;
  UPROPERTY(Transient) TObjectPtr<class ADvorYardLife> YardLife;
 private:

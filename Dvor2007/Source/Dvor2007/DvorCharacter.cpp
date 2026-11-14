@@ -41,6 +41,9 @@
 #include "InputKeyEventArgs.h"
 #include "DvorKnockable.h"
 #include "DvorOpening.h"
+#include "DvorScenes.h"
+#include "DvorAnimal.h"
+#include "Components/BoxComponent.h"
 #include "DvorHudAtlas.h"
 #include "DvorAudio.h"
 #include "Engine/OverlapResult.h"
@@ -65,6 +68,7 @@ ADvorCharacter::ADvorCharacter()
  MeleeKit=CreateDefaultSubobject<UDvorMeleeKit>(TEXT("MeleeKit"));MeleeKit->SetupAttachment(Camera);
  ScreenFilter=CreateDefaultSubobject<UDvorScreenFilter>(TEXT("ScreenFilter"));
  Opening=CreateDefaultSubobject<UDvorOpening>(TEXT("Opening"));
+ Scenes=CreateDefaultSubobject<UDvorScenes>(TEXT("Scenes"));
 	bUseControllerRotationYaw = true;
 	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 	GetCharacterMovement()->MaxStepHeight = 40.f;
@@ -172,8 +176,9 @@ void ADvorCharacter::BeginPlay()
  WeaponView=NewObject<UStaticMeshComponent>(this);WeaponView->SetupAttachment(Camera);WeaponView->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Dvor2007/Weapons/SM_AKM.SM_AKM")));WeaponView->SetCollisionEnabled(ECollisionEnabled::NoCollision);WeaponView->SetCastShadow(false);WeaponView->RegisterComponent();WeaponView->SetVisibility(false);
  MuzzleLight=NewObject<UPointLightComponent>(this);MuzzleLight->SetupAttachment(Camera);MuzzleLight->SetRelativeLocation(FVector(90,13,-13));MuzzleLight->SetLightColor(FLinearColor(1.f,.5f,.12f));MuzzleLight->SetAttenuationRadius(300);MuzzleLight->SetIntensity(0);MuzzleLight->SetCastShadows(false);MuzzleLight->RegisterComponent();
  GunSound=LoadObject<USoundBase>(nullptr,TEXT("/Game/Dvor2007/Weapons/S_AKM.S_AKM"));
- // Stage 37: footsteps - four takes for floors (flat, stairwell, shop) and four for the yard
- for(const TCHAR* Kind:{TEXT("In"),TEXT("Out")})for(int32 I=1;I<=4;++I)StepSounds.Add(DvorAudio::Load(FString::Printf(TEXT("S37_Step%s%d"),Kind,I)));
+ // Stage 37b: footsteps cut from real recordings - five takes for each floor: the flat (linoleum), the stairwell
+ // (concrete, with its echo), the yard (asphalt), the shop (tile)
+ for(const TCHAR* Kind:{TEXT("In"),TEXT("Stair"),TEXT("Out"),TEXT("Shop")})for(int32 I=1;I<=5;++I)StepSounds.Add(DvorAudio::Load(FString::Printf(TEXT("S37_Step%s%d"),Kind,I)));
  {
   // Stage 35: tracers (a pool of hot streaks), a muzzle flash and one impact flash light
   UStaticMesh* Cyl=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -275,6 +280,7 @@ void ADvorCharacter::TickBodyView(float Dt)
 void ADvorCharacter::Move(const FInputActionValue& V)
 {
  if(Prologue&&Prologue->MoveLocked())return;
+ if(Scenes&&Scenes->Owns())return;   // stage 37b: a scene holds the hero
 	if(CombatHealth<=0)return;
 	const FVector2D In = V.Get<FVector2D>();
 	if (CarSt != 0)
@@ -293,6 +299,8 @@ void ADvorCharacter::Look(const FInputActionValue& V)
 {
  if(Prologue&&Prologue->LookLocked())return;
 	const FVector2D In = V.Get<FVector2D>();
+ // stage 37b: at the computer and while stroking the mouse is read by the scene (as a turn of the control rotation)
+ if(Scenes&&Scenes->Owns()){if(Scenes->ReadsLook()){AddControllerYawInput(In.X);AddControllerPitchInput(In.Y);}return;}
  if(MeleeKit)MeleeKit->AddLook(In);
  GunLook+=In;
 	if (bGettingUp || SeatSt == 3 || CarSt == 3) return;
@@ -321,6 +329,7 @@ void ADvorCharacter::JumpReleased(const FInputActionValue&) { bJumpHeld = false;
 void ADvorCharacter::JumpPressed(const FInputActionValue&)
 {
  if(Prologue&&Prologue->MoveLocked())return;
+ if(Scenes&&Scenes->Owns())return;
 	if (CarSt != 0) { if (Car && CarSt != 3) Car->SetHandbrake(true); return; }
 	if (SeatSt == 2) { StandFromSeat(); return; }
 	if (SeatSt != 0 || IsLying() || PkSt != 0) return;
@@ -332,6 +341,7 @@ void ADvorCharacter::JumpPressed(const FInputActionValue&)
 void ADvorCharacter::SmokePressed(const FInputActionValue&)
 {
  if(Prologue&&Prologue->MoveLocked())return;
+ if(Scenes&&Scenes->Owns())return;
 	if (CarSt != 0) { LastHandsResult = TEXT("car"); ShowHint(TEXT("За рулём не до сигарет."), 1.5f); return; }
 	// Stage 37: in the peaceful chapter there is one cigarette left, and it is for the balcony
 	if (Prologue && !Prologue->AllowSmoke()) { LastHandsResult = TEXT("story"); return; }
@@ -340,6 +350,7 @@ void ADvorCharacter::SmokePressed(const FInputActionValue&)
 void ADvorCharacter::BeerPressed(const FInputActionValue&)
 {
  if(Prologue&&Prologue->MoveLocked())return;
+ if(Scenes&&Scenes->Owns())return;
  if(CombatHealth<=0)return;
 	if (CarSt != 0) { LastHandsResult = TEXT("car"); ShowHint(TEXT("За рулём - ни капли."), 1.5f); return; }
 	LastHandsResult = Hands ? Hands->RequestBeer() : FString(TEXT("none"));
@@ -359,6 +370,7 @@ void ADvorCharacter::LookBackOff(const FInputActionValue&) { if (Car) Car->SetLo
 void ADvorCharacter::DvorInteract()
 {
  if(Opening&&Opening->Owns())return;   // stage 37: the awakening reads E itself (holds)
+ if(Scenes&&Scenes->Owns()){Scenes->OnInteract();return;}   // stage 37b: E inside a scene (get up from the computer)
  if(Prologue&&Prologue->TryInteract())return;
  if(Prologue&&Prologue->MoveLocked())return;
 	if (bGettingUp) return;
@@ -384,6 +396,8 @@ void ADvorCharacter::DvorInteract()
 	}
 	if (SeatSt != 0) { LastInteract = TEXT("busy"); return; }
 	UpdateFocus(); // Validate the current view again on the input frame.
+ // Stage 37b: the street door (a way to another place), the computer, a cat or the dog
+ if(Scenes&&Focused&&Scenes->TryBegin(Focused)){LastInteract=Scenes->LastResult;return;}
 	if(ADvorShopItem* I=Cast<ADvorShopItem>(Focused)){LastInteract=Shopping->Add(I);return;}
 	if(ADvorShopTill* T=Cast<ADvorShopTill>(Focused)){LastInteract=T->Interact(this);return;}
 	if (ADvorDoor* D = Cast<ADvorDoor>(Focused)) { D->Toggle(); if(Prologue)Prologue->OnDoor(D,D->IsOpen()); LastInteract = TEXT("door"); return; }
@@ -442,11 +456,30 @@ void ADvorCharacter::UpdateFocus()
 	const FVector S = Camera->GetComponentLocation();
 	const FVector E = S + Camera->GetForwardVector() * InteractDistance;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorFocus), false, this);
+	// Stage 37b: an animal within reach wins over whatever is around it (the cat on the bonnet sits inside the car's rough collision box)
+	if (Scenes)
+	{
+		ADvorAnimal* Nearest = nullptr; double NearestD = 1e12;
+		const FVector Reach = S + Camera->GetForwardVector() * 270.f;
+		for (TActorIterator<ADvorAnimal> It(GetWorld()); It; ++It)
+		{
+			ADvorAnimal* Beast = *It;
+			if (!Beast->Touch || !Beast->CanPet(GetActorLocation(), float(GetVelocity().Size2D()))) continue;
+			const FBox Body = Beast->Touch->Bounds.GetBox().ExpandBy(5.f);
+			if (!FMath::LineBoxIntersection(Body, S, Reach, Reach - S)) continue;
+			const double D = FVector::DistSquared(S, Body.GetCenter());
+			if (D < NearestD) { NearestD = D; Nearest = Beast; }
+		}
+		if (Nearest) { Focused = Nearest; FocusHit = FString::Printf(TEXT("%s (animal)"), *Nearest->GetName()); return; }
+	}
 	if (GetWorld()->LineTraceSingleByChannel(Hit, S, E, ECC_Visibility, Q))
 	{
 		AActor* A = Hit.GetActor();
 		FocusHit = FString::Printf(TEXT("%s at %s"), A ? *A->GetActorNameOrLabel() : TEXT("-"), *Hit.ImpactPoint.ToCompactString());
-		if (Cast<ADvorDoor>(A) || Cast<ADvorSwitch>(A) || Cast<ADvorSeat>(A) || Cast<ADvorDrivableCar>(A) || Cast<ADvorShopItem>(A) || Cast<ADvorShopTill>(A)) Focused = A;
+		const ADvorShopDoor* Sliding = Cast<ADvorShopDoor>(A);
+		if (Sliding && Sliding->bAutomatic) {}   // stage 37b: the shop doors open by themselves
+		else if (Cast<ADvorDoor>(A) || Cast<ADvorSwitch>(A) || Cast<ADvorSeat>(A) || Cast<ADvorDrivableCar>(A) || Cast<ADvorShopItem>(A) || Cast<ADvorShopTill>(A)) Focused = A;
+		else if (ADvorAnimal* Beast = Cast<ADvorAnimal>(A)) { if (Beast->CanPet(GetActorLocation(), float(GetVelocity().Size2D()))) Focused = A; }   // stage 37b: lets itself be stroked
 		else if (A && Prologue && Prologue->JoyIcon(A) >= 0) Focused = A;   // stage 37: small joys
 		// ... most of them have no collision: the ray passes through them and lands on the wall behind
 		if (!Focused && Prologue) Focused = Prologue->JoyOnRay(S, Hit.ImpactPoint + Camera->GetForwardVector() * 12.f);
@@ -477,6 +510,19 @@ void ADvorCharacter::Tick(float DeltaSeconds)
 		if (Opening->Owns())
 		{
 			PromptKey = Opening->PromptKey; PromptIcon = Opening->PromptIcon; PromptRing = Opening->PromptRing;
+			Prompt = PromptKey >= 0 ? FString(TEXT("E")) : FString();
+			return;
+		}
+	}
+	if (Scenes)
+	{
+		// Stage 37b: a scene (the street door, the computer, stroking) owns the camera, the prompt and the keys
+		Scenes->TickAlways(DeltaSeconds);
+		if (Scenes->Owns())
+		{
+			Scenes->TickScene(DeltaSeconds);
+			Focused = nullptr;
+			PromptKey = Scenes->PromptKey; PromptIcon = Scenes->PromptIcon;
 			Prompt = PromptKey >= 0 ? FString(TEXT("E")) : FString();
 			return;
 		}
@@ -528,6 +574,7 @@ void ADvorCharacter::Tick(float DeltaSeconds)
 	else if (ADvorDrivableCar* C = Cast<ADvorDrivableCar>(Focused)) { Prompt = C->GetPrompt(this); Pic = DvorHud::Car; }
 	else if(ADvorShopItem* I=Cast<ADvorShopItem>(Focused)){Prompt=I->GetPrompt();Pic=DvorHud::Basket;}
 	else if(ADvorShopTill* T=Cast<ADvorShopTill>(Focused)){Prompt=T->GetPrompt(this);Pic=DvorHud::Coins;}
+	else if(Cast<ADvorAnimal>(Focused)){Prompt=TEXT("E");Pic=DvorHud::Hand;}
 	else if(Focused&&Prologue&&Prologue->JoyIcon(Focused)>=0){Prompt=TEXT("E");Pic=Prologue->JoyIcon(Focused);}
  else if(FindWeaponPickup()){Prompt=TEXT("E — подобрать АКМ");Pic=DvorHud::Rifle;}
  if(!Prompt.IsEmpty()){PromptKey=DvorHud::KeyE;PromptIcon=Pic;}
@@ -947,6 +994,7 @@ void ADvorCharacter::KickPressed(const FInputActionValue&)
 {
  // Stage 35: this legacy action sits on F; with the melee kit F is the knife takedown (the kick is Q there)
  if(MeleeKit&&(MeleeKit->IsArmed()||MeleeKit->IsFinishing()))return;
+ if(Scenes&&Scenes->Owns())return;
  StartKick();
 }
 void ADvorCharacter::KickProps(float) {}
@@ -1331,7 +1379,7 @@ void ADvorCharacter::TickPresentation(float Dt)
   // Stage 37: the body is in the first-person frame. The awakening poses it itself; the kick has its own leg, the slide
   // drops the camera into the chest - for these two the owner does not see the body (its shadow stays).
   const bool OpeningBody=Opening&&Opening->Owns();
-  GetMesh()->SetVisibility(OpeningBody||(Active&&!(Prologue&&Prologue->HideBody())));
+  GetMesh()->SetVisibility(OpeningBody||(Active&&!(Prologue&&Prologue->HideBody())&&!(Scenes&&Scenes->HideBody())));
   GetMesh()->SetOwnerNoSee(!OpeningBody&&(bSliding||SlideDrop>1.f||(StrikeTime>=0&&StrikeKind==2)));
   TickBodyView(Dt);
  }
@@ -1353,9 +1401,22 @@ void ADvorCharacter::TickPresentation(float Dt)
    {
     ++StepsTaken;
     const FVector Feet=GetActorLocation()-FVector(0,0,GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
-    const bool Indoor=Feet.Y<-4498.f||(Shopping&&Shopping->bInside);
-    if(StepSounds.Num()==8)if(USoundBase* StepSound=StepSounds[(Indoor?0:4)+FMath::RandRange(0,3)])
-     UGameplayStatics::PlaySoundAtLocation(this,StepSound,Feet,(Calm?.34f:.3f)*(StepSpeed>290.f?1.3f:1.f),FMath::FRandRange(.94f,1.06f));
+    // which floor: the shop is tile; inside the house the flat is its own level (linoleum), the rest is the concrete stairwell
+    int32 Floor=2;
+    if(Shopping&&Shopping->bInside)Floor=3;
+    else if(Feet.Y<-4498.f)
+    {
+     Floor=1;
+     FHitResult Under;FCollisionQueryParams StepQuery(SCENE_QUERY_STAT(DvorStep),false,this);
+     if(GetWorld()->LineTraceSingleByChannel(Under,Feet+FVector(0.f,0.f,30.f),Feet-FVector(0.f,0.f,60.f),ECC_Visibility,StepQuery))
+      if(const AActor* Ground=Under.GetActor())if(const ULevel* GroundLevel=Ground->GetLevel())if(GroundLevel->GetOutermost()->GetName().Contains(TEXT("L_Flat")))Floor=0;
+    }
+    LastStepFloor=Floor;
+    if(StepSounds.Num()==20)if(USoundBase* StepSound=StepSounds[Floor*5+FMath::RandRange(0,4)])
+    {
+     static const float FloorGain[4]={.55f,.6f,.42f,.5f};
+     UGameplayStatics::PlaySoundAtLocation(this,StepSound,Feet,FloorGain[Floor]*(Calm?1.f:.9f)*(StepSpeed>290.f?1.25f:1.f),FMath::FRandRange(.95f,1.05f));
+    }
    }
   }
   if(Active&&StepW>.01f)

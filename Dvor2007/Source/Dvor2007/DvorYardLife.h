@@ -11,6 +11,7 @@ class UStaticMeshComponent;
 class ULightComponent;
 class ADvorTrafficCar;
 class ADvorPedestrian;
+class ADvorAnimal;
 
 /**
  * Stage 37: the life of a yard with no people in it. Spawned by the story; everything it drives is placed in the levels
@@ -20,8 +21,8 @@ class ADvorPedestrian;
  *    are muffled while the hero is indoors; sounds of people stop when the peaceful chapter is over;
  *  - a rain bed (inside / outside) when the level has rain;
  *  - TV flicker in windows (materials *WinTV*), a street lamp with a bad contact (S37Flicker);
- *  - animals: crows fly off in groups (S37Crow, Grp), cats dart away (S37Cat, Idx, Near -> S37CatFlee), a dog on a chain
- *    barks and lunges (S37Dog);
+ *  - animals: crows fly off in groups (S37Crow, Grp); cats and the dog on the chain are ADvorAnimal (stage 37b: skeletons,
+ *    a real gait, they can be stroked) spawned in place of the static models tagged S37Cat (Idx, Near -> S37CatFlee) / S37Dog;
  *  - people only far away: a smoker on a balcony (S37Smoker: ember), a figure that walks off and vanishes in an entrance
  *    (S37Figure points), cars passing by (S37Drive points, Path=A|B);
  *  - traces: laundry sways (S37Sway);
@@ -41,6 +42,14 @@ public:
  int32 AlarmState=0;
  int32 CountLoops() const;
  int32 CountVisible(FName Tag) const;
+ /** Stage 37b: living animals in sight (cats / the dog), how many times one was stroked, how far the cats have walked. */
+ int32 CountCats() const;
+ int32 CountDogs() const;
+ int32 Pets=0;
+ float CatWalked=0.f,CatLegTurn=0.f,AnimalLook=0.f;
+ ADvorAnimal* FindAnimal(const FString& Label) const;
+ /** The car alarm of the balcony scene blares this long (a real six-tone siren: a wail, then a yelp). */
+ float AlarmSeconds=17.f;
  bool IsCalm() const { return bCalm; }
  bool IsHeroInside() const { return bInside; }
 private:
@@ -51,7 +60,7 @@ private:
   bool bLoop=true,bHuman=false,bOutdoor=true,bLpf=true;FString Name;
  };
  struct FCrow { TWeakObjectPtr<AActor> Bird;int32 Grp=0;FVector Home=FVector::ZeroVector,Vel=FVector::ZeroVector;FRotator HomeRot=FRotator::ZeroRotator;float FlyT=-1.f,Delay=0.f,HopT=0.f; };
- struct FCat { TWeakObjectPtr<AActor> Cat;int32 Idx=0,State=0;float Near=0.f,T=0.f,MeowT=6.f,Dur=1.f;FVector Home=FVector::ZeroVector,Flee=FVector::ZeroVector;bool bFlee=false; };
+ struct FCat { TWeakObjectPtr<AActor> Cat;TWeakObjectPtr<ADvorAnimal> Live;int32 Idx=0;float Near=0.f;bool bFlee=false,bTried=false; };
  struct FGlow { TWeakObjectPtr<UMaterialInstanceDynamic> Mid;FName Scalar,Vector;float Base=0.f,Phase=0.f;FLinearColor BaseColor=FLinearColor::White; };
  struct FSway { TWeakObjectPtr<AActor> Cloth;FVector Home=FVector::ZeroVector,Pivot=FVector::ZeroVector,Axis=FVector::ForwardVector;FQuat HomeQ=FQuat::Identity;float Phase=0.f; };
  struct FDrive { TWeakObjectPtr<ADvorTrafficCar> Car;TWeakObjectPtr<UAudioComponent> Sound;float Length=0.f; };
@@ -71,6 +80,8 @@ private:
  UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ember;
  UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> EmberMid;
  TWeakObjectPtr<AActor> Dog,Smoker,AlarmCar,Figure;
+ TWeakObjectPtr<ADvorAnimal> DogLive;
+ bool bDogTried=false;
  TWeakObjectPtr<ULightComponent> Lamp;
  FVector DogHome=FVector::ZeroVector,AlarmYellAt=FVector::ZeroVector,LampAt=FVector::ZeroVector;
  FRotator DogRot=FRotator::ZeroRotator;

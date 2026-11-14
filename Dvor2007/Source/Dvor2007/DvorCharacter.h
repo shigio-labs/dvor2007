@@ -17,6 +17,7 @@ class UDvorPrologue;
 class UDvorMeleeKit;
 class UDvorScreenFilter;
 class UDvorOpening;
+class UDvorScenes;
 
 /** First-person walker for Dvor2007: wakes up lying in bed (tagged TargetPoint "DvorWakeCam"), E = get up / interact. Input actions are created at runtime (no asset dependency). */
 UCLASS()
@@ -33,6 +34,9 @@ public:
  UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorScreenFilter> ScreenFilter;
  /** Stage 37: «Тяжёлое пробуждение» - the first minute of the game (see DvorOpening.h). */
  UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorOpening> Opening;
+ /** Stage 37b: short scenes that take the hero over - the street door as a way to another place, the computer,
+  *  stroking a cat or the dog (see DvorScenes.h). */
+ UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorScenes> Scenes;
  /** The opening hands the standing hero back: control rotation = the last view of the sequence. */
  void EndOpening(const FRotator& ViewRot);
  /** Stage 37: the hero sees his own body (legs, trunk) when he looks down. The body stands a little behind the camera,
@@ -48,6 +52,8 @@ public:
  float JogT=0.f,StepPhase=0.f,StepW=0.f;
  bool bWinded=false;
  int32 StepsTaken=0,WindedCount=0;
+ /** Stage 37b: the floor of the last step: 0 flat, 1 stairwell, 2 yard, 3 shop (the footstep recordings differ). */
+ int32 LastStepFloor=-1;
  UPROPERTY(Transient) TArray<TObjectPtr<class USoundBase>> StepSounds;
  /** Stage 37 HUD: a parry flashes the shield picture instead of a line of text. */
  float ParryMarkT=0.f;
@@ -250,6 +256,7 @@ public:
 
 protected:
 	friend class UDvorOpening;
+	friend class UDvorScenes;
 	void Move(const FInputActionValue& V);
 	void Look(const FInputActionValue& V);
 	void SprintOn(const FInputActionValue& V);

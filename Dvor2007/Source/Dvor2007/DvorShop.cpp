@@ -17,6 +17,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
+#include "EngineUtils.h"
+#include "GameFramework/Pawn.h"
 
 namespace
 {
@@ -331,6 +333,43 @@ ADvorShopDoor::ADvorShopDoor()
  static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
  for(int32 I=0;I<7;++I){auto* C=CreateDefaultSubobject<UStaticMeshComponent>(*FString::Printf(TEXT("Frame%d"),I));C->SetupAttachment(Hinge);C->SetMobility(EComponentMobility::Movable);C->SetStaticMesh(Cube.Object);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);Frame.Add(C);}Tags.Add(TEXT("NoKnock"));
 }
+void ADvorShopDoor::BeginPlay()
+{
+ Super::BeginPlay();
+ // a level-placed door keeps what the editor saved: the pull handles of the old hinged leaf go here
+ if(bAutomatic)for(int32 I=5;I<Frame.Num();++I)if(Frame[I])Frame[I]->SetVisibility(false);
+}
+void ADvorShopDoor::Tick(float Dt)
+{
+ if(!bAutomatic){Super::Tick(Dt);return;}
+ AActor::Tick(Dt);
+ // the sensor over the doorway: anybody near the free end of the leaf (the middle of the pair) on either side
+ const FVector Free=GetActorTransform().TransformPosition(FVector(0.f,LeafSize.Y,0.f));
+ bool Near=false;
+ for(TActorIterator<APawn> It(GetWorld());It&&!Near;++It)
+ {
+  const APawn* Walker=*It;
+  const FVector At=Walker->GetActorLocation();
+  Near=!Walker->IsHidden()&&FVector::Dist2D(At,Free)<SenseRadius&&FMath::Abs(float(At.Z-Free.Z))<260.f;
+ }
+ if(Near)OpenFor=HoldOpen;else OpenFor=FMath::Max(0.f,OpenFor-Dt);
+ const bool Want=OpenFor>0.f;
+ if(Want!=bWanted)
+ {
+  bWanted=Want;if(Want)++Cycles;
+  if(USoundBase* Motor=LoadObject<USoundBase>(nullptr,Want?TEXT("/Game/Dvor2007/Audio/S37/S37_ShopDoorOpen.S37_ShopDoorOpen"):TEXT("/Game/Dvor2007/Audio/S37/S37_ShopDoorClose.S37_ShopDoorClose")))
+   UGameplayStatics::PlaySoundAtLocation(this,Motor,Free+FVector(0.f,0.f,200.f),.5f,FMath::FRandRange(.97f,1.03f));
+ }
+ // a motor: it gathers speed, slows before the stop
+ const float Target=Want?SlideTravel:0.f,Left=Target-Slide;
+ const float Top=FMath::Min(210.f,FMath::Abs(Left)*5.f+18.f);
+ Speed=FMath::FInterpTo(Speed,FMath::Sign(Left)*Top,Dt,9.f);
+ if(FMath::Abs(Left)<.3f){Slide=Target;Speed=0.f;}
+ else Slide=FMath::Clamp(Slide+Speed*Dt,0.f,SlideTravel);
+ // towards its own hinge side: the two leaves part in the middle
+ Hinge->SetRelativeLocation(FVector(0.f,-Slide,0.f));
+ bOpen=Slide>SlideTravel*.5f;Current=0.f;
+}
 void ADvorShopDoor::OnConstruction(const FTransform& T)
 {
  Super::OnConstruction(T);const float W=LeafSize.Y,H=LeafSize.Z;
@@ -338,4 +377,6 @@ void ADvorShopDoor::OnConstruction(const FTransform& T)
  const FVector Sz[]={FVector(6,6,H),FVector(6,6,H),FVector(6,W,6),FVector(6,W,6),FVector(6,W,5),FVector(3,3,34),FVector(3,3,34)};
  for(int32 I=0;I<Frame.Num();++I){Frame[I]->SetRelativeLocation(P[I]);Frame[I]->SetRelativeScale3D(Sz[I]/100);if(HandleMaterial)Frame[I]->SetMaterial(0,HandleMaterial);}
  Handle->SetVisibility(false);Leaf->SetCanEverAffectNavigation(false);
+ // stage 37b: a sliding leaf has no pull handles
+ if(bAutomatic)for(int32 I=5;I<Frame.Num();++I)Frame[I]->SetVisibility(false);
 }

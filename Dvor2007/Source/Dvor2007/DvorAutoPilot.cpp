@@ -52,6 +52,9 @@
 #include "DvorBloodFX.h"
 #include "DvorThrownBottle.h"
 #include "DvorOpening.h"
+#include "DvorScenes.h"
+#include "DvorDesktop.h"
+#include "DvorAnimal.h"
 #include "DvorYardLife.h"
 #include "DvorHUD.h"
 #include "Animation/SkeletalMeshActor.h"
@@ -865,6 +868,17 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	 NextWp();return;
 	}
 	if(X.Op==TEXT("s37_reset")){ADvorHUD::MinSplatCenter=10.f;if(P->MeleeKit)P->MeleeKit->SplatMaxAge=0.f;NextWp();return;}
+	// stage 37b: the computer - click a named thing on its screen (S), type an answer (A = key presses), press Enter
+	if(X.Op==TEXT("desk_click")){ADvorDesktop* Pc=P->Scenes?P->Scenes->DeskActor.Get():nullptr;const bool Done=Pc&&Pc->ClickSpot(X.S);HRecord(Id+TEXT("desk_click_")+X.S,Done,Done?TEXT("clicked"):TEXT("no such thing on the screen"));NextWp();return;}
+	if(X.Op==TEXT("desk_type")){ADvorDesktop* Pc=P->Scenes?P->Scenes->DeskActor.Get():nullptr;
+	 // one key press every 0.07 s until the answer is whole, then Enter
+	 if(!Pc||StepT>20.f){HRecord(Id+TEXT("desk_type"),false,TEXT("no answer was asked for"));NextWp();return;}
+	 if(Pc->WantsEnter()){P->DvorTestKey(TEXT("Enter"),true);P->DvorTestKey(TEXT("Enter"),false);HRecord(Id+TEXT("desk_type"),true,FString::Printf(TEXT("keys=%d replies=%d"),Pc->KeysTyped,Pc->Replies+1));NextWp();return;}
+	 if(Pc->WantsKeys()&&StepT-Num.FindRef(TEXT("desk_key_at"))>.07f){static const TCHAR* const Letters[]={TEXT("A"),TEXT("S"),TEXT("D"),TEXT("F"),TEXT("J"),TEXT("K"),TEXT("L"),TEXT("E")};
+	  const FName Letter(Letters[Step%8]);P->DvorTestKey(Letter,true);P->DvorTestKey(Letter,false);++Step;Num.Add(TEXT("desk_key_at"),StepT);}
+	 return;}
+	// stage 37b: wait until no scene holds the hero (C = timeout, s)
+	if(X.Op==TEXT("wait_scene")){const bool Free=!P->Scenes||!P->Scenes->Owns();if(Free||StepT>(X.C>0?X.C:15.f)){HRecord(Id+TEXT("wait_scene_")+X.S,Free,FString::Printf(TEXT("waited=%.2f"),StepT));NextWp();}return;}
 	if(X.Op==TEXT("rock_until_breakout")){
 	 auto* S=P->Prologue.Get();
 	 const bool Done=S&&S->Stage==EDvorPrologue::Breakout;
@@ -964,6 +978,28 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 		Log(FString::Printf(TEXT("tp %.0f,%.0f,%.0f ok=%d -> %s"), X.A, X.B, Z, bOk ? 1 : 0, *P->GetActorLocation().ToString()));
 		if (!bOk) HRecord(Id + TEXT("tp"), false, TEXT("teleport rejected"));
 		NextWp(); return;
+	}
+	// stage 37b: put a walking cat on the ground at A,B facing C degrees / send it to A,B (C > 0: at a trot)
+	if (X.Op == TEXT("beast_place") || X.Op == TEXT("beast_walk"))
+	{
+		ADvorYardLife* Life = P->Prologue ? P->Prologue->YardLife.Get() : nullptr;
+		ADvorAnimal* Beast = Life ? Life->FindAnimal(X.S) : nullptr;
+		FHitResult Ground; FCollisionQueryParams GroundQuery(SCENE_QUERY_STAT(DvorBeast), false, P); if (Beast) GroundQuery.AddIgnoredActor(Beast);
+		const FVector From(X.A, X.B, L.Z + 60.f);
+		const bool bGround = Beast && W->LineTraceSingleByChannel(Ground, From, From - FVector(0.f, 0.f, 400.f), ECC_Visibility, GroundQuery);
+		if (bGround) { if (X.Op == TEXT("beast_place")) Beast->DebugPlace(Ground.ImpactPoint, X.C); else Beast->DebugWalk(Ground.ImpactPoint, X.C > 0.f); }
+		HRecord(Id + X.Op + TEXT("_") + X.S, bGround, bGround ? Ground.ImpactPoint.ToCompactString() : FString(TEXT("no animal or no ground there")));
+		NextWp(); return;
+	}
+	// stage 37b: aim at a living animal wherever it is now (S = part of its label: Hood, Bench, Tyre, Roof, Dog; C = height above its feet)
+	if (X.Op == TEXT("aimb"))
+	{
+		ADvorYardLife* Life = P->Prologue ? P->Prologue->YardLife.Get() : nullptr;
+		ADvorAnimal* Beast = Life ? Life->FindAnimal(X.S) : nullptr;
+		if (!Beast) { HRecord(Id + TEXT("aimb_") + X.S, false, TEXT("no such animal")); NextWp(); return; }
+		PC->SetControlRotation((Beast->GetActorLocation() + FVector(0.f, 0.f, X.C > 0.f ? X.C : 18.f) - Cam).Rotation());
+		if (StepT > (X.A > 0.f ? X.A : .3f)) NextWp();
+		return;
 	}
 	if (X.Op == TEXT("aim") || X.Op == TEXT("aimp"))
 	{
@@ -1359,6 +1395,30 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("horde_deaths"))N=S?S->YardDeaths:-1;else if(K==TEXT("horde_door_dist"))N=FVector::Dist2D(P->GetActorLocation(),FVector(470,-4400,0));
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f phase=%s"),*K,N,X.A,X.B,Hd?*Hd->PhaseName():TEXT("-"));
   }
+		else if(K.StartsWith(TEXT("s37b_"))){
+   // stage 37b: the scenes (street door, computer, stroking), the living animals, the sliding doors of the shop
+   float N=-1.f;const UDvorScenes* Sc=P->Scenes.Get();ADvorDesktop* Pc=Sc?Sc->DeskActor.Get():nullptr;auto* S=P->Prologue.Get();ADvorYardLife* Yard=S?S->YardLife.Get():nullptr;
+   ADvorAnimal* Beast=Yard&&!X.X.IsEmpty()?Yard->FindAnimal(X.X):nullptr;
+   if(K==TEXT("s37b_scene"))N=Sc?Sc->Scene:-1;else if(K==TEXT("s37b_transits"))N=Sc?Sc->Transits:-1;else if(K==TEXT("s37b_fade"))N=Sc?Sc->Fade:-1;
+   else if(K==TEXT("s37b_spinner"))N=Sc&&Sc->bSpinner?1:0;else if(K==TEXT("s37b_transit_move"))N=Sc?Sc->LastTransitMove:-1;
+   else if(K==TEXT("s37b_desk_ready"))N=Pc&&Pc->IsReady()?1:0;else if(K==TEXT("s37b_desk_sessions"))N=Sc?Sc->DeskSessions:-1;else if(K==TEXT("s37b_desk_used"))N=Pc&&Pc->IsUsed()?1:0;
+   else if(K==TEXT("s37b_mail_open"))N=Pc&&Pc->bMailOpen?1:0;else if(K==TEXT("s37b_unread"))N=Pc?Pc->Unread:-1;else if(K==TEXT("s37b_satoshi_read"))N=Pc&&Pc->bSatoshiRead?1:0;
+   else if(K==TEXT("s37b_satoshi_deleted"))N=Pc&&Pc->bSatoshiDeleted?1:0;else if(K==TEXT("s37b_chat_open"))N=Pc&&Pc->bChatOpen?1:0;else if(K==TEXT("s37b_chat_done"))N=Pc&&Pc->bChatDone?1:0;
+   else if(K==TEXT("s37b_chat_lines"))N=Pc?Pc->ChatShown:-1;else if(K==TEXT("s37b_replies"))N=Pc?Pc->Replies:-1;else if(K==TEXT("s37b_keys"))N=Pc?Pc->KeysTyped:-1;
+   else if(K==TEXT("s37b_icq"))N=Pc?Pc->IcqRings:-1;else if(K==TEXT("s37b_remarks"))N=Pc?Pc->Remarks:-1;else if(K==TEXT("s37b_draws"))N=Pc?Pc->Draws:-1;else if(K==TEXT("s37b_clicks"))N=Pc?Pc->Clicks:-1;
+   else if(K==TEXT("s37b_wants_keys"))N=Pc&&Pc->WantsKeys()?1:0;
+   else if(K==TEXT("s37b_pets"))N=Yard?Yard->Pets:-1;else if(K==TEXT("s37b_pets_done"))N=Sc?Sc->PetsDone:-1;else if(K==TEXT("s37b_pet_seconds"))N=Sc?Sc->PetSeconds:-1;
+   else if(K==TEXT("s37b_cats"))N=Yard?Yard->CountCats():-1;else if(K==TEXT("s37b_dogs"))N=Yard?Yard->CountDogs():-1;else if(K==TEXT("s37b_cat_walked"))N=Yard?Yard->CatWalked:-1;
+   else if(K==TEXT("s37b_leg_turn"))N=Yard?Yard->CatLegTurn:-1;else if(K==TEXT("s37b_look"))N=Yard?Yard->AnimalLook:-1;
+   else if(K==TEXT("s37b_can_pet"))N=Beast&&Beast->CanPet(P->GetActorLocation(),float(P->GetVelocity().Size2D()))?1:0;else if(K==TEXT("s37b_friend"))N=Beast&&Beast->bFriend?1:0;
+   else if(K==TEXT("s37b_petting"))N=Beast&&Beast->bPetting?1:0;else if(K==TEXT("s37b_mode"))N=Beast?Beast->Mode:-1;else if(K==TEXT("s37b_barks"))N=Beast?Beast->Barks:-1;
+   else if(K==TEXT("s37b_beast_dist"))N=Beast?float(FVector::Dist2D(Beast->GetActorLocation(),P->GetActorLocation())):-1;
+   else if(K==TEXT("s37b_step_floor"))N=P->LastStepFloor;
+   else if(K==TEXT("s37b_shop_door")){N=0;for(TActorIterator<ADvorShopDoor> It(W);It;++It)N=FMath::Max(N,It->GetSlide());}
+   else if(K==TEXT("s37b_shop_cycles")){N=0;for(TActorIterator<ADvorShopDoor> It(W);It;++It)N+=It->Cycles;}
+   else if(K==TEXT("s37b_shop_actors")){N=0;const FName WantTag(*X.X);for(TActorIterator<AActor> It(W);It;++It)if(It->ActorHasTag(WantTag)&&!It->IsHidden())++N;}
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.3f expected %.3f..%.3f"),*K,N,X.A,X.B);
+  }
 		else if(K.StartsWith(TEXT("s37_"))){
    // stage 37: the awakening, the pace, the yard without people, the picture HUD, blood at the edges of the frame
    float N=-1.f;const UDvorOpening* Wake=P->Opening.Get();auto* S=P->Prologue.Get();ADvorYardLife* Yard=S?S->YardLife.Get():nullptr;
@@ -1376,7 +1436,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("s37_joys"))N=S?S->JoysFound:-1;else if(K==TEXT("s37_smoked"))N=S&&S->bSmoked?1:0;else if(K==TEXT("s37_balcony"))N=S&&S->IsOnBalcony()?1:0;
    else if(K==TEXT("s37_goal_icon"))N=S?S->GoalIcon:-1;
    else if(K==TEXT("s37_voices"))N=Yard?Yard->SoundPoints:-1;else if(K==TEXT("s37_loops"))N=Yard?Yard->CountLoops():-1;else if(K==TEXT("s37_oneshots"))N=Yard?Yard->OneShots:-1;
-   else if(K==TEXT("s37_cats"))N=Yard?Yard->CountVisible(TEXT("S37Cat")):-1;else if(K==TEXT("s37_crows"))N=Yard?Yard->CountVisible(TEXT("S37Crow")):-1;
+   else if(K==TEXT("s37_cats"))N=Yard?Yard->CountCats():-1;else if(K==TEXT("s37_crows"))N=Yard?Yard->CountVisible(TEXT("S37Crow")):-1;
    else if(K==TEXT("s37_cats_fled"))N=Yard?Yard->CatsFled:-1;else if(K==TEXT("s37_crows_flown"))N=Yard?Yard->CrowsFlown:-1;else if(K==TEXT("s37_dog_barks"))N=Yard?Yard->DogBarks:-1;
    else if(K==TEXT("s37_alarm"))N=Yard?Yard->AlarmState:-1;else if(K==TEXT("s37_alarms_done"))N=Yard?Yard->AlarmsDone:-1;
    else if(K==TEXT("s37_cars"))N=Yard?Yard->CarsSpawned:-1;else if(K==TEXT("s37_cars_done"))N=Yard?Yard->CarsDone:-1;

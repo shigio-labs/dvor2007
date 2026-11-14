@@ -6,8 +6,10 @@ sleep;;6
 tp;140;-4760;-2740;180
 aimp;;-4934;-2740;140
 expect;sasha_plays;0;0
-tap;E;0;0;0;door
-sleep;;1.2
+sleep;;1.6
+# stage 37b: the doors of the shop slide apart by themselves (nothing to press)
+expect;focus;;;;
+expect;s37b_shop_door;120;150
 walk_to;shop_entry;-5295;-2740;8
 expect;story_stage;3;3
 expect;sasha_plays;1;1

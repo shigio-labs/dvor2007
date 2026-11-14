@@ -1,0 +1,107 @@
+# s37b door: the street door of the stairwell is a way to another place - E, black with the loading mark, the other side.
+# Then the shop: its doors slide apart by themselves. Run with -DvorStory -DvorQuickWake.
+# icons: 9 door.  scene 1 = transit.  step floors: 0 flat, 1 stairwell, 2 yard, 3 shop
+warm
+press;E
+release;E
+wait_stand
+sleep;;1.4
+# a few steps in the flat: linoleum
+look;;-90;0
+press;W
+sleep;;1.0
+release;W
+expect;s37b_step_floor;0;0
+# ---- inside the stairwell, at the street door
+tp;100;520;-4600;90
+sleep;;1.0
+log;hall
+aim;Door_Entrance
+sleep;;0.3
+expect;focus;;;;DvorDoor
+expect;s37_prompt_icon;9;9
+shot;s37b_t01_inside;0.0
+tap;E;0;0;0;transit
+sleep;;0.75
+expect;s37b_scene;1;1
+expect;s37b_fade;1;1
+expect;s37b_spinner;1;1
+shot;s37b_t02_black;0.0
+wait_scene;out;0;0;5
+expect;s37b_transits;1;1
+expect;s37b_transit_move;120;300
+expect;s37_inside;0;0
+log;yard
+sleep;;0.3
+shot;s37b_t03_outside;0.0
+# a few steps in the yard: asphalt
+press;W
+sleep;;1.1
+release;W
+expect;s37b_step_floor;2;2
+# ---- and back in
+tp;100;520;-4425;-90
+sleep;;0.5
+aim;Door_Entrance
+sleep;;0.4
+expect;focus;;;;DvorDoor
+tap;E;0;0;0;transit
+wait_scene;in;0;0;5
+expect;s37b_transits;2;2
+expect;s37_inside;1;1
+sleep;;0.3
+shot;s37b_t04_inside_again;0.0
+press;W
+sleep;;1.1
+release;W
+expect;s37b_step_floor;1;1
+# ---- the shop: nobody presses anything, the doors part
+tp;140;-4660;-2650;180
+sleep;;0.5
+expect;s37b_shop_door;0;40
+shot;s37b_t05_shop_doors_shut;0.0
+tp;140;-4760;-2650;180
+sleep;;1.7
+expect;focus;;;;
+expect;s37b_shop_door;130;150
+shot;s37b_t06_shop_doors_open;0.0
+walk_to;shop_in;-5330;-2650;9
+expect;shop_inside;1;1
+expect;s37b_step_floor;3;3
+sleep;;2.4
+expect;s37b_shop_door;0;40
+look;;0;0
+sleep;;0.4
+shot;s37b_t07_shop_doors_from_inside;0.0
+expect;s37b_shop_cycles;2;4
+# ---- the hall after the supermarket pass: tiles, shelves with goods, fridges, a freezer chest, lockers, a promo pallet
+tp;110;-5075;-2650;180
+sleep;;0.8
+shot;s37b_s01_hall;0.0
+tp;110;-5075;-2760;135
+sleep;;0.4
+shot;s37b_s01_hall_b;0.0
+tp;110;-5525;-3090;90
+sleep;;0.5
+shot;s37b_s02_aisle;0.0
+tp;110;-5767;-2850;180
+sleep;;0.5
+shot;s37b_s03_fridges;0.0
+tp;110;-5560;-2700;0
+aimp;;-5443;-2700;100
+sleep;;0.4
+shot;s37b_s04_shelf_close;0.0
+tp;110;-5380;-2310;90
+aimp;;-5470;-2152;60
+sleep;;0.4
+shot;s37b_s05_freezer;0.0
+tp;110;-5130;-2900;0
+aimp;;-4987;-2910;105
+sleep;;0.4
+shot;s37b_s06_lockers;0.0
+tp;110;-5110;-2660;120
+aimp;;-5265;-2520;70
+sleep;;0.4
+shot;s37b_s07_promo;0.0
+expect;s37b_shop_actors;60;500;;S37BOwned
+end

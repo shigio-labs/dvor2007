@@ -108,7 +108,10 @@ private:
  int32 PreviewIndex=-1,BeepIndex=-1;
 };
 
-/** Aluminium frame follows the glass leaf and existing door interaction. */
+/** Aluminium frame follows the glass leaf.
+ *  Stage 37b: the entrance of the supermarket is a pair of automatic sliding doors. A leaf does not turn on its hinge any
+ *  more - it slides along the wall, away from the middle of the doorway, when somebody stands within reach on either
+ *  side, and closes a moment after they are gone. E does nothing on it (it is not an interaction target). */
 UCLASS()
 class DVOR2007_API ADvorShopDoor : public ADvorDoor
 {
@@ -116,5 +119,18 @@ class DVOR2007_API ADvorShopDoor : public ADvorDoor
 public:
  ADvorShopDoor();
  virtual void OnConstruction(const FTransform& T) override;
+ virtual void Tick(float Dt) override;
  UPROPERTY(VisibleAnywhere) TArray<TObjectPtr<UStaticMeshComponent>> Frame;
+ /** How far a leaf travels (cm), how close a visitor must be to the middle of the doorway, how long it waits before closing. */
+ UPROPERTY(EditAnywhere,Category="Dvor") float SlideTravel=150.f;
+ UPROPERTY(EditAnywhere,Category="Dvor") float SenseRadius=260.f;
+ UPROPERTY(EditAnywhere,Category="Dvor") float HoldOpen=1.3f;
+ UPROPERTY(EditAnywhere,Category="Dvor") bool bAutomatic=true;
+ float GetSlide() const { return Slide; }
+ int32 Cycles=0;
+protected:
+ virtual void BeginPlay() override;
+private:
+ float Slide=0.f,OpenFor=0.f,Speed=0.f;
+ bool bWanted=false,bSounded=false;
 };

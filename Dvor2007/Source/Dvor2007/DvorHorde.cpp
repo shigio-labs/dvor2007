@@ -169,11 +169,11 @@ ADvorEnemy* UDvorHordeDirector::SpawnNow(const FString& Species, const FVector* 
 	FVector Spot;
 	if (At) Spot = *At;
 	else if (!PickSpot(Spot)) { ++SpawnFails; return nullptr; }
-	FActorSpawnParameters SP;
-	SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	SP.Template = Tpl;
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParams.Template = Tpl;
 	const FRotator Face(0.f, (P->GetActorLocation() - Spot).Rotation().Yaw, 0.f);
-	ADvorEnemy* E = W->SpawnActor<ADvorEnemy>(Tpl->GetClass(), FTransform(Face, Spot), SP);
+	ADvorEnemy* E = W->SpawnActor<ADvorEnemy>(Tpl->GetClass(), FTransform(Face, Spot), SpawnParams);
 	if (!E) { ++SpawnFails; return nullptr; }
 	E->Tags.AddUnique(TEXT("DvorHorde"));
 	E->SetActorHiddenInGame(false); E->SetActorEnableCollision(true); E->SetActorTickEnabled(true);

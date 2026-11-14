@@ -657,9 +657,9 @@ int32 FDvorDismember::Chunks(UObject* Ctx, const FVector& At, const FVector& Vel
 		UStaticMesh* SM = ChunkMesh(FMath::RandRange(0, 2));
 		if (!SM) break;
 		const float Sz = SizeCm * FMath::FRandRange(.6f, 1.25f) * (bBone ? .6f : 1.f);
-		FActorSpawnParameters SP;
-		SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		ADvorGib* G = W->SpawnActor<ADvorGib>(ADvorGib::StaticClass(), FTransform(FRotator(FMath::FRandRange(-180.f, 180.f), FMath::FRandRange(-180.f, 180.f), 0.f), At + FMath::VRand() * 4.f, FVector(Sz)), SP);
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		ADvorGib* G = W->SpawnActor<ADvorGib>(ADvorGib::StaticClass(), FTransform(FRotator(FMath::FRandRange(-180.f, 180.f), FMath::FRandRange(-180.f, 180.f), 0.f), At + FMath::VRand() * 4.f, FVector(Sz)), SpawnParams);
 		if (!G) continue;
 		G->bChunk = true;
 		G->Mesh->SetStaticMesh(SM);
@@ -747,9 +747,9 @@ int32 FDvorDismember::Sever(ADvorPedestrian* V, int32 Seg, const FVector& Dir, f
 			++NumExploded;
 			continue;
 		}
-		FActorSpawnParameters SP;
-		SP.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		ADvorGib* G = W->SpawnActor<ADvorGib>(ADvorGib::StaticClass(), Xf[k], SP);
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		ADvorGib* G = W->SpawnActor<ADvorGib>(ADvorGib::StaticClass(), Xf[k], SpawnParams);
 		if (!G) continue;
 		G->Segment = s;
 		for (int32 i = 0; i < 4; ++i) G->GibP[i] = D.GibP[i];
