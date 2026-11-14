@@ -1,4 +1,6 @@
 #include "DvorPrologue.h"
+#include "DvorTv.h"
+#include "DvorTitle.h"
 #include "DvorGore.h"
 #include "DvorCharacter.h"
 #include "DvorDoor.h"
@@ -1092,7 +1094,7 @@ void UDvorPrologue::TickYard(float Dt)
  {
   if(Horde)Horde->End();
   SetStage(EDvorPrologue::Complete,TEXT(""));bEnded=true;SceneTime=0;Pending.Empty();
-  Title=TEXT("ПРОДОЛЖЕНИЕ СЛЕДУЕТ");SubTitle=TEXT("Двор 2007 · глава 2 «Двор»");
+  Title=TEXT("ПРОДОЛЖЕНИЕ СЛЕДУЕТ");SubTitle=FString::Printf(TEXT("%s · глава 2 «Двор»"),DvorTitle::GameSoft());
  }
 }
 FVector UDvorPrologue::FreeFloorNear(const FVector& Want,const TArray<FVector>& Taken) const
@@ -1381,6 +1383,9 @@ bool UDvorPrologue::OnJoy(AActor* A)
    }
   }
   if(AActor* Glow=TvLight.Get())Glow->SetActorHiddenInGame(!On);
+  // stage 37c: the set shows the match as well (the sheet in front of its glass is in the level)
+  if(!TvSet.IsValid())if(ADvorTvSet* Set=GetWorld()->SpawnActor<ADvorTvSet>()){if(Set->Attach())TvSet=Set;else Set->Destroy();}
+  if(ADvorTvSet* Set=TvSet.Get())Set->SetOn(On);
   if(On)Remark(TEXT("Наши опять проигрывают. Хоть что-то в жизни стабильно."),4.2f);
  }
  else if(Kind==TEXT("radio")){if(ToggleJoySound(TEXT("radio"),TEXT("S37_RadioKitchen"),At,.5f,140.f,1000.f))Remark(TEXT("Хоть кто-то в этом доме бодрый."),3.2f);}
@@ -1388,7 +1393,7 @@ bool UDvorPrologue::OnJoy(AActor* A)
  else if(Kind==TEXT("radiator")){if(HandsFree)WarmT=3.f;Remark(TEXT("Топят. Жить можно."),3.f);}
  else if(Kind==TEXT("computer"))Remark(TEXT("Сейв двухнедельной давности. Потом. Всё потом."),4.f);
  else if(Kind==TEXT("pelmeni"))Remark(TEXT("Вчерашние пельмени. Слиплись в один большой. Тоже еда."),4.4f);
- else if(Kind==TEXT("cassette"))Remark(TEXT("Сборник «Шансон-2006». Подарили. Честное слово."),4.f);
+ else if(Kind==TEXT("cassette"))Remark(TEXT("Сборник «Шансон. Лучшее». Подарили. Честное слово."),4.f);
  else{if(HandsFree)WarmT=3.f;Remark(TEXT("Капот тёплый. Кот не дурак."),3.2f);}
  UE_LOG(LogTemp,Display,TEXT("DVOR_STORY joy kind=%s first=%d found=%d"),*Kind,First?1:0,JoysFound);
  return true;
@@ -1430,11 +1435,15 @@ void UDvorPrologue::TickPeace(float Dt)
    const float Since=3.f-WarmT;WarmT-=Dt;
    const float Wt=Ease(FMath::Min(Since,WarmT)/.45f),Rub=FMath::Sin(PeaceT*5.f);
    // both palms held out over the warmth, in the lower half of the frame wherever the hero looks
-   P->Hands->SetStoryPose(FVector(40.f,9.f+1.2f*Rub,-12.f),UDvorHandsComponent::StoryQuat(true,FVector(1.f,-.12f,-.1f),FVector(0,0,-1)),
-    FVector(40.f,-9.f-1.2f*Rub,-12.f),UDvorHandsComponent::StoryQuat(false,FVector(1.f,.12f,-.1f),FVector(0,0,-1)),.15f,.15f,Wt,0.f);
+   // stage 37c: open palms turned to the heat, the fingers up (seen from the eyes the old pose read as two fists)
+   P->Hands->SetStoryPose(FVector(39.f,11.f+1.f*Rub,-19.f),UDvorHandsComponent::StoryQuat(true,FVector(.5f,-.1f,.86f),FVector(.86f,0.f,-.5f)),
+    FVector(39.f,-11.f-1.f*Rub,-19.f),UDvorHandsComponent::StoryQuat(false,FVector(.5f,.1f,.86f),FVector(.86f,0.f,-.5f)),.06f,.06f,Wt,0.f);
    if(WarmT<=0.f){P->Hands->ClearStoryPose();P->Hands->CombatPoseWeight=0.f;}
   }
  }
  if(AActor* Glow=TvLight.Get())if(!Glow->IsHidden())if(auto* PL=Cast<APointLight>(Glow))
-  PL->PointLightComponent->SetIntensity(9.f*(.62f+.38f*FMath::PerlinNoise1D(PeaceT*7.3f))*(FMath::Fmod(PeaceT,3.7f)<.12f?.45f:1.f));
+  {
+   PL->PointLightComponent->SetIntensity(9.f*(.62f+.38f*FMath::PerlinNoise1D(PeaceT*7.3f))*(FMath::Fmod(PeaceT,3.7f)<.12f?.45f:1.f));
+   if(const ADvorTvSet* Set=TvSet.Get())if(Set->IsOn())PL->PointLightComponent->SetLightColor(Set->Glow());   // the room takes the colour of the picture
+  }
 }

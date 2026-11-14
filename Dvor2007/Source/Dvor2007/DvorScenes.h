@@ -45,6 +45,11 @@ public:
  float Fade=0.f;
  bool bSpinner=false;
  int32 PromptKey=-1,PromptIcon=-1,CornerKey=-1,CornerIcon=-1;
+ /** Stage 37c: at the computer the monitor becomes the whole view (0..1; the HUD shows the canvas of the desktop itself). */
+ float DeskFull=0.f;
+ class UTexture* DeskPicture() const;
+ /** Stage 37c, automation: how far the wrist is from where the stroke wants it (cm), the longest reach from the shoulder. */
+ float StrokeGap=0.f,StrokeFar=0.f;
  // counters for the automation
  int32 Transits=0,DeskSessions=0,PetsDone=0;
  float SceneT=0.f,PetSeconds=0.f,LastTransitMove=0.f;
@@ -65,6 +70,10 @@ private:
  FQuat FromRot=FQuat::Identity;
  FRotator BaseRot=FRotator::ZeroRotator,OutRot=FRotator::ZeroRotator;
  float FromFov=90.f,TransitYaw=0.f,LookYaw=0.f,LookPitch=0.f,LeaveT=-1.f,AttachT=0.f,HandW=0.f;
+ // stage 37c: where the eyes settle for a stroke (follows the animal slowly), and a soft light for the scene
+ FVector PetEye=FVector::ZeroVector,PetAim=FVector::ZeroVector;
+ bool bPetView=false;
+ UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> PetFill;
  int32 Step=0;
  bool bHadYaw=true,bCatLine=false,bDogLine=false,bWalkerLine=false;
 };

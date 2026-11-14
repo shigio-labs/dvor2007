@@ -7,7 +7,7 @@ wait_stand
 sleep;;1.4
 expect;story_stage;1;1
 # the fridge, then straight to the balcony for the last cigarette
-tp;770;1000;-4790;-90
+tp;770;975;-4862;180
 aim;S10_Fridge_Door
 tap;E;0;0;0;door
 sleep;;1.2

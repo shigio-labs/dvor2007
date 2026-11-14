@@ -16,7 +16,7 @@ class ADvorCharacter;
 /**
  * Stage 37b: the hero's computer can be used. The monitor of the flat (the screen quad tagged DvorMatrixScreen, until now
  * a still picture of a desktop) becomes a live 1024x768 desktop drawn on a canvas render target:
- *  - the mailbox: a few letters of 2007 (a classmates site, a debt, "work at home") and one from a certain
+ *  - the mailbox: a few letters (a classmates site, a debt, "work at home") and one from a certain
  *    Satoshi Nakamoto about electronic cash without a bank - the hero takes it for one more scam and deletes it;
  *  - a messenger window pops up with its "o-oh": Sasha from the shop asks whether he will drop in. The player types
  *    the answers by hitting any keys.
@@ -36,6 +36,8 @@ public:
  /** Where the eyes of somebody sitting at the screen are, and the field of view that fits the screen. */
  void GetView(FVector& Eye,FRotator& Rot,float& Fov) const;
  FVector GetScreenCentre() const { return Centre; }
+ /** Stage 37c: the canvas of the desktop (the HUD shows it as the whole view while the hero sits at it). */
+ class UTexture* Picture() const;
  void Sit(bool bOn);
  bool IsUsed() const { return bUsed; }
  // input from the scene

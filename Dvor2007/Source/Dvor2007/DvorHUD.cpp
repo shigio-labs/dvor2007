@@ -1,4 +1,5 @@
 #include "DvorHUD.h"
+#include "DvorTitle.h"
 #include "EngineUtils.h"
 #include "DvorEnemy.h"
 #include "DvorHands.h"
@@ -19,6 +20,7 @@
 #include "Engine/Font.h"
 
 #include "CanvasItem.h"
+#include "TextureResource.h"
 #include "CanvasTypes.h"
 
 int32 ADvorHUD::LastIcons=0;
@@ -251,7 +253,7 @@ void ADvorHUD::DrawHUD()
    WordsCentered(Story->Title,SH*.43f,2.1f*U,FLinearColor(.86f,.82f,.74f),true);
    if(!Story->SubTitle.IsEmpty())WordsCentered(Story->SubTitle,SH*.51f,1.15f*U,FLinearColor(.6f,.6f,.57f),true);
   }
-  else if(Story->bEnded){WordsCentered(TEXT("ДВОР 2007"),SH*.43f,2.4f,FLinearColor(.82f,.79f,.71f),true);WordsCentered(TEXT("Конец пролога"),SH*.50f,1.45f,FLinearColor(.58f,.58f,.55f),true);}
+  else if(Story->bEnded){WordsCentered(DvorTitle::Game(),SH*.43f,2.4f,FLinearColor(.82f,.79f,.71f),true);WordsCentered(TEXT("Конец пролога"),SH*.50f,1.45f,FLinearColor(.58f,.58f,.55f),true);}
   if(Story->LoadingIcon>0)
   {
    // loading: a turning arc instead of a word
@@ -455,6 +457,22 @@ void ADvorHUD::DrawHUD()
    }
   }
  }
+ // ---- stage 37c: at the computer the monitor is the whole view: its picture at full height, the dark case at the sides.
+ // The view dips to black and comes up as the screen (the canvas has no alpha of its own to cross-fade with).
+ if(Scn&&Scn->DeskFull>.01f)if(UTexture* Pic=Scn->DeskPicture())if(Pic->GetResource())
+ {
+  const float A=Scn->DeskFull;
+  DrawRect(FLinearColor(0.f,0.f,0.f,FMath::Min(1.f,A*2.f)),0,0,SW,SH);
+  if(A>.5f)
+  {
+   const float PW=FMath::Min(SW,SH*4.f/3.f),PX=(SW-PW)*.5f;
+   DrawRect(FLinearColor(.012f,.012f,.014f,1.f),0,0,SW,SH);
+   FCanvasTileItem Tile(FVector2D(PX,0.f),Pic->GetResource(),FVector2D(PW,SH),FLinearColor::White);
+   Tile.BlendMode=SE_BLEND_Opaque;Canvas->DrawItem(Tile);
+   if(PX>2.f){DrawRect(FLinearColor(.1f,.105f,.115f,1.f),PX-3.f*U,0,3.f*U,SH);DrawRect(FLinearColor(.1f,.105f,.115f,1.f),PX+PW,0,3.f*U,SH);}   // the inner edge of the case
+   DrawRect(FLinearColor(0.f,0.f,0.f,FMath::Clamp(1.f-(A-.5f)*2.f,0.f,1.f)),0,0,SW,SH);
+  }
+ }
  if(!(Peace&&Story->HasDialogue()))WordsCentered(P->GetHintString(),SH*.86f,S*.85f,FLinearColor(0.85f,0.85f,0.82f,0.9f),true);   // the hero's short thoughts
  if(Peace&&Story->HasDialogue()){
   const float Unit=FMath::Clamp(SH/900.f,.8f,1.5f),Scale=Unit*1.8f;
@@ -562,7 +580,13 @@ void ADvorHUD::DrawHUD()
    TArray<TPair<int32,int32>> Rows;
    auto Add=[&Rows](int32 Key,int32 Pic){Rows.Add(TPair<int32,int32>(Key,Pic));};
    using namespace DvorHud;
-   if(P->IsInCar()){Add(KeyW,-1);Add(KeyS,-1);Add(KeyA,-1);Add(KeyD,DvorHud::Car);Add(KeySpace,DvorHud::Ring);Add(KeyV,Eye);Add(KeyE,Door);}
+   // stage 37c: one key at a time when the game teaches it; everything on Tab
+   const uint8 Part=TabDown?uint8(ADvorCharacter::KeysAll):P->LegendPart;
+   if(Part==ADvorCharacter::KeysSlide){Add(KeyShift,ArrowUp);Add(KeyCtrl,Slide);}
+   else if(P->IsInCar()){Add(KeyW,-1);Add(KeyS,-1);Add(KeyA,-1);Add(KeyD,DvorHud::Car);Add(KeySpace,DvorHud::Ring);Add(KeyV,Eye);Add(KeyE,Door);}
+   else if(!CombatHud&&Part==ADvorCharacter::KeysMove){Add(KeyW,-1);Add(KeyA,-1);Add(KeyS,-1);Add(KeyD,Boot);}
+   else if(!CombatHud&&Part==ADvorCharacter::KeysRun){Add(KeyShift,ArrowUp);}
+   else if(!CombatHud&&Part==ADvorCharacter::KeysBeer){Add(KeyB,Bottle);}
    else if(!CombatHud){Add(KeyW,-1);Add(KeyA,-1);Add(KeyS,-1);Add(KeyD,Boot);Add(KeyShift,ArrowUp);Add(KeyE,Hand);Add(KeyC,Cigarette);if(P->Hands&&P->Hands->BeerTotal()>0)Add(KeyB,Bottle);}
    else if(P->HeldProp){Add(MouseL,Fist);Add(MouseR,ArrowUp);Add(KeyF,Hand);}
    else if(P->bWeaponEquipped&&P->bHasWeapon&&!(KitC&&KitC->IsArmed())){Add(MouseL,Rifle);Add(MouseR,Eye);Add(KeyR,Mag);Add(KeyQ,Boot);Add(Key1,Fist);Add(KeyB,Bottle);Add(KeyCtrl,Slide);}
@@ -604,7 +628,7 @@ void ADvorHUD::DrawHUD()
   float TW,TH;
   if(SF->GetMode()==UDvorScreenFilter::Phone){
    const int32 Tot=23*60+41+int32(SF->GetModeAge()/60.f);
-   const FString Stamp=FString::Printf(TEXT("27.10.2007   %02d:%02d"),(Tot/60)%24,Tot%60);
+   const FString Stamp=FString::Printf(TEXT("27.10   %02d:%02d"),(Tot/60)%24,Tot%60);
    GetTextSize(Stamp,TW,TH,MedFont,1.35f*U);
    Words(Stamp,FLinearColor(.25f,.08f,0,.6f),SW-TW-38*U+2,SH-TH-30*U+2,MedFont,1.35f*U,true);
    Words(Stamp,FLinearColor(1.f,.62f,.14f,.95f),SW-TW-38*U,SH-TH-30*U,MedFont,1.35f*U,true);

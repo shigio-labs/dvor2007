@@ -8,7 +8,7 @@ class UMaterialInstanceDynamic;
 
 /**
  * Stage 33: switchable whole-screen looks, F8 next / F7 previous (console: dvor.filter N, command line: -DvorFilter=N).
- * 0 none, 1 2007 film, 2 2007 camera phone, 3 PS1, 4 VHS tape, 5 noir comic.
+ * 0 none, 1 film, 2 camera phone, 3 PS1, 4 VHS tape, 5 noir comic.
  * Each look is a post-process material on an unbound, top-priority volume, so it works for every camera (on foot, car,
  * cinematics). PS1 also lowers the real render resolution (nearest upscale, no temporal AA, softer textures) and restores
  * the previous console values when another look is picked. The choice is kept in GameUserSettings.ini.

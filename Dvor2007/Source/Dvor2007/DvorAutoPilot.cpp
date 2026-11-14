@@ -1,4 +1,5 @@
 #include "DvorAutoPilot.h"
+#include "DvorTv.h"
 #include "DvorCharacter.h"
 #include "DvorPrologue.h"
 #include "DvorMeleeKit.h"
@@ -1394,6 +1395,16 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("horde_stand_dist"))N=S?FVector::Dist2D(P->GetActorLocation(),S->GetStandLocation()):-1;else if(K==TEXT("horde_announcements"))N=S?S->Announcements:-1;
    else if(K==TEXT("horde_deaths"))N=S?S->YardDeaths:-1;else if(K==TEXT("horde_door_dist"))N=FVector::Dist2D(P->GetActorLocation(),FVector(470,-4400,0));
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f phase=%s"),*K,N,X.A,X.B,Hd?*Hd->PhaseName():TEXT("-"));
+  }
+		else if(K.StartsWith(TEXT("s37c_"))){
+   // stage 37c: the television picture, the monitor as the whole view, keys taught one at a time, the reach, the stroking hand
+   float N=-1.f;const UDvorScenes* Sc=P->Scenes.Get();auto* S=P->Prologue.Get();ADvorTvSet* Tv=S?S->TvSet.Get():nullptr;
+   ADvorYardLife* Yard=S?S->YardLife.Get():nullptr;ADvorAnimal* Beast=Yard&&!X.X.IsEmpty()?Yard->FindAnimal(X.X):nullptr;
+   if(K==TEXT("s37c_tv_on"))N=Tv&&Tv->IsOn()?1:0;else if(K==TEXT("s37c_tv_draws"))N=Tv?Tv->Draws:-1;else if(K==TEXT("s37c_tv_ready"))N=Tv&&Tv->IsReady()?1:0;
+   else if(K==TEXT("s37c_desk_full"))N=Sc?Sc->DeskFull:-1;else if(K==TEXT("s37c_keys_part"))N=P->LegendT>0.f?P->LegendPart:-1;
+   else if(K==TEXT("s37c_reach"))N=P->LastReach;else if(K==TEXT("s37c_focus_dist"))N=P->FocusDist;
+   else if(K==TEXT("s37c_stroke_gap"))N=Sc?Sc->StrokeGap:-1;else if(K==TEXT("s37c_stroke_far"))N=Sc?Sc->StrokeFar:-1;else if(K==TEXT("s37c_path"))N=Beast&&Beast->HasStrokePath()?1:0;
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f"),*K,N,X.A,X.B);
   }
 		else if(K.StartsWith(TEXT("s37b_"))){
    // stage 37b: the scenes (street door, computer, stroking), the living animals, the sliding doors of the shop

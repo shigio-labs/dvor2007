@@ -21,7 +21,7 @@ namespace
 {
  FLinearColor DkRgb(uint8 R,uint8 G,uint8 B,float A=1.f){FLinearColor C(FColor(R,G,B));C.A=A;return C;}
  struct FDkLetter { const TCHAR* From;const TCHAR* Subject;const TCHAR* When;const TCHAR* Body;const TCHAR* Line;float LineSec; };
- // the mailbox of an evening in 2007, newest first
+ // the mailbox of an ordinary evening, newest first
  const FDkLetter DkLetters[]=
  {
   {TEXT("Satoshi Nakamoto"),TEXT("Bitcoin P2P e-cash paper"),TEXT("19:31"),
@@ -31,7 +31,7 @@ namespace
    TEXT("Сохраните это письмо. Через несколько лет это будет важно.\n\nSatoshi Nakamoto\n\n(переведено автоматически с английского)"),
    TEXT("Сатоси Накамото. Японец. Пишет мне. По-русски."),3.8f},
   {TEXT("Однокашники.ру"),TEXT("Вас ищет Марина К."),TEXT("17:02"),
-   TEXT("Здравствуйте, Сергей!\n\nМарина К. (школа № 14, выпуск 1999) ищет вас на сайте «Однокашники.ру».\n\nЧтобы узнать, кто ещё заходил на вашу страницу, ")
+   TEXT("Здравствуйте, Сергей!\n\nМарина К. (школа № 14, параллельный класс) ищет вас на сайте «Однокашники.ру».\n\nЧтобы узнать, кто ещё заходил на вашу страницу, ")
    TEXT("отправьте SMS со словом ДРУЗЬЯ на номер 4446. Стоимость сообщения уточняйте у оператора."),
    TEXT("Марина. Восемь лет не виделись — и ещё бы столько."),3.8f},
   {TEXT("Толян"),TEXT("Re: долг"),TEXT("вчера"),
@@ -157,6 +157,8 @@ void ADvorDesktop::Remark(const TCHAR* Line,float Seconds)
 {
  if(ADvorCharacter* P=Hero())if(P->Prologue){P->Prologue->Queue(TEXT("Серёга"),Line,Seconds);++Remarks;}
 }
+
+UTexture* ADvorDesktop::Picture() const { return RT; }
 
 void ADvorDesktop::Sit(bool bOn)
 {

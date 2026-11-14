@@ -419,7 +419,7 @@ void ADvorCharacter::FinishGetUp()
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	// Stage 37: the controls are shown as key pictures (the legend), not as a line of text
 	Hint.Empty(); HintTime = 0.f;
-	ShowLegend(7.f);
+	ShowKeys(KeysMove, 6.f);   // stage 37c: only how to walk; the other keys come when they are needed
 }
 
 bool ADvorCharacter::DvorTestKey(FName KeyName, bool bPressed)
@@ -454,23 +454,28 @@ void ADvorCharacter::UpdateFocus()
 	if (IsLying() || SeatSt != 0 || CarSt != 0) return;
 	FHitResult Hit;
 	const FVector S = Camera->GetComponentLocation();
-	const FVector E = S + Camera->GetForwardVector() * InteractDistance;
+	// Stage 37c: things are used from arm's length (the prompt used to come from across the room). The reach is measured
+	// flat, so what lies on the floor or stands on a shelf is as near as what hangs at the height of the eyes.
+	const FVector LookDir = Camera->GetForwardVector();
+	LastReach = FMath::Min(InteractDistance, ReachFlat / FMath::Max(.3f, float(LookDir.Size2D())));
+	const FVector E = S + LookDir * LastReach;
+	FocusDist = -1.f;
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorFocus), false, this);
 	// Stage 37b: an animal within reach wins over whatever is around it (the cat on the bonnet sits inside the car's rough collision box)
 	if (Scenes)
 	{
 		ADvorAnimal* Nearest = nullptr; double NearestD = 1e12;
-		const FVector Reach = S + Camera->GetForwardVector() * 270.f;
+		const FVector PetEnd = S + LookDir * (LastReach + 45.f);
 		for (TActorIterator<ADvorAnimal> It(GetWorld()); It; ++It)
 		{
 			ADvorAnimal* Beast = *It;
 			if (!Beast->Touch || !Beast->CanPet(GetActorLocation(), float(GetVelocity().Size2D()))) continue;
 			const FBox Body = Beast->Touch->Bounds.GetBox().ExpandBy(5.f);
-			if (!FMath::LineBoxIntersection(Body, S, Reach, Reach - S)) continue;
+			if (!FMath::LineBoxIntersection(Body, S, PetEnd, PetEnd - S)) continue;
 			const double D = FVector::DistSquared(S, Body.GetCenter());
 			if (D < NearestD) { NearestD = D; Nearest = Beast; }
 		}
-		if (Nearest) { Focused = Nearest; FocusHit = FString::Printf(TEXT("%s (animal)"), *Nearest->GetName()); return; }
+		if (Nearest) { Focused = Nearest; FocusDist = float(FMath::Sqrt(NearestD)); FocusHit = FString::Printf(TEXT("%s (animal)"), *Nearest->GetName()); return; }
 	}
 	if (GetWorld()->LineTraceSingleByChannel(Hit, S, E, ECC_Visibility, Q))
 	{
@@ -483,6 +488,7 @@ void ADvorCharacter::UpdateFocus()
 		else if (A && Prologue && Prologue->JoyIcon(A) >= 0) Focused = A;   // stage 37: small joys
 		// ... most of them have no collision: the ray passes through them and lands on the wall behind
 		if (!Focused && Prologue) Focused = Prologue->JoyOnRay(S, Hit.ImpactPoint + Camera->GetForwardVector() * 12.f);
+		if (Focused) FocusDist = float(Hit.Distance);
 	}
 	else if (Prologue) Focused = Prologue->JoyOnRay(S, E);
 }
@@ -1719,7 +1725,11 @@ void ADvorCharacter::TickMoveFeel(float Dt)
  SinceSprintT=Running?0.f:SinceSprintT+Dt;
  SprintRunT=Running?SprintRunT+Dt:0.f;
  SlideCool=FMath::Max(0.f,SlideCool-Dt);
- if(!bSlideHint&&SprintRunT>1.2f&&Free){bSlideHint=true;ShowLegend(3.5f);}
+ if(!bSlideHint&&SprintRunT>1.2f&&Free){bSlideHint=true;ShowKeys(KeysSlide,3.5f);}
+ // stage 37c: after a while on foot in the yard the game shows how to run (once; never if the player already did)
+ if(bSprinting&&Speed>120.f)bTaughtRun=true;
+ else if(!bTaughtRun&&PC&&CombatHealth>0&&!IsLying()&&!IsInCar()&&!IsInSeat()&&!(Prologue&&Prologue->MoveLocked())&&LastStepFloor==2&&Speed>120.f)
+ {OutWalkT+=Dt;if(OutWalkT>3.5f){bTaughtRun=true;ShowKeys(KeysRun,5.f);}}
  // ---- slide ----
  if(!bSliding&&Free&&Running&&Speed>480.f&&SlideCool<=0.f&&PC->WasInputKeyJustPressed(EKeys::LeftControl)&&CombatStamina>=8.f)
  {

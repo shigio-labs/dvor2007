@@ -73,6 +73,10 @@ public:
 	bool IsButtActive() const { return bButt; }
 	bool IsButtResting() const { return bButt && bButtRest; }
 	bool IsMaleArms() const { return bMaleArms; }
+	/** Stage 37c: the shoulder joint in the camera's space and the length of the arm to the wrist (for scenes that reach for something). */
+	FVector ShoulderAt(bool bRight) const { return ShoulderCam[bRight ? 0 : 1]; }
+	float ArmLength(bool bRight) const { return ArmLen[bRight ? 0 : 1]; }
+	float ArmLen[2] = { 54.f, 54.f };
 	void PlayPunch(bool Heavy);
 	void SetGuard(bool On) { bGuard=On; }
 	void SetWeaponPose(bool On,float Recoil,bool Reload,const FVector& Offset=FVector::ZeroVector) { bWeaponPose=On;WeaponRecoil=Recoil;bReloadPose=Reload;WeaponOffset=Offset; }

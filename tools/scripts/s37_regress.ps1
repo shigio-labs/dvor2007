@@ -1,4 +1,4 @@
-# Stage 37 regression: the five scenarios of the new opening + the whole stage 36 list (17 scenarios).
+# Stage 37 regression: the scenarios of the new opening (stages 37, 37b, 37c) + the whole stage 36 list (17 scenarios).
 # The shop scenario runs with -DvorQuickWake: it checks the shop, not the awakening (the awakening has its own scenarios).
 # Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...]
 param([string[]]$Only=@())
@@ -14,6 +14,8 @@ $list=@(
  @{n='desk';    e="-DvorSteps=`"$S\interact_steps_s37b_desk.txt`" -DvorStory -DvorQuickWake"},
  @{n='pets';    e="-DvorSteps=`"$S\interact_steps_s37b_pets.txt`" -DvorStory -DvorQuickWake"},
  @{n='door';    e="-DvorSteps=`"$S\interact_steps_s37b_door.txt`" -DvorStory -DvorQuickWake"},
+ @{n='flatc';   e="-DvorSteps=`"$S\interact_steps_s37c_flat.txt`" -DvorStory -DvorQuickWake"},
+ @{n='yardc';   e="-DvorSteps=`"$S\interact_steps_s37c_yard.txt`" -DvorStory -DvorQuickWake"},
  @{n='shop';    e='-DvorSteps="E:\dvor2007\fix\s31_shop_test.txt" -DvorStory -DvorQuickWake'},
  @{n='rock';    e="-DvorSteps=`"$S\interact_steps_s34_rock.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='fall';    e="-DvorSteps=`"$S\interact_steps_s34_fall.txt`" -DvorStory -DvorStoryJump=captive"},

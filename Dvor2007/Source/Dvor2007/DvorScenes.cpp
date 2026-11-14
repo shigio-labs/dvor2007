@@ -8,11 +8,14 @@
 #include "DvorHudAtlas.h"
 #include "DvorAudio.h"
 #include "Camera/CameraComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
+#include "Engine/Texture.h"
+#include "HAL/IConsoleManager.h"
 
 namespace
 {
@@ -21,7 +24,19 @@ namespace
  {
   if(USoundBase* Sound=DvorAudio::Load(Name))if(UAudioComponent* Shot=DvorAudio::Make(Owner,Sound,At,Volume,200.f,2200.f,false)){Shot->bAutoDestroy=true;Shot->Play();}
  }
- const float ScTransitSeconds=2.05f,ScPetMin=2.8f,ScPetMax=14.f;
+ const float ScTransitSeconds=2.05f,ScPetMin=3.4f,ScPetMax=14.f;
+ // stage 37c: the stroking can be tuned from the console while looking at it
+ TAutoConsoleVariable<float> ScPetD(TEXT("dvor.pet.d"),29.f,TEXT("Stroking: the eyes' distance from the stroked place, flat (cm)."));
+ TAutoConsoleVariable<float> ScPetH(TEXT("dvor.pet.h"),24.f,TEXT("Stroking: the eyes' height over the stroked place (cm)."));
+ TAutoConsoleVariable<float> ScPetPeriod(TEXT("dvor.pet.period"),1.9f,TEXT("Stroking: seconds per stroke."));
+ TAutoConsoleVariable<float> ScPetOff(TEXT("dvor.pet.off"),1.9f,TEXT("Stroking: the wrist joint above the fur (cm)."));
+ TAutoConsoleVariable<float> ScPetBack(TEXT("dvor.pet.back"),7.5f,TEXT("Stroking: the wrist joint behind the middle of the palm (cm)."));
+ TAutoConsoleVariable<float> ScPetCurl(TEXT("dvor.pet.curl"),.14f,TEXT("Stroking: curl of the fingers (0..1)."));
+ TAutoConsoleVariable<float> ScPetLift(TEXT("dvor.pet.lift"),4.5f,TEXT("Stroking: how high the hand goes on its way back (cm)."));
+ TAutoConsoleVariable<float> ScPetTilt(TEXT("dvor.pet.tilt"),.35f,TEXT("Stroking: how much the fingers follow the back instead of the view (0..1)."));
+ TAutoConsoleVariable<float> ScPetSide(TEXT("dvor.pet.side"),.8f,TEXT("Stroking: how much the eyes go to the animal's side instead of staying on the hero's line (0..1)."));
+ TAutoConsoleVariable<float> ScPetLean(TEXT("dvor.pet.lean"),.55f,TEXT("Stroking: how far the shoulder leans into the reach (0..1)."));
+ TAutoConsoleVariable<float> ScPetLight(TEXT("dvor.pet.light"),2.4f,TEXT("Stroking: the soft light at the eyes (candelas; 0 = none)."));
 }
 
 UDvorScenes::UDvorScenes(){PrimaryComponentTick.bCanEverTick=false;}
@@ -76,7 +91,14 @@ FRotator UDvorScenes::ReadLook()
 void UDvorScenes::EndScene()
 {
  Scene=None;SceneT=0.f;Step=0;LeaveT=-1.f;
- PromptKey=PromptIcon=CornerKey=CornerIcon=-1;bSpinner=false;
+ PromptKey=PromptIcon=CornerKey=CornerIcon=-1;bSpinner=false;DeskFull=0.f;
+ if(PetFill){PetFill->SetIntensity(0.f);PetFill->SetVisibility(false);}
+}
+
+UTexture* UDvorScenes::DeskPicture() const
+{
+ const ADvorDesktop* Pc=DeskActor.Get();
+ return Pc?Pc->Picture():nullptr;
 }
 
 // ------------------------------------------------------------------------------------------------ the street door
@@ -178,6 +200,7 @@ void UDvorScenes::TickDesk(float Dt)
    }
   }
   const float In=ScSm(SceneT/.9f);
+  DeskFull=ScSm((SceneT-.5f)/.45f);   // stage 37c: once the eyes are at the screen, the screen is all there is
   // the eyes follow the pointer a little: a head that is alive
   const FRotator Alive(-(float(Pc->Cursor.Y)-384.f)*.006f+.25f*FMath::Sin(SceneT*.9f),(float(Pc->Cursor.X)-512.f)*.006f+.2f*FMath::Sin(SceneT*.63f+1.f),0.f);
   P->Camera->SetWorldLocationAndRotation(FMath::Lerp(FromLoc,Eye,double(In)),FQuat::Slerp(FromRot,(Rot+Alive).Quaternion(),In));
@@ -194,6 +217,7 @@ void UDvorScenes::TickDesk(float Dt)
   const FVector Stand=P->GetActorLocation()+FVector(0.f,0.f,P->EyeHeight);
   OutRot=(Pc->GetScreenCentre()-Stand).Rotation();
   const float Out=ScSm(LeaveT/.7f);
+  DeskFull=1.f-ScSm(LeaveT/.25f);
   P->Camera->SetWorldLocationAndRotation(FMath::Lerp(Eye,Stand,double(Out)),FQuat::Slerp(Rot.Quaternion(),OutRot.Quaternion(),Out));
   P->Camera->SetFieldOfView(FMath::Lerp(Fov,FromFov,Out));
   PromptKey=PromptIcon=CornerKey=CornerIcon=-1;
@@ -209,7 +233,7 @@ bool UDvorScenes::BeginPet(ADvorAnimal* Pet2)
  if(P->Hands&&P->Hands->IsBusy()){LastResult=TEXT("hands_busy");return false;}
  TakeCamera();
  Animal=Pet2;Pet2->BeginPet();
- Scene=Pet;SceneT=0.f;LeaveT=-1.f;HandW=0.f;LastResult=TEXT("pet");
+ Scene=Pet;SceneT=0.f;LeaveT=-1.f;HandW=0.f;StrokeGap=StrokeFar=0.f;bPetView=false;LastResult=TEXT("pet");
  UE_LOG(LogTemp,Display,TEXT("DVOR_SCENE pet %s kind=%d"),*Pet2->GetName(),int32(Pet2->Kind));
  return true;
 }
@@ -223,51 +247,89 @@ void UDvorScenes::TickPet(float Dt)
   EndScene();return;
  }
  SceneT+=Dt;
+ // Stage 37c. The hero crouches beside the animal and strokes it the way a hand does: the palm lies flat on the fur, the
+ // fingers point away from him, the hand glides from the top of the head back along the neck and the back, lifts and
+ // returns through the air. The path is on the animal itself (marker bones on its fur), so the palm neither hovers
+ // nor sinks into the body whatever the animal does with its head.
  const FVector Stand=P->GetActorLocation()+FVector(0.f,0.f,P->EyeHeight);
- const FVector Head=Pet2->HeadTop();
- // the view leans in: half a metre from the head, a little above it, on the hero's side
- FVector Side=Stand-Head;Side.Z=0.;Side=Side.GetSafeNormal();if(Side.IsNearlyZero())Side=-P->GetActorForwardVector();
  const bool Big=Pet2->Kind==ADvorAnimal::Dog;
- FVector Eye=Head+Side*(Big?82.:62.)+FVector(0.,0.,Big?44.:30.);
- const FVector Reach=Eye-Stand;
- if(Reach.Size()>135.)Eye=Stand+Reach.GetSafeNormal()*135.;
+ const float Span=Pet2->StrokeSpan();
+ FVector Mid,MidN;Pet2->StrokeAt(Span*.5f,Mid,MidN);
+ // the eyes: beside the animal, so that its head is on the left and its back runs to the right - the right hand then
+ // strokes away from the head without the forearm crossing the view; never higher than the hero stands
+ FVector ToHero=Stand-Mid;ToHero.Z=0.;ToHero=ToHero.GetSafeNormal();if(ToHero.IsNearlyZero())ToHero=-P->GetActorForwardVector();
+ FVector Spine=Pet2->BodyBack();              // the body, not the head: the head turns under the hand and the view must not swing with it
+ FVector Beside=Spine.IsNearlyZero()?ToHero:-(Spine^FVector::UpVector);
+ if((Beside|ToHero)<-.35)Beside=-Beside;            // the hero does not walk round the animal
+ const float SideW=FMath::Clamp(ScPetSide.GetValueOnGameThread(),0.f,1.f);
+ FVector Side=(Beside*double(SideW)+ToHero*double(1.f-SideW)).GetSafeNormal();if(Side.IsNearlyZero())Side=ToHero;
+ const float Near=ScPetD.GetValueOnGameThread()*(Big?1.08f:1.f),High=ScPetH.GetValueOnGameThread()*(Big?1.1f:1.f);
+ FVector EyeWant=Mid+Side*double(Near)+FVector(0.,0.,double(High));
+ EyeWant.Z=FMath::Min(EyeWant.Z,Stand.Z);
+ const FVector Lean=EyeWant-Stand;
+ if(Lean.Size2D()>130.){const FVector Flat=FVector(Lean.X,Lean.Y,0.).GetSafeNormal();EyeWant.X=Stand.X+Flat.X*130.;EyeWant.Y=Stand.Y+Flat.Y*130.;}
+ const FVector AimWant=Mid-Spine*5.+FVector(0.,0.,5.);     // the stroke sits a little right of and below the middle of the view: nearer to the shoulder
+ if(!bPetView){bPetView=true;PetEye=EyeWant;PetAim=AimWant;}
+ else{PetEye=FMath::VInterpTo(PetEye,EyeWant,Dt,1.1f);PetAim=FMath::VInterpTo(PetAim,AimWant,Dt,1.8f);}
+ const FVector Eye=PetEye;
  const FRotator Turned=ReadLook();
- LookYaw=FMath::Clamp(LookYaw+Turned.Yaw*.5f,-16.f,16.f);LookPitch=FMath::Clamp(LookPitch+Turned.Pitch*.5f,-10.f,12.f);
- const FRotator ViewRot=((Head-FVector(0.,0.,5.))-Eye).Rotation()+FRotator(LookPitch,LookYaw,0.f);
+ LookYaw=FMath::Clamp(LookYaw+Turned.Yaw*.5f,-14.f,14.f);LookPitch=FMath::Clamp(LookPitch+Turned.Pitch*.5f,-9.f,10.f);
+ const FRotator ViewRot=(PetAim-Eye).Rotation()+FRotator(LookPitch,LookYaw,0.f);
  APlayerController* PC=Cast<APlayerController>(P->Controller);
  const bool Held=PC&&PC->IsInputKeyDown(EKeys::E);
  if(LeaveT<0.f&&((SceneT>ScPetMin&&!Held)||SceneT>ScPetMax))LeaveT=0.f;
- float In=ScSm(SceneT/.6f);
- if(LeaveT>=0.f)
- {
-  LeaveT+=Dt;In=1.f-ScSm(LeaveT/.5f);
- }
+ float In=ScSm(SceneT/.7f);
+ if(LeaveT>=0.f){LeaveT+=Dt;In=1.f-ScSm(LeaveT/.55f);}
  const FVector CamAt=FMath::Lerp(LeaveT>=0.f?Stand:FromLoc,Eye,double(In));
- OutRot=(Head-Stand).Rotation();
+ OutRot=(Mid-Stand).Rotation();
  const FQuat CamRot=FQuat::Slerp(LeaveT>=0.f?OutRot.Quaternion():FromRot,ViewRot.Quaternion(),In);
  P->Camera->SetWorldLocationAndRotation(CamAt,CamRot);
- // the hand: from the head along the back, lifted on the way back
- const float Period=1.25f,Since=SceneT-.45f;
+ // a soft light at the eyes: the yard at night is too dark to see a hand on a cat
+ if(!PetFill)
+ {
+  PetFill=NewObject<UPointLightComponent>(P,TEXT("DvorPetFill"));
+  PetFill->SetupAttachment(P->Camera);PetFill->SetMobility(EComponentMobility::Movable);PetFill->RegisterComponent();
+  PetFill->SetIntensityUnits(ELightUnits::Candelas);PetFill->SetAttenuationRadius(170.f);PetFill->SetSourceRadius(22.f);PetFill->SetSoftSourceRadius(30.f);
+  PetFill->SetCastShadows(false);PetFill->SetLightColor(FLinearColor(1.f,.9f,.78f));PetFill->SetRelativeLocation(FVector(-6.f,-14.f,10.f));
+ }
+ PetFill->SetIntensity(ScPetLight.GetValueOnGameThread()*In);PetFill->SetVisibility(In>.01f);
+ // ---- one stroke: the palm settles on the head, glides back, lifts, comes back through the air
+ const float Period=ScPetPeriod.GetValueOnGameThread()*(Big?1.1f:1.f),Since=SceneT-.6f,LiftMax=ScPetLift.GetValueOnGameThread();
  const float Phase=Since>0.f?FMath::Frac(Since/Period):0.f;
  float Along,Lift;
- if(Phase<.62f){Along=ScSm(Phase/.62f);Lift=-.6f;}else{const float Back=(Phase-.62f)/.38f;Along=1.f-ScSm(Back);Lift=3.6f*FMath::Sin(PI*Back);}
- const float Length=Pet2->Kind==ADvorAnimal::Dog?19.f:12.f;
- const FVector Palm=Head+Pet2->BackDir()*double(1.5f+Length*Along)+FVector(0.,0.,double(Lift)+(Since>0.f?0.:9.));
- HandW=FMath::FInterpTo(HandW,(LeaveT<0.f&&SceneT>.2f)?1.f:0.f,Dt,LeaveT<0.f?4.5f:7.f);
+ if(Since<=0.f){Along=0.f;Lift=LiftMax*1.6f*(1.f-ScSm(SceneT/.6f));}            // the hand comes down for the first time
+ else if(Phase<.07f){Along=0.f;Lift=0.f;}
+ else if(Phase<.6f){Along=ScSm((Phase-.07f)/.53f);Lift=0.f;}
+ else{const float Back=(Phase-.6f)/.4f;Along=1.f-ScSm(Back);Lift=LiftMax*FMath::Sin(PI*Back);}
+ const FTransform CamXf(CamRot,CamAt);
+ FVector On,Out;Pet2->StrokeAt(Along*Span,On,Out);
+ const float LeanIn=FMath::Clamp(ScPetLean.GetValueOnGameThread(),0.f,1.f);
+ float Reach=58.f;FVector ShoulderCam(-4.,19.,-16.);
+ if(P->Hands){Reach=P->Hands->ArmLength(true)*.97f;ShoulderCam=P->Hands->ShoulderAt(true)+FVector(12.,0.,14.)*double(LeanIn);}   // the hands lean the shoulder the same way
+ const FVector Shoulder=CamXf.TransformPosition(ShoulderCam);
+ // what the arm cannot reach is not stroked: the stroke ends earlier rather than the hand hovering short of the fur
+ for(int32 Try=0;Try<8&&FVector::Dist(Shoulder,On)>double(Reach-1.5f);++Try){Along*=.82f;Pet2->StrokeAt(Along*Span,On,Out);}
+ FVector Ahead,Behind,Unused;Pet2->StrokeAt(FMath::Min(1.f,Along*Span+.06f),Ahead,Unused);Pet2->StrokeAt(FMath::Max(0.f,Along*Span-.06f),Behind,Unused);
+ // the fingers: away from the hero over the fur, turned a little along the back; never back at him
+ FVector View=CamRot.GetForwardVector();View=(View-Out*(View|Out)).GetSafeNormal();
+ FVector Down=(Ahead-Behind);Down=(Down-Out*(Down|Out)).GetSafeNormal();
+ if((Down|View)<0.)Down=-Down;
+ const float Tilt=FMath::Clamp(ScPetTilt.GetValueOnGameThread(),0.f,1.f);
+ FVector Fingers=(View*double(1.f-Tilt)+Down*double(Tilt)).GetSafeNormal();if(Fingers.IsNearlyZero())Fingers=View;
+ const FVector WristAt=On+Out*double(ScPetOff.GetValueOnGameThread()+Lift)-Fingers*double(ScPetBack.GetValueOnGameThread());
+ HandW=FMath::FInterpTo(HandW,(LeaveT<0.f&&SceneT>.15f)?1.f:0.f,Dt,LeaveT<0.f?4.5f:7.f);
  if(P->Hands)
  {
-  const FTransform CamXf(CamRot,CamAt);
-  FVector PalmCam=CamXf.InverseTransformPosition(Palm);
-  if(PalmCam.Size()>60.)PalmCam=PalmCam.GetSafeNormal()*60.;       // an arm is only so long
-  const FVector Fingers=FVector(.84,-.16,-.5).GetSafeNormal();
-  const FVector Down=CamXf.InverseTransformVectorNoScale(FVector(0.,0.,-1.));
-  const FVector Wrist=PalmCam-Fingers*8.5;
-  P->Hands->SetStoryPose(Wrist,UDvorHandsComponent::StoryQuat(true,Fingers,Down),FVector(14.,-24.,-62.),UDvorHandsComponent::StoryQuat(false,FVector(1.,.1,-.2),FVector(0.,0.,-1.)),.28f,.2f,HandW,0.f);
+  const FVector WristCam=CamXf.InverseTransformPosition(WristAt);
+  const FVector FingersCam=CamXf.InverseTransformVectorNoScale(Fingers),PalmCam=CamXf.InverseTransformVectorNoScale(-Out);
+  const float Curl=ScPetCurl.GetValueOnGameThread()+(Lift>.5f?.06f:0.f);
+  P->Hands->SetStoryPose(WristCam,UDvorHandsComponent::StoryQuat(true,FingersCam,PalmCam),FVector(14.,-24.,-62.),UDvorHandsComponent::StoryQuat(false,FVector(1.,.1,-.2),FVector(0.,0.,-1.)),Curl,.2f,HandW,LeanIn);
+  if(HandW>.95f){StrokeGap=FMath::Max(StrokeGap,P->Hands->StoryHandTargetError);StrokeFar=FMath::Max(StrokeFar,float(FVector::Dist(Shoulder,WristAt)));}
  }
- Pet2->SetHand(Palm,Phase);
+ Pet2->SetHand(On+Out*double(Lift),Phase);
  PetSeconds+=Dt;
  PromptKey=LeaveT<0.f?DvorHud::KeyE:-1;PromptIcon=LeaveT<0.f?DvorHud::Hand:-1;CornerKey=CornerIcon=-1;
- if(LeaveT>=.5f)
+ if(LeaveT>=.55f)
  {
   if(P->Hands){P->Hands->ClearStoryPose();P->Hands->CombatPoseWeight=0.f;}
   Pet2->EndPet();++PetsDone;

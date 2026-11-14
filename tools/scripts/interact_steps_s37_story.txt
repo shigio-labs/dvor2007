@@ -56,7 +56,7 @@ sleep;;2.2
 # no smoking in the room: the last one is for the balcony
 tap;C;0;0;0;story
 # ---- the fridge
-tp;770;1000;-4790;-90
+tp;770;975;-4862;180
 aim;S10_Fridge_Door
 sleep;;0.2
 expect;s37_prompt_icon;9;9
@@ -66,7 +66,7 @@ expect;story_stage;17;17
 expect;s37_goal_icon;15;15
 shot;s37s_04_fridge;0.0
 # ---- the balcony: open the door, step out
-tp;770;520;-4640;90
+tp;770;495;-4606;90
 aim;S37_Balcony_Door
 sleep;;0.2
 expect;focus;;;;DvorDoor

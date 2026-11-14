@@ -62,7 +62,16 @@ public:
  float PromptRing=-1.f;
  /** Stage 37: the legend of keys (pictures) instead of the text lines with controls: shown for a few seconds, or on Tab. */
  float LegendT=0.f;
- void ShowLegend(float Seconds){LegendT=FMath::Max(LegendT,Seconds);}
+ /** Stage 37c: on waking the game no longer lists every key: each is shown when it is first needed (walking on getting up,
+  *  running after a while in the yard, the bottle when one is taken, the slide after the first sprint). The whole legend
+  *  still comes when a fight or a car changes all the keys at once, and on Tab. */
+ enum : uint8 { KeysAll=0, KeysMove=1, KeysRun=2, KeysBeer=3, KeysSlide=4 };
+ uint8 LegendPart=KeysAll;
+ void ShowLegend(float Seconds){LegendT=FMath::Max(LegendT,Seconds);LegendPart=KeysAll;}
+ void ShowKeys(uint8 Part,float Seconds){if(LegendT>0.f&&LegendPart==KeysAll)return;LegendT=Seconds;LegendPart=Part;}
+ /** Stage 37c: how far the hand reaches, measured flat (cm); InteractDistance stays as the longest ray (looking down at the floor). */
+ float ReachFlat=135.f,LastReach=0.f,FocusDist=-1.f,OutWalkT=0.f;
+ bool bTaughtRun=false;
  AActor* GetFocused() const { return Focused; }
  /** Automation: what the focus ray landed on last (label and point), whether or not it is something to use. */
  FString FocusHit;

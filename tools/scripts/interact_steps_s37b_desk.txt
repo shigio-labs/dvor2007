@@ -8,8 +8,8 @@ wait_stand
 sleep;;1.6
 expect;s37b_desk_ready;1;1
 # ---- the monitor is alive before anybody touches it
-tp;770;714;-4690;90
-aimp;;714;-4523;786
+tp;770;714;-4662;90
+aimp;;714;-4562;758
 sleep;;0.5
 expect;s37_prompt_icon;40;40
 expect;s37_prompt_key;43;43

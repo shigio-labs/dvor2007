@@ -9,6 +9,19 @@
 
 namespace
 {
+ // stage 37c: the same animals with their fur as a texture and one welded skin (the stage 37b ones carried the colour in
+ // the vertices: every triangle corner was its own vertex, the surface looked like shards and split when it moved)
+ const TCHAR* AnFurPath(uint8 Kind)
+ {
+  switch(Kind)
+  {
+   case ADvorAnimal::CatWalk:return TEXT("/Game/Dvor2007/Environment/S37C/Animals/SK_S37C_cat_walk.SK_S37C_cat_walk");
+   case ADvorAnimal::Dog:return TEXT("/Game/Dvor2007/Environment/S37C/Animals/SK_S37C_dog.SK_S37C_dog");
+   default:return TEXT("/Game/Dvor2007/Environment/S37C/Animals/SK_S37C_cat_sit.SK_S37C_cat_sit");
+  }
+ }
+ const FName AnPet[5]={TEXT("pet0"),TEXT("pet1"),TEXT("pet2"),TEXT("pet3"),TEXT("pet4")};
+ const FName AnPetOut[5]={TEXT("pet0n"),TEXT("pet1n"),TEXT("pet2n"),TEXT("pet3n"),TEXT("pet4n")};
  const TCHAR* AnMeshPath(uint8 Kind)
  {
   switch(Kind)
@@ -52,6 +65,8 @@ void ADvorAnimal::ReadRig()
  auto Find=[&Ref](const TCHAR* Name){return Ref.FindBoneIndex(FName(Name));};
  BRoot=Find(TEXT("root"));BPelvis=Find(TEXT("pelvis"));BSpine=Find(TEXT("spine"));BChest=Find(TEXT("chest"));
  BNeck=Find(TEXT("neck"));BHead=Find(TEXT("head"));BNose=Find(TEXT("nose"));
+ bHasPath=true;
+ for(int32 I=0;I<5;++I)if(Ref.FindBoneIndex(AnPet[I])==INDEX_NONE||Ref.FindBoneIndex(AnPetOut[I])==INDEX_NONE)bHasPath=false;
  BEar[0]=Find(TEXT("earL"));if(BEar[0]==INDEX_NONE)BEar[0]=Find(TEXT("earA"));
  BEar[1]=Find(TEXT("earR"));if(BEar[1]==INDEX_NONE)BEar[1]=Find(TEXT("earB"));
  BTail.Reset();
@@ -79,12 +94,15 @@ void ADvorAnimal::ReadRig()
 bool ADvorAnimal::Setup(uint8 InKind,AActor* StandIn,float NearDistance,bool bHasFlee,const FVector& FleeTo)
 {
  Kind=InKind;Near=NearDistance;
- USkeletalMesh* Mesh=LoadObject<USkeletalMesh>(nullptr,AnMeshPath(Kind));
+ USkeletalMesh* Mesh=LoadObject<USkeletalMesh>(nullptr,AnFurPath(Kind));
+ const bool bFur=Mesh!=nullptr;
+ if(!Mesh)Mesh=LoadObject<USkeletalMesh>(nullptr,AnMeshPath(Kind));
  if(!Mesh||!StandIn)return false;
  Body->SetSkinnedAssetAndUpdate(Mesh);
  ReadRig();
  if(BHead==INDEX_NONE||BPelvis==INDEX_NONE)return false;
  // the colours of the rigged meshes came through FBX as sRGB bytes: the vertex-colour material has to linearise them
+ if(!bFur)
  {
   float Gamma=2.2f;FParse::Value(FCommandLine::Get(),TEXT("DvorFurGamma="),Gamma);
   UMaterialInterface* Base=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Dvor2007/Environment/S37/M_S37_VertexColor.M_S37_VertexColor"));
@@ -105,6 +123,7 @@ bool ADvorAnimal::Setup(uint8 InKind,AActor* StandIn,float NearDistance,bool bHa
  StandIn->SetActorHiddenInGame(true);StandIn->SetActorEnableCollision(false);
  UE_LOG(LogTemp,Display,TEXT("DVOR_ANIMAL %s kind=%d bones=%d legs=%d tail=%d ears=%d/%d nose=%d at %s yaw=%.0f near=%.0f away=%d"),*StandIn->GetActorNameOrLabel(),int32(Kind),
   RefLocal.Num(),Legs.Num(),BTail.Num(),BEar[0],BEar[1],BNose,*Home.ToCompactString(),HomeYaw,Near,bHasAway?1:0);
+ UE_LOG(LogTemp,Display,TEXT("DVOR_ANIMAL %s fur=%d stroke_path=%d mesh=%s"),*StandIn->GetActorNameOrLabel(),bFur?1:0,bHasPath?1:0,*Mesh->GetName());
  return true;
 }
 
@@ -153,13 +172,36 @@ FVector ADvorAnimal::BackDir()
  return Dir.GetSafeNormal();
 }
 
+bool ADvorAnimal::StrokeAt(float S,FVector& OnFur,FVector& Normal)
+{
+ if(!bHasPath)
+ {
+  OnFur=HeadTop()+BackDir()*double(14.f*FMath::Clamp(S,0.f,1.f));Normal=FVector::UpVector;
+  return false;
+ }
+ FVector Pt[5],Out[5];
+ for(int32 I=0;I<5;++I)
+ {
+  Pt[I]=Body->GetBoneLocationByName(AnPet[I],EBoneSpaces::WorldSpace);
+  Out[I]=(Body->GetBoneLocationByName(AnPetOut[I],EBoneSpaces::WorldSpace)-Pt[I]).GetSafeNormal();
+ }
+ // a smooth line through the five marks
+ const float X=FMath::Clamp(S,0.f,1.f)*4.f;const int32 K=FMath::Min(3,int32(X));const double T=double(X-float(K));
+ const FVector& P0=Pt[FMath::Max(0,K-1)];const FVector& P1=Pt[K];const FVector& P2=Pt[K+1];const FVector& P3=Pt[FMath::Min(4,K+2)];
+ OnFur=.5*((2.*P1)+(P2-P0)*T+(2.*P0-5.*P1+4.*P2-P3)*(T*T)+(3.*P1-P0-3.*P2+P3)*(T*T*T));
+ Normal=FMath::Lerp(Out[K],Out[K+1],T).GetSafeNormal();
+ if(Normal.IsNearlyZero())Normal=FVector::UpVector;
+ return true;
+}
+
 bool ADvorAnimal::CanPet(const FVector& HeroAt,float HeroSpeed)
 {
  if(bGone||IsHidden()||bPetting||BHead==INDEX_NONE)return false;
  if(Kind==CatWalk&&Mode!=0&&Mode!=3)return false;
  const FVector Head=HeadTop();
  const float Rise=float(Head.Z-(HeroAt.Z+70.));   // the head against the hero's eyes: not on a roof, not in a pit
- return FVector::Dist2D(Head,HeroAt)<(Kind==Dog?250.f:215.f)&&HeroSpeed<270.f&&Rise>-165.f&&Rise<40.f;
+ // stage 37c: from a step away, not from across the path (the prompt came too early)
+ return FVector::Dist2D(Head,HeroAt)<(Kind==Dog?190.f:165.f)&&HeroSpeed<270.f&&Rise>-165.f&&Rise<40.f;
 }
 
 void ADvorAnimal::BeginPet()

@@ -50,6 +50,14 @@ public:
  /** The top of the head (where a palm lands) and the direction from the head along the back, both in the world. */
  FVector HeadTop();
  FVector BackDir();
+ /** Stage 37c: where a stroking palm goes over the fur: S = 0 on the top of the head .. 1 at the end of the back, with the
+  *  outward normal there (marker bones pet0..pet4 and pet0n..pet4n of the stage 37c skeletons; they move with the pose). */
+ bool StrokeAt(float S,FVector& OnFur,FVector& Normal);
+ /** How much of that path one stroke covers: a sitting cat is stroked down to the shoulders, a standing one to the tail. */
+ float StrokeSpan() const { return Kind==Dog?.5f:(Kind==CatWalk?.85f:.55f); }
+ bool HasStrokePath() const { return bHasPath; }
+ /** The line of the body from the head towards the tail, flat, in the world (it does not turn with the head). */
+ FVector BodyBack() const { return -GetActorTransform().TransformVectorNoScale(Fwd).GetSafeNormal2D(); }
  void EndCalm();
  /** The far spot of a walking cat (the levels stream in: the point can turn up after the cat). */
  void SetAway(const FVector& To){Away=To;bHasAway=Kind==CatWalk&&Near>0.f;}
@@ -70,7 +78,7 @@ private:
  float LookYaw=0.f,LookPitch=0.f,GlanceT=2.f,GlanceYaw=0.f,GlancePitch=0.f,NoticeT=0.f;
  float EarT[2]={0.f,0.f},EarNext=3.f,EarsBack=0.f,EarsBackT=0.f,Wag=0.f,TailPhase=0.f,PetBlend=0.f,StrokePhase=0.f,PurrGain=0.f,PurrWant=0.f;
  float MeowT=8.f,HissCool=0.f,BarkT=-1.f,BarkNext=1.f,FarT=0.f,QuietT=0.f,HeadTopUp=4.5f;
- bool bHasAway=false,bGreeted=false,bTrot=false,bSniffed=false,bWhined=false;
+ bool bHasAway=false,bGreeted=false,bTrot=false,bSniffed=false,bWhined=false,bHasPath=false;
  void ReadRig();
  void Turn(int32 Bone,const FQuat& ModelDelta);
  FQuat Pitch(float Deg) const { return FQuat(PitchAxis,FMath::DegreesToRadians(Deg)); }

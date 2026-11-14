@@ -17,6 +17,9 @@
 #include "HAL/IConsoleManager.h"
 
 static TAutoConsoleVariable<float> CVarThumbOpp(TEXT("dvor.hands.thumbopp"), 1.f, TEXT("Thumb opposition scale (0 = the old side-out thumb)."));
+// Stage 37c: the resting hand of a smoke can be tuned without a rebuild (read when a cigarette is taken out)
+static TAutoConsoleVariable<FString> HandsSmokeHold(TEXT("dvor.smoke.hold"), TEXT(""), TEXT("Resting hand with a cigarette: x y z px py pz - the filter in camera space (cm) and where the palm faces. Empty = built in."));
+static TAutoConsoleVariable<FString> HandsSmokeCurl(TEXT("dvor.smoke.curl"), TEXT(""), TEXT("Finger curls with a cigarette: index_middle ring_pinky thumb (0..1). Empty = built in."));
 
 namespace
 {
@@ -299,6 +302,7 @@ void UDvorHandsComponent::InitRig()
 		ThumbSideLocal[s] = HandRef.InverseTransformVectorNoScale(Across);
 		HandFrameLocal[s] = FRotationMatrix::MakeFromZX(PalmLocal[s], ThumbSideLocal[s]).ToQuat();
 		ShoulderCam[s] = P(BUpper[s]);
+		ArmLen[s] = float(FVector::Dist(P(BUpper[s]), P(BLower[s])) + FVector::Dist(P(BLower[s]), P(BHand[s])));
 		UE_LOG(LogTemp, Display, TEXT("DVOR_HANDS side=%d shoulder=%s hand=%s palmScore=%.2f palmCam=%s"), s, *ShoulderCam[s].ToString(), *P(BHand[s]).ToString(), Score, *Nrm.ToString());
 		// finger curl axes
 		struct FDef { const TCHAR* Name; float Deg; int32 Group; };
@@ -380,12 +384,18 @@ UDvorHandsComponent::FPose UDvorHandsComponent::MakeGrip(const FVector& Pos, con
 
 void UDvorHandsComponent::BuildTimelines()
 {
-	const float cIM = 0.18f, cRP = 0.75f, cT = 0.45f;   // cigarette between index/middle
+	// Stage 37c: the two fingers that do not hold the cigarette are only half curled and the thumb is loose (a relaxed hand, not a fist)
+	float cIM = 0.18f, cRP = 0.5f, cT = 0.3f;   // cigarette between index/middle
+	{ TArray<FString> Num; if (HandsSmokeCurl.GetValueOnGameThread().ParseIntoArray(Num, TEXT(" "), true) == 3) { cIM = FCString::Atof(*Num[0]); cRP = FCString::Atof(*Num[1]); cT = FCString::Atof(*Num[2]); } }
 	const float fIM = 0.80f, fRP = 0.85f, fT = 0.60f;   // fist (lighter)
 	const float bIM = BotCurl, bRP = BotCurl, bT = 0.45f;   // calibrated in CalibrateBottle()   // bottle grip
 	const FPose RLow = MakePose(FVector(24, 24, -66), FVector(0, -0.3f, 1), FVector(-0.3f, -1, 0), cIM, cRP, cT);
 	// Stage 35. At rest the hand hangs relaxed at the lower right, palm down: the lit end points up, ember and smoke in view.
-	const FVector HoldPos(32, 13, -15), HoldPalm(-0.38f, 0.25f, -0.89f);   // lit end up and a little toward the middle of the view
+	// Stage 37c: between drags the hand stays in the picture - further out and higher, the forearm rising from the lower right
+	// corner (it hung at the very bottom edge of the frame, where only the knuckles showed: "a fist with a cigarette").
+	FVector HoldPos(41, 16, -8), HoldPalm(-0.30f, -0.30f, -0.90f);   // lit end up and a little toward the middle of the view
+	{ TArray<FString> Num; if (HandsSmokeHold.GetValueOnGameThread().ParseIntoArray(Num, TEXT(" "), true) == 6) {
+		HoldPos = FVector(FCString::Atof(*Num[0]), FCString::Atof(*Num[1]), FCString::Atof(*Num[2])); HoldPalm = FVector(FCString::Atof(*Num[3]), FCString::Atof(*Num[4]), FCString::Atof(*Num[5])); } }
 	const FPose RHold = MakePose(HoldPos, ThumbSideOf(HoldPalm, HoldPos - ElbowR), HoldPalm, cIM, cRP, cT, bMetaArms ? 2 : 0);
 	// At the lips: palm to the face, the fingers continue the forearm, the cigarette points forward and a little up.
 	const FVector MouthPalm(-.97f, .10f, -.20f);
@@ -851,6 +861,7 @@ FString UDvorHandsComponent::RequestSmoke()
 	if (Act != 0) { Hint(TEXT("Руки заняты.")); return TEXT("busy"); }
 	if (Cooldown > 0.f) return TEXT("cooldown");
 	if (C->IsSprinting() || C->GetCharacterMovement()->IsFalling()) { Hint(TEXT("Не на бегу.")); return TEXT("moving"); }
+	BuildTimelines();   // stage 37c: the poses may have been tuned from the console
 	Act = 1; ActT = 0.f; ActLen = S_End; bAway = false; bLit = false; bFlame = false; EmberHeat = 0.f; PuffClock = 0.f; CigBurn = 0.f; bCigGone = false;
 	Metric.Reset(); LastInterrupt.Reset();
 	for (int32 s = 0; s < 2; ++s) AnchorOff[s] = FVector::ZeroVector;
@@ -1164,6 +1175,7 @@ int32 UDvorHandsComponent::AddBeer(int32 Brand, int32 Count)
 	Beer[Brand] += Fit; SipsLeft = BeerTotal();
 	if (Fit > 0 && Beer[SelBeer] <= 0) SelBeer = Brand;
 	if (Fit < Count) Hint(TEXT("Больше трёх бутылок не унести."), 2.f);
+	if (Fit > 0) if (ADvorCharacter* Owner = Char()) Owner->ShowKeys(ADvorCharacter::KeysBeer, 5.f);   // stage 37c: the key of the bottle, when there is a bottle
 	return Fit;
 }
 void UDvorHandsComponent::CycleBeer()

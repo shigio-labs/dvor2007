@@ -76,7 +76,7 @@ void UDvorShoppingComponent::TickComponent(float Dt,ELevelTick Type,FActorCompon
  const bool WasInside=bInside;
  bInside=L.X<-4950&&L.X>-5940&&L.Y>-3300&&L.Y<-1700&&L.Z<400;
  if(bInside&&!WasInside){++Visits;if(P->Prologue)P->Prologue->OnShopEntry();}
- if(bInside&&!bVisited){bVisited=true;P->ShowLegend(5.f);}
+ if(bInside&&!bVisited)bVisited=true;   // stage 37c: no list of keys at the door any more
  ReceiptTime=FMath::Max(0.f,ReceiptTime-Dt);
  auto* PC=Cast<APlayerController>(P->GetController());
  if(PC&&!P->IsLying()&&!P->IsInCar()&&P->CombatHealth>0){

@@ -21,7 +21,7 @@ namespace
 		TEXT("/Game/Dvor2007/PostProcess/M_PP_PS1.M_PP_PS1"),
 		TEXT("/Game/Dvor2007/PostProcess/M_PP_VHS.M_PP_VHS"),
 		TEXT("/Game/Dvor2007/PostProcess/M_PP_Noir.M_PP_Noir") };
-	const TCHAR* GFilterNames[] = { TEXT("Без фильтра"), TEXT("Кино-2007"), TEXT("Камера телефона 2007"), TEXT("PS1"), TEXT("VHS-кассета"), TEXT("Комикс-нуар") };
+	const TCHAR* GFilterNames[] = { TEXT("Без фильтра"), TEXT("Кино"), TEXT("Камера телефона"), TEXT("PS1"), TEXT("VHS-кассета"), TEXT("Комикс-нуар") };
 	const TCHAR* GIniSection = TEXT("/Script/Dvor2007.DvorScreenFilter");
 	constexpr float GPS1Rows = 240.f;   // PlayStation-like 240 lines
 
@@ -33,7 +33,7 @@ namespace
 	}
 	FAutoConsoleCommandWithWorldAndArgs GDvorFilterCmd(
 		TEXT("dvor.filter"),
-		TEXT("Screen look: 0 none, 1 2007 film, 2 2007 camera phone, 3 PS1, 4 VHS, 5 noir comic (no argument: next)"),
+		TEXT("Screen look: 0 none, 1 film, 2 camera phone, 3 PS1, 4 VHS, 5 noir comic (no argument: next)"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			if (UDvorScreenFilter* F = FindFilter(World))
