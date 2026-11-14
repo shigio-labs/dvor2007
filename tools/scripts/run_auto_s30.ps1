@@ -1,4 +1,4 @@
-param([string]$Scenario='perf',[string]$Tag='perf',[int]$ResX=1280,[int]$ResY=720,[int]$TimeoutSec=600,[int]$Sec=40,[string]$Extra='')
+param([string]$Scenario='perf',[string]$Tag='perf',[int]$ResX=1280,[int]$ResY=720,[int]$TimeoutSec=600,[int]$Sec=40,[string]$Extra='',[switch]$Window)
 # Stage 30: s19 runner; C: watchdog lowered to 250 MB (C: is nearly full, the game writes to D:/E:), also prints story lines.
 # it only refuses to start when another -game instance is already running.
 # Stage 37: E: watchdog lowered from 3000 to 1500 MB - Windows grew E:\pagefile.sys to 16 GB during the first run with the new
@@ -9,6 +9,11 @@ $ts=Get-Date -Format 'yyyyMMdd_HHmmss'; $log="D:\dvor2007_work\logs\auto_${Tag}_
 New-Item -ItemType Directory -Force $out | Out-Null
 $env:TEMP='D:\dvor2007_work\tmp'; $env:TMP='D:\dvor2007_work\tmp'
 $a=@('"E:\dvor2007\Dvor2007\Dvor2007.uproject"','-game','-DisablePython','-windowed',"-ResX=$ResX","-ResY=$ResY",'-nosplash',"-DvorAuto=$Scenario","-DvorAutoOut=`"$out`"","-DvorAutoSec=$Sec","-abslog=`"$log`"",'-LocalDataCachePath="D:\UE_DDC"','-DvorFilter=0')
+# Stage 37d: the game runs off screen. Started the old way (-WindowStyle Hidden alone) its window was invisible but took the
+# input focus: whatever the author typed or did with the mouse during a run went into the game (the hero walked off, the view
+# turned, checks failed - and the author's own typing went nowhere). -RenderOffScreen never activates a window; -ForceRes
+# keeps the frames at ResX x ResY (without it they shrink to the scaled desktop, 888x500). -Window brings the old way back.
+if(-not $Window){ $a += '-RenderOffScreen','-ForceRes' }
 if($Extra){ $a += $Extra }
 $p=Start-Process D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe -ArgumentList $a -WindowStyle Hidden -PassThru
 "pid=$($p.Id) log=$log out=$out"

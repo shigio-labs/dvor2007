@@ -1,0 +1,44 @@
+# s37d ember: the lit end of the cigarette at three glow levels (tuning run, not part of the regression).
+warm
+press;E
+release;E
+wait_stand
+sleep;;2.0
+tp;770;975;-4862;180
+aim;S10_Fridge_Door
+sleep;;0.2
+tap;E;0;0;0;door
+sleep;;1.3
+tp;770;495;-4606;90
+aim;S37_Balcony_Door
+sleep;;0.2
+tap;E;0;0;0;door
+sleep;;1.4
+walk_to;balcony_in;512;-4565;6
+walk_to;door_plane;494;-4506;6
+walk_to;balcony;494;-4440;6
+aimp;;-150;-3700;10
+sleep;;0.3
+tap;C;0;0;0;start
+sleep;;6.6
+cmd;dvor.smoke.ember 20
+sleep;;0.3
+shot;e1_hold_20;0.0
+cmd;dvor.smoke.ember 80
+sleep;;0.3
+shot;e2_hold_80;0.0
+cmd;dvor.smoke.ember 320
+sleep;;0.3
+shot;e3_hold_320;0.0
+cmd;dvor.smoke.ember 80
+cmd;dvor.smoke.emberdrag 320
+sleep;;1.5
+shot;e4_drag_a;0.0
+sleep;;0.3
+shot;e5_drag_b;0.0
+sleep;;0.3
+shot;e6_drag_c;0.0
+sleep;;1.6
+shot;e7_hold2_80;0.0
+sleep;;3.6
+end

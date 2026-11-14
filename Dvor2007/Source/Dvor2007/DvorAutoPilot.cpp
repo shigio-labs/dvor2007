@@ -1404,6 +1404,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("s37c_desk_full"))N=Sc?Sc->DeskFull:-1;else if(K==TEXT("s37c_keys_part"))N=P->LegendT>0.f?P->LegendPart:-1;
    else if(K==TEXT("s37c_reach"))N=P->LastReach;else if(K==TEXT("s37c_focus_dist"))N=P->FocusDist;
    else if(K==TEXT("s37c_stroke_gap"))N=Sc?Sc->StrokeGap:-1;else if(K==TEXT("s37c_stroke_far"))N=Sc?Sc->StrokeFar:-1;else if(K==TEXT("s37c_path"))N=Beast&&Beast->HasStrokePath()?1:0;
+   else if(K==TEXT("s37c_scratches"))N=Sc?Sc->Scratches:-1;else if(K==TEXT("s37c_cig_way"))N=P->Hands?P->Hands->CigWay():-2;
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f"),*K,N,X.A,X.B);
   }
 		else if(K.StartsWith(TEXT("s37b_"))){

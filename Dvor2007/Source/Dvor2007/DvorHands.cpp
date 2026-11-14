@@ -20,6 +20,9 @@ static TAutoConsoleVariable<float> CVarThumbOpp(TEXT("dvor.hands.thumbopp"), 1.f
 // Stage 37c: the resting hand of a smoke can be tuned without a rebuild (read when a cigarette is taken out)
 static TAutoConsoleVariable<FString> HandsSmokeHold(TEXT("dvor.smoke.hold"), TEXT(""), TEXT("Resting hand with a cigarette: x y z px py pz - the filter in camera space (cm) and where the palm faces. Empty = built in."));
 static TAutoConsoleVariable<FString> HandsSmokeCurl(TEXT("dvor.smoke.curl"), TEXT(""), TEXT("Finger curls with a cigarette: index_middle ring_pinky thumb (0..1). Empty = built in."));
+// Stage 37d: the lit end has to read as lit at night, or nobody can tell which way round the cigarette is held.
+static TAutoConsoleVariable<float> HandsSmokeEmber(TEXT("dvor.smoke.ember"), 20.f, TEXT("Glow of the lit end of the cigarette between drags (self-illumination of the ember)."));
+static TAutoConsoleVariable<float> HandsSmokeEmberDrag(TEXT("dvor.smoke.emberdrag"), 60.f, TEXT("Extra glow of the lit end at the height of a drag."));
 
 namespace
 {
@@ -106,9 +109,11 @@ void UDvorHandsComponent::BeginPlay()
 	EmberMid = Mid(Paper);
 	if (EmberMid)
 	{
-		EmberMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(0.08f, 0.03f, 0.02f));
-		EmberMid->SetVectorParameterValue(TEXT("EmissiveColor"), FLinearColor(1.f, 0.32f, 0.06f));
-		EmberMid->SetScalarParameterValue(TEXT("EmissiveMask"), 1.f);
+		// Stage 37d: the master material multiplies its EmissiveMask path by the weather collection's WindowGlow (about 0.1 in
+		// the evening), so the ember never glowed. SelfIllum (base colour x SelfIllum) does not depend on it.
+		// A dark coal colour: the night exposure is high, a bright base colour washes out to white under the ember's own light.
+		EmberMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(0.25f, 0.065f, 0.006f));
+		EmberMid->SetScalarParameterValue(TEXT("EmissiveMask"), 0.f);
 	}
 	FlameMid = Mid(Paper);
 	if (FlameMid)
@@ -147,9 +152,8 @@ void UDvorHandsComponent::BeginPlay()
 	ButtEmberMid = Mid(Paper);
 	if (ButtEmberMid)
 	{
-		ButtEmberMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(0.08f, 0.03f, 0.02f));
-		ButtEmberMid->SetVectorParameterValue(TEXT("EmissiveColor"), FLinearColor(1.f, 0.32f, 0.06f));
-		ButtEmberMid->SetScalarParameterValue(TEXT("EmissiveMask"), 1.f);
+		ButtEmberMid->SetVectorParameterValue(TEXT("Tint"), FLinearColor(0.25f, 0.065f, 0.006f));
+		ButtEmberMid->SetScalarParameterValue(TEXT("EmissiveMask"), 0.f);
 	}
 	ButtPaper = MakeLoose(Cyl, Paper);
 	ButtFilter = MakeLoose(Cyl, FilterM);
@@ -739,9 +743,13 @@ void UDvorHandsComponent::UpdateProps()
 			const float Lp = FMath::Max(0.6f, (CigTipOut - 0.2f) * (1.f - CigBurn));   // the paper burns down
 			SetCyl(CigFilter, Fl - Ax * 1.2f, Ax, 0.82f, 2.4f);
 			SetCyl(CigPaper, Fl - Ax * (2.4f + Lp * 0.5f), Ax, 0.8f, Lp);
-			if(DetailedCig){const float Sc=(2.4f+Lp)/8.4f;DetailedCig->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZ(Ax).ToQuat(),Fl-Ax*((2.4f+Lp)*.5f-.7715f*Sc),FVector(1,1,Sc)));}
+			// Stage 37d: the model has its filter at -Z and the burning end at +Z, and Ax points from the tip to the mouth end:
+			// it stood the wrong way round (the hero smoked the filter side out). Its +Z now looks away from the mouth.
+			if(DetailedCig){const float Sc=(2.4f+Lp)/8.4f;DetailedCig->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZ(-Ax).ToQuat(),Fl-Ax*((2.4f+Lp)*.5f+.7715f*Sc),FVector(1,1,Sc)));}
 			if (Ember) Ember->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZ(Ax).ToQuat(), Fl - Ax * (2.4f + Lp - 0.05f), FVector(0.0084f, 0.0084f, 0.006f)));
-			if (EmberMid) EmberMid->SetScalarParameterValue(TEXT("EmissiveStrength"), 1.5f + 16.f * EmberHeat);
+			// stage 37d: EmberHeat rests at 0.25 between drags and goes to 1 on a drag
+			if (EmberMid) EmberMid->SetScalarParameterValue(TEXT("SelfIllum"),
+				HandsSmokeEmber.GetValueOnGameThread() * FMath::Min(1.f, EmberHeat * 4.f) + HandsSmokeEmberDrag.GetValueOnGameThread() * FMath::Max(0.f, EmberHeat - 0.25f) / 0.75f);
 			if (EmberLight)
 			{
 				EmberLight->SetVisibility(bLit);
@@ -1231,6 +1239,15 @@ void UDvorHandsComponent::PackFrame(FVector& Top, FVector& Up, FVector& Centre, 
 	Top = Centre + Up * (PackH * 0.5f);
 }
 
+float UDvorHandsComponent::CigWay() const
+{
+	if (!DetailedCig || !DetailedCig->IsVisible()) return 0.f;
+	FVector Fl, Ax; CigFrame(Fl, Ax);
+	// the model's +Z is its burning end; Ax runs from the tip to the mouth end
+	const FVector Up = DetailedCig->GetRelativeTransform().GetRotation().RotateVector(FVector::UpVector);
+	return (Up | Ax) < 0. ? 1.f : -1.f;
+}
+
 void UDvorHandsComponent::CigFrame(FVector& Filter, FVector& Axis) const
 {
 	// hand frame: grip between index and middle finger, filter towards the palm side
@@ -1303,7 +1320,7 @@ void UDvorHandsComponent::TickButt(float Dt)
 	ButtEmber->SetWorldTransform(FTransform(Q, EmberP, FVector(0.0084f, 0.0084f, 0.006f)));
 	if (!ButtPaper->IsVisible()) { ButtPaper->SetVisibility(true); ButtFilter->SetVisibility(true); }
 	if (ButtEmber->IsVisible() != (Glow > 0.02f)) ButtEmber->SetVisibility(Glow > 0.02f);
-	if (ButtEmberMid) ButtEmberMid->SetScalarParameterValue(TEXT("EmissiveStrength"), 0.5f + 14.f * Glow * (0.8f + 0.2f * FMath::Sin(Clock * 9.f)));
+	if (ButtEmberMid) ButtEmberMid->SetScalarParameterValue(TEXT("SelfIllum"), 0.2f + HandsSmokeEmber.GetValueOnGameThread() * Glow * (0.8f + 0.2f * FMath::Sin(Clock * 9.f)));
 	ButtPuffT += Dt;
 	if (Glow > 0.15f && ButtPuffT > 0.35f)
 	{

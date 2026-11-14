@@ -34,11 +34,18 @@ tap;Q
 sleep;;0.32
 shot;s35m_06_kick;0.0
 sleep;;0.8
+tap;Q
+sleep;;1.2
+tap;Q
+sleep;;1.2
+tap;Q
+sleep;;1.2
+tap;Q
+sleep;;1.2
+# stage 37d: the kick is counted after five kicks, not after the first one. Which enemy gets parried and finished differs
+# from run to run; when it is the one that stood in front, nobody is left there for the first kick (2 runs of 6 failed so,
+# in one of them the next two kicks found nobody either) - the others need a few seconds to come up.
 expect;combat_kick_hits;1;20
-tap;Q
-sleep;;1.2
-tap;Q
-sleep;;1.2
 expect;combat_max_flinch;8;60
 shot;s35m_07_after;0.0
 cmd;dvor.gore.killall

@@ -56,14 +56,27 @@ class Build:
                 cy, cz = (ys[i] + ys[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
                 if any(h[0] < cy < h[1] and h[2] < cz < h[3] for h in hs): continue
                 self.face([(x1, ys[i], zs[j]), (x1, ys[i + 1], zs[j]), (x1, ys[i + 1], zs[j + 1]), (x1, ys[i], zs[j + 1])], (1, 0, 0), mat)
+        # the reveals of a hole - only where the hole really ends inside this sheet (a door hole that runs through the
+        # bottom edge has no sill: a face there would hang across the open doorway)
         for a, b, c, d in hs:
-            if c > z0 or True: self.face([(x0, a, c), (x1, a, c), (x1, b, c), (x0, b, c)], (0, 0, 1), reveal)       # the sill of the hole
-            self.face([(x0, a, d), (x1, a, d), (x1, b, d), (x0, b, d)], (0, 0, -1), reveal)
-            self.face([(x0, a, c), (x1, a, c), (x1, a, d), (x0, a, d)], (0, 1, 0), reveal)
-            self.face([(x0, b, c), (x1, b, c), (x1, b, d), (x0, b, d)], (0, -1, 0), reveal)
-        self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, 1), reveal)
-        self.face([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], (0, -1, 0), reveal)
-        self.face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], (0, 1, 0), reveal)
+            if c > z0: self.face([(x0, a, c), (x1, a, c), (x1, b, c), (x0, b, c)], (0, 0, 1), reveal)
+            if d < z1: self.face([(x0, a, d), (x1, a, d), (x1, b, d), (x0, b, d)], (0, 0, -1), reveal)
+            if a > y0: self.face([(x0, a, c), (x1, a, c), (x1, a, d), (x0, a, d)], (0, 1, 0), reveal)
+            if b < y1: self.face([(x0, b, c), (x1, b, c), (x1, b, d), (x0, b, d)], (0, -1, 0), reveal)
+        # the outer edges of the sheet, left open where a hole cuts through them
+        def spans(lo, hi, cuts):
+            out = []; cur = lo
+            for s_, e_ in sorted(cuts):
+                if s_ > cur: out.append((cur, min(s_, hi)))
+                cur = max(cur, e_)
+            if cur < hi: out.append((cur, hi))
+            return [(p, q) for p, q in out if q - p > 0.01]
+        for p, q in spans(y0, y1, [(h[0], h[1]) for h in hs if h[3] >= z1]):
+            self.face([(x0, p, z1), (x1, p, z1), (x1, q, z1), (x0, q, z1)], (0, 0, 1), reveal)
+        for p, q in spans(z0, z1, [(h[2], h[3]) for h in hs if h[0] <= y0]):
+            self.face([(x0, y0, p), (x1, y0, p), (x1, y0, q), (x0, y0, q)], (0, -1, 0), reveal)
+        for p, q in spans(z0, z1, [(h[2], h[3]) for h in hs if h[1] >= y1]):
+            self.face([(x0, y1, p), (x1, y1, p), (x1, y1, q), (x0, y1, q)], (0, 1, 0), reveal)
     def frame(self, x0, x1, y0, y1, z0, z1, w, mat, mull=(), trans=(), wm=None):
         """A window frame inside the opening: four bars w wide, optional mullions (y) and transoms (z)."""
         wm = wm or w

@@ -50,6 +50,7 @@ public:
  class UTexture* DeskPicture() const;
  /** Stage 37c, automation: how far the wrist is from where the stroke wants it (cm), the longest reach from the shoulder. */
  float StrokeGap=0.f,StrokeFar=0.f;
+ int32 Scratches=0;
  // counters for the automation
  int32 Transits=0,DeskSessions=0,PetsDone=0;
  float SceneT=0.f,PetSeconds=0.f,LastTransitMove=0.f;

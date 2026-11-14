@@ -111,6 +111,7 @@ shot;s37c_f12_smoke_pack;0.0
 sleep;;3.3
 shot;s37c_f13_smoke_light;0.0
 sleep;;3.0
+expect;s37c_cig_way;1;1
 shot;s37c_f14_smoke_hold;0.0
 sleep;;2.1
 shot;s37c_f15_smoke_drag;0.0

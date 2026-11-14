@@ -102,7 +102,7 @@ for n in ('SM_S37C_PharmacyFront', 'SM_S37C_ShopFront'):
 # ------------------------------------------------------------------ the level
 set_level('L_Courtyard')
 for a in owned('L_Courtyard', 'S37C_Pharmacy') + owned('L_Courtyard', 'S37C_Shop'):
-    EAS.destroy_actor(a)
+    if a.get_actor_label() != 'S37C_ShopApron': EAS.destroy_actor(a)      # the paving slab belongs to s37c_mcp_fix_e.py
 reindex()
 keep = ('S25_PharmacyBody', 'S25_PharmacyRoof', 'S25_PharmacyPractical')
 for a in actors('L_Courtyard'):
@@ -129,7 +129,7 @@ if crate_mesh:
     for i, (x, y, z, yaw) in enumerate(((-4872.0, -1688.0, 14.0, 4.0), (-4868.0, -1736.0, 14.0, -7.0), (-4870.0, -1690.0, 40.5, 12.0))):
         put_mesh('S37C_ShopCrate%d' % i, crate_mesh, (x, y, z), rot=(0, yaw, 0), collide=True)
 # lamps under the canopies
-for lb, loc in (('S25_PharmacyPractical', (-4894.0, -4050.0, 252.0)), ('LGT_Shop_Entrance', (-4853.0, -2650.0, 258.0))):
+for lb, loc in (('S25_PharmacyPractical', (-4894.0, -4050.0, 252.0)), ('LGT_Shop_Entrance', (-4822.0, -2650.0, 256.0))):
     a = one(lb)
     if a: a.set_actor_location(V(*loc), False, False)
     else: note('no light', lb)

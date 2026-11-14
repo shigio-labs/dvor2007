@@ -109,6 +109,8 @@ public:
 	FVector MouthWorld() const;
 	FVector CigFilterWorld() const;
 	FVector CigTipWorld() const;
+	/** Stage 37d, automation: +1 when the model's burning end looks away from the mouth end, -1 when it is the wrong way round, 0 without the model. */
+	float CigWay() const;
 	FVector FlameWorld() const;
 	FVector BottleMouthWorld() const;
 
