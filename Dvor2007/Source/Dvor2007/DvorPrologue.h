@@ -10,7 +10,8 @@ class ADvorEnemy;
 
 /** Story stages. Old numbers kept (tests read them); stage 30 values are appended, use Order() to compare. */
 UENUM()
-enum class EDvorPrologue : uint8 { Wake, Kitchen, ToShop, Shopping, ReturnHome, Encounter, Blackout, Complete, Loading, Title, Captive, Breakout, Fight, Cleared, Stairs, YardLoading, Yard };
+// Stage 37: Balcony (the last cigarette, between the fridge and the way to the shop) is appended; its place in the story is set by OrderOf.
+enum class EDvorPrologue : uint8 { Wake, Kitchen, ToShop, Shopping, ReturnHome, Encounter, Blackout, Complete, Loading, Title, Captive, Breakout, Fight, Cleared, Stairs, YardLoading, Yard, Balcony };
 
 /** The first playable chapter. All transitions require actual player actions.
  *  Stage 30 adds: door -> loading black -> podyezd encounter (harsh light, spinning tail rig, snap turn, knockout) -> title
@@ -36,6 +37,7 @@ public:
   *  flash + quality of the last accepted push). */
  float RockCueDir=0.f,RockCueGlow=0.f,RockPushFlash=0.f,RockPushQuality=0.f;
  float GetSceneTime() const { return SceneTime; }
+ float GetRockAngle() const { return RockAngle; }
  bool HasVaccineProps() const { return Syringe.IsValid()&&Vial.IsValid(); }
 
  static int32 OrderOf(EDvorPrologue S);
@@ -71,7 +73,43 @@ public:
  bool OnHeroRespawn(FVector& At,float& Yaw);
  int32 YardDeaths=0;
  FVector GetStandLocation() const { return StandAt; }
+ /** Stage 37: the new opening of the game.
+  *  - the heavy awakening runs only in the real story (not when automation jumps into a later chapter, not with -DvorQuickWake);
+  *  - the peaceful yard has no people in it: the residents of stage 29 are hidden, the life of the yard is ADvorYardLife;
+  *  - after the fridge comes the balcony: the last cigarette with a view of the yard (a car alarm goes off and somebody yells);
+  *  - small joys of the flat (tag DvorJoy + Joy=kind): TV, radio, kettle, radiator, the old computer, pelmeni, the cassette. */
+ bool WantsOpening() const;
+ bool AllowSmoke();
+ /** Picture for the E prompt when the actor is a small joy, -1 otherwise. */
+ int32 JoyIcon(const AActor* A) const;
+ /** The nearest small joy whose bounds the focus ray crosses. Many of them have no collision of their own (the TV, the
+  *  keyboard), so the ray passes through; To is the first solid thing the ray met (or its end). */
+ AActor* JoyOnRay(const FVector& From,const FVector& To) const;
+ bool OnJoy(AActor* A);
+ bool IsOnBalcony() const { return bOnBalcony; }
+ /** The story prompt as pictures (key cap + pictogram), see ADvorCharacter::PromptKey. */
+ int32 StoryKey=-1,StoryIcon=-1;
+ /** The objective for the HUD: pictogram, where it is (if it is a place), seconds since it changed. */
+ int32 GoalIcon=-1;
+ FVector GoalAt=FVector::ZeroVector;
+ bool bGoalAt=false;
+ float ObjectiveAge=0.f;
+ /** Counted goals (enemies to beat): the HUD draws them as pips, not as numbers. */
+ int32 GoalTotal=0,GoalDone=0;
+ int32 JoysFound=0,HiddenResidents=0,VisibleResidents=0;
+ bool bSmoked=false;
+ UPROPERTY(Transient) TObjectPtr<class ADvorYardLife> YardLife;
 private:
+ TArray<FString> JoysSeen;
+ TArray<TWeakObjectPtr<AActor>> JoyActors;
+ UPROPERTY(Transient) TMap<FName,TObjectPtr<class UAudioComponent>> JoyAudio;
+ TWeakObjectPtr<AActor> BalconyDoor,FridgeDoor,TvLight;
+ bool bOnBalcony=false,bLightsOff=false,bBalconyLine=false,bSmokeStarted=false,bBalconyHint=false;
+ float WarmT=0.f,PeaceT=0.f;
+ int32 SmokesBase=0;
+ void TickPeace(float Dt);
+ void UpdateGoal();
+ bool ToggleJoySound(const FName& Kind,const TCHAR* Sound,const FVector& At,float Volume,float Inner,float Fall);
  TArray<TWeakObjectPtr<AActor>> StandBottles,StandNecks,Balloons;
  TArray<FVector> BalloonBase;
  FVector StandAt=FVector::ZeroVector;

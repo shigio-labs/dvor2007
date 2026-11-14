@@ -16,6 +16,7 @@ class UDvorShoppingComponent;
 class UDvorPrologue;
 class UDvorMeleeKit;
 class UDvorScreenFilter;
+class UDvorOpening;
 
 /** First-person walker for Dvor2007: wakes up lying in bed (tagged TargetPoint "DvorWakeCam"), E = get up / interact. Input actions are created at runtime (no asset dependency). */
 UCLASS()
@@ -30,6 +31,35 @@ public:
  UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorMeleeKit> MeleeKit;
  /** Stage 33: whole-screen looks switched with F7/F8 (film, camera phone, PS1, VHS, noir). */
  UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorScreenFilter> ScreenFilter;
+ /** Stage 37: «Тяжёлое пробуждение» - the first minute of the game (see DvorOpening.h). */
+ UPROPERTY(VisibleAnywhere,Category="Dvor") TObjectPtr<UDvorOpening> Opening;
+ /** The opening hands the standing hero back: control rotation = the last view of the sequence. */
+ void EndOpening(const FRotator& ViewRot);
+ /** Stage 37: the hero sees his own body (legs, trunk) when he looks down. The body stands a little behind the camera,
+  *  further when the view tilts, so the camera never ends up inside the chest or the face. */
+ float BodyBackFor(float PitchDeg) const;
+ void TickBodyView(float Dt);
+ bool bBodyArmsHidden=false,bBodyInView=false;
+ /** Stage 37 pace of the peaceful chapter: a slow walk; Shift is a tired jog that runs out of breath. After the fight
+  *  starts the old speeds are back. */
+ UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Dvor") float CalmWalkSpeed=215.f;
+ UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Dvor") float CalmJogSpeed=330.f;
+ bool IsCalm() const;
+ float JogT=0.f,StepPhase=0.f,StepW=0.f;
+ bool bWinded=false;
+ int32 StepsTaken=0,WindedCount=0;
+ UPROPERTY(Transient) TArray<TObjectPtr<class USoundBase>> StepSounds;
+ /** Stage 37 HUD: a parry flashes the shield picture instead of a line of text. */
+ float ParryMarkT=0.f;
+ /** Stage 37: the prompt as pictures (key cap + pictogram + hold ring); the text stays for logic and tests. */
+ int32 PromptKey=-1,PromptIcon=-1;
+ float PromptRing=-1.f;
+ /** Stage 37: the legend of keys (pictures) instead of the text lines with controls: shown for a few seconds, or on Tab. */
+ float LegendT=0.f;
+ void ShowLegend(float Seconds){LegendT=FMath::Max(LegendT,Seconds);}
+ AActor* GetFocused() const { return Focused; }
+ /** Automation: what the focus ray landed on last (label and point), whether or not it is something to use. */
+ FString FocusHit;
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -219,6 +249,7 @@ public:
 
 
 protected:
+	friend class UDvorOpening;
 	void Move(const FInputActionValue& V);
 	void Look(const FInputActionValue& V);
 	void SprintOn(const FInputActionValue& V);

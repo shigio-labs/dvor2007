@@ -32,6 +32,12 @@ public:
  /** Stage 36: a severed bone keeps its reference pose relative to its parent, so the skin around the cut stops deforming
   *  and the meat cap on the stump fits. */
  void AddSeveredBone(FName Bone);
+ /** Stage 37: extra turns of single bones after the clip (component-space axis through the bone's own joint, degrees).
+  *  Listed parents first; the children follow. Seats the hero's own body on the edge of the bed (thighs, shins). */
+ struct FBoneTurn { FName Bone; FVector Axis=FVector::ForwardVector; float Deg=0.f; };
+ TArray<FBoneTurn> Turns;
+ void SetTurns(const TArray<FBoneTurn>& T){Turns=T;}
+ void ClearTurns(){Turns.Reset();}
  /** Last evaluated component-space hand positions (for props that must follow the hand). */
  FVector HandCS[2]={FVector::ZeroVector,FVector::ZeroVector};
 protected:

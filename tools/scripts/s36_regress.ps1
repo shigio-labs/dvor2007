@@ -4,7 +4,7 @@ $R='D:\dvor2007_work\scripts\run_auto_s30.ps1'
 $S='D:\dvor2007_work\scripts'
 $fight='-DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup -DvorStoryAutoAim'
 $list=@(
- @{n='shop';    e='-DvorSteps="E:\dvor2007\fix\s31_shop_test.txt" -DvorStory'},
+ @{n='shop';    e='-DvorSteps="E:\dvor2007\fix\s31_shop_test.txt" -DvorStory -DvorQuickWake'},   # stage 37: plain -DvorStory now plays the 25-second awakening first
  @{n='rock';    e="-DvorSteps=`"$S\interact_steps_s34_rock.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='fall';    e="-DvorSteps=`"$S\interact_steps_s34_fall.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='gore';    e="-DvorSteps=`"$S\interact_steps_s35_gore.txt`" $fight"},

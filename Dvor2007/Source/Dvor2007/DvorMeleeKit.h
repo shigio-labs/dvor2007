@@ -57,10 +57,18 @@ public:
  FRotator KickRot=FRotator::ZeroRotator;
  FVector KickLoc=FVector::ZeroVector;
  float ScreenBlood=0.f,ScreenFlash=0.f;
- /** Screen blood: a few splats with their own age, drawn procedurally by the HUD (no textures, no squares). */
+ /** Screen blood, stage 37: small sprays of drops only in a band along the edges of the frame (the middle always stays
+  *  clean), each lives SplatLife seconds. Pos = middle of the spray (0..1), Size = its radius in screen heights.
+  *  Drawn procedurally by the HUD (no textures, no squares). */
  struct FScreenSplat { FVector2D Pos=FVector2D::ZeroVector; float Size=0.f,Age=0.f,Strength=0.f; int32 Seed=0; };
  TArray<FScreenSplat> Splats;
  void AddScreenSplat(float Strength,int32 Count=1);
+ static constexpr float SplatLife=2.5f;
+ /** Automation: the oldest age a spray reached before it was removed, how many were added. */
+ float SplatMaxAge=0.f;
+ int32 SplatsAdded=0;
+ /** Stage 37 HUD: 0 = nothing to finish, 1 = F finishes, 2 = the enemy is open (stunned), 3 = he does not see the hero. */
+ int32 FinisherPrompt() const;
  int32 Kills=0,Hits=0,Swings=0,Finishers=0,WallHits=0;
  FString LastEvent;
  /** Automation: 0 light, 1 heavy, 2 stab, 3 finisher, 4 shove. */

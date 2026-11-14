@@ -9,6 +9,11 @@
 #include "DvorMeleeKit.h"
 #include "DvorHorde.h"
 #include "DvorDismember.h"
+#include "DvorKnockable.h"
+#include "DvorSwitch.h"
+#include "DvorYardLife.h"
+#include "DvorHudAtlas.h"
+#include "DvorAudio.h"
 #include "Engine/Texture.h"
 #include "Engine/PointLight.h"
 #include "Components/PointLightComponent.h"
@@ -67,11 +72,12 @@ int32 UDvorPrologue::OrderOf(EDvorPrologue S)
 {
  switch(S)
  {
- case EDvorPrologue::Wake:return 0;case EDvorPrologue::Kitchen:return 1;case EDvorPrologue::ToShop:return 2;case EDvorPrologue::Shopping:return 3;
- case EDvorPrologue::ReturnHome:return 4;case EDvorPrologue::Loading:return 5;case EDvorPrologue::Encounter:return 6;case EDvorPrologue::Blackout:return 7;
- case EDvorPrologue::Title:return 8;case EDvorPrologue::Captive:return 9;case EDvorPrologue::Breakout:return 10;case EDvorPrologue::Fight:return 11;
- case EDvorPrologue::Cleared:return 12;case EDvorPrologue::Stairs:return 13;case EDvorPrologue::YardLoading:return 14;case EDvorPrologue::Yard:return 15;
- case EDvorPrologue::Complete:return 16;default:return 0;
+ // stage 37: the balcony (the last cigarette) sits between the fridge and the way to the shop
+ case EDvorPrologue::Wake:return 0;case EDvorPrologue::Kitchen:return 1;case EDvorPrologue::Balcony:return 2;case EDvorPrologue::ToShop:return 3;case EDvorPrologue::Shopping:return 4;
+ case EDvorPrologue::ReturnHome:return 5;case EDvorPrologue::Loading:return 6;case EDvorPrologue::Encounter:return 7;case EDvorPrologue::Blackout:return 8;
+ case EDvorPrologue::Title:return 9;case EDvorPrologue::Captive:return 10;case EDvorPrologue::Breakout:return 11;case EDvorPrologue::Fight:return 12;
+ case EDvorPrologue::Cleared:return 13;case EDvorPrologue::Stairs:return 14;case EDvorPrologue::YardLoading:return 15;case EDvorPrologue::Yard:return 16;
+ case EDvorPrologue::Complete:return 17;default:return 0;
  }
 }
 bool UDvorPrologue::LookLocked() const
@@ -93,12 +99,14 @@ void UDvorPrologue::BeginPlay()
  Enabled=!FParse::Param(FCommandLine::Get(),TEXT("DvorSandbox"))&&(!Test||FParse::Param(FCommandLine::Get(),TEXT("DvorStory")));
  FParse::Value(FCommandLine::Get(),TEXT("DvorStoryJump="),JumpRequest);
  if(!Enabled){SetComponentTickEnabled(false);return;}
- SetStage(EDvorPrologue::Wake,TEXT("Проснуться. E — встать с кровати"));
+ SetStage(EDvorPrologue::Wake,WantsOpening()?TEXT(""):TEXT("Проснуться"));
  PrepareWorld();
+ // stage 37: the life of the yard without people in it (sounds from windows, animals, lamps, passing cars)
+ YardLife=GetWorld()->SpawnActor<ADvorYardLife>();
 }
 void UDvorPrologue::SetStage(EDvorPrologue S,const FString& Task)
 {
- Stage=S;Objective=Task;
+ Stage=S;Objective=Task;UpdateGoal();
  UE_LOG(LogTemp,Display,TEXT("DVOR_STORY stage=%d objective=%s"),int32(Stage),*Objective);
 }
 void UDvorPrologue::Say(const FString& Who,const FString& Text,float Seconds,FName Cue)
@@ -125,14 +133,22 @@ void UDvorPrologue::OnDoor(AActor* Door,bool Open)
  if(Order()>OrderOf(EDvorPrologue::Kitchen))return;
  if(!Door->ActorHasTag(TEXT("DvorStoryFridge")))return;
  bFridgeChecked=true;
- SetStage(EDvorPrologue::ToShop,TEXT("Купить хлеб и молоко в «Сиксеновочке»"));
- Queue(TEXT("Серёга"),TEXT("Так… В холодильнике только свет. Схожу за хлебом и молоком."),5.5f);
- Queue(TEXT("Серёга"),TEXT("И к Саше заодно. Она сегодня до восьми."),4.f);
+ if(bSmoked||!BalconyDoor.IsValid())
+ {
+  SetStage(EDvorPrologue::ToShop,TEXT("Сходить в «Сиксеновочку» за хлебом и молоком"));
+  Queue(TEXT("Серёга"),TEXT("Так… В холодильнике только свет. Схожу за хлебом и молоком."),5.5f);
+  Queue(TEXT("Серёга"),TEXT("И к Саше заодно. Она сегодня до восьми."),4.f);
+  return;
+ }
+ // stage 37: first the last cigarette on the balcony, then the shop
+ SetStage(EDvorPrologue::Balcony,TEXT("Выкурить последнюю сигарету на балконе"));
+ Queue(TEXT("Серёга"),TEXT("Так… В холодильнике только свет."),3.6f);
+ Queue(TEXT("Серёга"),TEXT("Перекурю — и в магазин. За хлебом и молоком."),4.2f);
 }
 void UDvorPrologue::OnShopEntry()
 {
- if(Enabled&&(Stage==EDvorPrologue::ToShop||Stage==EDvorPrologue::Kitchen)){
-  SetStage(EDvorPrologue::Shopping,TEXT("Взять хлеб и молоко. E — положить в корзину"));
+ if(Enabled&&(Stage==EDvorPrologue::ToShop||Stage==EDvorPrologue::Kitchen||Stage==EDvorPrologue::Balcony)){
+  SetStage(EDvorPrologue::Shopping,TEXT("Взять хлеб и молоко"));
   OnSashaGreeting();
  }
 }
@@ -179,7 +195,25 @@ void UDvorPrologue::PrepareWorld()
   if(A->ActorHasTag(TEXT("S29WindowResident"))&&!Residents.Contains(A)){
    Residents.Add(A);ResidentOrigins.Add(A->GetActorLocation());
   }
+  // stage 37: nobody walks or sits in the peaceful yard - the neighbours of stage 29 are gone (silhouettes in windows stay)
+  if(A->ActorHasTag(TEXT("S29Owned"))&&!A->ActorHasTag(TEXT("S29Encounter"))&&!A->ActorHasTag(TEXT("S29WindowResident"))
+   &&(A->IsA<ASkeletalMeshActor>()||A->ActorHasTag(TEXT("S29Civilian")))&&!A->IsHidden())
+  {A->SetActorHiddenInGame(true);A->SetActorEnableCollision(false);A->SetActorTickEnabled(false);++HiddenResidents;}
+  if(!BalconyDoor.IsValid()&&A->ActorHasTag(TEXT("DvorBalconyDoor")))BalconyDoor=A;
+  // things the level keeps only as a record (the old radiator pipes across the balcony door): not seen, not in the way
+  if(A->ActorHasTag(TEXT("S37Hidden"))&&A->GetActorEnableCollision()){A->SetActorHiddenInGame(true);A->SetActorEnableCollision(false);}
+  if(!FridgeDoor.IsValid()&&A->ActorHasTag(TEXT("DvorStoryFridge")))FridgeDoor=A;
+  if(A->ActorHasTag(TEXT("DvorJoy")))JoyActors.AddUnique(A);
+  // the hero fell asleep with the light on: the lamps stay as they are in the level, so his own body reads in the frame
+  // (-DvorWakeLights=1 switches the ceiling lamp off, 2 the desk lamp too: tried, the room is too dark to see anything)
+  if(!bLightsOff&&Stage==EDvorPrologue::Wake&&WantsOpening())if(auto* Sw=Cast<ADvorSwitch>(A))
+  {
+   int32 Mode=0;FParse::Value(FCommandLine::Get(),TEXT("DvorWakeLights="),Mode);
+   const FString Nm=A->GetActorNameOrLabel();
+   if((Mode>=1&&Nm.Contains(TEXT("Switch_Room")))||(Mode>=2&&Nm.Contains(TEXT("Switch_Desk"))))Sw->SetOn(false);
+  }
  }
+ if(Elapsed>4.f)bLightsOff=true;
 }
 
 // ------------------------------------------------------------------ loading + encounter
@@ -869,7 +903,7 @@ void UDvorPrologue::TickBreakout(float Dt)
   P->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
   SetStage(EDvorPrologue::Fight,TEXT("Отбиться"));SpawnFighters();bFightAlerted=true;SceneTime=0;
   Say(TEXT("Лис"),TEXT("Держите его!"),1.8f);
-  P->ShowHint(TEXT("ЛКМ — удар  ·  ПКМ — с размаху  ·  Q — пинок  ·  2 — нож"),7.f);
+  P->ShowLegend(7.f);
   UE_LOG(LogTemp,Display,TEXT("DVOR_CAPTIVE handoff armed=%d pickups=%d drift=%.2f floor_error=%.2f chair_travel=%.1f eye_min=%.1f"),P->MeleeKit&&P->MeleeKit->HasLeg(),AutoLegPickups,CaptorDrift,ChairFloorError,ChairTravel,LowestFallEye);
  }
 }
@@ -1036,7 +1070,9 @@ void UDvorPrologue::TickYard(float Dt)
  if(StandLeft()>0&&FVector::Dist2D(L,StandAt)<240.f)
  {
   if(!bStandSeen){bStandSeen=true;Queue(TEXT("Серёга"),TEXT("«Дегустация. Бесплатно. С любовью». Ну, раз с любовью…"),4.4f);}
-  StoryPrompt=P->Hands&&P->Hands->BeerTotal()>=UDvorHandsComponent::MaxBeer?TEXT("Больше трёх бутылок не унести"):TEXT("E — взять «НЯ!»");
+  const bool Full=P->Hands&&P->Hands->BeerTotal()>=UDvorHandsComponent::MaxBeer;
+  StoryPrompt=Full?TEXT("Больше трёх бутылок не унести"):TEXT("E — взять «НЯ!»");
+  StoryKey=Full?-1:int32(DvorHud::KeyE);StoryIcon=Full?int32(DvorHud::BottleEmpty):int32(DvorHud::Bottle);
  }
  // the yard loudspeaker: polite, caring, watching everything
  if(!HasDialogue()&&Pending.IsEmpty())
@@ -1132,6 +1168,7 @@ void UDvorPrologue::TickFight(float Dt)
  if(Stage==EDvorPrologue::Fight)
  {
   Objective=FString::Printf(TEXT("Отбиться  %d / %d"),Down,FightEnemies);
+  GoalTotal=FightEnemies;GoalDone=Down;   // the picture HUD shows them as pips
   if(TestFlag(TEXT("DvorStoryAutoAim"))&&FMath::FloorToInt(SceneTime)!=FMath::FloorToInt(SceneTime-Dt))
   {
    FString S=FString::Printf(TEXT("DVOR_FIGHT t=%.1f player=%s cam=%s"),SceneTime,*P->GetActorLocation().ToCompactString(),P->Camera?*P->Camera->GetComponentLocation().ToCompactString():TEXT("-"));
@@ -1202,6 +1239,7 @@ void UDvorPrologue::TickComponent(float Dt,ELevelTick Type,FActorComponentTickFu
  if(Order()<OrderOf(EDvorPrologue::Breakout)){WorldScan-=Dt;if(WorldScan<=0){WorldScan=1;PrepareWorld();}}
  LineLeft=FMath::Max(0.f,LineLeft-Dt);LineAge+=Dt;Flash=FMath::Max(0.f,Flash-Dt*2.6f);
  if(!HasDialogue()&&!Pending.IsEmpty()){FLine N=Pending[0];Pending.RemoveAt(0);Say(N.Who,N.Text,N.Seconds,N.Cue);}
+ ObjectiveAge+=Dt;
  switch(Stage)
  {
  case EDvorPrologue::Loading:TickLoading(Dt);return;
@@ -1217,21 +1255,186 @@ void UDvorPrologue::TickComponent(float Dt,ELevelTick Type,FActorComponentTickFu
  default:break;
  }
  if(Stage==EDvorPrologue::Wake&&!P->IsLying()&&Elapsed>1.f){
-  SetStage(EDvorPrologue::Kitchen,TEXT("Зайти на кухню и открыть холодильник"));
+  SetStage(EDvorPrologue::Kitchen,TEXT("Заглянуть в холодильник"));
   Queue(TEXT("Серёга"),TEXT("Ну и поспал… Уже вечер. Что там у нас поесть?"),4.8f);
  }
  const FVector L=P->GetActorLocation();
+ TickPeace(Dt);
  if(Stage==EDvorPrologue::Shopping&&P->Shopping&&P->Shopping->Basket.Num()>0)
   Objective=TEXT("Хлеб и молоко в корзину, затем к Саше на кассу");
  if(Stage==EDvorPrologue::ReturnHome&&L.Y>-4450&&L.Z<200)bWasOutside=true;
  // Fallback: if the street door was already open, the lobby itself starts the cut.
  if(Stage==EDvorPrologue::ReturnHome&&bWasOutside&&!HasDialogue()&&Pending.IsEmpty()&&L.X>440&&L.X<780&&L.Y<-4560&&L.Y>-4800&&L.Z<220&&!P->IsInCar())StartLoading();
- if(!HasDialogue()&&Pending.IsEmpty()&&L.Z<220){
-  if(!bNeighbourSpoke&&FVector::Dist2D(L,FVector(900,-4290,0))<340){bNeighbourSpoke=true;Queue(TEXT("Нина Петровна"),TEXT("Серёж, добрый вечер. Опять без шапки? Осень всё-таки."),5.f);}
-  else if(!bMechanicSpoke&&FVector::Dist2D(L,FVector(-1430,-3590,0))<470){bMechanicSpoke=true;Queue(TEXT("Сосед"),TEXT("В магазин? Возьми хлеба, пока свежий. А мы тут до темноты колесо добьём."),5.5f);}
+ // stage 37: the bench and the repair spot are empty now - nobody talks to the hero on the way. What is left of the
+ // neighbours is their things (a bottle on the bench, tools and a playing radio by the «каблучок»): the hero notices them.
+ if(!HasDialogue()&&Pending.IsEmpty()&&L.Z<220&&Order()<OrderOf(EDvorPrologue::Shopping)){
+  if(!bNeighbourSpoke&&FVector::Dist2D(L,FVector(900,-4290,0))<300){bNeighbourSpoke=true;Queue(TEXT("Серёга"),TEXT("Лавочка пустая. Бутылку не допили — значит, сериал начался."),4.6f);}
+  else if(!bMechanicSpoke&&FVector::Dist2D(L,FVector(-1500,-3640,0))<420){bMechanicSpoke=true;Queue(TEXT("Серёга"),TEXT("Третью неделю чинят. Инструмент бросили, магнитолу не выключили. Ужинать ушли."),5.2f);}
  }
  for(int32 I=0;I<Residents.Num();++I)if(Residents[I].IsValid()){
   FVector R=ResidentOrigins[I];const float T=Elapsed*.20f+I*2.3f;R.X+=FMath::Sin(T)*38;
   Residents[I]->SetActorLocation(R);
  }
+}
+
+// ------------------------------------------------------------------ stage 37: the new opening (the peaceful chapter)
+bool UDvorPrologue::WantsOpening() const {return Enabled&&JumpRequest.IsEmpty()&&!TestFlag(TEXT("DvorQuickWake"));}
+
+void UDvorPrologue::UpdateGoal()
+{
+ ObjectiveAge=0.f;bGoalAt=false;GoalIcon=-1;GoalTotal=GoalDone=0;
+ const FVector ShopDoor(-4929,-2650,110),Entrance(520,-4508,110);
+ switch(Stage)
+ {
+ case EDvorPrologue::Kitchen:GoalIcon=DvorHud::Fridge;GoalAt=FridgeDoor.IsValid()?FridgeDoor->GetActorLocation()+FVector(0,0,60):FVector(840,-4862,770);bGoalAt=true;break;
+ case EDvorPrologue::Balcony:GoalIcon=DvorHud::Cigarette;GoalAt=BalconyDoor.IsValid()?BalconyDoor->GetActorLocation()+FVector(45,30,105):FVector(495,-4466,788);bGoalAt=true;break;
+ case EDvorPrologue::ToShop:GoalIcon=DvorHud::Bag;GoalAt=ShopDoor;bGoalAt=true;break;
+ case EDvorPrologue::Shopping:GoalIcon=DvorHud::Basket;break;
+ case EDvorPrologue::ReturnHome:GoalIcon=DvorHud::House;GoalAt=Entrance;bGoalAt=true;break;
+ case EDvorPrologue::Fight:GoalIcon=DvorHud::Fist;break;
+ case EDvorPrologue::Cleared:case EDvorPrologue::Stairs:GoalIcon=DvorHud::Stairs;break;
+ case EDvorPrologue::Yard:GoalIcon=DvorHud::Bag;GoalAt=ShopDoor;bGoalAt=true;break;
+ default:break;
+ }
+}
+
+bool UDvorPrologue::AllowSmoke()
+{
+ if(!Enabled||!Peaceful())return true;
+ auto* P=Player.Get();if(!P)return true;
+ if(P->Hands&&P->Hands->IsBusy())return true;   // a second press ends the smoke early: the hands decide
+ if(bSmoked){P->ShowHint(TEXT("Пачка пустая. Та была последняя."),2.4f);return false;}
+ if(BalconyDoor.IsValid()&&!bOnBalcony){P->ShowHint(TEXT("Последняя. Выкурю на балконе."),2.4f);return false;}
+ return true;
+}
+
+int32 UDvorPrologue::JoyIcon(const AActor* A) const
+{
+ if(!Enabled||!A||Order()>=OrderOf(EDvorPrologue::Loading))return -1;
+ // light props are replaced by movable stand-ins at play time: the tags stay on the level actor
+ if(const ADvorKnockable* StandIn=Cast<ADvorKnockable>(A)){A=StandIn->GetSourceActor();if(!A)return -1;}
+ if(A->ActorHasTag(TEXT("S37WarmCar")))return DvorHud::Hand;
+ if(!A->ActorHasTag(TEXT("DvorJoy")))return -1;
+ for(const FName& Tag:A->Tags)
+ {
+  FString Kind=Tag.ToString();if(!Kind.RemoveFromStart(TEXT("Joy=")))continue;
+  if(Kind==TEXT("tv"))return DvorHud::Tv;
+  if(Kind==TEXT("radio"))return DvorHud::Radio;
+  if(Kind==TEXT("kettle"))return DvorHud::Kettle;
+  if(Kind==TEXT("radiator"))return DvorHud::Radiator;
+  if(Kind==TEXT("computer"))return DvorHud::Computer;
+  break;
+ }
+ return DvorHud::Hand;
+}
+
+AActor* UDvorPrologue::JoyOnRay(const FVector& From,const FVector& To) const
+{
+ if(!Enabled||Order()>=OrderOf(EDvorPrologue::Loading))return nullptr;
+ AActor* Found=nullptr;double Nearest=1e12;
+ for(const TWeakObjectPtr<AActor>& Joy:JoyActors)if(AActor* A=Joy.Get())
+ {
+  const FBox Bounds=A->GetComponentsBoundingBox(true).ExpandBy(4.f);
+  if(!FMath::LineBoxIntersection(Bounds,From,To,To-From))continue;
+  const double D=FVector::DistSquared(From,Bounds.GetCenter());
+  if(D<Nearest){Nearest=D;Found=A;}
+ }
+ return Found;
+}
+
+bool UDvorPrologue::ToggleJoySound(const FName& Kind,const TCHAR* Sound,const FVector& At,float Volume,float Inner,float Fall)
+{
+ auto* P=Player.Get();if(!P)return false;
+ TObjectPtr<UAudioComponent>& Voice=JoyAudio.FindOrAdd(Kind);
+ if(Voice&&Voice->IsPlaying()){Voice->FadeOut(.25f,0.f);return false;}
+ if(!Voice)Voice=DvorAudio::Make(P,DvorAudio::Load(Sound),At,Volume,Inner,Fall,false);
+ if(Voice){Voice->SetWorldLocation(At);Voice->FadeIn(.3f,Volume);}
+ return true;
+}
+
+bool UDvorPrologue::OnJoy(AActor* A)
+{
+ if(JoyIcon(A)<0)return false;
+ auto* P=Player.Get();if(!P)return false;
+ FString Kind=TEXT("hood");
+ const ADvorKnockable* StandIn=Cast<ADvorKnockable>(A);
+ const AActor* Tagged=StandIn?StandIn->GetSourceActor():A;
+ for(const FName& Tag:Tagged->Tags){FString Text=Tag.ToString();if(Text.RemoveFromStart(TEXT("Joy="))){Kind=Text;break;}}
+ const bool First=!JoysSeen.Contains(Kind);if(First){JoysSeen.Add(Kind);++JoysFound;}
+ const FVector At=A->GetActorLocation();
+ const bool Quiet=!HasDialogue()&&Pending.IsEmpty();
+ // the hero says his dry line the first time; later only when he is not already talking
+ auto Remark=[&](const TCHAR* Text,float Sec){if(First||Quiet)Queue(TEXT("Серёга"),Text,Sec);};
+ const bool HandsFree=P->Hands&&!P->Hands->IsBusy();
+ if(Kind==TEXT("tv"))
+ {
+  const bool On=ToggleJoySound(TEXT("tv"),TEXT("S37_Football"),At,.5f,150.f,1100.f);
+  if(On&&!TvLight.IsValid())
+  {
+   // the screen lights the room: a cold flickering glow in front of the set
+   const FVector Out=(P->GetActorLocation()-At).GetSafeNormal2D();
+   if(auto* Glow=GetWorld()->SpawnActor<APointLight>(At+Out*30.f+FVector(0,0,12),FRotator::ZeroRotator))
+   {
+    auto* LC=Glow->PointLightComponent.Get();LC->SetMobility(EComponentMobility::Movable);LC->SetIntensityUnits(ELightUnits::Candelas);
+    LC->SetLightColor(FLinearColor(.5f,.66f,1.f));LC->SetAttenuationRadius(520.f);LC->SetSourceRadius(14.f);LC->SetCastShadows(false);LC->SetIntensity(9.f);
+    TvLight=Glow;
+   }
+  }
+  if(AActor* Glow=TvLight.Get())Glow->SetActorHiddenInGame(!On);
+  if(On)Remark(TEXT("Наши опять проигрывают. Хоть что-то в жизни стабильно."),4.2f);
+ }
+ else if(Kind==TEXT("radio")){if(ToggleJoySound(TEXT("radio"),TEXT("S37_RadioKitchen"),At,.5f,140.f,1000.f))Remark(TEXT("Хоть кто-то в этом доме бодрый."),3.2f);}
+ else if(Kind==TEXT("kettle"))Remark(TEXT("Чайник ещё тёплый. Значит, днём я всё-таки вставал."),4.2f);
+ else if(Kind==TEXT("radiator")){if(HandsFree)WarmT=3.f;Remark(TEXT("Топят. Жить можно."),3.f);}
+ else if(Kind==TEXT("computer"))Remark(TEXT("Сейв двухнедельной давности. Потом. Всё потом."),4.f);
+ else if(Kind==TEXT("pelmeni"))Remark(TEXT("Вчерашние пельмени. Слиплись в один большой. Тоже еда."),4.4f);
+ else if(Kind==TEXT("cassette"))Remark(TEXT("Сборник «Шансон-2006». Подарили. Честное слово."),4.f);
+ else{if(HandsFree)WarmT=3.f;Remark(TEXT("Капот тёплый. Кот не дурак."),3.2f);}
+ UE_LOG(LogTemp,Display,TEXT("DVOR_STORY joy kind=%s first=%d found=%d"),*Kind,First?1:0,JoysFound);
+ return true;
+}
+
+void UDvorPrologue::TickPeace(float Dt)
+{
+ auto* P=Player.Get();if(!P)return;PeaceT+=Dt;
+ const FVector Here=P->GetActorLocation();
+ // the balcony: outside the wall with the tagged door, on the slab
+ bOnBalcony=false;
+ if(AActor* Door=BalconyDoor.Get())
+ {
+  const FVector Rel=Here-Door->GetActorLocation();
+  bOnBalcony=Rel.Y>8.f&&Rel.Y<125.f&&Rel.X>-70.f&&Rel.X<250.f&&Rel.Z>40.f&&Rel.Z<150.f;
+ }
+ const bool PreShop=Order()<OrderOf(EDvorPrologue::Shopping);
+ if(bOnBalcony&&!bBalconyLine&&PreShop&&!HasDialogue()&&Pending.IsEmpty()){bBalconyLine=true;Queue(TEXT("Серёга"),TEXT("Двор как двор. Зато свой."),3.4f);}
+ StoryPrompt.Empty();StoryKey=StoryIcon=-1;
+ if(PreShop&&bOnBalcony&&!bSmoked&&P->Hands&&!P->Hands->IsBusy()&&P->Hands->GetCooldownLeft()<=0.f)
+ {StoryPrompt=TEXT("C");StoryKey=DvorHud::KeyC;StoryIcon=DvorHud::Cigarette;}
+ if(P->Hands)
+ {
+  // the cigarette is lit: somewhere below a car alarm goes off (the yard's own evening routine)
+  if(!bSmokeStarted&&bOnBalcony&&P->Hands->GetActName()==TEXT("smoke")&&P->Hands->IsLit()){bSmokeStarted=true;if(YardLife)YardLife->StartAlarm(2.5f);}
+  if(!bSmoked&&P->Hands->SmokesCompleted>SmokesBase)
+  {
+   bSmoked=true;
+   if(Stage==EDvorPrologue::Balcony)
+   {
+    SetStage(EDvorPrologue::ToShop,TEXT("Сходить в «Сиксеновочку» за хлебом и молоком"));
+    Queue(TEXT("Серёга"),TEXT("Всё. Последняя. Теперь точно в магазин."),3.8f);
+    Queue(TEXT("Серёга"),TEXT("И к Саше заодно. Она сегодня до восьми."),4.f);
+   }
+  }
+  // warm hands over the radiator / the bonnet
+  if(WarmT>0.f)
+  {
+   const float Since=3.f-WarmT;WarmT-=Dt;
+   const float Wt=Ease(FMath::Min(Since,WarmT)/.45f),Rub=FMath::Sin(PeaceT*5.f);
+   // both palms held out over the warmth, in the lower half of the frame wherever the hero looks
+   P->Hands->SetStoryPose(FVector(40.f,9.f+1.2f*Rub,-12.f),UDvorHandsComponent::StoryQuat(true,FVector(1.f,-.12f,-.1f),FVector(0,0,-1)),
+    FVector(40.f,-9.f-1.2f*Rub,-12.f),UDvorHandsComponent::StoryQuat(false,FVector(1.f,.12f,-.1f),FVector(0,0,-1)),.15f,.15f,Wt,0.f);
+   if(WarmT<=0.f){P->Hands->ClearStoryPose();P->Hands->CombatPoseWeight=0.f;}
+  }
+ }
+ if(AActor* Glow=TvLight.Get())if(!Glow->IsHidden())if(auto* PL=Cast<APointLight>(Glow))
+  PL->PointLightComponent->SetIntensity(9.f*(.62f+.38f*FMath::PerlinNoise1D(PeaceT*7.3f))*(FMath::Fmod(PeaceT,3.7f)<.12f?.45f:1.f));
 }

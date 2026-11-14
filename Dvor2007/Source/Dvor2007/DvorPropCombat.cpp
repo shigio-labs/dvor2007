@@ -70,7 +70,7 @@ bool ADvorCharacter::PickupProp()
  HeldProp=K;K->SetHeld(this);CancelStrike();bWeaponEquipped=false;bCombatBlocking=false;
  if(Hands)Hands->Interrupt(TEXT("prop"));
  PropHandle->GrabComponentAtLocationWithRotation(K->Body,NAME_None,K->GetActorLocation(),K->GetActorRotation());
- ++PropsPicked;ShowHint(TEXT("ЛКМ — удар предметом, ПКМ — бросить, F — отпустить"),4);
+ ++PropsPicked;ShowLegend(4.f);
  UE_LOG(LogTemp,Display,TEXT("DVOR_PROP pickup %s"),*K->GetOrigLabel());return true;
 }
 void ADvorCharacter::ReleaseProp(bool bThrow)

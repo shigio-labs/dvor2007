@@ -1,0 +1,51 @@
+# s37 fight hud: after the fight starts the speeds are the old ones; the HUD is pictures only (heart with segments, paw bar,
+# bottles, vice rings, ammunition ticks); blood on the screen is small sprays along the edges that are gone in 2.5 s.
+# Run with -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup -DvorStoryAutoAim
+warm
+press;E
+release;E
+wait_stand
+sleep;;8.5
+cmd;dvor.hero.god 1
+expect;s37_calm;0;0
+expect;s37_max_walk;300;700
+expect;s37_body_visible;1;1
+sleep;;0.4
+expect;s37_hud_icons;4;60
+shot;s37f_01_hud_melee;0.0
+press;Tab
+sleep;;0.6
+shot;s37f_02_legend;0.0
+release;Tab
+# blood on the screen: edges only, small, short
+s37_reset
+s37_blood;;0.9;3
+sleep;;0.25
+expect;s37_blood_now;3;3
+expect;s37_blood_size;0.02;0.07
+shot;s37f_03_blood_fresh;0.0
+sleep;;1.2
+shot;s37f_04_blood_drying;0.0
+sleep;;1.4
+expect;s37_blood_now;0;0
+expect;s37_blood_age;2.4;2.7
+expect;s37_blood_center;1;9
+shot;s37f_05_blood_gone;0.0
+# the words of the objective are gone by now: a pictogram and one pip per enemy
+expect;s37_hud_text;0;0
+# the rifle: ticks and magazines
+cmd;dvor.give.akm 30 60
+sleep;;0.6
+expect;gun_equipped;1;1
+press;LeftMouseButton
+sleep;;0.5
+release;LeftMouseButton
+sleep;;0.2
+shot;s37f_06_hud_rifle;0.0
+# a bottle: the buzz ring
+tap;B;0;0;0;start
+sleep;;3.4
+expect;vice_buzz;1;21
+shot;s37f_07_hud_buzz;0.0
+expect;s37_hud_text;0;0
+end

@@ -52,6 +52,8 @@ public:
 	bool IsRevealed() const { return bRevealed; }
 	float GetMass() const { return Mass; }
 	FString GetOrigLabel() const { return OrigLabel; }
+	/** Stage 37: the level actor this stand-in replaced (its tags say what the thing is: a small joy, a story prop). */
+	AActor* GetSourceActor() const;
 	int32 GetHits() const { return Hits; }
 
 protected:

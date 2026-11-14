@@ -40,6 +40,9 @@
 #include "EngineUtils.h"
 #include "InputKeyEventArgs.h"
 #include "DvorKnockable.h"
+#include "DvorOpening.h"
+#include "DvorHudAtlas.h"
+#include "DvorAudio.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 
@@ -61,6 +64,7 @@ ADvorCharacter::ADvorCharacter()
 	Hands->SetupAttachment(Camera);
  MeleeKit=CreateDefaultSubobject<UDvorMeleeKit>(TEXT("MeleeKit"));MeleeKit->SetupAttachment(Camera);
  ScreenFilter=CreateDefaultSubobject<UDvorScreenFilter>(TEXT("ScreenFilter"));
+ Opening=CreateDefaultSubobject<UDvorOpening>(TEXT("Opening"));
 	bUseControllerRotationYaw = true;
 	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 	GetCharacterMovement()->MaxStepHeight = 40.f;
@@ -145,7 +149,10 @@ void ADvorCharacter::BeginPlay()
 	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
  if(auto* BodyAsset=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Dvor2007/Characters/Player/SK_Player.SK_Player"))){
   GetMesh()->SetSkeletalMeshAsset(BodyAsset);GetMesh()->SetRelativeLocationAndRotation(FVector(0,0,-88),FRotator(0,-90,0));GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-  GetMesh()->SetOwnerNoSee(true);GetMesh()->SetCastHiddenShadow(true);GetMesh()->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+  // Stage 37: the owner sees the body too (legs and trunk when he looks down); the head stays out of the frame because the
+  // body stands behind the camera (TickBodyView), and the body's arms fold away while the first-person arms are shown.
+  GetMesh()->SetOwnerNoSee(false);GetMesh()->SetCastHiddenShadow(true);GetMesh()->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+  GetMesh()->SetBoundsScale(2.5f);
   GetMesh()->SetAnimInstanceClass(UDvorBlendAnim::StaticClass());
  }
  BodyIdle=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Dvor2007/Characters/Player/A_Player_Idle.A_Player_Idle"));
@@ -165,6 +172,8 @@ void ADvorCharacter::BeginPlay()
  WeaponView=NewObject<UStaticMeshComponent>(this);WeaponView->SetupAttachment(Camera);WeaponView->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Dvor2007/Weapons/SM_AKM.SM_AKM")));WeaponView->SetCollisionEnabled(ECollisionEnabled::NoCollision);WeaponView->SetCastShadow(false);WeaponView->RegisterComponent();WeaponView->SetVisibility(false);
  MuzzleLight=NewObject<UPointLightComponent>(this);MuzzleLight->SetupAttachment(Camera);MuzzleLight->SetRelativeLocation(FVector(90,13,-13));MuzzleLight->SetLightColor(FLinearColor(1.f,.5f,.12f));MuzzleLight->SetAttenuationRadius(300);MuzzleLight->SetIntensity(0);MuzzleLight->SetCastShadows(false);MuzzleLight->RegisterComponent();
  GunSound=LoadObject<USoundBase>(nullptr,TEXT("/Game/Dvor2007/Weapons/S_AKM.S_AKM"));
+ // Stage 37: footsteps - four takes for floors (flat, stairwell, shop) and four for the yard
+ for(const TCHAR* Kind:{TEXT("In"),TEXT("Out")})for(int32 I=1;I<=4;++I)StepSounds.Add(DvorAudio::Load(FString::Printf(TEXT("S37_Step%s%d"),Kind,I)));
  {
   // Stage 35: tracers (a pool of hot streaks), a muzzle flash and one impact flash light
   UStaticMesh* Cyl=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -216,10 +225,51 @@ void ADvorCharacter::BeginPlay()
 		Hint = (Prologue&&Prologue->Enabled)?TEXT(""):TEXT("Пора вставать.");
 		HintTime = 4.f;
 	}
+	// Stage 37: the story starts with the heavy awakening (automation that jumps into a later chapter, and -DvorQuickWake,
+	// keep the old two-second get-up).
+	const bool bOpening = bLying && Opening && Prologue && Prologue->WantsOpening() && Opening->Begin(LieLoc, LieRot.Yaw);
 	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
 	{
-		if (PC->PlayerCameraManager) PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, bLying ? 3.0f : 0.8f, FLinearColor::Black, false, false);
+		// the opening keeps the screen dark itself (closed eyelids drawn by the HUD)
+		if (PC->PlayerCameraManager && !bOpening) PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, bLying ? 3.0f : 0.8f, FLinearColor::Black, false, false);
 	}
+}
+
+bool ADvorCharacter::IsCalm() const { return Prologue && Prologue->Peaceful(); }
+
+float ADvorCharacter::BodyBackFor(float PitchDeg) const
+{
+	// level view: 18 cm; looking down the chest must not cut through the near plane, looking up the chin must stay out
+	return 18.f + (PitchDeg < 0.f ? FMath::Min(10.f, -PitchDeg * .14f) : FMath::Min(14.f, PitchDeg * .2f));
+}
+
+void ADvorCharacter::EndOpening(const FRotator& ViewRot)
+{
+	bLying = false; bGettingUp = false;
+	StandRot = ViewRot;
+	FinishGetUp();
+}
+
+void ADvorCharacter::TickBodyView(float Dt)
+{
+	USkeletalMeshComponent* M = GetMesh();
+	if (!M || !M->GetSkeletalMeshAsset() || (Opening && Opening->Owns())) return;
+	APlayerController* PC = Cast<APlayerController>(Controller);
+	const bool OwnView = PC && PC->GetViewTarget() == this;
+	const float Pitch = PC ? FRotator::NormalizeAxis(PC->GetControlRotation().Pitch) : 0.f;
+	// third-person cameras (story cuts, review shots) see the body where the capsule is
+	M->SetRelativeLocation(FVector(OwnView ? -BodyBackFor(Pitch) : 0.f, 0.f, -GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
+	// two pairs of arms in one frame: the body's own fold away while the first-person arms are on the screen
+	const bool HideArms = OwnView && Hands && Hands->IsArmsVisible();
+	if (HideArms != bBodyArmsHidden)
+	{
+		bBodyArmsHidden = HideArms;
+		for (const TCHAR* B : { TEXT("LeftArm"), TEXT("RightArm") })
+		{
+			if (HideArms) M->HideBoneByName(FName(B), EPhysBodyOp::PBO_None); else M->UnHideBoneByName(FName(B));
+		}
+	}
+	bBodyInView = OwnView && M->IsVisible() && Pitch < -38.f;
 }
 
 void ADvorCharacter::Move(const FInputActionValue& V)
@@ -250,15 +300,20 @@ void ADvorCharacter::Look(const FInputActionValue& V)
 	// sensitivity as walking (it used to be a separate "+In.Y" path, which inverted pitch on seats/bed);
 	// the seat/bed/car code reads it back each tick and clamps it relative to its own facing.
 	if (!In.IsNearlyZero()) LookIdleT = 0.f;
-	AddControllerYawInput(In.X);
-	AddControllerPitchInput(In.Y);
+	// Stage 37: right after the awakening the head is heavy - the look comes back gradually
+	const float LookK = Opening ? Opening->LookMul() : 1.f;
+	AddControllerYawInput(In.X * LookK);
+	AddControllerPitchInput(In.Y * LookK);
 }
 
 void ADvorCharacter::ApplySpeed()
 {
 	const float Mul = (Hands ? Hands->GetSpeedMul() : 1.f) * (RageT > 0.f ? 1.1f : (HangoverT > 0.f ? 0.85f : 1.f));
 	if (bSliding) return;   // stage 35: the slide drives the speed itself
-	GetCharacterMovement()->MaxWalkSpeed = (bSprinting ? SprintSpeed : WalkSpeed) * Mul * (Grabber.IsValid()?0.f:(CombatStun>0?.2f:1.f)) * (StrikeTime>=0?(bCombatKick?.55f:.85f):(bCombatBlocking?.75f:1.f)) * (MeleeKit?MeleeKit->SpeedMul():1.f) * (bAds?.7f:1.f);
+	// Stage 37: the peaceful chapter is slow - a walk, and a tired jog on Shift that gives out after a few seconds
+	const bool Calm = IsCalm();
+	const float Base = Calm ? (bSprinting ? (bWinded ? CalmWalkSpeed + 15.f : CalmJogSpeed) : CalmWalkSpeed) : (bSprinting ? SprintSpeed : WalkSpeed);
+	GetCharacterMovement()->MaxWalkSpeed = Base * (Opening ? Opening->SpeedMul() : 1.f) * Mul * (Grabber.IsValid()?0.f:(CombatStun>0?.2f:1.f)) * (StrikeTime>=0?(bCombatKick?.55f:.85f):(bCombatBlocking?.75f:1.f)) * (MeleeKit?MeleeKit->SpeedMul():1.f) * (bAds?.7f:1.f);
 }
 void ADvorCharacter::SprintOn(const FInputActionValue&) { if (SeatSt != 0 || CarSt != 0) return; bSprinting = true; if (Hands && !IsLying() && SeatSt == 0) Hands->Interrupt(TEXT("sprint")); ApplySpeed(); }
 void ADvorCharacter::SprintOff(const FInputActionValue&) { bSprinting = false; ApplySpeed(); }
@@ -278,6 +333,8 @@ void ADvorCharacter::SmokePressed(const FInputActionValue&)
 {
  if(Prologue&&Prologue->MoveLocked())return;
 	if (CarSt != 0) { LastHandsResult = TEXT("car"); ShowHint(TEXT("За рулём не до сигарет."), 1.5f); return; }
+	// Stage 37: in the peaceful chapter there is one cigarette left, and it is for the balcony
+	if (Prologue && !Prologue->AllowSmoke()) { LastHandsResult = TEXT("story"); return; }
 	LastHandsResult = Hands ? Hands->RequestSmoke() : FString(TEXT("none"));
 }
 void ADvorCharacter::BeerPressed(const FInputActionValue&)
@@ -301,6 +358,7 @@ void ADvorCharacter::LookBackOff(const FInputActionValue&) { if (Car) Car->SetLo
 
 void ADvorCharacter::DvorInteract()
 {
+ if(Opening&&Opening->Owns())return;   // stage 37: the awakening reads E itself (holds)
  if(Prologue&&Prologue->TryInteract())return;
  if(Prologue&&Prologue->MoveLocked())return;
 	if (bGettingUp) return;
@@ -332,6 +390,8 @@ void ADvorCharacter::DvorInteract()
 	if (ADvorSwitch* W = Cast<ADvorSwitch>(Focused)) { W->Toggle(); LastInteract = W->IsOn() ? TEXT("switch_on") : TEXT("switch_off"); return; }
 	if (ADvorSeat* S = Cast<ADvorSeat>(Focused)) { SitOn(S); return; }
 	if (ADvorDrivableCar* C = Cast<ADvorDrivableCar>(Focused)) { EnterCar(C); return; }
+	// Stage 37: small joys of the flat and the yard (TV, radio, kettle, warm radiator, the old computer...)
+	if (Focused && Prologue && Prologue->OnJoy(Focused)) { LastInteract = TEXT("joy"); return; }
 	LastInteract = TEXT("none");
 }
 
@@ -343,8 +403,9 @@ void ADvorCharacter::FinishGetUp()
 	Camera->SetRelativeLocationAndRotation(FVector(0.f, 0.f, EyeHeight), FRotator::ZeroRotator);
 	Camera->bUsePawnControlRotation = true;
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-	Hint = TEXT("WASD — идти, мышь — осмотреться, Shift — быстрее, E — взаимодействовать, C - закурить, B - пиво");
-	HintTime = (Prologue&&Prologue->Enabled)?0.f:6.f;
+	// Stage 37: the controls are shown as key pictures (the legend), not as a line of text
+	Hint.Empty(); HintTime = 0.f;
+	ShowLegend(7.f);
 }
 
 bool ADvorCharacter::DvorTestKey(FName KeyName, bool bPressed)
@@ -375,7 +436,7 @@ FString ADvorCharacter::GetFocusedName() const { return Focused ? Focused->GetNa
 
 void ADvorCharacter::UpdateFocus()
 {
-	Focused = nullptr;
+	Focused = nullptr; FocusHit.Reset();
 	if (IsLying() || SeatSt != 0 || CarSt != 0) return;
 	FHitResult Hit;
 	const FVector S = Camera->GetComponentLocation();
@@ -384,8 +445,13 @@ void ADvorCharacter::UpdateFocus()
 	if (GetWorld()->LineTraceSingleByChannel(Hit, S, E, ECC_Visibility, Q))
 	{
 		AActor* A = Hit.GetActor();
+		FocusHit = FString::Printf(TEXT("%s at %s"), A ? *A->GetActorNameOrLabel() : TEXT("-"), *Hit.ImpactPoint.ToCompactString());
 		if (Cast<ADvorDoor>(A) || Cast<ADvorSwitch>(A) || Cast<ADvorSeat>(A) || Cast<ADvorDrivableCar>(A) || Cast<ADvorShopItem>(A) || Cast<ADvorShopTill>(A)) Focused = A;
+		else if (A && Prologue && Prologue->JoyIcon(A) >= 0) Focused = A;   // stage 37: small joys
+		// ... most of them have no collision: the ray passes through them and lands on the wall behind
+		if (!Focused && Prologue) Focused = Prologue->JoyOnRay(S, Hit.ImpactPoint + Camera->GetForwardVector() * 12.f);
 	}
+	else if (Prologue) Focused = Prologue->JoyOnRay(S, E);
 }
 
 void ADvorCharacter::Tick(float DeltaSeconds)
@@ -393,6 +459,9 @@ void ADvorCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
  // Stage 33: screen looks, F8 next / F7 previous (works in every state, including captivity and the car).
  if(ScreenFilter)if(auto* FPC=Cast<APlayerController>(Controller)){if(FPC->WasInputKeyJustPressed(EKeys::F8))ScreenFilter->Cycle(1);if(FPC->WasInputKeyJustPressed(EKeys::F7))ScreenFilter->Cycle(-1);}
+ PromptKey=PromptIcon=-1;PromptRing=-1.f;
+ if(LegendT>0.f)LegendT-=DeltaSeconds;
+ if(ParryMarkT>0.f)ParryMarkT-=DeltaSeconds;
  // Captivity / breakout: the story owns the camera and the prompt, presentation still runs (camera offsets).
  if(Prologue&&Prologue->CaptiveView()){Prompt.Empty();Hint.Empty();TickPresentation(DeltaSeconds);return;}
  if(Prologue&&Prologue->LookLocked()){Prompt.Empty();Hint.Empty();return;}
@@ -401,6 +470,17 @@ void ADvorCharacter::Tick(float DeltaSeconds)
  TickPresentation(DeltaSeconds);
 	SinceStart += DeltaSeconds;
 	if (HintTime > 0.f) HintTime -= DeltaSeconds;
+	if (Opening && Opening->Running())
+	{
+		// Stage 37: the heavy awakening owns the camera, the body and the hands until the hero stands; then it only slows him down
+		Opening->TickOpening(DeltaSeconds);
+		if (Opening->Owns())
+		{
+			PromptKey = Opening->PromptKey; PromptIcon = Opening->PromptIcon; PromptRing = Opening->PromptRing;
+			Prompt = PromptKey >= 0 ? FString(TEXT("E")) : FString();
+			return;
+		}
+	}
 	if (bLying)
 	{
 		if (Controller)
@@ -416,6 +496,7 @@ void ADvorCharacter::Tick(float DeltaSeconds)
 		const float Breath = FMath::Sin(SinceStart * 1.3f) * 0.6f;
 		Camera->SetWorldLocationAndRotation(LieLoc + FVector(0.f, 0.f, Breath), (LieRot.Quaternion() * LieLook.Quaternion()));
 		Prompt = SinceStart > 1.2f ? FString(TEXT("E — встать")) : FString();
+		if (!Prompt.IsEmpty()) { PromptKey = DvorHud::KeyE; PromptIcon = DvorHud::ArrowUp; }
 		return;
 	}
 	if (bGettingUp)
@@ -439,14 +520,18 @@ void ADvorCharacter::Tick(float DeltaSeconds)
 	ApplySpeed();
 	UpdateFocus();
 	Prompt.Empty();
-	if (ADvorDoor* D = Cast<ADvorDoor>(Focused)) Prompt = D->GetPrompt();
-	else if (ADvorSwitch* W = Cast<ADvorSwitch>(Focused)) Prompt = W->GetPrompt();
-	else if (ADvorSeat* S = Cast<ADvorSeat>(Focused)) Prompt = S->GetPrompt(this);
-	else if (ADvorDrivableCar* C = Cast<ADvorDrivableCar>(Focused)) Prompt = C->GetPrompt(this);
-	else if(ADvorShopItem* I=Cast<ADvorShopItem>(Focused))Prompt=I->GetPrompt();
-	else if(ADvorShopTill* T=Cast<ADvorShopTill>(Focused))Prompt=T->GetPrompt(this);
- else if(FindWeaponPickup())Prompt=TEXT("E — подобрать АКМ");
- if(Prompt.IsEmpty()&&Prologue&&!Prologue->StoryPrompt.IsEmpty())Prompt=Prologue->StoryPrompt;
+	// Stage 37: every prompt is also a picture: the key cap and what the key does
+	int32 Pic = -1;
+	if (ADvorDoor* D = Cast<ADvorDoor>(Focused)) { Prompt = D->GetPrompt(); Pic = DvorHud::Door; }
+	else if (ADvorSwitch* W = Cast<ADvorSwitch>(Focused)) { Prompt = W->GetPrompt(); Pic = DvorHud::Bulb; }
+	else if (ADvorSeat* S = Cast<ADvorSeat>(Focused)) { Prompt = S->GetPrompt(this); Pic = DvorHud::Sit; }
+	else if (ADvorDrivableCar* C = Cast<ADvorDrivableCar>(Focused)) { Prompt = C->GetPrompt(this); Pic = DvorHud::Car; }
+	else if(ADvorShopItem* I=Cast<ADvorShopItem>(Focused)){Prompt=I->GetPrompt();Pic=DvorHud::Basket;}
+	else if(ADvorShopTill* T=Cast<ADvorShopTill>(Focused)){Prompt=T->GetPrompt(this);Pic=DvorHud::Coins;}
+	else if(Focused&&Prologue&&Prologue->JoyIcon(Focused)>=0){Prompt=TEXT("E");Pic=Prologue->JoyIcon(Focused);}
+ else if(FindWeaponPickup()){Prompt=TEXT("E — подобрать АКМ");Pic=DvorHud::Rifle;}
+ if(!Prompt.IsEmpty()){PromptKey=DvorHud::KeyE;PromptIcon=Pic;}
+ if(Prompt.IsEmpty()&&Prologue&&!Prologue->StoryPrompt.IsEmpty()){Prompt=Prologue->StoryPrompt;PromptKey=Prologue->StoryKey;PromptIcon=Prologue->StoryIcon;}
 }
 
 // ---------------------------------------------------------------- stage 9: seats
@@ -584,7 +669,7 @@ void ADvorCharacter::TickSeat(float Dt)
 	{
 		const float Breath = FMath::Sin(SinceStart * 1.1f) * 0.35f;
 		Camera->SetWorldLocationAndRotation(Eye + FVector(0.f, 0.f, Breath), Look);
-		Prompt = TEXT("E - встать");
+		Prompt = TEXT("E - встать"); PromptKey = DvorHud::KeyE; PromptIcon = DvorHud::ArrowUp;
 		ApplySpeed();
 		return;
 	}
@@ -644,7 +729,7 @@ bool ADvorCharacter::EnterCar(ADvorDrivableCar* C)
 	Focused = nullptr;
 	Prompt.Empty();
 	LastInteract = TEXT("car_enter");
-	ShowHint(TEXT("W/S — газ/тормоз, A/D — руль, V — вид из салона / сзади, Space — ручник, E — выйти"), 6.f);
+	ShowLegend(6.f);   // stage 37: the car keys as pictures
 	return true;
 }
 
@@ -719,6 +804,7 @@ void ADvorCharacter::TickCar(float Dt)
 		Car->SetCameraLook(RY, RP);
 	}
 	Prompt = (CarSt == 2 && FMath::Abs(Car->GetForwardSpeed()) <= Car->ExitMaxSpeed) ? FString(TEXT("E - выйти")) : FString();
+	if (!Prompt.IsEmpty()) { PromptKey = DvorHud::KeyE; PromptIcon = DvorHud::Door; }
 }
 
 void ADvorCharacter::EndPlay(const EEndPlayReason::Type Reason)
@@ -976,7 +1062,7 @@ void ADvorCharacter::BeginGrab(ADvorEnemy* Enemy)
 {
  if(Grabber.IsValid()||!Enemy||CombatHealth<=0)return;
  Grabber=Enemy;GrabEscapeInputs=0;GetCharacterMovement()->StopMovementImmediately();
- ShowHint(TEXT("Захват: Q / ЛКМ — вырваться, R — нож"),3.5f);ApplySpeed();
+ ShowLegend(3.5f);ApplySpeed();   // stage 37: the HUD shows the key to mash
 }
 void ADvorCharacter::ReleaseGrab(ADvorEnemy* Enemy)
 {if(Grabber.Get()==Enemy){Grabber.Reset();HintTime=0;ApplySpeed();}}
@@ -1110,7 +1196,7 @@ AActor* ADvorCharacter::FindWeaponPickup() const
 }
 bool ADvorCharacter::PickupWeapon()
 {
- if(AActor* A=FindWeaponPickup()){A->Destroy();bHasWeapon=true;bWeaponEquipped=true;LastInteract=TEXT("weapon");ShowHint(TEXT("АКМ: ЛКМ — огонь, R — перезарядка, 1 — кулаки, 2 — оружие"),6);return true;}return false;
+ if(AActor* A=FindWeaponPickup()){A->Destroy();bHasWeapon=true;bWeaponEquipped=true;LastInteract=TEXT("weapon");ShowLegend(6.f);return true;}return false;
 }
 float ADvorCharacter::CurrentSpreadDeg() const
 {
@@ -1241,9 +1327,49 @@ void ADvorCharacter::TickPresentation(float Dt)
  ShotCool=FMath::Max(0.f,ShotCool-Dt);Recoil=FMath::FInterpTo(Recoil,0,Dt,15);
  if(ReloadT>0){ReloadT-=Dt;if(ReloadT<=0){int32 N=FMath::Min(30-Ammo,ReserveAmmo);Ammo+=N;ReserveAmmo-=N;}}
  const bool Active=!IsLying()&&!IsInCar()&&!IsInSeat()&&!IsParkouring()&&CombatHealth>0;
- GetMesh()->SetVisibility(Active&&!(Prologue&&Prologue->HideBody()));
+ {
+  // Stage 37: the body is in the first-person frame. The awakening poses it itself; the kick has its own leg, the slide
+  // drops the camera into the chest - for these two the owner does not see the body (its shadow stays).
+  const bool OpeningBody=Opening&&Opening->Owns();
+  GetMesh()->SetVisibility(OpeningBody||(Active&&!(Prologue&&Prologue->HideBody())));
+  GetMesh()->SetOwnerNoSee(!OpeningBody&&(bSliding||SlideDrop>1.f||(StrikeTime>=0&&StrikeKind==2)));
+  TickBodyView(Dt);
+ }
  if(KickView){const bool ShowKick=Active&&StrikeTime>=0&&StrikeKind==2;KickView->SetVisibility(ShowKick);if(ShowKick)KickView->SetPosition(StrikeTime,false);}
  Camera->ClearAdditiveOffset();if(Active)Camera->AddAdditiveOffset(FTransform(FRotator(-ImpactFeedback*.7f,0,ImpactFeedback*.3f),FVector(-ImpactFeedback*1.3f,0,0)),0.f);
+ {
+  // Stage 37: steps. Every step is heard; the camera dips at the footfall and sways from foot to foot - heavy in the
+  // peaceful chapter (a tired man walking), light once the fight is on.
+  const float StepSpeed=GetVelocity().Size2D();
+  const bool Walking=Active&&!bSliding&&StepSpeed>40.f&&GetCharacterMovement()->IsMovingOnGround();
+  const bool Calm=IsCalm();
+  StepW=FMath::FInterpTo(StepW,Walking?1.f:0.f,Dt,Walking?5.f:8.f);
+  if(Walking)
+  {
+   const float Stride=StepSpeed>290.f?(Calm?92.f:120.f):76.f;   // cm per step
+   const int32 Before=FMath::FloorToInt(StepPhase);
+   StepPhase+=StepSpeed*Dt/Stride;
+   if(FMath::FloorToInt(StepPhase)!=Before)
+   {
+    ++StepsTaken;
+    const FVector Feet=GetActorLocation()-FVector(0,0,GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+    const bool Indoor=Feet.Y<-4498.f||(Shopping&&Shopping->bInside);
+    if(StepSounds.Num()==8)if(USoundBase* StepSound=StepSounds[(Indoor?0:4)+FMath::RandRange(0,3)])
+     UGameplayStatics::PlaySoundAtLocation(this,StepSound,Feet,(Calm?.34f:.3f)*(StepSpeed>290.f?1.3f:1.f),FMath::FRandRange(.94f,1.06f));
+   }
+  }
+  if(Active&&StepW>.01f)
+  {
+   const float Ph=StepPhase*PI,Amp=(Calm?1.f:.4f)*StepW*(StepSpeed>290.f?1.35f:1.f);
+   Camera->AddAdditiveOffset(FTransform(FRotator(.5f*Amp*FMath::Abs(FMath::Cos(Ph)),0.f,.75f*Amp*FMath::Sin(Ph)),FVector(0.f,1.5f*Amp*FMath::Sin(Ph),-2.7f*Amp*FMath::Abs(FMath::Cos(Ph)))),0.f);
+  }
+  // just out of bed: the floor is not quite still yet
+  if(Active&&Opening&&Opening->SwayDeg()>.01f)
+  {
+   const float Tm=GetWorld()->GetTimeSeconds(),Deg=Opening->SwayDeg();
+   Camera->AddAdditiveOffset(FTransform(FRotator(Deg*.5f*FMath::Sin(Tm*.9f),Deg*.6f*FMath::Sin(Tm*.63f+1.f),Deg*FMath::Sin(Tm*.77f+2.f))),0.f);
+  }
+ }
  if(Active&&MeleeKit)Camera->AddAdditiveOffset(FTransform(MeleeKit->KickRot,MeleeKit->KickLoc),0.f);
  if(Active&&(BuzzT>0.f||HangoverT>0.f||RageT>0.f))
  {
@@ -1253,7 +1379,7 @@ void ADvorCharacter::TickPresentation(float Dt)
   Camera->AddAdditiveOffset(FTransform(FRotator(A*.6f*FMath::Sin(Tm*1.31f+.4f),A*.5f*FMath::Sin(Tm*.83f),A*1.4f*FMath::Sin(Tm*1.07f+1.2f))),0.f);
  }
  if(Prologue){FRotator SR;FVector SL;if(Prologue->GetCameraOffset(SR,SL))Camera->AddAdditiveOffset(FTransform(SR,SL),0.f);}
- if(auto* A=Cast<UDvorBlendAnim>(GetMesh()->GetAnimInstance())){float Speed=GetVelocity().Size2D();A->PlayClip(Speed>360?BodyRun:(Speed>10?BodyWalk:BodyIdle),true,Speed>10?FMath::Clamp(Speed/(Speed>360?440.f:170.f),.65f,1.5f):1.f,.2f);}
+ if(auto* A=Cast<UDvorBlendAnim>(GetMesh()->GetAnimInstance())){float Speed=GetVelocity().Size2D();A->PlayClip(Speed>290?BodyRun:(Speed>10?BodyWalk:BodyIdle),true,Speed>10?FMath::Clamp(Speed/(Speed>290?440.f:170.f),.65f,1.5f):1.f,.2f);}
  bool Show=Active&&bWeaponEquipped&&StrikeTime<0&&(!Hands||!Hands->IsBusy());
  // ---- stage 35 gunplay presentation ----
  APlayerController* GunPC=Cast<APlayerController>(Controller);
@@ -1383,7 +1509,7 @@ void ADvorCharacter::ResolveParry(ADvorEnemy* E,const FVector& To)
  if(E)E->Parried(-To);
  if(MeleeKit)MeleeKit->OnParry(E);
  if(MeleeHard)UGameplayStatics::PlaySoundAtLocation(this,MeleeHard,Camera->GetComponentLocation()+Camera->GetForwardVector()*60,.9f,MeleeKit&&MeleeKit->IsArmed()?.8f:1.25f);
- ShowHint(MeleeKit&&MeleeKit->HasKnife()?TEXT("Парировал!  F — добить"):TEXT("Парировал!"),1.1f);
+ ParryMarkT=1.1f;   // stage 37: a shield picture flashes, the F key cap asks for the finisher
  UE_LOG(LogTemp,Display,TEXT("DVOR_COMBAT parry by=%s guard=%.3f"),*GetNameSafe(E),GuardHeldT);
 }
 
@@ -1411,16 +1537,18 @@ void ADvorCharacter::OnBeerDrunk(int32 Brand)
  const float Before=Garmonia;
  Garmonia=FMath::Max(0.f,Garmonia-Cure);
  BuzzT=20.f;BuzzStack=BuzzStackT>0.f?BuzzStack+1:1;BuzzStackT=60.f;
- FString Note=FString::Printf(TEXT("«%s»: Гармония −%d"),UDvorHandsComponent::BeerName(Brand),FMath::RoundToInt(Before-Garmonia));
+ // Stage 37: no numbers on the screen - the paw bar itself shows how much «Гармония» the bottle took off; words only
+ // for what the bars cannot say
+ FString Note;
  if(Brand==2)
  {
   // the furries' own brew: no cure - the world turns into theirs for a while, and they take the hero for one of their own
   StartKawaii(22.f);AddGarmonia(10.f);
   Note=TEXT("«НЯ!»  Мир, дружба, блёстки. Пушистые считают тебя своим — пока не ударишь.");
  }
- if(Brand==1&&HangoverT<=0.f){RageT=FMath::Max(RageT,8.f);++Rages;Note+=TEXT(".  ПИВНОЙ УГАР!");}
- if(BuzzStack>=3&&HangoverT<=0.f){RageT=FMath::Max(RageT,15.f);HangoverT=-1.f;++Rages;BuzzStack=0;Note=TEXT("Три подряд.  ПИВНОЙ УГАР!  Потом будет плохо.");}
- ShowHint(Note,3.2f);
+ if(Brand==1&&HangoverT<=0.f){RageT=FMath::Max(RageT,8.f);++Rages;Note=TEXT("Пивной угар!");}
+ if(BuzzStack>=3&&HangoverT<=0.f){RageT=FMath::Max(RageT,15.f);HangoverT=-1.f;++Rages;BuzzStack=0;Note=TEXT("Три подряд. Пивной угар! Потом будет плохо.");}
+ if(!Note.IsEmpty())ShowHint(Note,3.2f);
  UE_LOG(LogTemp,Display,TEXT("DVOR_VICE beer brand=%d garmonia=%.0f->%.0f buzz=%.0f stack=%d rage=%.0f"),Brand,Before,Garmonia,BuzzT,BuzzStack,RageT);
 }
 
@@ -1510,10 +1638,27 @@ void ADvorCharacter::TickMoveFeel(float Dt)
  const bool Ground=Mv->IsMovingOnGround();
  const bool Free=PC&&CombatHealth>0&&!IsLying()&&!IsInCar()&&!IsInSeat()&&!IsParkouring()&&!(Prologue&&(Prologue->Peaceful()||Prologue->MoveLocked()))&&!(MeleeKit&&MeleeKit->IsFinishing());
  const bool Running=bSprinting&&Speed>450.f&&Ground;
+ {
+  // Stage 37: in the peaceful chapter the hero starts and stops softly, and his jog runs out of breath in a few seconds
+  const bool Calm=IsCalm();
+  if(!bSliding){Mv->MaxAcceleration=Calm?1500.f:4200.f;Mv->BrakingDecelerationWalking=Calm?1700.f:3800.f;Mv->GroundFriction=Calm?6.f:9.f;}
+  if(Calm)
+  {
+   const bool Jogging=bSprinting&&Speed>250.f&&Ground;
+   JogT=FMath::Clamp(JogT+(Jogging?Dt:-Dt*.7f),0.f,9.f);
+   if(!bWinded&&JogT>=6.5f)
+   {
+    bWinded=true;++WindedCount;
+    if(USoundBase* Breath=DvorAudio::Load(TEXT("S37_Exhale")))UGameplayStatics::PlaySound2D(this,Breath,.55f,1.08f);
+   }
+   else if(bWinded&&JogT<=2.5f)bWinded=false;
+  }
+  else{JogT=0.f;bWinded=false;}
+ }
  SinceSprintT=Running?0.f:SinceSprintT+Dt;
  SprintRunT=Running?SprintRunT+Dt:0.f;
  SlideCool=FMath::Max(0.f,SlideCool-Dt);
- if(!bSlideHint&&SprintRunT>1.2f&&Free){bSlideHint=true;ShowHint(TEXT("Ctrl на бегу — подкат: сбивает пушистых с ног"),3.5f);}
+ if(!bSlideHint&&SprintRunT>1.2f&&Free){bSlideHint=true;ShowLegend(3.5f);}
  // ---- slide ----
  if(!bSliding&&Free&&Running&&Speed>480.f&&SlideCool<=0.f&&PC->WasInputKeyJustPressed(EKeys::LeftControl)&&CombatStamina>=8.f)
  {

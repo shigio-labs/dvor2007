@@ -22,9 +22,11 @@ struct FDvorHandIKNode : FAnimNode_Base
  FBoneReference Spine[3]={FBoneReference(TEXT("Spine02")),FBoneReference(TEXT("Spine01")),FBoneReference(TEXT("Spine"))};
  FVector FlinchDir=FVector::ZeroVector;float FlinchDeg=0.f;
  TArray<FBoneReference> Severed;bool bSeveredDirty=false;
+ // stage 37: single-bone turns (see UDvorBlendAnim::FBoneTurn)
+ TArray<FBoneReference> TurnRefs;TArray<FVector> TurnAxis;TArray<float> TurnDeg;bool bTurnsDirty=false;
  virtual void Initialize_AnyThread(const FAnimationInitializeContext& C) override{In.Initialize(C);}
  virtual void CacheBones_AnyThread(const FAnimationCacheBonesContext& C) override
- {In.CacheBones(C);const FBoneContainer& B=C.AnimInstanceProxy->GetRequiredBones();for(auto& S:Bones)for(auto& R:S)R.Initialize(B);Neck.Initialize(B);Head.Initialize(B);Front.Initialize(B);for(auto& R:Spine)R.Initialize(B);bSeveredDirty=true;}
+ {In.CacheBones(C);const FBoneContainer& B=C.AnimInstanceProxy->GetRequiredBones();for(auto& S:Bones)for(auto& R:S)R.Initialize(B);Neck.Initialize(B);Head.Initialize(B);Front.Initialize(B);for(auto& R:Spine)R.Initialize(B);bSeveredDirty=true;bTurnsDirty=true;}
  virtual void Update_AnyThread(const FAnimationUpdateContext& C) override{In.Update(C);}
  virtual void Evaluate_AnyThread(FPoseContext& Out) override
  {
@@ -35,6 +37,25 @@ struct FDvorHandIKNode : FAnimNode_Base
    const FBoneContainer& B0=Out.Pose.GetBoneContainer();
    if(bSeveredDirty){for(auto& R:Severed)R.Initialize(B0);bSeveredDirty=false;}
    for(const auto& R:Severed)if(R.IsValidToEvaluate(B0)){const FCompactPoseBoneIndex I=R.GetCompactPoseIndex(B0);Out.Pose[I]=B0.GetRefPoseTransform(I);}
+  }
+  if(TurnRefs.Num()>0)
+  {
+   // stage 37: turn single bones about a component-space axis through their own joint; everything below follows
+   const FBoneContainer& B1=Out.Pose.GetBoneContainer();
+   if(bTurnsDirty){for(auto& R:TurnRefs)R.Initialize(B1);bTurnsDirty=false;}
+   bool bAnyTurn=false;for(float Dg:TurnDeg)if(FMath::Abs(Dg)>.01f){bAnyTurn=true;break;}
+   if(bAnyTurn)
+   {
+    FCSPose<FCompactPose> C2;C2.InitPose(Out.Pose);
+    for(int32 K=0;K<TurnRefs.Num();++K)if(TurnRefs[K].IsValidToEvaluate(B1)&&FMath::Abs(TurnDeg[K])>.01f)
+    {
+     const FCompactPoseBoneIndex I=TurnRefs[K].GetCompactPoseIndex(B1);
+     FTransform T=C2.GetComponentSpaceTransform(I);
+     T.SetRotation((FQuat(TurnAxis[K],FMath::DegreesToRadians(TurnDeg[K]))*T.GetRotation()).GetNormalized());
+     TArray<FBoneTransform> One;One.Add(FBoneTransform(I,T));C2.LocalBlendCSBoneTransforms(One,1.f);
+    }
+    FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(C2),Out.Pose);
+   }
   }
   if(Goals[0].Alpha<=0.f&&Goals[1].Alpha<=0.f&&LookAlpha<=0.f&&BendAlpha<=0.f&&FMath::Abs(FlinchDeg)<.05f)return;
   const FBoneContainer& BC=Out.Pose.GetBoneContainer();
@@ -133,6 +154,14 @@ struct FDvorBlendProxy : FAnimInstanceProxy
   FAnimInstanceProxy::PreUpdate(I,Dt);auto* A=Cast<UDvorBlendAnim>(I);if(!A)return;
   IK.Goals[0]=A->HandGoals[0];IK.Goals[1]=A->HandGoals[1];IK.LookTarget=A->LookTarget;IK.LookAlpha=A->LookAlpha;IK.BendForward=A->BendForward;IK.BendDegrees=A->BendDegrees;IK.BendAlpha=A->BendAlpha;IK.FlinchDir=A->FlinchDir;IK.FlinchDeg=A->FlinchDeg;A->HandCS[0]=IK.HandCS[0];A->HandCS[1]=IK.HandCS[1];
   IK.LookNeckWeight=A->LookNeckWeight;IK.LookLimitDegrees=A->LookLimitDegrees;
+  {
+   // stage 37: bone turns; the references are rebuilt only when the list of bones changes
+   bool bSame=IK.TurnRefs.Num()==A->Turns.Num();
+   for(int32 K=0;bSame&&K<A->Turns.Num();++K)bSame=IK.TurnRefs[K].BoneName==A->Turns[K].Bone;
+   if(!bSame){IK.TurnRefs.Reset();for(const auto& T:A->Turns)IK.TurnRefs.Add(FBoneReference(T.Bone));IK.bTurnsDirty=true;}
+   IK.TurnAxis.SetNum(A->Turns.Num());IK.TurnDeg.SetNum(A->Turns.Num());
+   for(int32 K=0;K<A->Turns.Num();++K){IK.TurnAxis[K]=A->Turns[K].Axis.GetSafeNormal();IK.TurnDeg[K]=A->Turns[K].Deg;}
+  }
   if(!A->Requested)return;
   if(Seen!=A->Serial){
    Old.SetSequence(Now.GetSequence()?Now.GetSequence():A->Requested.Get());Old.SetLoopAnimation(Now.IsLooping());Old.SetPlayRate(Now.GetPlayRate());Old.SetAccumulatedTime(Now.GetAccumulatedTime());

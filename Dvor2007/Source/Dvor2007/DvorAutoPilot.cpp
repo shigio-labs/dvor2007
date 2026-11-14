@@ -51,6 +51,10 @@
 #include "DvorMatrixScreen.h"
 #include "DvorBloodFX.h"
 #include "DvorThrownBottle.h"
+#include "DvorOpening.h"
+#include "DvorYardLife.h"
+#include "DvorHUD.h"
+#include "Animation/SkeletalMeshActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
@@ -839,6 +843,28 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	const FVector Cam = P->Camera->GetComponentLocation();
 	const FString Id = FString::Printf(TEXT("%03d_"), Wi);
 	if(X.Op==TEXT("story_jump")){if(P->Prologue)P->Prologue->DebugJump(X.S);NextWp();return;}
+	// stage 37: the new opening
+	if(X.Op==TEXT("wait_s37")){
+	 // wait until the awakening reaches a phase: A = phase number (UDvorOpening::EPhase), B > 0 = exactly that phase, C = timeout, s,
+	 // X = a key to keep held meanwhile (pressed again four times a second: a hold must survive the window losing focus)
+	 const int32 Reached=P->Opening?int32(P->Opening->Phase):0;
+	 const bool bDone=X.B>0.f?Reached==int32(X.A):Reached>=int32(X.A);
+	 const bool bLate=StepT>(X.C>0?X.C:40.f);
+	 if(!X.X.IsEmpty())
+	 {
+	  if(bDone||bLate)P->DvorTestKey(FName(*X.X),false);
+	  else if(Step==0||StepT-Num.FindRef(TEXT("s37_hold_at"))>.25f){P->DvorTestKey(FName(*X.X),true);Num.Add(TEXT("s37_hold_at"),StepT);Step=1;}
+	 }
+	 if(bDone){HRecord(Id+TEXT("wait_s37_")+X.S,true,FString::Printf(TEXT("phase=%d waited=%.2f"),Reached,StepT));NextWp();}
+	 else if(bLate){HRecord(Id+TEXT("wait_s37_")+X.S,false,FString::Printf(TEXT("timeout at phase=%d"),Reached));NextWp();}
+	 return;
+	}
+	if(X.Op==TEXT("s37_blood")){
+	 // blood on the screen as a close hit makes it: A = strength, B = sprays
+	 if(P->MeleeKit){P->MeleeKit->ScreenBlood=FMath::Max(P->MeleeKit->ScreenBlood,X.A);P->MeleeKit->AddScreenSplat(X.A,FMath::Max(1,int32(X.B)));}
+	 NextWp();return;
+	}
+	if(X.Op==TEXT("s37_reset")){ADvorHUD::MinSplatCenter=10.f;if(P->MeleeKit)P->MeleeKit->SplatMaxAge=0.f;NextWp();return;}
 	if(X.Op==TEXT("rock_until_breakout")){
 	 auto* S=P->Prologue.Get();
 	 const bool Done=S&&S->Stage==EDvorPrologue::Breakout;
@@ -861,7 +887,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	if (X.Op == TEXT("warm")) { if (Warm(RealDt, 10.f, 300.f)) { Report->SetNumberField(TEXT("warm_s"), PhaseT); NextWp(); } return; }
 	if (X.Op == TEXT("sleep")) { if (StepT >= X.A) NextWp(); return; }
 	if (X.Op == TEXT("shot")) { if (StepT >= X.A) { Shot(X.S); NextWp(); } return; }
-	if (X.Op == TEXT("log")) { Log(FString::Printf(TEXT("note %s pos=%s cam=%s focus=%s prompt=%s seat=%s"), *X.S, *L.ToString(), *Cam.ToString(), *P->GetFocusedName(), *P->GetPromptString(), *P->GetSeatName())); NextWp(); return; }
+	if (X.Op == TEXT("log")) { Log(FString::Printf(TEXT("note %s pos=%s cam=%s focus=%s prompt=%s seat=%s ray=%s"), *X.S, *L.ToString(), *Cam.ToString(), *P->GetFocusedName(), *P->GetPromptString(), *P->GetSeatName(), *P->FocusHit)); NextWp(); return; }
 	if (X.Op == TEXT("cmd")) { if (GEngine) GEngine->Exec(GetWorld(), *X.S); Log(TEXT("cmd ") + X.S); NextWp(); return; }
 	if (X.Op == TEXT("stream"))
 	{
@@ -1056,7 +1082,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
   PC->SetControlRotation((Goal-L).Rotation());P->DvorTestKey(TEXT("W"),true);
   if(Reached||StepT>(X.C>0?X.C:30)){
    P->DvorTestKey(TEXT("W"),false);
-   if(!Reached){FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(RouteAudit),false,P);W->SweepSingleByChannel(Hit,L,L+(Goal-L).GetSafeNormal2D()*150,FQuat::Identity,ECC_Pawn,FCollisionShape::MakeCapsule(34,86),Query);Log(FString::Printf(TEXT("route blocker %s component=%s pos=%s"),*GetNameSafe(Hit.GetActor()),*GetNameSafe(Hit.GetComponent()),*L.ToString()));}
+   if(!Reached){FHitResult Hit;FCollisionQueryParams Query(SCENE_QUERY_STAT(RouteAudit),false,P);W->SweepSingleByChannel(Hit,L,L+(Goal-L).GetSafeNormal2D()*150,FQuat::Identity,ECC_Pawn,FCollisionShape::MakeCapsule(34,86),Query);Log(FString::Printf(TEXT("route blocker %s label=%s component=%s at=%s pos=%s"),*GetNameSafe(Hit.GetActor()),Hit.GetActor()?*Hit.GetActor()->GetActorNameOrLabel():TEXT("-"),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToString(),*L.ToString()));}
    HRecord(Id+TEXT("route_")+X.S,Reached,FString::Printf(TEXT("distance_m=%.2f seconds=%.2f remaining_cm=%.1f walk_speed=%.0f"),Num[TEXT("route_cm")]/100,StepT,Dist,P->GetCharacterMovement()->MaxWalkSpeed));
    NextWp();
   }return;
@@ -1332,6 +1358,35 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("horde_stand_dist"))N=S?FVector::Dist2D(P->GetActorLocation(),S->GetStandLocation()):-1;else if(K==TEXT("horde_announcements"))N=S?S->Announcements:-1;
    else if(K==TEXT("horde_deaths"))N=S?S->YardDeaths:-1;else if(K==TEXT("horde_door_dist"))N=FVector::Dist2D(P->GetActorLocation(),FVector(470,-4400,0));
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f phase=%s"),*K,N,X.A,X.B,Hd?*Hd->PhaseName():TEXT("-"));
+  }
+		else if(K.StartsWith(TEXT("s37_"))){
+   // stage 37: the awakening, the pace, the yard without people, the picture HUD, blood at the edges of the frame
+   float N=-1.f;const UDvorOpening* Wake=P->Opening.Get();auto* S=P->Prologue.Get();ADvorYardLife* Yard=S?S->YardLife.Get():nullptr;
+   if(K==TEXT("s37_phase"))N=Wake?Wake->Phase:-1;else if(K==TEXT("s37_eye"))N=Wake?Wake->EyeOpen:-1;else if(K==TEXT("s37_blur"))N=Wake?Wake->Blur:-1;
+   else if(K==TEXT("s37_ring"))N=P->PromptRing;else if(K==TEXT("s37_prompt_key"))N=P->PromptKey;else if(K==TEXT("s37_prompt_icon"))N=P->PromptIcon;
+   else if(K==TEXT("s37_body_view"))N=Wake?Wake->BodyInView:-1;else if(K==TEXT("s37_hands_view"))N=Wake?Wake->HandsInView:-1;
+   else if(K==TEXT("s37_wake_seconds"))N=Wake?Wake->WakeSeconds:-1;else if(K==TEXT("s37_phone"))N=Wake?Wake->PhoneHandled:-1;else if(K==TEXT("s37_holds"))N=Wake?Wake->Holds:-1;
+   else if(K==TEXT("s37_max_blur"))N=Wake?Wake->MaxBlur:-1;else if(K==TEXT("s37_speed_mul"))N=Wake?Wake->SpeedMul():-1;
+   else if(K==TEXT("s37_body_visible"))N=(P->GetMesh()->IsVisible()&&!P->GetMesh()->bOwnerNoSee)?1:0;
+   else if(K==TEXT("s37_body_down"))N=P->bBodyInView?1:0;
+   else if(K==TEXT("s37_max_walk"))N=P->GetCharacterMovement()->MaxWalkSpeed;else if(K==TEXT("s37_speed"))N=P->GetVelocity().Size2D();
+   else if(K==TEXT("s37_calm"))N=P->IsCalm()?1:0;else if(K==TEXT("s37_steps"))N=P->StepsTaken;else if(K==TEXT("s37_winded"))N=P->WindedCount;
+   else if(K==TEXT("s37_residents")){N=0;for(TActorIterator<AActor> It(W);It;++It)if(It->ActorHasTag(TEXT("S29Owned"))&&!It->ActorHasTag(TEXT("S29Encounter"))&&!It->ActorHasTag(TEXT("S29WindowResident"))&&(It->IsA<ASkeletalMeshActor>()||It->ActorHasTag(TEXT("S29Civilian")))&&!It->IsHidden())++N;}
+   else if(K==TEXT("s37_hidden_residents"))N=S?S->HiddenResidents:-1;
+   else if(K==TEXT("s37_joys"))N=S?S->JoysFound:-1;else if(K==TEXT("s37_smoked"))N=S&&S->bSmoked?1:0;else if(K==TEXT("s37_balcony"))N=S&&S->IsOnBalcony()?1:0;
+   else if(K==TEXT("s37_goal_icon"))N=S?S->GoalIcon:-1;
+   else if(K==TEXT("s37_voices"))N=Yard?Yard->SoundPoints:-1;else if(K==TEXT("s37_loops"))N=Yard?Yard->CountLoops():-1;else if(K==TEXT("s37_oneshots"))N=Yard?Yard->OneShots:-1;
+   else if(K==TEXT("s37_cats"))N=Yard?Yard->CountVisible(TEXT("S37Cat")):-1;else if(K==TEXT("s37_crows"))N=Yard?Yard->CountVisible(TEXT("S37Crow")):-1;
+   else if(K==TEXT("s37_cats_fled"))N=Yard?Yard->CatsFled:-1;else if(K==TEXT("s37_crows_flown"))N=Yard?Yard->CrowsFlown:-1;else if(K==TEXT("s37_dog_barks"))N=Yard?Yard->DogBarks:-1;
+   else if(K==TEXT("s37_alarm"))N=Yard?Yard->AlarmState:-1;else if(K==TEXT("s37_alarms_done"))N=Yard?Yard->AlarmsDone:-1;
+   else if(K==TEXT("s37_cars"))N=Yard?Yard->CarsSpawned:-1;else if(K==TEXT("s37_cars_done"))N=Yard?Yard->CarsDone:-1;
+   else if(K==TEXT("s37_figures"))N=Yard?Yard->FiguresSpawned:-1;else if(K==TEXT("s37_figures_done"))N=Yard?Yard->FiguresDone:-1;
+   else if(K==TEXT("s37_tv_windows"))N=Yard?Yard->TvWindows:-1;else if(K==TEXT("s37_lamp_drops"))N=Yard?Yard->LampDrops:-1;else if(K==TEXT("s37_inside"))N=Yard&&Yard->IsHeroInside()?1:0;
+   else if(K==TEXT("s37_hud_icons"))N=ADvorHUD::LastIcons;else if(K==TEXT("s37_hud_text"))N=ADvorHUD::LastMainText;else if(K==TEXT("s37_hud_speech"))N=ADvorHUD::LastSpeechText;
+   else if(K==TEXT("s37_blood_center"))N=ADvorHUD::MinSplatCenter;else if(K==TEXT("s37_blood_age"))N=P->MeleeKit?P->MeleeKit->SplatMaxAge:-1;
+   else if(K==TEXT("s37_blood_now"))N=P->MeleeKit?P->MeleeKit->Splats.Num():-1;
+   else if(K==TEXT("s37_blood_size")){N=0;if(P->MeleeKit)for(const auto& Spray:P->MeleeKit->Splats)N=FMath::Max(N,Spray.Size);}
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.3f expected %.3f..%.3f"),*K,N,X.A,X.B);
   }
 		else if(K.StartsWith(TEXT("story_"))){
    auto* S=P->Prologue.Get();float N=-1;

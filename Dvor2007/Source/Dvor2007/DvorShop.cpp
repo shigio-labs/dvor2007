@@ -42,7 +42,7 @@ FString UDvorShoppingComponent::Add(ADvorShopItem* I)
  if(Basket.Num()>=12){P->ShowHint(TEXT("Корзина полна. Подойди к кассе."),2);return TEXT("shop_full");}
  int32 Reserved=0;for(ADvorShopItem* B:Basket)if(B==I)++Reserved;
  if(I->Stock<=Reserved){P->ShowHint(TEXT("Больше на полке нет."),2);return TEXT("shop_sold_out");}
- Basket.Add(I);P->ShowHint(I->ProductName+TEXT(" — в корзине. X — убрать последний товар."),2.5f);return TEXT("shop_add");
+ Basket.Add(I);P->ShowHint(I->ProductName+TEXT(" — в корзине."),2.5f);return TEXT("shop_add");
 }
 void UDvorShoppingComponent::RemoveLast()
 {
@@ -74,13 +74,13 @@ void UDvorShoppingComponent::TickComponent(float Dt,ELevelTick Type,FActorCompon
  const bool WasInside=bInside;
  bInside=L.X<-4950&&L.X>-5940&&L.Y>-3300&&L.Y<-1700&&L.Z<400;
  if(bInside&&!WasInside){++Visits;if(P->Prologue)P->Prologue->OnShopEntry();}
- if(bInside&&!bVisited){bVisited=true;P->ShowHint(TEXT("Сиксеновочка. E — выбрать товар на полке. Оплата — у кассирши."),6);}
+ if(bInside&&!bVisited){bVisited=true;P->ShowLegend(5.f);}
  ReceiptTime=FMath::Max(0.f,ReceiptTime-Dt);
  auto* PC=Cast<APlayerController>(P->GetController());
  if(PC&&!P->IsLying()&&!P->IsInCar()&&P->CombatHealth>0){
   if(PC->WasInputKeyJustPressed(EKeys::X))RemoveLast();
   if(PC->WasInputKeyJustPressed(EKeys::H)){
-   for(FName Id:{FName(TEXT("bread")),FName(TEXT("milk")),FName(TEXT("apple"))})if(Inventory.FindRef(Id)>0&&P->CombatHealth<100){--Inventory.FindOrAdd(Id);P->CombatHealth=FMath::Min(100.f,P->CombatHealth+20);P->ShowHint(TEXT("Перекусил. Здоровье +20."),2);break;}
+   for(FName Id:{FName(TEXT("bread")),FName(TEXT("milk")),FName(TEXT("apple"))})if(Inventory.FindRef(Id)>0&&P->CombatHealth<100){--Inventory.FindOrAdd(Id);P->CombatHealth=FMath::Min(100.f,P->CombatHealth+20);P->ShowHint(TEXT("Перекусил. Полегчало."),2);break;}
   }
  }
  if(Receipts>0&&!bReturnedHome&&L.Z>680&&L.Z<950&&L.X>310&&L.X<800&&L.Y>-5075&&L.Y<-4400){bReturnedHome=true;P->ShowHint(TEXT("Покупки дома."),4);}
@@ -287,7 +287,7 @@ FString ADvorShopTill::Interact(ADvorCharacter* P)
   const TCHAR* Lines[]={TEXT("Саша: «Если погреться — можно и без покупки. Только дверь прикрой»."),TEXT("Саша: «Это не список должников. Афишу рисую. Группа пока ещё без названия»."),TEXT("Саша: «На диске третий трек послушай. Секунд двадцать потерпи — дальше хороший»."),TEXT("Саша: «Чай налить? Сахар в банке из-под кофе. Да, у нас всё сложно»." )};
   P->ShowHint(Lines[ConversationIndex++%UE_ARRAY_COUNT(Lines)],6);return TEXT("shop_empty");
  }
- if(S->Total()>S->Wallet){P->ShowHint(TEXT("Не хватает денег. X — вернуть последний товар."),3);return TEXT("shop_no_money");}
+ if(S->Total()>S->Wallet){P->ShowHint(TEXT("Не хватает денег."),3);return TEXT("shop_no_money");}
  if(P->HeldProp||P->StrikeTime>=0||(P->Hands&&P->Hands->IsBusy())){P->ShowHint(TEXT("Освободи руки для оплаты."),2);return TEXT("shop_hands_busy");}
  Customer=P;S->bCheckout=true;GreetingLeft=0;
  // Preserve the authored hand motion. Each product gets one complete checkout cycle.

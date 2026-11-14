@@ -368,16 +368,27 @@ FString UDvorMeleeKit::HintLine() const
  if(const ADvorCharacter* C=Owner())if(C->bHasWeapon)S+=TEXT("  ·  4 — АКМ");
  return S;
 }
-FString UDvorMeleeKit::PromptLine() const
+int32 UDvorMeleeKit::FinisherPrompt() const
 {
  if(IsArmed()&&FinT<0&&bHasKnife)if(ADvorEnemy* E=FindFinisherTarget())
  {
   const ADvorCharacter* C=Owner();
-  if(E->IsStunned())return FString(TEXT("Открылся!  F — зарезать"));
-  if(C&&E->IsUnawareOf(C->GetActorLocation()))return FString(TEXT("Не видит.  F — зарезать со спины"));
-  return FString(TEXT("F — зарезать"));
+  if(E->IsStunned())return 2;
+  if(C&&E->IsUnawareOf(C->GetActorLocation()))return 3;
+  return 1;
  }
- return FString();
+ return 0;
+}
+FString UDvorMeleeKit::PromptLine() const
+{
+ // the text stays for the automation; the HUD draws the F key cap (FinisherPrompt)
+ switch(FinisherPrompt())
+ {
+ case 2:return FString(TEXT("Открылся!  F — зарезать"));
+ case 3:return FString(TEXT("Не видит.  F — зарезать со спины"));
+ case 1:return FString(TEXT("F — зарезать"));
+ default:return FString();
+ }
 }
 
 void UDvorMeleeKit::TickKit(float Dt,APlayerController* PC,bool bActive)
@@ -385,8 +396,9 @@ void UDvorMeleeKit::TickKit(float Dt,APlayerController* PC,bool bActive)
  Time+=Dt;EnsureSounds();
  {const FString Ov=CVarKitRest.GetValueOnGameThread();if(Ov!=RestOverride){RestOverride=Ov;BuildMoves();}}   // review override changed: re-key the moves
  if(bHitStop&&FPlatformTime::Seconds()>=HitStopEnd){UGameplayStatics::SetGlobalTimeDilation(this,1.f);bHitStop=false;}
- ScreenBlood=FMath::Max(0.f,ScreenBlood-Dt*.32f);ScreenFlash=FMath::Max(0.f,ScreenFlash-Dt*4.f);
- for(int32 I=Splats.Num()-1;I>=0;--I){Splats[I].Age+=Dt;if(Splats[I].Age>4.2f)Splats.RemoveAt(I);}
+ ScreenBlood=FMath::Max(0.f,ScreenBlood-Dt*.5f);ScreenFlash=FMath::Max(0.f,ScreenFlash-Dt*4.f);
+ // stage 37: a spray on the screen is gone in SplatLife seconds
+ for(int32 I=Splats.Num()-1;I>=0;--I){Splats[I].Age+=Dt;SplatMaxAge=FMath::Max(SplatMaxAge,Splats[I].Age);if(Splats[I].Age>SplatLife)Splats.RemoveAt(I);}
  for(auto It=RecentHit.CreateIterator();It;++It)if(!It.Key().IsValid()||Time-It.Value()>2.f)It.RemoveCurrent();
  if(!bActive){MoveT=-1;MoveId=-1;bCharging=false;FinT=-1;LegMesh->SetVisibility(false);KnifeMesh->SetVisibility(false);Shown=EDvorKitWeapon::None;bWasInactive=true;return;}
  if(bWasInactive){bWasInactive=false;EquipT=0.f;}   // stage 35: comes back up from below (after a smoke / a bottle / a cutscene)
@@ -627,12 +639,13 @@ void UDvorMeleeKit::AddScreenSplat(float Strength,int32 Count)
  for(int32 N=0;N<Count;++N)
  {
   FScreenSplat S;S.Seed=FMath::Rand();S.Strength=Strength;
-  // Mostly on the edges and corners, never over the crosshair.
-  const int32 Side=FMath::RandRange(0,3);const float Along=FMath::FRandRange(.05f,.95f),In=FMath::FRandRange(-.04f,.10f);
-  S.Pos=Side==0?FVector2D(In,Along):Side==1?FVector2D(1.f-In,Along):Side==2?FVector2D(Along,In):FVector2D(Along,1.f-In);
-  S.Size=FMath::FRandRange(.10f,.19f)*(.75f+.5f*Strength);
-  if(Splats.Num()>=7)Splats.RemoveAt(0);
-  Splats.Add(S);
+  // Stage 37: a small spray of drops in a narrow band along an edge (more often the sides and the corners); the HUD keeps
+  // every drop out of the middle of the frame.
+  const int32 Side=FMath::RandRange(0,5)%4;const float Along=FMath::FRandRange(.04f,.96f),In=FMath::FRandRange(.012f,.065f);
+  S.Pos=Side==0?FVector2D(In,Along):Side==1?FVector2D(1.f-In,Along):Side==2?FVector2D(Along,In*1.4f):FVector2D(Along,1.f-In*1.4f);
+  S.Size=FMath::FRandRange(.028f,.05f)*(.8f+.4f*Strength);
+  if(Splats.Num()>=10)Splats.RemoveAt(0);
+  Splats.Add(S);++SplatsAdded;
  }
 }
 

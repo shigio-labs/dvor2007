@@ -34,6 +34,12 @@ ADvorKnockable::ADvorKnockable()
 	Tags.Add(TEXT("DvorKnockable"));
 }
 
+AActor* ADvorKnockable::GetSourceActor() const
+{
+	const UStaticMeshComponent* Src = Source.Get();
+	return Src ? Src->GetOwner() : nullptr;
+}
+
 void ADvorKnockable::SetupFrom(UStaticMeshComponent* Src, float MassKg)
 {
 	if (!Src || !Src->GetStaticMesh()) return;

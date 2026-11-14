@@ -1,0 +1,58 @@
+# s37 hud: the objective at the top of the screen in four variants (dvor.hud.objective 0..3) and the legend of keys.
+# Run with -DvorStory -DvorQuickWake (the old two-second get-up, then the peaceful chapter as usual).
+warm
+press;E
+release;E
+wait_stand
+sleep;;1.4
+expect;story_stage;1;1
+# the fridge, then straight to the balcony for the last cigarette
+tp;770;1000;-4790;-90
+aim;S10_Fridge_Door
+tap;E;0;0;0;door
+sleep;;1.2
+expect;story_stage;17;17
+tp;770;498;-4438;90
+sleep;;0.5
+expect;s37_balcony;1;1
+tap;C;0;0;0;start
+sleep;;14.6
+expect;s37_smoked;1;1
+expect;story_stage;2;2
+# in the yard, on the way to the shop
+tp;150;300;-4250;180
+look;;172;-3
+cmd;dvor.hud.objective 0
+sleep;;0.5
+expect;s37_hud_text;1;1
+shot;s37h_01_objective_text;0.0
+cmd;dvor.hud.objective 1
+sleep;;7.0
+expect;s37_hud_text;0;0
+shot;s37h_02_objective_icon;0.0
+cmd;dvor.hud.objective 2
+sleep;;0.4
+expect;s37_hud_text;0;0
+shot;s37h_03_objective_arrow;0.0
+look;;118;-2
+sleep;;0.4
+shot;s37h_04_objective_mark;0.0
+cmd;dvor.hud.objective 3
+sleep;;0.4
+expect;s37_hud_text;0;0
+shot;s37h_05_objective_none;0.0
+cmd;dvor.hud.objective 1
+# the legend of keys: pictures only
+press;Tab
+sleep;;0.6
+expect;s37_hud_icons;10;40
+shot;s37h_06_legend;0.0
+release;Tab
+sleep;;0.4
+# the warm bonnet: a small joy of the yard
+tp;150;110;-4130;90
+aim;S16G_Car_passat_b3style
+sleep;;0.3
+log;hood_focus
+shot;s37h_07_warm_car_cat;0.0
+end

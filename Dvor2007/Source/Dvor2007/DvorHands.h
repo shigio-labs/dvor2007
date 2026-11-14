@@ -84,6 +84,15 @@ public:
 	/** Story-owned first-person hands; positions/rotations use the same grip frame as the melee kit. */
 	void SetStoryPose(const FVector& R,const FQuat& RQ,const FVector& L,const FQuat& LQ,float RCurl,float LCurl,float Weight=1.f,float Lean=0.f);
 	void ClearStoryPose() { bStoryPose=false; CombatPoseWeight=1.f; }
+	/** Stage 37: orientation for SetStoryPose from where the fingers point and where the palm faces (camera space).
+	 *  The thumb side is N x F for the right hand and F x N for the left one (see InitRig). */
+	static FQuat StoryQuat(bool bRight, const FVector& Fingers, const FVector& PalmNormal)
+	{
+		const FVector F = Fingers.GetSafeNormal();
+		const FVector N = (PalmNormal - F * (PalmNormal | F)).GetSafeNormal();
+		const FVector A = bRight ? FVector::CrossProduct(N, F) : FVector::CrossProduct(F, N);
+		return FRotationMatrix::MakeFromXY(A, bRight ? -N : N).ToQuat();
+	}
 	float StoryHandTargetError=0.f;
 
 	/** Test metrics (reset per action). */

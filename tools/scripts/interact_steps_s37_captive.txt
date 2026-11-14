@@ -1,0 +1,22 @@
+# s37 captive hud: rocking the chair is a bright pendulum on a coloured arc with the A and D key caps - no words.
+# Run with -DvorStory -DvorStoryJump=captive
+warm
+press;E
+release;E
+sleep;;14.2
+expect;story_stage;10;10
+expect;s37_hud_text;0;0
+expect;s37_hud_icons;2;12
+shot;s37c_01_pendulum_rest;0.0
+tap;D
+sleep;;0.3
+shot;s37c_02_pendulum_push;0.0
+sleep;;0.33
+tap;A
+sleep;;0.45
+shot;s37c_03_pendulum_swing;0.0
+sleep;;0.23
+tap;D
+sleep;;0.5
+shot;s37c_04_pendulum_far;0.0
+end

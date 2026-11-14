@@ -1,0 +1,99 @@
+# s37 wake: «Тяжёлое пробуждение» - dark screen, eyes, lying with own body in the frame, the phone, sitting up, rubbing the face,
+# standing up, then control coming back gradually. Run with -DvorStory (no jump, no quick wake).
+# phases: 1 dark, 2 eyes, 3 lying, 4 phone, 5 sit up, 6 sitting, 7 rub, 8 ready, 9 stand up, 10 groggy, 11 done
+# icons: 43 key E, 22 eye, 24 phone, 23 arrow up
+warm
+sleep;;3.6
+expect;s37_phase;1;1
+expect;lying;;;;1
+expect;s37_eye;0;0.01
+expect;s37_prompt_key;43;43
+expect;s37_prompt_icon;22;22
+expect;s37_hud_text;0;0
+expect;s37_hud_icons;2;4
+shot;s37w_01_dark_prompt;0.0
+# hold E: the ring fills, the eyes start to open
+press;E
+sleep;;0.45
+expect;s37_ring;0.3;0.95
+shot;s37w_02_dark_ring;0.0
+wait_s37;eyes;2;0;5;E
+sleep;;2.3
+expect;s37_eye;0.2;0.8
+shot;s37w_03_eyes_half;0.0
+wait_s37;lying;3;0;12
+sleep;;1.2
+expect;s37_eye;0.9;1
+expect;s37_blur;0.3;0.6
+expect;s37_prompt_icon;24;24
+shot;s37w_04_lying;0.0
+# look down at the own body: the mouse is heavy and late
+look;;0;-30
+sleep;;1.6
+shot;s37w_05_lying_body;0.0
+look;;-40;10
+sleep;;1.6
+shot;s37w_06_lying_room;0.0
+# shut the phone up
+wait_s37;phone;4;1;5;E
+sleep;;1.0
+shot;s37w_07_phone_hand;0.0
+sleep;;0.7
+expect;s37_phone;1;1
+wait_s37;lying_again;3;1;6
+sleep;;0.8
+expect;s37_prompt_icon;23;23
+# sit up: hold E
+wait_s37;situp;5;1;6;E
+sleep;;1.2
+shot;s37w_08_sitting_up_a;0.0
+sleep;;1.3
+shot;s37w_09_sitting_up_b;0.0
+wait_s37;sitting;6;0;14
+sleep;;0.5
+shot;s37w_10_sitting_knees;0.0
+wait_s37;rub;7;1;5
+sleep;;0.6
+shot;s37w_11_rub_start;0.0
+sleep;;0.9
+shot;s37w_12_rub_face;0.0
+wait_s37;ready;8;1;8
+sleep;;0.6
+expect;s37_prompt_icon;23;23
+shot;s37w_13_ready;0.0
+look;;55;20
+sleep;;1.5
+shot;s37w_14_ready_look_room;0.0
+# stand up
+wait_s37;standup;9;1;5;E
+sleep;;1.3
+shot;s37w_15_standing_up;0.0
+wait_s37;groggy;10;0;8
+wait_stand
+expect;s37_body_view;4;300
+expect;s37_hands_view;1;300
+expect;s37_phone;1;1
+expect;s37_holds;4;8
+expect;s37_wake_seconds;18;60
+expect;s37_max_blur;0.9;1
+expect;s37_speed_mul;0.4;0.75
+expect;s37_body_visible;1;1
+sleep;;1.2
+expect;story_stage;1;1
+shot;s37w_16_stood;0.0
+# the hero sees his own legs
+look;;0;-72
+sleep;;0.5
+expect;s37_body_down;1;1
+shot;s37w_17_own_legs;0.0
+look;;0;-35
+sleep;;0.4
+shot;s37w_18_look_down_35;0.0
+look;;-45;0
+sleep;;10.5
+expect;s37_phase;11;11
+expect;s37_speed_mul;1;1
+expect;s37_max_walk;205;225
+expect;s37_hud_text;0;0
+shot;s37w_19_room_after;0.0
+end
