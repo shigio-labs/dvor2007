@@ -241,6 +241,10 @@ public:
  // Stage 35 gunplay
  float GunBloom=0.f,GunRecoilLeft=0.f,AdsW=0.f,GunFlash=0.f,GunBob=0.f,HeadMarkerTime=0.f;
  FVector2D GunSway=FVector2D::ZeroVector,GunSwayV=FVector2D::ZeroVector,GunLook=FVector2D::ZeroVector;
+ // stage 41: the rifle is raised into the view when it is taken (0..1), and what the reload shows: 0..1 while the
+ // rifle is held tilted for it (automation reads both)
+ float GunEquipT=1.f,GunReloadWork=0.f;
+ bool bGunWasShown=false;
  int32 Headshots=0,GunHits=0,GunKills=0,BulletMarks=0;
  bool bAds=false;
  float CurrentSpreadDeg() const;

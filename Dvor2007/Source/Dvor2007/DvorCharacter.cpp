@@ -38,6 +38,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "Engine/TargetPoint.h"
 #include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+
+static TAutoConsoleVariable<int32> CVarGunAnim(TEXT("dvor.gun.anim"), 1, TEXT("Stage 41: 1 = the rifle is raised into the view when taken and reloaded as a motion (held tilted, the left hand to the magazine and to the bolt), 0 = the old way (appears in place, dips below the frame to reload)."));
 #include "InputKeyEventArgs.h"
 #include "DvorKnockable.h"
 #include "DvorOpening.h"
@@ -1499,12 +1502,56 @@ void ADvorCharacter::TickPresentation(float Dt)
   GunBob+=H*(Speed/100.f)*1.7f;
  }
  const FVector HipL(40,13,-18),AdsL(30,0,-12.7f);   // aimed: the rear sight sits just under the view axis
- const float Lower=(ReloadT>0?FMath::Sin(PI*FMath::Clamp(ReloadT/2.1f,0.f,1.f)):0.f);
+ const bool bGunAnim=CVarGunAnim.GetValueOnGameThread()>0;
+ // stage 41: the rifle comes up into the view when it is taken (it used to appear in place)
+ if(Show&&!bGunWasShown)GunEquipT=0.f;
+ bGunWasShown=Show;GunEquipT=FMath::Min(1.f,GunEquipT+Dt/.32f);
+ const float EquipUp=bGunAnim?FMath::InterpEaseOut(0.f,1.f,GunEquipT,2.4f):1.f;
+ const float RelP=ReloadT>0?1.f-FMath::Clamp(ReloadT/2.1f,0.f,1.f):-1.f;   // 0..1 through the reload
+ const float Lower=(ReloadT>0&&!bGunAnim?FMath::Sin(PI*FMath::Clamp(ReloadT/2.1f,0.f,1.f)):0.f);   // the old reload: a dip below the frame
+ // stage 41, the reload as a motion: the rifle is held tilted for the whole of it (muzzle up and to the left, rolled),
+ // kicks when the magazine comes out, when the new one goes in and when the bolt is racked and let go
+ auto GunSm=[](float X){X=FMath::Clamp(X,0.f,1.f);return X*X*(3.f-2.f*X);};
+ auto GunJolt=[](float P,float At,float W){const float B=(P-At)/W;return (B>=0.f&&B<1.f)?FMath::Sin(PI*B)*(1.f-B):0.f;};
+ const float Work=(bGunAnim&&RelP>=0.f)?GunSm(RelP/.12f)*GunSm((1.f-RelP)/.16f):0.f;
+ GunReloadWork=Work;
+ const float JOut=Work>0.f?GunJolt(RelP,.215f,.10f):0.f,JIn=Work>0.f?GunJolt(RelP,.635f,.10f):0.f,JRack=Work>0.f?GunJolt(RelP,.775f,.07f):0.f,JFree=Work>0.f?GunJolt(RelP,.835f,.08f):0.f;
+ // (the rifle is lifted a little, so the fore-end and the left hand on it are inside the frame: the first layout kept it
+ // low and the hand worked below the edge - nothing to see for a second; while the hand is away the rifle sags a little)
+ const float Sag=Work>0.f?FMath::Sin(PI*FMath::Clamp((RelP-.24f)/.36f,0.f,1.f)):0.f;
+ const FVector RelL=FVector(-3.f,-2.f,2.f)*Work+FVector(-.6f*JIn-2.4f*JRack+1.2f*JFree,0.f,-1.8f*JOut+1.5f*JIn-1.3f*Sag);
+ const FRotator RelR(18.f*Work-4.f*JOut+3.5f*JIn+2.5f*JRack-2.f*Sag,-8.f*Work,-28.f*Work+3.f*Sag);
  const float SwayK=1.f-.75f*AdsW,BobK=FMath::Clamp(GetVelocity().Size2D()/430.f,0.f,1.2f)*(1.f-.8f*AdsW);
  // on a sprint the rifle is carried low and across the body
- const FVector GunL=FMath::Lerp(HipL,AdsL,AdsW)+FVector(-Recoil*(4.f-2.2f*AdsW),GunSway.X*.22f*SwayK+FMath::Sin(GunBob)*.55f*BobK,-Lower*18.f-GunSway.Y*.18f*SwayK-FMath::Abs(FMath::Cos(GunBob))*.5f*BobK)+FVector(-5.f,-4.f,-7.f)*SprintCarryW;
- const FRotator GunR(Recoil*(4.f-2.5f*AdsW)-Lower*20.f+GunSway.Y*SwayK-16.f*SprintCarryW,GunSway.X*SwayK-28.f*SprintCarryW,GunSway.X*.5f*SwayK+10.f*SprintCarryW);
- if(Hands)Hands->SetWeaponPose(Show,Recoil,ReloadT>0,GunL-HipL-FVector(-Recoil*4.f,0,-Lower*18.f));
+ const FVector GunL=FMath::Lerp(HipL,AdsL,AdsW)+FVector(-Recoil*(4.f-2.2f*AdsW),GunSway.X*.22f*SwayK+FMath::Sin(GunBob)*.55f*BobK,-Lower*18.f-GunSway.Y*.18f*SwayK-FMath::Abs(FMath::Cos(GunBob))*.5f*BobK)+FVector(-5.f,-4.f,-7.f)*SprintCarryW
+  +RelL+FVector(-6.f,3.f,-26.f)*(1.f-EquipUp);
+ const FRotator GunR(Recoil*(4.f-2.5f*AdsW)-Lower*20.f+GunSway.Y*SwayK-16.f*SprintCarryW+RelR.Pitch-42.f*(1.f-EquipUp),GunSway.X*SwayK-28.f*SprintCarryW+RelR.Yaw+10.f*(1.f-EquipUp),GunSway.X*.5f*SwayK+10.f*SprintCarryW+RelR.Roll);
+ if(Hands)
+ {
+  Hands->SetWeaponPose(Show,Recoil,ReloadT>0&&!bGunAnim,GunL-HipL-FVector(-Recoil*4.f,0,-Lower*18.f));
+  // stage 41: while the rifle is being raised or reloaded the hands hold it exactly - the right one on the grip of the
+  // turned rifle, the left one on the fore-end or on its own way: down to the magazine, away below the frame for the
+  // new one, back, over the top to the bolt handle, back to the fore-end (points in the rifle's own space, cm)
+  const FQuat GQ=FQuat(GunR);
+  const FVector GripR=GunL+GQ.RotateVector(FVector(-16.f,2.f,-8.f));
+  FVector LeftCam=GunL+GQ.RotateVector(FVector(16.f,0.f,-5.f));float LeftRoll=0.f,LeftCurl=.65f;
+  if(Work>0.f)
+  {
+   struct FRelKey{float P;bool bCam;FVector V;};
+   static const FRelKey K[]={{0.f,false,FVector(16,0,-5)},{.11f,false,FVector(7,-1,-15)},{.22f,false,FVector(9,-2,-24)},{.33f,true,FVector(24,-10,-46)},
+    {.50f,true,FVector(22,-8,-48)},{.59f,false,FVector(9,-2,-24)},{.65f,false,FVector(7,-1,-15)},{.74f,false,FVector(10,4,9)},{.80f,false,FVector(3,4,9)},
+    {.85f,false,FVector(10,4,9)},{1.f,false,FVector(16,0,-5)}};
+   const int32 N=UE_ARRAY_COUNT(K);
+   auto At=[&](int32 I)->FVector{I=FMath::Clamp(I,0,N-1);return K[I].bCam?K[I].V:GunL+GQ.RotateVector(K[I].V);};
+   auto Tan=[&](int32 J)->FVector{return (J<=0||J>=N-1)?FVector::ZeroVector:(At(J+1)-At(J-1))/FMath::Max(1e-4f,K[J+1].P-K[J-1].P);};
+   int32 I=0;while(I<N-2&&RelP>K[I+1].P)++I;
+   const float D=FMath::Max(1e-4f,K[I+1].P-K[I].P),U=FMath::Clamp((RelP-K[I].P)/D,0.f,1.f),U2=U*U,U3=U2*U;
+   LeftCam=(2.f*U3-3.f*U2+1.f)*At(I)+(U3-2.f*U2+U)*D*Tan(I)+(-2.f*U3+3.f*U2)*At(I+1)+(U3-U2)*D*Tan(I+1);
+   LeftRoll=PI*GunSm((RelP-.67f)/.06f)*GunSm((.93f-RelP)/.07f);                       // the palm turned over the top of the rifle for the bolt
+   LeftCurl=FMath::Lerp(.65f,.95f,GunSm((RelP-.08f)/.05f)*GunSm((.68f-RelP)/.04f));   // closed around the magazine
+  }
+  Hands->SetWeaponHands(Show?FMath::Max(Work,1.f-EquipUp):0.f,GripR,LeftCam,GQ,LeftRoll,LeftCurl);
+ }
  if(WeaponView){WeaponView->SetVisibility(Show);WeaponView->SetRelativeLocationAndRotation(GunL,GunR);}
  const FVector MuzzleW=WeaponView?WeaponView->GetComponentTransform().TransformPosition(FVector(52.f,0.f,5.f)):Camera->GetComponentLocation();
  if(MuzzleLight){MuzzleLight->SetWorldLocation(MuzzleW);MuzzleLight->SetIntensity(Show?3800.f*GunFlash*GunFlash:0.f);}

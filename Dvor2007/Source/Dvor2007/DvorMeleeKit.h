@@ -88,6 +88,11 @@ public:
  /** Degrees the view narrows during the takedown (the character subtracts it from the field of view). */
  float FovZoom=0.f;
  float GuardW=0.f;
+ /** Stage 41, automation and report: swings shown by the keys laid out for the eye; for the last finished swing - the
+  *  seconds its weapon spent outside the frame and the share of the frame's width it covered during the hit window. */
+ int32 VisMoves=0;
+ float LastSwingOut=0.f,LastSwingSeen=0.f;
+ bool IsVisRunning() const { return VisId>=0; }
 
 private:
  struct FKey { float T; FVector L; FRotator R; };
@@ -151,5 +156,20 @@ private:
  double HitStopEnd=0.0; bool bHitStop=false;
  // final camera-space pose (for hands + hit tests)
  FVector CurL=FVector::ZeroVector; FRotator CurR=FRotator::ZeroRotator;
+ // Stage 41: what the player sees of a swing. The hits still run on Moves (SamplePose, CurL/CurR); this is a second set
+ // of keys laid out for the eye (DvorHeroMovesData.h): the weapon crosses the view side-on and stays in the frame. It
+ // plays on its own clock, so the follow-through can outlast the move, and a new swing starts from where the picture is.
+ struct FVisKey { float T; FVector L; FVector X; FVector Z; };
+ TArray<TArray<FVisKey>> Vis;
+ int32 VisId=-1; float VisT=0.f,ShowFade=1.f;
+ FVector VisStartL=FVector::ZeroVector,VisStartV=FVector::ZeroVector,VisStartX=FVector::ForwardVector,VisStartZ=FVector::UpVector;
+ FVector ShowL=FVector::ZeroVector,ShowV=FVector::ZeroVector,FadeL=FVector::ZeroVector; FRotator ShowR=FRotator::ZeroRotator; FQuat FadeQ=FQuat::Identity;
+ // the measure of the swing being shown: seconds out of the frame, the seen length summed over the hit window
+ int32 MeasId=-1; float MeasT=0.f,MeasOut=0.f,MeasSeen=0.f,MeasSeenT=0.f;
+ void BuildVis();
+ void StartVis(int32 Id);
+ bool SampleVis(int32 Id,float T,FVector& L,FQuat& Q) const;
+ void TickVis(float Dt);
+ void MeasureSwing(float Dt);
  FVector PrevTip=FVector::ZeroVector; bool bPrevTip=false;
 };

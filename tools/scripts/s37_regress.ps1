@@ -12,7 +12,9 @@
 # and the author's Telegram restarted). 15 GB lets it run when nothing else heavy is up; with a page file on D: it is always met.
 param([string[]]$Only=@(),[double]$NeedGb=0,[int]$WaitMin=240)
 function MemGb { [math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB,1) }
-function GameRuns { [bool](Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | ? { $_.CommandLine -match '-game' }) }
+# Stage 41: the author's own game counts too (he asked to stop while he plays): an online game shows by its anti-cheat
+# service or by its own process; with one of these up the list waits like it does for memory.
+function GameRuns { [bool](Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | ? { $_.CommandLine -match '-game' }) -or [bool](Get-Process | ? { $_.ProcessName -match '^(RainbowSix.*|BEService|EasyAntiCheat.*|vgc)$' }) }
 $R='D:\dvor2007_work\scripts\run_auto_s30.ps1'
 $S='D:\dvor2007_work\scripts'
 $fight='-DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup -DvorStoryAutoAim'
@@ -48,7 +50,8 @@ $list=@(
  @{n='slip';    e="-DvorSteps=`"$S\interact_steps_s36_slip.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='yarddeath';e="-DvorSteps=`"$S\interact_steps_s36_yarddeath.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard"}
+ @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard"},
+ @{n='heroanim';e="-DvorSteps=`"$S\interact_steps_s41_check.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }

@@ -81,6 +81,12 @@ public:
 	void SetGuard(bool On) { bGuard=On; }
 	void SetWeaponPose(bool On,float Recoil,bool Reload,const FVector& Offset=FVector::ZeroVector) { bWeaponPose=On;WeaponRecoil=Recoil;bReloadPose=Reload;WeaponOffset=Offset; }
 	FVector WeaponOffset=FVector::ZeroVector;
+	/** Stage 41: the rifle held exactly while it is raised or reloaded - where its grip and the left hand are (camera space),
+	 *  how it is turned, the left hand's roll (0 = under the rifle, PI = palm over it) and curl. W = 0: the old fixed poses. */
+	void SetWeaponHands(float W,const FVector& R,const FVector& L,const FQuat& Q,float LRoll,float LCurl) { WHandW=W;WHandR=R;WHandL=L;WHandQ=Q;WHandRoll=LRoll;WHandCurl=LCurl; }
+	float WHandW=0.f,WHandRoll=0.f,WHandCurl=.65f;
+	FVector WHandR=FVector::ZeroVector,WHandL=FVector::ZeroVector;
+	FQuat WHandQ=FQuat::Identity;
 	bool bWeaponPose=false,bReloadPose=false,bLeftPunch=false;
 	float WeaponRecoil=0.f,CombatPoseWeight=0.f;
 	float PunchT=-1.f;

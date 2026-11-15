@@ -1032,11 +1032,20 @@ void UDvorHandsComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
                     if(Owner->Combo%2)RP+=FVector(-3,2,2)*Turn;else LP+=FVector(-3,-2,2)*Turn;
                 }
                 if(bWeaponPose){RP=FVector(24-WeaponRecoil*3,15,-26)+WeaponOffset;LP=bReloadPose?FVector(35,-8,-35):FVector(56-WeaponRecoil*2,13,-23)+WeaponOffset;}
+                if(bWeaponPose&&WHandW>.001f){RP=FMath::Lerp(RP,WHandR,WHandW);LP=FMath::Lerp(LP,WHandL,WHandW);}   // stage 41: on the raised / reloaded rifle exactly
                 if(Knife){RP=DvorPropMotion::KnifeHand(Owner->FinisherTime);LP=FVector(40,-13,-8);}
                 FPose PR=MakePose(RP,FVector(0,0,1),FVector(0,-1,0),1.12f,1.12f,1.f,bMetaArms?2:0);
                 FPose PL=MakePose(LP,FVector(0,0,1),FVector(0,1,0),1.12f,1.12f,1.f,bMetaArms?2:0);
                 if(Punch){const float Turn=FMath::Clamp(((Owner->Combo%2?LP:RP).X-29.f)/36.f,0.f,1.f);if(Owner->Combo%2)PL.Rot=FQuat(FVector::ForwardVector,FMath::DegreesToRadians(-50.f*Turn))*PL.Rot;else PR.Rot=FQuat(FVector::ForwardVector,FMath::DegreesToRadians(50.f*Turn))*PR.Rot;}
-                if(bWeaponPose){PR=MakePose(RP,FVector(0,0,1),FVector(0,-1,0),.65f,.80f,.5f);PL=MakePose(LP,FVector(0,1,0),FVector(0,0,1),.65f,.7f,.45f);}
+                if(bWeaponPose)
+                {
+                    // stage 41: the hands turn with the rifle; on the reload the left one closes around the magazine and goes palm-down over the bolt
+                    const bool Exact=WHandW>.001f;
+                    const FQuat Q=Exact?FQuat::Slerp(FQuat::Identity,WHandQ,WHandW):FQuat::Identity;
+                    const float A=Exact?WHandRoll:0.f,Cl=Exact?WHandCurl:.65f,Ca=FMath::Cos(A),Sa=FMath::Sin(A);
+                    PR=MakePose(RP,Q.RotateVector(FVector(0,0,1)),Q.RotateVector(FVector(0,-1,0)),.65f,.80f,.5f);
+                    PL=MakePose(LP,Q.RotateVector(FVector(0,Ca,Sa)),Q.RotateVector(FVector(0,-Sa,Ca)),Cl,Cl+.05f,.45f);
+                }
                 int32 AncR=A_Hand,AncL=A_Hand;
                 if(Grip&&bMetaArms){
                     // Stage 36: the handle lies obliquely across the palm, the fingers wrap it joint by joint, the thumb closes over.

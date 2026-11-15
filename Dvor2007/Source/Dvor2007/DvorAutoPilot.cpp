@@ -1360,6 +1360,8 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("gun_kills"))N=P->GunKills;else if(K==TEXT("gun_spread"))N=P->CurrentSpreadDeg();else if(K==TEXT("gun_ads"))N=P->AdsW;
    else if(K==TEXT("gun_bloom"))N=P->GunBloom;else if(K==TEXT("gun_ammo"))N=P->Ammo;else if(K==TEXT("gun_reserve"))N=P->ReserveAmmo;
    else if(K==TEXT("gun_marks"))N=P->BulletMarks;else if(K==TEXT("gun_equipped"))N=P->bWeaponEquipped?1:0;else if(K==TEXT("gun_reload"))N=P->ReloadT;
+   else if(K==TEXT("gun_equip_t"))N=P->GunEquipT;else if(K==TEXT("gun_reload_work"))N=P->GunReloadWork;   // stage 41
+   else if(K==TEXT("gun_view_z"))N=P->WeaponView?P->WeaponView->GetRelativeLocation().Z:-999.f;else if(K==TEXT("gun_view_roll"))N=P->WeaponView?P->WeaponView->GetRelativeRotation().Roll:-999.f;
    else if(K==TEXT("gun_fov"))N=P->Camera?P->Camera->FieldOfView:-1;
    else if(K==TEXT("gun_casings"))N=P->CasingsOut;else if(K==TEXT("gun_punch"))N=P->GunPunch;
    else if(K==TEXT("gun_slides"))N=P->Slides;else if(K==TEXT("gun_tackles"))N=P->SlideTackles;else if(K==TEXT("gun_sliding"))N=P->IsSliding()?1:0;
@@ -1390,6 +1392,15 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("combat_held")){N=0;for(TActorIterator<ADvorEnemy> It(W);It;++It)if(It->IsHeld())++N;}
    else if(K==TEXT("combat_max_flinch")){N=0;for(TActorIterator<ADvorEnemy> It(W);It;++It)N=FMath::Max(N,It->MaxFlinch);}
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f kit=%s"),*K,N,X.A,X.B,P->MeleeKit?*P->MeleeKit->LastEvent:TEXT("-"));
+  }
+		else if(K.StartsWith(TEXT("kitvis_"))){
+   // stage 41: the picture of the hero's swings - how many were shown by the new keys, and for the last finished swing
+   // the seconds the weapon was out of the frame and the share of the frame's width it covered during the hit window
+   float N=-1.f;const UDvorMeleeKit* Kit=P->MeleeKit;
+   if(K==TEXT("kitvis_swings"))N=Kit?Kit->VisMoves:-1;else if(K==TEXT("kitvis_out"))N=Kit?Kit->LastSwingOut:-1;
+   else if(K==TEXT("kitvis_seen"))N=Kit?Kit->LastSwingSeen:-1;else if(K==TEXT("kitvis_running"))N=Kit&&Kit->IsVisRunning()?1:0;
+   else if(K==TEXT("kitvis_hits"))N=Kit?Kit->Hits:-1;
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.3f expected %.3f..%.3f kit=%s"),*K,N,X.A,X.B,Kit?*Kit->LastEvent:TEXT("-"));
   }
 		else if(K.StartsWith(TEXT("gore_"))){
    // stage 35: persistent corpses / blood
