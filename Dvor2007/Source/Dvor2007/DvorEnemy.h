@@ -74,7 +74,37 @@ public:
  bool bHeld=false;
  bool IsKawaiiFriend() const { return !IsDown()&&CombatState==TEXT("friend"); }
  float MaxFlinch=0.f;
+ // ---------------------------------------------------------------- stage 39: movement the feet can follow
+ /** The species' measured walk and run loops (null: the old single walk clip is used). */
+ const struct FDvorLocoSet* Loco=nullptr;
+ FVector ActualVel=FVector::ZeroVector;
+ float YawRate=0.f,LeanTilt=0.f,Frenzy=0.f,ReachA=0.f,LookA=0.f;
+ /** Foot-slide meter: how far a toe that stands on the ground travels over it. 0 = the foot is planted. */
+ float SlideDist=0.f,PlantTime=0.f,SlideMoveTime=0.f,SlideTravel=0.f;
+ /** The same while the body goes straight at an even pace (a standing foot pivots whenever the body turns). */
+ float SteadyDist=0.f,SteadyPlant=0.f,SteadyTime=0.f,SteadyTravel=0.f;
+ float GetSlide() const { return PlantTime>.05f?SlideDist/PlantTime:0.f; }                      // cm/s
+ float GetSlideSpeed() const { return SlideMoveTime>.05f?SlideTravel/SlideMoveTime:0.f; }     // cm/s of the body meanwhile
+ float GetSteadySlide() const { return SteadyPlant>.05f?SteadyDist/SteadyPlant:0.f; }
+ float GetSteadySpeed() const { return SteadyTime>.05f?SteadyTravel/SteadyTime:0.f; }
+ void ResetSlide(){SlideDist=PlantTime=SlideMoveTime=SlideTravel=SteadyDist=SteadyPlant=SteadyTime=SteadyTravel=0.f;}
+ /** Test drive: round a closed track of way points at a fixed speed, the body turned by FaceOffset from the way it goes
+  *  (0 runs forward, 90 steps sideways, 180 backs away). No fighting meanwhile. */
+ void Drive(const TArray<FVector>& Track,int32 First,float Speed,float FaceOffsetDeg);
+ void StopDrive(){bDrive=false;}
+ bool IsDriven() const { return bDrive; }
+ int32 GetDriveIndex() const { return DriveIdx; }
 protected:
+ bool bDrive=false,bToeValid=false,bLocoFrame=false;
+ TArray<FVector> DriveTrack;int32 DriveIdx=0;
+ FVector ToePrev[2]={FVector::ZeroVector,FVector::ZeroVector};
+ float DriveSpeed=0.f,DriveFace=0.f,ToeLow[2]={1e6f,1e6f},AnkleLow[2]={1e6f,1e6f},ToeLowT[2]={0.f,0.f},FloorPrev=0.f,MeterYaw=0.f,MeterSpeed=0.f,SteadyT=0.f;
+ float LookWant=0.f,ReachWant=0.f,FrenzyWant=.2f,SnapYaw=0.f,SnapT=0.f;
+ void TickSlide(float Dt,bool bMeasure);
+ void TickDrive(float Dt);
+ void TickFeet();
+ void TurnTo(float WantYaw,float Dt,float MaxRate);
+ void AnimateMovementOld(float Dt,const FVector& Facing);
  float AttackT=-1.f,CoolT=0.f,StaggerT=0.f,LostT=0.f;
  bool Alert=false,Delivered=false;
  float AttackDuration=1.2f;

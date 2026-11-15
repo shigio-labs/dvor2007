@@ -1,0 +1,22 @@
+# s39 fight look: the captors come at the hero in the flat (new locomotion layer): frames from his eyes and from the side.
+# Run with the fight flags of the regression list
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;8.6
+shot;s39f_01;0.0
+sleep;;0.5
+shot;s39f_02;0.0
+sleep;;0.5
+shot;s39f_03;0.0
+sleep;;0.6
+shot;s39f_04;0.0
+sleep;;0.7
+shot;s39f_05;0.0
+sleep;;0.8
+shot;s39f_06;0.0
+cmd;dvor.anim.report
+enemy_log
+end

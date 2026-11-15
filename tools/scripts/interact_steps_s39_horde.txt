@@ -1,0 +1,25 @@
+# s39 horde look: the first wave of the yard horde runs at the hero (the real chase, not the test circuit); frames from a
+# camera beside him and the foot-slide report. Run with -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+sleep;;3.6
+worldcam;1.5;900;-4150;260;
+shot;s39h_1;0.0
+sleep;;0.9
+shot;s39h_2;0.0
+sleep;;0.9
+shot;s39h_3;0.0
+sleep;;0.9
+shot;s39h_4;0.0
+sleep;;0.9
+shot;s39h_5;0.0
+sleep;;0.9
+shot;s39h_6;0.0
+cmd;dvor.anim.report
+enemy_log
+view_player
+end

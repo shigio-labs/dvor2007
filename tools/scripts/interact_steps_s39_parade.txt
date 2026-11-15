@@ -1,0 +1,83 @@
+# s39 parade: one furry of every species runs a circuit on the road along the house at fixed speeds; the foot-slide meter is read
+# for the old animation (dvor.anim.loco 0: one walk clip at any speed) and for the new locomotion layer.
+# Run with -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3450;-90
+look;;-90;-4
+sleep;;1.0
+# ---------- before: the old single walk clip
+cmd;dvor.anim.loco 0
+cmd;dvor.anim.parade 330 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+shot;s39p_old_chase;0.0
+expect;anim_steady:parade;60;400
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 150 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 700 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 120 90 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 160 180 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+cmd;dvor.anim.report
+# ---------- after: the locomotion layer
+cmd;dvor.anim.loco 1
+cmd;dvor.anim.parade 330 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+expect;anim_steady:parade;0;35
+expect;anim_slide:parade;0;70
+shot;s39p_new_chase;0.0
+expect;anim_n:parade;5;7
+expect;anim_sets:parade;7;7
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 150 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+expect;anim_steady:parade;0;30
+expect;anim_slide:parade;0;45
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 700 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+# the 14 m lane is too short for a steady stretch at this speed every time: no reading (-1) is accepted
+expect;anim_steady:parade;-1;30
+expect;anim_slide:parade;0;120
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 120 90 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+expect;anim_steady:parade;0;30
+expect;anim_slide:parade;0;45
+cmd;dvor.anim.report
+cmd;dvor.anim.parade 160 180 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;9.0
+expect;anim_steady:parade;0;30
+expect;anim_slide:parade;0;45
+cmd;dvor.anim.report
+end

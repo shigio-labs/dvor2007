@@ -40,6 +40,29 @@ public:
  void ClearTurns(){Turns.Reset();}
  /** Last evaluated component-space hand positions (for props that must follow the hand). */
  FVector HandCS[2]={FVector::ZeroVector,FVector::ZeroVector};
+
+ // ---------------------------------------------------------------- stage 39: the locomotion layer
+ /** Gives the body its measured walk and run loops (FDvorLoco::Get) and the standing loop they fade into.
+  *  The seed spreads the bodies of a crowd over the stride so nobody steps in time with his neighbour. */
+ void SetLocomotion(const struct FDvorLocoSet* Set,UAnimSequence* Idle,int32 Seed);
+ /** Call every tick while the body should move by itself: ground velocity in mesh space (x = left, y = forward, cm/s).
+  *  The layer takes over from the clip players with a crossfade; any PlayClip() hands the body back to them. */
+ void DriveLocomotion(const FVector2D& MeshVel,float Blend=.22f){bLoco=LocoSet!=nullptr;LocoVel=MeshVel;LocoBlend=Blend;}
+ bool IsLocomotion() const {return bLoco;}
+ const struct FDvorLocoSet* LocoSet=nullptr;
+ UPROPERTY(Transient) TObjectPtr<UAnimSequence> LocoIdle;
+ bool bLoco=false;FVector2D LocoVel=FVector2D::ZeroVector;float LocoBlend=.22f;int32 LocoSeed=0;
+ /** Shaping by the owner: side tilt into a turn (degrees, + = to the left), frenzy 0..1 (loose arms, harder lean),
+  *  arms going for a point (component space) and the ground under each foot against the body's own floor (cm, 0 left 1 right). */
+ float LocoTilt=0.f,LocoFrenzy=0.f,LocoReachAlpha=0.f;FVector LocoReach=FVector::ZeroVector;float LocoGround[2]={0.f,0.f};
+ /** Head follows a point while chasing; a staged LookAlpha wins over it. */
+ FVector ChaseLook=FVector::ZeroVector;float ChaseLookAlpha=0.f;
+ /** Read back (last evaluated frame): stride play rate, stride length scale, share of the run 0..1, share of moving 0..1,
+  *  the speed at which the blended loops do not slide, the stride phase 0..1 (0 = left foot lands). */
+ float LocoRate=1.f,LocoStride=1.f,LocoGait=0.f,LocoMove=0.f,LocoNatural=0.f,LocoPhase=0.f,LocoWeight=0.f;
+ /** Foot lock: the pace trim that keeps the standing feet in place, how many times a foot was planted and how many times
+  *  the lock had to let go because the leg would have been pulled too far. */
+ float LocoTrim=1.f;int32 LocoLocks=0,LocoBreaks=0;
 protected:
  virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
  virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* Proxy) override;

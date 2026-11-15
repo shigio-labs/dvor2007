@@ -1,4 +1,4 @@
-# Stage 37 regression: the scenarios of the new opening (stages 37, 37b, 37c) + the whole stage 36 list (17 scenarios).
+﻿# Stage 37 regression: the scenarios of the new opening (stages 37, 37b, 37c) + the whole stage 36 list (17 scenarios).
 # Stage 38 added two: "tied" (the hero tied to the chair, the whole talk of the captors, the ropes left on the floor) and
 # "stake" (the chair leg driven into the head of the furry on the landing below). Stage 38b: "syringe" (the doctor holds
 # the syringe in his paw; close frames of it).
@@ -46,7 +46,8 @@ $list=@(
  @{n='stairs';  e="-DvorSteps=`"$S\interact_steps_s36_stairs.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
  @{n='yard';    e="-DvorSteps=`"$S\interact_steps_s36_yard.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='slip';    e="-DvorSteps=`"$S\interact_steps_s36_slip.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='yarddeath';e="-DvorSteps=`"$S\interact_steps_s36_yarddeath.txt`" -DvorStory -DvorStoryJump=yard"}
+ @{n='yarddeath';e="-DvorSteps=`"$S\interact_steps_s36_yarddeath.txt`" -DvorStory -DvorStoryJump=yard"},
+ @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }

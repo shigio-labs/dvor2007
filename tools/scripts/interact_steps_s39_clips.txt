@@ -1,0 +1,295 @@
+# s39 clips: a fixed camera across the near lane of the circuit; one furry at a time passes it at the chase speed, first with
+# the old single clip, then with the new layer. 40 frames in slow motion each (assembled by s39_clips.py). Run with -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3250;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.anim.loco 0
+cmd;dvor.anim.parade 330 0 1400 510 280 bear
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_bear;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_bear_0_01;0.0
+shot;s39c_bear_0_02;0.0
+shot;s39c_bear_0_03;0.0
+shot;s39c_bear_0_04;0.0
+shot;s39c_bear_0_05;0.0
+shot;s39c_bear_0_06;0.0
+shot;s39c_bear_0_07;0.0
+shot;s39c_bear_0_08;0.0
+shot;s39c_bear_0_09;0.0
+shot;s39c_bear_0_10;0.0
+shot;s39c_bear_0_11;0.0
+shot;s39c_bear_0_12;0.0
+shot;s39c_bear_0_13;0.0
+shot;s39c_bear_0_14;0.0
+shot;s39c_bear_0_15;0.0
+shot;s39c_bear_0_16;0.0
+shot;s39c_bear_0_17;0.0
+shot;s39c_bear_0_18;0.0
+shot;s39c_bear_0_19;0.0
+shot;s39c_bear_0_20;0.0
+shot;s39c_bear_0_21;0.0
+shot;s39c_bear_0_22;0.0
+shot;s39c_bear_0_23;0.0
+shot;s39c_bear_0_24;0.0
+shot;s39c_bear_0_25;0.0
+shot;s39c_bear_0_26;0.0
+shot;s39c_bear_0_27;0.0
+shot;s39c_bear_0_28;0.0
+shot;s39c_bear_0_29;0.0
+shot;s39c_bear_0_30;0.0
+shot;s39c_bear_0_31;0.0
+shot;s39c_bear_0_32;0.0
+shot;s39c_bear_0_33;0.0
+shot;s39c_bear_0_34;0.0
+shot;s39c_bear_0_35;0.0
+shot;s39c_bear_0_36;0.0
+shot;s39c_bear_0_37;0.0
+shot;s39c_bear_0_38;0.0
+shot;s39c_bear_0_39;0.0
+shot;s39c_bear_0_40;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.loco 1
+cmd;dvor.anim.parade 330 0 1400 510 280 bear
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_bear;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_bear_1_01;0.0
+shot;s39c_bear_1_02;0.0
+shot;s39c_bear_1_03;0.0
+shot;s39c_bear_1_04;0.0
+shot;s39c_bear_1_05;0.0
+shot;s39c_bear_1_06;0.0
+shot;s39c_bear_1_07;0.0
+shot;s39c_bear_1_08;0.0
+shot;s39c_bear_1_09;0.0
+shot;s39c_bear_1_10;0.0
+shot;s39c_bear_1_11;0.0
+shot;s39c_bear_1_12;0.0
+shot;s39c_bear_1_13;0.0
+shot;s39c_bear_1_14;0.0
+shot;s39c_bear_1_15;0.0
+shot;s39c_bear_1_16;0.0
+shot;s39c_bear_1_17;0.0
+shot;s39c_bear_1_18;0.0
+shot;s39c_bear_1_19;0.0
+shot;s39c_bear_1_20;0.0
+shot;s39c_bear_1_21;0.0
+shot;s39c_bear_1_22;0.0
+shot;s39c_bear_1_23;0.0
+shot;s39c_bear_1_24;0.0
+shot;s39c_bear_1_25;0.0
+shot;s39c_bear_1_26;0.0
+shot;s39c_bear_1_27;0.0
+shot;s39c_bear_1_28;0.0
+shot;s39c_bear_1_29;0.0
+shot;s39c_bear_1_30;0.0
+shot;s39c_bear_1_31;0.0
+shot;s39c_bear_1_32;0.0
+shot;s39c_bear_1_33;0.0
+shot;s39c_bear_1_34;0.0
+shot;s39c_bear_1_35;0.0
+shot;s39c_bear_1_36;0.0
+shot;s39c_bear_1_37;0.0
+shot;s39c_bear_1_38;0.0
+shot;s39c_bear_1_39;0.0
+shot;s39c_bear_1_40;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.loco 0
+cmd;dvor.anim.parade 330 0 1400 510 280 fox
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_fox;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_fox_0_01;0.0
+shot;s39c_fox_0_02;0.0
+shot;s39c_fox_0_03;0.0
+shot;s39c_fox_0_04;0.0
+shot;s39c_fox_0_05;0.0
+shot;s39c_fox_0_06;0.0
+shot;s39c_fox_0_07;0.0
+shot;s39c_fox_0_08;0.0
+shot;s39c_fox_0_09;0.0
+shot;s39c_fox_0_10;0.0
+shot;s39c_fox_0_11;0.0
+shot;s39c_fox_0_12;0.0
+shot;s39c_fox_0_13;0.0
+shot;s39c_fox_0_14;0.0
+shot;s39c_fox_0_15;0.0
+shot;s39c_fox_0_16;0.0
+shot;s39c_fox_0_17;0.0
+shot;s39c_fox_0_18;0.0
+shot;s39c_fox_0_19;0.0
+shot;s39c_fox_0_20;0.0
+shot;s39c_fox_0_21;0.0
+shot;s39c_fox_0_22;0.0
+shot;s39c_fox_0_23;0.0
+shot;s39c_fox_0_24;0.0
+shot;s39c_fox_0_25;0.0
+shot;s39c_fox_0_26;0.0
+shot;s39c_fox_0_27;0.0
+shot;s39c_fox_0_28;0.0
+shot;s39c_fox_0_29;0.0
+shot;s39c_fox_0_30;0.0
+shot;s39c_fox_0_31;0.0
+shot;s39c_fox_0_32;0.0
+shot;s39c_fox_0_33;0.0
+shot;s39c_fox_0_34;0.0
+shot;s39c_fox_0_35;0.0
+shot;s39c_fox_0_36;0.0
+shot;s39c_fox_0_37;0.0
+shot;s39c_fox_0_38;0.0
+shot;s39c_fox_0_39;0.0
+shot;s39c_fox_0_40;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.loco 1
+cmd;dvor.anim.parade 330 0 1400 510 280 fox
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_fox;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_fox_1_01;0.0
+shot;s39c_fox_1_02;0.0
+shot;s39c_fox_1_03;0.0
+shot;s39c_fox_1_04;0.0
+shot;s39c_fox_1_05;0.0
+shot;s39c_fox_1_06;0.0
+shot;s39c_fox_1_07;0.0
+shot;s39c_fox_1_08;0.0
+shot;s39c_fox_1_09;0.0
+shot;s39c_fox_1_10;0.0
+shot;s39c_fox_1_11;0.0
+shot;s39c_fox_1_12;0.0
+shot;s39c_fox_1_13;0.0
+shot;s39c_fox_1_14;0.0
+shot;s39c_fox_1_15;0.0
+shot;s39c_fox_1_16;0.0
+shot;s39c_fox_1_17;0.0
+shot;s39c_fox_1_18;0.0
+shot;s39c_fox_1_19;0.0
+shot;s39c_fox_1_20;0.0
+shot;s39c_fox_1_21;0.0
+shot;s39c_fox_1_22;0.0
+shot;s39c_fox_1_23;0.0
+shot;s39c_fox_1_24;0.0
+shot;s39c_fox_1_25;0.0
+shot;s39c_fox_1_26;0.0
+shot;s39c_fox_1_27;0.0
+shot;s39c_fox_1_28;0.0
+shot;s39c_fox_1_29;0.0
+shot;s39c_fox_1_30;0.0
+shot;s39c_fox_1_31;0.0
+shot;s39c_fox_1_32;0.0
+shot;s39c_fox_1_33;0.0
+shot;s39c_fox_1_34;0.0
+shot;s39c_fox_1_35;0.0
+shot;s39c_fox_1_36;0.0
+shot;s39c_fox_1_37;0.0
+shot;s39c_fox_1_38;0.0
+shot;s39c_fox_1_39;0.0
+shot;s39c_fox_1_40;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.loco 0
+cmd;dvor.anim.parade 330 0 1400 510 280 cat
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_cat;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_cat_0_01;0.0
+shot;s39c_cat_0_02;0.0
+shot;s39c_cat_0_03;0.0
+shot;s39c_cat_0_04;0.0
+shot;s39c_cat_0_05;0.0
+shot;s39c_cat_0_06;0.0
+shot;s39c_cat_0_07;0.0
+shot;s39c_cat_0_08;0.0
+shot;s39c_cat_0_09;0.0
+shot;s39c_cat_0_10;0.0
+shot;s39c_cat_0_11;0.0
+shot;s39c_cat_0_12;0.0
+shot;s39c_cat_0_13;0.0
+shot;s39c_cat_0_14;0.0
+shot;s39c_cat_0_15;0.0
+shot;s39c_cat_0_16;0.0
+shot;s39c_cat_0_17;0.0
+shot;s39c_cat_0_18;0.0
+shot;s39c_cat_0_19;0.0
+shot;s39c_cat_0_20;0.0
+shot;s39c_cat_0_21;0.0
+shot;s39c_cat_0_22;0.0
+shot;s39c_cat_0_23;0.0
+shot;s39c_cat_0_24;0.0
+shot;s39c_cat_0_25;0.0
+shot;s39c_cat_0_26;0.0
+shot;s39c_cat_0_27;0.0
+shot;s39c_cat_0_28;0.0
+shot;s39c_cat_0_29;0.0
+shot;s39c_cat_0_30;0.0
+shot;s39c_cat_0_31;0.0
+shot;s39c_cat_0_32;0.0
+shot;s39c_cat_0_33;0.0
+shot;s39c_cat_0_34;0.0
+shot;s39c_cat_0_35;0.0
+shot;s39c_cat_0_36;0.0
+shot;s39c_cat_0_37;0.0
+shot;s39c_cat_0_38;0.0
+shot;s39c_cat_0_39;0.0
+shot;s39c_cat_0_40;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.loco 1
+cmd;dvor.anim.parade 330 0 1400 510 280 cat
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_cat;640;-3760;50
+cmd;dvor.time 0.35
+shot;s39c_cat_1_01;0.0
+shot;s39c_cat_1_02;0.0
+shot;s39c_cat_1_03;0.0
+shot;s39c_cat_1_04;0.0
+shot;s39c_cat_1_05;0.0
+shot;s39c_cat_1_06;0.0
+shot;s39c_cat_1_07;0.0
+shot;s39c_cat_1_08;0.0
+shot;s39c_cat_1_09;0.0
+shot;s39c_cat_1_10;0.0
+shot;s39c_cat_1_11;0.0
+shot;s39c_cat_1_12;0.0
+shot;s39c_cat_1_13;0.0
+shot;s39c_cat_1_14;0.0
+shot;s39c_cat_1_15;0.0
+shot;s39c_cat_1_16;0.0
+shot;s39c_cat_1_17;0.0
+shot;s39c_cat_1_18;0.0
+shot;s39c_cat_1_19;0.0
+shot;s39c_cat_1_20;0.0
+shot;s39c_cat_1_21;0.0
+shot;s39c_cat_1_22;0.0
+shot;s39c_cat_1_23;0.0
+shot;s39c_cat_1_24;0.0
+shot;s39c_cat_1_25;0.0
+shot;s39c_cat_1_26;0.0
+shot;s39c_cat_1_27;0.0
+shot;s39c_cat_1_28;0.0
+shot;s39c_cat_1_29;0.0
+shot;s39c_cat_1_30;0.0
+shot;s39c_cat_1_31;0.0
+shot;s39c_cat_1_32;0.0
+shot;s39c_cat_1_33;0.0
+shot;s39c_cat_1_34;0.0
+shot;s39c_cat_1_35;0.0
+shot;s39c_cat_1_36;0.0
+shot;s39c_cat_1_37;0.0
+shot;s39c_cat_1_38;0.0
+shot;s39c_cat_1_39;0.0
+shot;s39c_cat_1_40;0.0
+cmd;dvor.time 1
+view_player
+end

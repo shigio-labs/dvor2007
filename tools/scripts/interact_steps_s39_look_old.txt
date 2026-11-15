@@ -1,0 +1,176 @@
+# s39 look (before): the same side views with the old single walk clip (dvor.anim.loco 0), for the report pairs.
+# Run with -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3450;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.anim.loco 0
+cmd;dvor.anim.parade 330 0 1400 310 280
+sleep;;6.0
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_chase_fox_1;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_chase_fox_2;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_chase_fox_3;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_chase_fox_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_chase_bear_1;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_chase_bear_2;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_chase_bear_3;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_chase_bear_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_chase_hyena_1;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_chase_hyena_2;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_chase_hyena_3;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_chase_hyena_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_chase_cat_1;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_chase_cat_2;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_chase_cat_3;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_chase_cat_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_skunk 50
+shot;s39o_chase_skunk_1;0.0
+worldcam;1.5;0;460;-25;@Parade_skunk 50
+shot;s39o_chase_skunk_2;0.0
+worldcam;1.5;0;460;-25;@Parade_skunk 50
+shot;s39o_chase_skunk_3;0.0
+worldcam;1.5;0;460;-25;@Parade_skunk 50
+shot;s39o_chase_skunk_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_hare 50
+shot;s39o_chase_hare_1;0.0
+worldcam;1.5;0;460;-25;@Parade_hare 50
+shot;s39o_chase_hare_2;0.0
+worldcam;1.5;0;460;-25;@Parade_hare 50
+shot;s39o_chase_hare_3;0.0
+worldcam;1.5;0;460;-25;@Parade_hare 50
+shot;s39o_chase_hare_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_raccoon 50
+shot;s39o_chase_raccoon_1;0.0
+worldcam;1.5;0;460;-25;@Parade_raccoon 50
+shot;s39o_chase_raccoon_2;0.0
+worldcam;1.5;0;460;-25;@Parade_raccoon 50
+shot;s39o_chase_raccoon_3;0.0
+worldcam;1.5;0;460;-25;@Parade_raccoon 50
+shot;s39o_chase_raccoon_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.anim.parade 150 0 1400 310 280
+sleep;;5.0
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_walk_fox_1;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_walk_fox_2;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_walk_fox_3;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_walk_fox_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_walk_bear_1;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_walk_bear_2;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_walk_bear_3;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_walk_bear_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.anim.parade 620 0 1400 310 280
+sleep;;5.0
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_charge_fox_1;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_charge_fox_2;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_charge_fox_3;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_charge_fox_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_charge_bear_1;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_charge_bear_2;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_charge_bear_3;0.0
+worldcam;1.5;0;460;-25;@Parade_bear 50
+shot;s39o_charge_bear_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_charge_hyena_1;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_charge_hyena_2;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_charge_hyena_3;0.0
+worldcam;1.5;0;460;-25;@Parade_hyena 50
+shot;s39o_charge_hyena_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.anim.parade 120 90 1400 310 280
+sleep;;5.0
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_side_fox_1;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_side_fox_2;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_side_fox_3;0.0
+worldcam;1.5;0;460;-25;@Parade_fox 50
+shot;s39o_side_fox_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+cmd;dvor.time 0.12
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_side_cat_1;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_side_cat_2;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_side_cat_3;0.0
+worldcam;1.5;0;460;-25;@Parade_cat 50
+shot;s39o_side_cat_4;0.0
+cmd;dvor.time 1
+sleep;;0.9
+view_player
+end

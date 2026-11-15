@@ -1315,6 +1315,12 @@ void ADvorAutoPilot::TickInteract(float RealDt)
         Log(FString::Printf(TEXT("enemy %s state=%s pos=%s speed=%.1f rate=%.2f hipMax=%.1f switches=%d paths=%d special=%d throws=%d calls=%d dodge=%d buff=%.1f hp=%.0f hits=%d"),*It->GetActorNameOrLabel(),*It->CombatState,*It->GetActorLocation().ToString(),It->ActualSpeed,It->AnimationRate,It->MaxMeshOffset,It->LocomotionChanges,It->PathQueries,It->Specials,It->Projectiles,It->Calls,It->Dodges,It->BuffRemaining,It->Health,It->HitsGiven));
       NextWp();return;
     }
+    if(X.Op==TEXT("wait_near")){
+      // stage 39 (review clips): wait until the actor tagged S is within C cm of the point A,B (20 s at most)
+      bool bNear=false;const FName WantTag(*X.S);
+      for(TActorIterator<AActor> It(W);It;++It)if(It->ActorHasTag(WantTag)){bNear=FVector::Dist2D(It->GetActorLocation(),FVector(X.A,X.B,0))<=FMath::Max(10.f,X.C);break;}
+      if(bNear||StepT>20.f)NextWp();return;
+    }
     if(X.Op==TEXT("enemy_alert")){
       if(auto* E=Cast<ADvorEnemy>(DvorFindLabel(W,X.S)))E->AlertAt(P->GetActorLocation());NextWp();return;
     }
@@ -1760,6 +1766,27 @@ void ADvorAutoPilot::TickInteract(float RealDt)
             ADvorEnemy* E=Cast<ADvorEnemy>(DvorFindLabel(W,Arg));
             float N=!E?-1:(K==TEXT("enemy_health")?E->Health:(K==TEXT("enemy_down")?(E->IsDown()?1:0):E->HitsGiven));
             D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f"),*K,N,X.A,X.B);b=E&&N>=X.A&&N<=X.B;
+        }
+        else if(K==TEXT("anim_steady")||K==TEXT("anim_steady_ratio")){
+          // stage 39: foot slide while the body goes straight at an even pace
+          float Slide=0,Body=0;int32 Cnt=0;
+          for(TActorIterator<ADvorEnemy> It(W);It;++It){
+            if(It->IsDown()||(Arg==TEXT("parade")&&!It->ActorHasTag(TEXT("DvorParade")))||It->SteadyPlant<=.5f)continue;
+            Slide+=It->GetSteadySlide();Body+=It->GetSteadySpeed();++Cnt;
+          }
+          const float N=K==TEXT("anim_steady")?(Cnt?Slide/Cnt:-1.f):(Body>1.f?100.f*Slide/Body:-1.f);
+          b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f (enemies %d, body %.0f cm/s, slide %.1f cm/s)"),*K,N,X.A,X.B,Cnt,Cnt?Body/Cnt:0.f,Cnt?Slide/Cnt:0.f);
+        }
+        else if(K==TEXT("anim_slide")||K==TEXT("anim_ratio")||K==TEXT("anim_n")||K==TEXT("anim_sets")){
+          // stage 39: the foot-slide meter over every furry that has been moving (Arg "parade": the review line only)
+          float Slide=0,Body=0;int32 Cnt=0,Sets=0;
+          for(TActorIterator<ADvorEnemy> It(W);It;++It){
+            if(It->IsDown()||(Arg==TEXT("parade")&&!It->ActorHasTag(TEXT("DvorParade"))))continue;
+            if(It->Loco)++Sets;
+            if(It->PlantTime>.5f){Slide+=It->GetSlide();Body+=It->GetSlideSpeed();++Cnt;}
+          }
+          const float N=K==TEXT("anim_n")?Cnt:(K==TEXT("anim_sets")?Sets:(K==TEXT("anim_slide")?(Cnt?Slide/Cnt:-1.f):(Body>1.f?100.f*Slide/Body:-1.f)));
+          b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f (enemies %d, body %.0f cm/s, slide %.1f cm/s)"),*K,N,X.A,X.B,Cnt,Cnt?Body/Cnt:0.f,Cnt?Slide/Cnt:0.f);
         }
         else if(K==TEXT("enemy_clear")){
           b=true;
