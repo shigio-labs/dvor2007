@@ -27,6 +27,12 @@ SURF = {
     'FloorTiles':   'dirty_floor_tiles_umsladeg_8k.zip',
     'ConcreteWall': 'precast_concrete_wall_vdqhbg0_8k.zip',
     'Asphalt':      'cracked_asphalt_sivodcfa_8k_exr.zip',
+    # the second wave (2026-11-15): 4K archives - the output is 4K anyway, and they download four times faster
+    'Ceiling':        'flaked_paint_ceiling_tl0kafpn_4k.zip',
+    'DecorWallpaper': 'old_decorative_wallpaper_uf2vbflaw_4k.zip',
+    'Linoleum':       'checkered_linoleum_tiles_tmjmagcg_4k.zip',
+    'Mud':            'muddy_ground_tkkncg0o_4k.zip',        # tried on the island of the yard and taken off: not in the project
+    'Leaves':         'moist_fallen_leaves_rmqlw0p0_4k.zip',
 }
 OK_EXT = ('.jpg', '.jpeg', '.png', '.exr', '.json')
 

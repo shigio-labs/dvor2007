@@ -2,7 +2,7 @@
 # colours and sizes without rebuilding the master (scan_mcp_material.py runs this file at its end).
 #   name -> (scan, scalar parameters, vector parameters)
 # The scans are 2 x 2 m, so TileCm stays 200 unless a pattern has to be scaled on purpose.
-import json
+import json, os
 import unreal
 
 EA = unreal.EditorAssetLibrary
@@ -35,8 +35,33 @@ INST = {
     'MI_Scan_AsphaltWalk':  ('Asphalt', {'TileCm': 170, 'Rot90': 1, 'FarStart': 500, 'FarRange': 1800, 'FarAmount': 0.6, 'FarScale': 0.23, 'MacroAmount': 0.22, 'MacroCm': 600, 'AOColor': 0.7,
                                          'Saturation': 0.45, 'NormalStrength': 1.3, 'WetResponse': 1.0, 'WetRoughness': 0.2, 'WetDarken': 0.6, 'WetByHeight': 0.25,
                                          'RoughMin': 0.3, 'RoughMax': 0.9, 'HeightCm': 2.0}, {'Tint': (1.2, 1.18, 1.16, 1), 'OffsetCm': (71, 39, 0, 0)}),
+    # ---------------- the second wave (2026-11-15)
+    # the stairwell ceilings: whitewash coming off in flakes. Dark and yellowish on purpose: the stairwell is lit by one
+    # bare lamp, and a light ceiling made the whole place twice brighter in the trial (see MI_Scan_PlasterWhite)
+    'MI_Scan_CeilingStair': ('Ceiling', {'TileCm': 220, 'FarAmount': 0.0, 'MacroAmount': 0.25, 'MacroCm': 450, 'Saturation': 0.7, 'AOColor': 0.7},
+                             {'Tint': (0.35, 0.315, 0.26, 1), 'OffsetCm': (37, 61, 0, 0)}),
+    # the bathroom ceiling: the same flaking whitewash, lighter and without the yellow of the stairwell (with the scan's
+    # own colour the small room came out more than twice darker than with the old white ceiling)
+    'MI_Scan_CeilingBath':  ('Ceiling', {'TileCm': 200, 'FarAmount': 0.0, 'MacroAmount': 0.15, 'MacroCm': 400, 'Saturation': 0.6, 'AOColor': 0.8},
+                             {'Tint': (1.4, 1.4, 1.34, 1), 'OffsetCm': (83, 17, 0, 0)}),
+    # kitchen walls: an old paper with an ochre flower ornament on linen; the scanned patch is 1 x 1 m. As scanned it is
+    # more than twice darker than the plain beige that hung here (the ornament is dense), and the kitchen went dim; the
+    # tint brings most of the light back (the linen ground ends near white, more is not possible)
+    'MI_Scan_KitchenWall':  ('DecorWallpaper', {'TileCm': 100, 'FarAmount': 0.0, 'MacroAmount': 0.10, 'MacroCm': 500, 'Saturation': 0.75}, {'Tint': (1.9, 1.85, 1.7, 1)}),
+    # kitchen floor: checkered linoleum tiles with a little shine left on them. The scanned squares are 17 cm; laid one and
+    # a half times larger they are the 25 cm tiles such kitchens had
+    'MI_Scan_Linoleum':     ('Linoleum', {'TileCm': 300, 'FarAmount': 0.0, 'MacroAmount': 0.12, 'MacroCm': 500, 'AOColor': 0.75, 'RoughMin': 0.25, 'RoughMax': 0.8},
+                             {'Tint': (1.0, 0.92, 0.84, 1)}),
+    # the soil beds by the shop street: wet fallen leaves. The scanned patch is only 36 cm; laid twice as large it still
+    # reads as leaves, and the cloud picture and the far layer break up the repeat
+    'MI_Scan_Leaves':       ('Leaves', {'TileCm': 72, 'FarStart': 350, 'FarRange': 1400, 'FarAmount': 0.55, 'FarScale': 0.31, 'MacroAmount': 0.35, 'MacroCm': 450, 'AOColor': 0.6,
+                                        'Saturation': 0.7, 'WetResponse': 0.7, 'WetRoughness': 0.3, 'WetDarken': 0.7, 'WetByHeight': 0.3, 'RoughMin': 0.35, 'RoughMax': 0.95},
+                             {'Tint': (1.5, 1.5, 1.6, 1)}),
     'MI_Scan_Concrete':     ('ConcreteWall', {'TileCm': 200, 'FarAmount': 0.3, 'MacroAmount': 0.15, 'MacroCm': 700, 'WetResponse': 0.4, 'WetRoughness': 0.3, 'WetDarken': 0.75}, {'Tint': (0.8, 0.8, 0.8, 1)}),
 }
+only = [n for n in os.environ.get('DVOR_SCAN_INST', '').split(',') if n]
+if only:
+    INST = {n: v for n, v in INST.items() if n in only}
 over = globals().pop('SCAN_INST_OVERRIDE', None)          # {name: (scan, scalars, vectors)} from a caller trying something out
 if over:
     INST.update(over)

@@ -1,0 +1,150 @@
+# Second wave of scans (2026-11-15): the same views of the kitchen, the hall, the ceilings, the stairwell ceilings, the soil
+# beds by the shop street and the island of the yard - taken before and after the scans are put on. Not a test (no expects).
+# Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+# ---------- first visit: let the textures of every place load (and the hero's first line leave the screen)
+tp;770;1000;-4800;0
+sleep;;4.0
+look;;0;-20
+sleep;;3.0
+look;;180;30
+sleep;;3.0
+look;;-90;-30
+sleep;;3.0
+look;;90;-30
+sleep;;3.0
+tp;770;600;-5018;180
+sleep;;2.0
+tp;150;600;-4800;90
+look;;90;40
+sleep;;2.0
+tp;100;-3290;-1410;180
+look;;180;-25
+sleep;;3.0
+tp;100;300;-3600;90
+look;;90;-20
+sleep;;3.0
+# ---------- the kitchen (x 806..1180, y -5132..-4492, floor 680)
+tp;770;1000;-4800;0
+sleep;;2.0
+look;;180;-8
+sleep;;2.5
+look;;-90;-8
+sleep;;2.5
+look;;0;-8
+sleep;;2.5
+look;;0;-8
+shot;scan2_k01_east;0.6
+look;;180;-8
+shot;scan2_k02_west;0.5
+look;;90;-8
+shot;scan2_k03_north;0.5
+look;;-90;-8
+shot;scan2_k04_south;0.5
+look;;-90;-60
+shot;scan2_k05_floor;0.5
+look;;0;55
+shot;scan2_k06_ceiling;0.5
+stream;kitchen
+worldcam;;1060;-4800;800;1171 -4800 800 60
+shot;scan2_k07_wall_detail;1.5
+view_player
+worldcam;;960;-4760;745;1040 -4680 681 55
+shot;scan2_k08_floor_detail;1.5
+view_player
+worldcam;;840;-5080;840;1150 -4560 700 75
+shot;scan2_k09_wide;1.5
+view_player
+# ---------- the hall (x 400..800, y -5116..-4920)
+tp;770;600;-5018;180
+sleep;;1.5
+look;;180;-8
+shot;scan2_h01_west;0.6
+look;;-90;-8
+shot;scan2_h02_south;0.5
+look;;180;-55
+shot;scan2_h03_floor;0.5
+look;;0;50
+shot;scan2_h04_ceiling;0.5
+worldcam;;500;-5010;800;500 -5107 800 60
+shot;scan2_h05_wall_detail;1.5
+view_player
+# ---------- the bedroom ceiling
+tp;770;600;-4720;0
+sleep;;1.5
+look;;0;50
+shot;scan2_b01_ceiling;0.6
+look;;-90;20
+shot;scan2_b02_ceiling_wall;0.5
+# ---------- the bathroom (x 860..1154, y -5380..-5132, ceiling 946)
+tp;770;1000;-5200;-90
+sleep;;2.0
+look;;-90;55
+shot;scan2_t01_bath_ceiling;0.6
+look;;-90;20
+shot;scan2_t02_bath_up;0.5
+look;;0;35
+shot;scan2_t03_bath_east;0.5
+look;;180;35
+shot;scan2_t04_bath_west;0.5
+stream;flat2
+# ---------- the stairwell: the cap over the top landing, the ceiling of the lobby
+tp;800;600;-5200;-90
+sleep;;1.5
+look;;-90;40
+shot;scan2_s01_stair_cap;0.6
+tp;150;600;-4800;90
+sleep;;1.5
+look;;90;45
+shot;scan2_s02_lobby_ceiling;0.6
+look;;-90;30
+shot;scan2_s03_lobby_ceiling_back;0.5
+# the stairwell from below: the undersides of the landings and of the flights
+tp;150;600;-4900;-90
+sleep;;1.5
+look;;-90;35
+shot;scan2_s04_soffit;0.6
+look;;-90;60
+shot;scan2_s05_soffit_up;0.5
+tp;350;600;-5540;90
+sleep;;1.5
+look;;90;35
+shot;scan2_s06_soffit_mid;0.6
+stream;stairs2
+# ---------- the yard: the soil beds by the shop street (the first x -3500..-3080, y -2140..-680), the island
+tp;100;-3290;-1410;180
+sleep;;3.0
+look;;180;-25
+shot;scan2_y01_bed;0.6
+look;;180;-60
+shot;scan2_y02_bed_down;0.5
+tp;100;-3290;-800;-90
+sleep;;1.5
+look;;-90;-20
+shot;scan2_y07_bed_along;0.6
+tp;100;-3580;-1410;0
+sleep;;1.5
+look;;0;-20
+shot;scan2_y08_bed_from_road;0.6
+worldcam;;-3120;-1500;40;-3250 -1400 3 55
+shot;scan2_y03_bed_low;1.5
+view_player
+tp;100;-3280;-2720;180
+sleep;;2.0
+look;;180;-30
+shot;scan2_y09_bed2;0.6
+tp;100;300;-3600;90
+sleep;;3.0
+look;;90;-20
+shot;scan2_y04_island;0.6
+look;;90;-60
+shot;scan2_y05_island_down;0.5
+worldcam;;300;-3500;40;380 -3380 3 55
+shot;scan2_y06_island_low;1.5
+view_player
+stream;yard2
+end

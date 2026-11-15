@@ -1,0 +1,35 @@
+# Second wave of scans: only the soil beds by the shop street (the first pick of a standing place was inside a thing, so the
+# beds are filmed again from places that are free). Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+tp;100;-3290;-1410;180
+look;;180;-25
+sleep;;4.0
+# ---------- the first bed (x -3500..-3080, y -2140..-680)
+tp;100;-3290;-1410;180
+sleep;;2.0
+look;;180;-25
+shot;scan2_y01_bed;0.6
+look;;180;-60
+shot;scan2_y02_bed_down;0.5
+tp;100;-3290;-800;-90
+sleep;;1.5
+look;;-90;-20
+shot;scan2_y07_bed_along;0.6
+tp;100;-3580;-1410;0
+sleep;;1.5
+look;;0;-20
+shot;scan2_y08_bed_from_road;0.6
+worldcam;;-3120;-1500;40;-3250 -1400 3 55
+shot;scan2_y03_bed_low;1.5
+view_player
+# ---------- the second bed (x -3500..-3060, y -3230..-2210)
+tp;100;-3280;-2720;180
+sleep;;2.0
+look;;180;-30
+shot;scan2_y09_bed2;0.6
+stream;yard_bed
+end

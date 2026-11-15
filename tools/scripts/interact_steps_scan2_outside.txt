@@ -1,0 +1,24 @@
+# Second wave of scans: does the kitchen wallpaper show on the OUTSIDE of the kitchen's window wall or of its east wall
+# (the wall boxes carry one material on all faces)? Looks at the outer side from the air by the window, from the yard and
+# from beyond the east wall. Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;6.0
+tp;770;1000;-4800;90
+sleep;;2.0
+worldcam;1.5;1000;-4330;830;1000 -4484 810 75
+shot;scan2o_01_from_air;2.0
+view_player
+worldcam;1.5;1180;-4400;850;1050 -4484 800 80
+shot;scan2o_02_window_side;2.0
+view_player
+worldcam;2.0;1000;-3900;170;1000 -4484 810 35
+shot;scan2o_03_from_yard;2.0
+view_player
+worldcam;1.0;1330;-4420;850;1182 -4750 800 70
+shot;scan2o_04_east_end;2.0
+view_player
+end

@@ -438,5 +438,205 @@
   "slot": 0,
   "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
   "new": "MI_Scan_Wallpaper"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_Stair_Cap",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_2x2p5_w0.MI_Op_white_plaster_rough_01_2x2p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_Lobby_Ceiling",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_2x2p5_w0.MI_Op_white_plaster_rough_01_2x2p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S25_SoilBed0",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Environment/S37C/MI_S37C_Ground_S25_SoilBed0.MI_S37C_Ground_S25_SoilBed0",
+  "new": "MI_Scan_Leaves"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S25_SoilBed1",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Environment/S37C/MI_S37C_Ground_S25_SoilBed1.MI_S37C_Ground_S25_SoilBed1",
+  "new": "MI_Scan_Leaves"
+ },
+ {
+  "level": "L_Flat",
+  "label": "Hall_Floor",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_linoleum_brown_4x2_w0.MI_Op_linoleum_brown_4x2_w0",
+  "new": "MI_Scan_WoodFloor"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Floor",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_S13_LinoleumK.MI_S13_LinoleumK",
+  "new": "MI_Scan_Linoleum"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Wall_E",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_YZ.M_S16K_WpBeige_YZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Wall_CorrBack",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Room/M_S16K_WpBeige.M_S16K_WpBeige",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_WinWall_L",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_WinWall_R",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Col_S7_KitchenPaint.MI_Col_S7_KitchenPaint",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_WinWall_B",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_WinWall_T",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Partition_A",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Partition_B",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_Partition_Top",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_XZ.M_S16K_WpBeige_XZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Flat",
+  "label": "K_WallW_Overlay",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/S19/M_S16K_WpBeige_YZ.M_S16K_WpBeige_YZ",
+  "new": "MI_Scan_KitchenWall"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_FlightA1_Soffit",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_1x1p5_w0.MI_Op_white_plaster_rough_01_1x1p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_FlightB1_Soffit",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_1x1p5_w0.MI_Op_white_plaster_rough_01_1x1p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_FlightA2_Soffit",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_1x1p5_w0.MI_Op_white_plaster_rough_01_1x1p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "Op_FlightB2_Soffit",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_Op_white_plaster_rough_01_1x1p5_w0.MI_Op_white_plaster_rough_01_1x1p5_w0",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S7_Underside_N680",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_S7_Ceil_2x0p5.MI_S7_Ceil_2x0p5",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S7_Underside_F540",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_S7_Ceil_2x0p5.MI_S7_Ceil_2x0p5",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S7_Underside_N400",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_S7_Ceil_2x0p5.MI_S7_Ceil_2x0p5",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Courtyard",
+  "label": "S7_Underside_F260",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Instances/MI_S7_Ceil_2x0p5.MI_S7_Ceil_2x0p5",
+  "new": "MI_Scan_CeilingStair"
+ },
+ {
+  "level": "L_Flat",
+  "label": "S9_Bath_Ceiling",
+  "comp": "StaticMeshComponent0",
+  "slot": 0,
+  "old": "/Game/Dvor2007/Materials/Room/M_S16K_CeilWhitewash.M_S16K_CeilWhitewash",
+  "new": "MI_Scan_CeilingBath"
  }
 ]

@@ -1,0 +1,38 @@
+# Second wave of scans, the places added on the way: the bathroom ceiling and the undersides of the stair flights and
+# landings. Filmed before they got the scan. Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+# ---------- first visit
+tp;770;1000;-5200;-90
+look;;-90;30
+sleep;;3.0
+tp;150;600;-4900;-90
+look;;-90;35
+sleep;;2.5
+# ---------- the bathroom (x 860..1154, y -5380..-5132, floor 680, ceiling 946)
+tp;770;1000;-5200;-90
+sleep;;1.5
+look;;-90;55
+shot;scan2_t01_bath_ceiling;0.6
+look;;-90;20
+shot;scan2_t02_bath_up;0.5
+look;;0;35
+shot;scan2_t03_bath_east;0.5
+look;;180;35
+shot;scan2_t04_bath_west;0.5
+# ---------- the stairwell from below: the undersides of the landings and of the flights
+tp;150;600;-4900;-90
+sleep;;1.5
+look;;-90;35
+shot;scan2_s04_soffit;0.6
+look;;-90;60
+shot;scan2_s05_soffit_up;0.5
+tp;350;600;-5540;90
+sleep;;1.5
+look;;90;35
+shot;scan2_s06_soffit_mid;0.6
+stream;more
+end

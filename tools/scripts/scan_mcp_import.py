@@ -12,7 +12,11 @@ EA = unreal.EditorAssetLibrary
 AT = unreal.AssetToolsHelpers.get_asset_tools()
 SRC = r'D:\dvor2007_work\megascans\ready'
 DST = '/Game/Dvor2007/Scans'
-KEYS = ['Wallpaper', 'WoodFloor', 'Plaster', 'FloorTiles', 'ConcreteWall', 'Asphalt']
+KEYS = ['Wallpaper', 'WoodFloor', 'Plaster', 'FloorTiles', 'ConcreteWall', 'Asphalt',
+        'Ceiling', 'DecorWallpaper', 'Linoleum', 'Leaves']        # the second line: the second wave
+# DVOR_SCAN_KEYS=Ceiling,Mud limits the import to those. The editor without a window cannot replace a picture that
+# already exists, so there only new keys are imported.
+KEYS = [k for k in os.environ.get('DVOR_SCAN_KEYS', '').split(',') if k] or KEYS
 res = {'errors': [], 'textures': {}}
 prep = json.load(open(os.path.join(SRC, 'scan_prep.json'), encoding='utf-8'))
 
@@ -75,8 +79,9 @@ for k in KEYS:
         tex = imp(p, DST + '/' + k)
         if tex:
             res['textures']['T_Scan_%s_%s' % (k, kind)] = setup(tex, kind, flip)
-tex = imp(os.path.join(SRC, 'Macro', 'T_Scan_Macro.png'), DST)
-if tex:
-    res['textures']['T_Scan_Macro'] = setup(tex, 'M')
+if not EA.does_asset_exist(DST + '/T_Scan_Macro'):
+    tex = imp(os.path.join(SRC, 'Macro', 'T_Scan_Macro.png'), DST)
+    if tex:
+        res['textures']['T_Scan_Macro'] = setup(tex, 'M')
 print('SCAN_IMPORT', json.dumps(res))
 result = res

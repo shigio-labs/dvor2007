@@ -34,6 +34,22 @@ def in_bedroom(a):
     return (o.x - e.x) >= 393.0 and (o.x + e.x) <= 806.5 and (o.y - e.y) >= -4937.0 and (o.y + e.y) <= -4483.0
 BY_LABEL[('L_Courtyard', 'Ground_Asphalt')] = 'MI_Scan_Asphalt'
 BY_LABEL[('L_Courtyard', 'S25_ReturnWalk')] = 'MI_Scan_AsphaltWalk'
+# ---------------- the second wave (2026-11-15): the kitchen and the hall of the flat, the stairwell ceilings, the soil beds
+# and the island of the yard. DVOR_SCAN_SKIP=MI_Scan_Mud leaves a rule out (and puts the old material back where that
+# instance already stands) - for trying a surface with and without its scan.
+BY_LABEL[('L_Flat', 'K_Floor')] = 'MI_Scan_Linoleum'
+BY_LABEL[('L_Flat', 'K_WinWall_R')] = 'MI_Scan_KitchenWall'
+BY_LABEL[('L_Flat', 'Hall_Floor')] = 'MI_Scan_WoodFloor'
+BY_LABEL[('L_Flat', 'S9_Bath_Ceiling')] = 'MI_Scan_CeilingBath'
+for lb2 in ('Op_Lobby_Ceiling', 'Op_Stair_Cap'):
+    BY_LABEL[('L_Courtyard', lb2)] = 'MI_Scan_CeilingStair'
+for lb2 in ('S25_SoilBed0', 'S25_SoilBed1'):
+    BY_LABEL[('L_Courtyard', lb2)] = 'MI_Scan_Leaves'
+# the island of the yard keeps its old surface: the mud scan was tried there (2026-11-15) and lost - the old picture has
+# green leaves in the mud and reads as a yard, the scan as bare grey dirt
+# the undersides of the stair landings and flights: the same whitewash as the ceilings of the stairwell
+BY_LABEL_RX = [('L_Courtyard', re.compile(r'^(S7_Underside_|Op_Flight[A-Za-z0-9]+_Soffit$)'), 'MI_Scan_CeilingStair')]
+SKIP = set(n for n in os.environ.get('DVOR_SCAN_SKIP', '').split(',') if n)
 # old material name -> instance (only in the yard level, which holds the stairwell)
 BY_OLD = [(re.compile(r'^MI_Col_S7_DadoBlue$'), 'MI_Scan_PlasterDado'),
           (re.compile(r'^MI_S7_Whitewash_'), 'MI_Scan_PlasterWhite'),
@@ -84,6 +100,11 @@ else:
             continue
         lb = a.get_actor_label()
         by_label = BY_LABEL.get((lv, lb))
+        if by_label is None:
+            for lv2, rx2, nm2 in BY_LABEL_RX:
+                if lv2 == lv and rx2.search(lb):
+                    by_label = nm2
+                    break
         for c in a.get_components_by_class(unreal.StaticMeshComponent):
             for i in range(c.get_num_materials()):
                 cur = c.get_material(i)
@@ -99,6 +120,21 @@ else:
                                 break
                     elif old_name.startswith('M_S16K_WpBeige') and not lb.startswith('K_') and in_bedroom(a):
                         target = WALL
+                    # the second wave: the kitchen walls
+                    elif old_name.startswith('M_S16K_WpBeige') and lb.startswith('K_'):
+                        target = 'MI_Scan_KitchenWall'
+                if target in SKIP:
+                    # a rule switched off: where its instance already stands, the recorded old material comes back
+                    key = (lv, lb, c.get_name(), i)
+                    if key in known and cur is not None and cur.get_name() == target:
+                        old = unreal.load_asset(known[key]['old']) if known[key]['old'] else None
+                        c.modify()
+                        c.set_material(i, old)
+                        touched[a.get_outermost().get_name()] = a.get_outermost()
+                        record.remove(known.pop(key))
+                        res['changed'] += 1
+                        res['skipped'] = res.get('skipped', 0) + 1
+                    target = None
                 if target is None:
                     continue
                 new = inst(target)
