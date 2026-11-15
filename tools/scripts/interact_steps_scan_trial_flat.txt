@@ -1,0 +1,23 @@
+# Scan trial: the bedroom only - the three views the report shows for a wallpaper variant. Same camera spots as
+# interact_steps_scan_trial.txt. Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;7.0
+tp;770;600;-4720;0
+look;;0;-20
+sleep;;1.5
+look;;180;-20
+sleep;;1.5
+look;;-90;-8
+shot;scan_f04_south;1.5
+tp;770;450;-4545;-45
+worldcam;;480;-4570;840;780 -4900 720 70
+shot;scan_f09_room_wide;2.0
+view_player
+worldcam;;610;-4850;800;610 -4919 800 60
+shot;scan_f10_wall_detail;2.0
+view_player
+end

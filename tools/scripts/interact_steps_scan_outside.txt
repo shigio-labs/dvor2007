@@ -1,0 +1,23 @@
+# Scan trial: does the bedroom wallpaper show on the OUTSIDE of the window wall (the wall boxes carry one material on all
+# faces)? Looks at the bedroom's outer wall from the balcony side and from the yard. Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;6.0
+tp;770;600;-4720;90
+sleep;;1.5
+worldcam;1.5;600;-4330;830;600 -4484 810 75
+shot;scano_01_from_air;2.0
+view_player
+worldcam;1.5;470;-4420;850;600 -4484 800 80
+shot;scano_02_balcony_side;2.0
+view_player
+worldcam;2.0;600;-3900;170;600 -4484 810 35
+shot;scano_03_from_yard;2.0
+view_player
+worldcam;1.0;300;-4420;850;394 -4700 800 70
+shot;scano_04_west_end;2.0
+view_player
+end

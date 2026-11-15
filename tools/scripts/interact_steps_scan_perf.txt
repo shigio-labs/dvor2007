@@ -1,0 +1,44 @@
+# Scan trial: what the scans cost in frame time. Four still views, five seconds of measuring each; run once with the
+# scans on and once with them taken off (scan_cmd_apply.py with DVOR_SCAN_REVERT=1). Run with -DvorStory -DvorQuickWake.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;6.0
+# ---------- bedroom: two walls and the floor
+tp;770;600;-4720;0
+look;;-45;-25
+sleep;;3.0
+measure_start;flat
+sleep;;5.0
+measure_stop
+stream;flat
+shot;scanp_flat;0.2
+# ---------- stairwell landing
+tp;800;700;-5180;180
+look;;180;-10
+sleep;;3.0
+measure_start;stairs
+sleep;;5.0
+measure_stop
+stream;stairs
+shot;scanp_stairs;0.2
+# ---------- yard: the road (asphalt fills most of the frame)
+tp;100;300;-3900;20
+look;;20;-18
+sleep;;4.0
+measure_start;yard_road
+sleep;;5.0
+measure_stop
+shot;scanp_yard_road;0.2
+# ---------- yard: looking down at the walk
+tp;100;520;-4250;0
+look;;0;-70
+sleep;;3.0
+measure_start;yard_down
+sleep;;5.0
+measure_stop
+stream;yard
+shot;scanp_yard_down;0.2
+end
