@@ -48,6 +48,8 @@ struct FDvorLocoSet
 	float ToePlantZ = 4.f;             // toe bone height above the floor while the foot stands (mesh space)
 	float LegLength = 66.f, ArmLength = 45.f;
 	float WalkSpeed = 200.f, JogSpeed = 450.f;   // forward loops
+	FDvorLocoClip Sprint;              // stage 40: a real sprint, straight ahead only (Quaternius)
+	bool bSprint = false;
 	FDvorLocoTraits Traits;
 };
 

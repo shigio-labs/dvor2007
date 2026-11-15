@@ -1,0 +1,141 @@
+# s40 kick: the hero kicks a furry that stands with its back to the fence by the house, then one on open ground. -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+sleep;;6.0
+view_player
+tp;100;950;-3990;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140
+sleep;;2.2
+worldcam;1.5;1380;-4125;110;950 -4125 88 55
+sleep;;0.5
+cmd;dvor.time 0.35
+tap;Q
+shot;k_wall_01;0.0
+shot;k_wall_02;0.0
+shot;k_wall_03;0.0
+shot;k_wall_04;0.0
+shot;k_wall_05;0.0
+shot;k_wall_06;0.0
+shot;k_wall_07;0.0
+shot;k_wall_08;0.0
+shot;k_wall_09;0.0
+shot;k_wall_10;0.0
+shot;k_wall_11;0.0
+shot;k_wall_12;0.0
+shot;k_wall_13;0.0
+shot;k_wall_14;0.0
+shot;k_wall_15;0.0
+shot;k_wall_16;0.0
+shot;k_wall_17;0.0
+shot;k_wall_18;0.0
+shot;k_wall_19;0.0
+shot;k_wall_20;0.0
+shot;k_wall_21;0.0
+shot;k_wall_22;0.0
+shot;k_wall_23;0.0
+shot;k_wall_24;0.0
+shot;k_wall_25;0.0
+shot;k_wall_26;0.0
+shot;k_wall_27;0.0
+shot;k_wall_28;0.0
+shot;k_wall_29;0.0
+shot;k_wall_30;0.0
+cmd;dvor.time 1
+sleep;;1.5
+enemy_log
+view_player
+tp;100;950;-4040;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140
+sleep;;2.2
+worldcam;1.5;1380;-4175;110;950 -4175 88 55
+sleep;;0.5
+cmd;dvor.time 0.35
+tap;Q
+shot;k_wall2_01;0.0
+shot;k_wall2_02;0.0
+shot;k_wall2_03;0.0
+shot;k_wall2_04;0.0
+shot;k_wall2_05;0.0
+shot;k_wall2_06;0.0
+shot;k_wall2_07;0.0
+shot;k_wall2_08;0.0
+shot;k_wall2_09;0.0
+shot;k_wall2_10;0.0
+shot;k_wall2_11;0.0
+shot;k_wall2_12;0.0
+shot;k_wall2_13;0.0
+shot;k_wall2_14;0.0
+shot;k_wall2_15;0.0
+shot;k_wall2_16;0.0
+shot;k_wall2_17;0.0
+shot;k_wall2_18;0.0
+shot;k_wall2_19;0.0
+shot;k_wall2_20;0.0
+shot;k_wall2_21;0.0
+shot;k_wall2_22;0.0
+shot;k_wall2_23;0.0
+shot;k_wall2_24;0.0
+shot;k_wall2_25;0.0
+shot;k_wall2_26;0.0
+shot;k_wall2_27;0.0
+shot;k_wall2_28;0.0
+shot;k_wall2_29;0.0
+shot;k_wall2_30;0.0
+cmd;dvor.time 1
+sleep;;1.5
+enemy_log
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140
+sleep;;2.2
+worldcam;1.5;1380;-3835;110;950 -3835 88 55
+sleep;;0.5
+cmd;dvor.time 0.35
+tap;Q
+shot;k_floor_01;0.0
+shot;k_floor_02;0.0
+shot;k_floor_03;0.0
+shot;k_floor_04;0.0
+shot;k_floor_05;0.0
+shot;k_floor_06;0.0
+shot;k_floor_07;0.0
+shot;k_floor_08;0.0
+shot;k_floor_09;0.0
+shot;k_floor_10;0.0
+shot;k_floor_11;0.0
+shot;k_floor_12;0.0
+shot;k_floor_13;0.0
+shot;k_floor_14;0.0
+shot;k_floor_15;0.0
+shot;k_floor_16;0.0
+shot;k_floor_17;0.0
+shot;k_floor_18;0.0
+shot;k_floor_19;0.0
+shot;k_floor_20;0.0
+shot;k_floor_21;0.0
+shot;k_floor_22;0.0
+shot;k_floor_23;0.0
+shot;k_floor_24;0.0
+shot;k_floor_25;0.0
+shot;k_floor_26;0.0
+cmd;dvor.time 1
+sleep;;1.5
+enemy_log
+cmd;dvor.anim.report
+cmd;dvor.anim.duel off
+view_player
+end

@@ -1,0 +1,167 @@
+# s40 fit: the hook from 150 cm and the jab from 140 cm, new system. -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.do hook
+cmd;dvor.time 0.35
+shot;f_hook_01;0.0
+shot;f_hook_02;0.0
+shot;f_hook_03;0.0
+shot;f_hook_04;0.0
+shot;f_hook_05;0.0
+shot;f_hook_06;0.0
+shot;f_hook_07;0.0
+shot;f_hook_08;0.0
+shot;f_hook_09;0.0
+shot;f_hook_10;0.0
+shot;f_hook_11;0.0
+shot;f_hook_12;0.0
+shot;f_hook_13;0.0
+shot;f_hook_14;0.0
+shot;f_hook_15;0.0
+shot;f_hook_16;0.0
+shot;f_hook_17;0.0
+shot;f_hook_18;0.0
+shot;f_hook_19;0.0
+shot;f_hook_20;0.0
+shot;f_hook_21;0.0
+shot;f_hook_22;0.0
+shot;f_hook_23;0.0
+shot;f_hook_24;0.0
+cmd;dvor.time 1
+sleep;;1.5
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.6
+cmd;dvor.anim.do jab
+cmd;dvor.time 0.35
+shot;f_jab_01;0.0
+shot;f_jab_02;0.0
+shot;f_jab_03;0.0
+shot;f_jab_04;0.0
+shot;f_jab_05;0.0
+shot;f_jab_06;0.0
+shot;f_jab_07;0.0
+shot;f_jab_08;0.0
+shot;f_jab_09;0.0
+shot;f_jab_10;0.0
+shot;f_jab_11;0.0
+shot;f_jab_12;0.0
+shot;f_jab_13;0.0
+shot;f_jab_14;0.0
+shot;f_jab_15;0.0
+shot;f_jab_16;0.0
+cmd;dvor.time 1
+sleep;;1.5
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 160 110
+sleep;;2.2
+worldcam;1.5;1330;-3780;105;950 -3780 88 50
+sleep;;0.6
+cmd;dvor.anim.do charged
+cmd;dvor.time 0.35
+shot;f_charged_01;0.0
+shot;f_charged_02;0.0
+shot;f_charged_03;0.0
+shot;f_charged_04;0.0
+shot;f_charged_05;0.0
+shot;f_charged_06;0.0
+shot;f_charged_07;0.0
+shot;f_charged_08;0.0
+shot;f_charged_09;0.0
+shot;f_charged_10;0.0
+shot;f_charged_11;0.0
+shot;f_charged_12;0.0
+shot;f_charged_13;0.0
+shot;f_charged_14;0.0
+shot;f_charged_15;0.0
+shot;f_charged_16;0.0
+shot;f_charged_17;0.0
+shot;f_charged_18;0.0
+shot;f_charged_19;0.0
+shot;f_charged_20;0.0
+shot;f_charged_21;0.0
+shot;f_charged_22;0.0
+shot;f_charged_23;0.0
+shot;f_charged_24;0.0
+shot;f_charged_25;0.0
+shot;f_charged_26;0.0
+shot;f_charged_27;0.0
+shot;f_charged_28;0.0
+shot;f_charged_29;0.0
+shot;f_charged_30;0.0
+shot;f_charged_31;0.0
+shot;f_charged_32;0.0
+shot;f_charged_33;0.0
+shot;f_charged_34;0.0
+shot;f_charged_35;0.0
+shot;f_charged_36;0.0
+cmd;dvor.time 1
+sleep;;1.5
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.6
+cmd;dvor.anim.do scratch
+cmd;dvor.time 0.35
+shot;f_scratch_01;0.0
+shot;f_scratch_02;0.0
+shot;f_scratch_03;0.0
+shot;f_scratch_04;0.0
+shot;f_scratch_05;0.0
+shot;f_scratch_06;0.0
+shot;f_scratch_07;0.0
+shot;f_scratch_08;0.0
+shot;f_scratch_09;0.0
+shot;f_scratch_10;0.0
+shot;f_scratch_11;0.0
+shot;f_scratch_12;0.0
+shot;f_scratch_13;0.0
+shot;f_scratch_14;0.0
+shot;f_scratch_15;0.0
+shot;f_scratch_16;0.0
+shot;f_scratch_17;0.0
+shot;f_scratch_18;0.0
+shot;f_scratch_19;0.0
+shot;f_scratch_20;0.0
+shot;f_scratch_21;0.0
+shot;f_scratch_22;0.0
+shot;f_scratch_23;0.0
+shot;f_scratch_24;0.0
+shot;f_scratch_25;0.0
+shot;f_scratch_26;0.0
+shot;f_scratch_27;0.0
+shot;f_scratch_28;0.0
+shot;f_scratch_29;0.0
+shot;f_scratch_30;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.report
+view_player
+end

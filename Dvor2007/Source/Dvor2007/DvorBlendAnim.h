@@ -63,6 +63,20 @@ public:
  /** Foot lock: the pace trim that keeps the standing feet in place, how many times a foot was planted and how many times
   *  the lock had to let go because the leg would have been pulled too far. */
  float LocoTrim=1.f;int32 LocoLocks=0,LocoBreaks=0;
+ /** Stage 40: share of the sprint loop 0..1 (straight ahead, above the run). */
+ float LocoSprint=0.f;
+ /** Test: no sprint loop, the charge runs on the stretched run as in stage 39 (dvor.anim.sprint 0). */
+ bool bLocoNoSprint=false;
+
+ // ---------------------------------------------------------------- stage 40: the action layer
+ /** A recorded move laid over whatever the body is doing (FDvorMove). Slot 0 is the move of this moment, slot 1 the one it
+  *  replaced, fading out. Seq at Time (seconds), Weight 0..1 (a reaction may go a little above 1: a harder jolt).
+  *  Legs 0: the legs stay as they are and only bend to keep the feet where they stand, 1: the whole body is the clip.
+  *  Pelvis: share of the clip's pelvis (crouch, turn) that goes into the body. Lean: share of its bend of the back.
+  *  Additive: only what differs from the clip's own pose at RefTime is added (hit reactions). */
+ struct FAct { const UAnimSequence* Seq=nullptr; float Time=0.f,Weight=0.f,Legs=0.f,Pelvis=.6f,Lean=1.f,RefTime=0.f; bool bAdditive=false; };
+ FAct Acts[2];
+ void ClearActs(){Acts[0]=FAct();Acts[1]=FAct();}
 protected:
  virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
  virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* Proxy) override;

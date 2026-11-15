@@ -1,6 +1,7 @@
 #include "DvorEnemy.h"
 #include "DvorBlendAnim.h"
 #include "DvorLoco.h"
+#include "DvorMoves.h"
 #include "DvorCharacter.h"
 #include "DvorBloodFX.h"
 #include "DvorThrownBottle.h"
@@ -32,6 +33,14 @@ static TAutoConsoleVariable<int32> CVarAnimLoco(TEXT("dvor.anim.loco"), 1,
  TEXT("1: enemies move on the measured walk/run loops (stage 39). 0: the old single walk clip at any speed (for comparison)."));
 static TAutoConsoleVariable<int32> CVarAnimFootIK(TEXT("dvor.anim.footik"), 1,
  TEXT("1: each foot of a moving enemy follows the ground under it (steps, kerbs)."));
+static TAutoConsoleVariable<int32> CVarAnimMoves(TEXT("dvor.anim.moves"), 1,
+ TEXT("1: strikes, hit reactions and deaths come from the recorded move library (stage 40). 0: the old single clips and the plain ragdoll."));
+static TAutoConsoleVariable<int32> CVarAnimSprint(TEXT("dvor.anim.sprint"), 1,
+ TEXT("1: faster than its run the body sprints (stage 40). 0: the stretched run loop of stage 39 (for comparison)."));
+static TAutoConsoleVariable<float> CVarDeathSpring(TEXT("dvor.anim.deathspring"), 900.f,
+ TEXT("Strength of the joint motors that follow the recorded death at its start (0 = plain ragdoll)."));
+static TAutoConsoleVariable<float> CVarDeathDamp(TEXT("dvor.anim.deathdamp"), 60.f, TEXT("Damping of those joint motors."));
+static TAutoConsoleVariable<float> CVarDeathTime(TEXT("dvor.anim.deathtime"), .7f, TEXT("Seconds the joints follow the recorded death before the body goes limp."));
 
 ADvorEnemy::ADvorEnemy()
 {
@@ -57,6 +66,12 @@ void ADvorEnemy::BeginPlay()
  // stage 39: the measured walk and run loops of this species; the standing clip stays the species' own
  Loco=FDvorLoco::Get(Body);
  if(auto* A=Cast<UDvorBlendAnim>(Body->GetAnimInstance()))A->SetLocomotion(Loco,IdleAnim,Seed*31+int32(GetUniqueID()%977));
+ // stage 40: its strikes, reactions and death starts
+ Moves=FDvorMoves::Get(Body);
+ MoveRng.Initialize(Seed*7919+int32(GetUniqueID()%1000));
+ UE_LOG(LogTemp,Display,TEXT("DVOR_MOVES %s role=%d attack %.2f..%.2f blow %.2f rate %.2f -> wind %.2f len %.2f | special %.2f..%.2f at %.2f rate %.2f cooldown %.2f"),*GetActorNameOrLabel(),EnemyRole,
+  AttackStartTime,AttackEndTime,AttackContactTime,AttackPlayRate,(AttackContactTime-AttackStartTime)/FMath::Max(.01f,AttackPlayRate),(AttackEndTime-AttackStartTime)/FMath::Max(.01f,AttackPlayRate),
+  SpecialStart,SpecialEnd,SpecialContact,SpecialRate,AttackCooldown);
 }
 void ADvorEnemy::RelocateForTest(const FVector& P)
 {
@@ -64,6 +79,7 @@ void ADvorEnemy::RelocateForTest(const FVector& P)
  Route.Reset();PathT=0;MoveVelocity=FVector::ZeroVector;ActualSpeed=0;ActualVel=FVector::ZeroVector;YawRate=0;PreviousSpeed=0;StuckT=0;bToeValid=false;
  MaxMeshOffset=0;MaxSpeedChange=0;LocomotionChanges=0;Alert=false;CanSee=false;SenseT=0;
  StaggerT=0;CoolT=.15f;SpecialCool=.7f;LostT=0;ReflankT=0;Action=EAction::None;AttackT=-1;HeldBottle->SetVisibility(false);
+ EndMove();bActionClip=true;bStaggerClip=true;
  Play(IdleAnim,true,1,0,.1f,true);
 }
 void ADvorEnemy::Play(UAnimSequence* Anim,bool Loop,float Rate,float Start,float Blend,bool Force)
@@ -166,7 +182,7 @@ void ADvorEnemy::AnimateMovement(float Dt,const FVector& Facing)
  // turning on the spot it steps round instead of spinning on its soles
  if(ActualSpeed<30.f&&FMath::Abs(YawRate)>50.f)Mesh+=FVector2D(YawRate>0.f?-20.f:20.f,40.f);
  A->DriveLocomotion(Mesh,.22f);
- A->LocoTilt=LeanTilt;
+ A->LocoTilt=LeanTilt;A->bLocoNoSprint=CVarAnimSprint.GetValueOnGameThread()==0;
  AnimationRate=A->LocoRate;
  if(CVarAnimFootIK.GetValueOnGameThread()!=0)TickFeet();else A->LocoGround[0]=A->LocoGround[1]=0.f;
 }
@@ -227,7 +243,7 @@ void ADvorEnemy::TickSlide(float Dt,bool bMeasure)
 }
 void ADvorEnemy::Drive(const TArray<FVector>& Track,int32 First,float Speed,float FaceOffsetDeg)
 {
- BreakHold();Action=EAction::None;AttackT=-1;StaggerT=0;Alert=false;HeldBottle->SetVisibility(false);
+ BreakHold();Action=EAction::None;AttackT=-1;StaggerT=0;Alert=false;HeldBottle->SetVisibility(false);EndMove();bStage=false;
  bDrive=Track.Num()>1;DriveTrack=Track;DriveIdx=Track.Num()>0?FMath::Abs(First)%Track.Num():0;DriveSpeed=Speed;DriveFace=FaceOffsetDeg;
 }
 void ADvorEnemy::TickDrive(float Dt)
@@ -269,12 +285,29 @@ int32 ADvorEnemy::AttackersNearPlayer() const
 void ADvorEnemy::StartAction(EAction New,UAnimSequence* Anim,float Start,float End,float Contact,float Rate)
 {
  Action=New;ActionT=0;ActionLength=FMath::Max(.4f,(End-Start)/Rate);ContactT=(Contact-Start)/Rate;
- bActionHit=false;bReleased=false;MoveVelocity=FVector::ZeroVector;AttackT=0;Delivered=false;
+ bActionHit=false;bReleased=false;AttackT=0;Delivered=false;
  ActionFrom=GetActorLocation();ActionTarget=TargetPlayer.IsValid()?TargetPlayer->GetActorLocation():LastKnown;
  ActionDir=(ActionTarget-ActionFrom).GetSafeNormal2D();
+ // stage 40: a recorded move over the walking body instead of one whole-body clip. The timing stays the game's own.
+ // the distance the blow is fitted to: where the body will be once it has braked out of its run (2400 cm/s2)
+ const float Dist0=float(FVector::Dist2D(ActionTarget,ActionFrom))-FMath::Min(30.f,float(MoveVelocity.SizeSquared2D())/4800.f);
+ const float HeroR=TargetPlayer.IsValid()&&TargetPlayer->GetCapsuleComponent()?TargetPlayer->GetCapsuleComponent()->GetScaledCapsuleRadius():34.f;
+ const FDvorMove* M=nullptr;
+ if(UseMoves())
+ {
+  if(New==EAction::Melee)M=PickStrike(Dist0,HeroR);
+  else if(New==EAction::Throw&&!HeavyProp.IsValid()&&Moves->Throw.IsValid())M=&Moves->Throw;
+  else if(New==EAction::Slam&&Moves->Heavy.IsValid())M=&Moves->Heavy;
+ }
+ bActionClip=M==nullptr;
+ if(bActionClip||New!=EAction::Melee)MoveVelocity=FVector::ZeroVector;   // a blow keeps the run it came in with and steps into it
+ // it steps in just far enough for the paw to land on him
+ GapMin=1e9f;StepGone=0.f;StepLeft=M&&New==EAction::Melee?FMath::Clamp(Dist0-FMath::Max(M->Reach+HeroR-6.f,HeroR+52.f),0.f,M->Step):0.f;
  // stage 39: the body turns into the action over a few frames instead of snapping to it
  if(Loco&&CVarAnimLoco.GetValueOnGameThread()!=0&&!ActionDir.IsNearlyZero()){SnapYaw=ActionDir.Rotation().Yaw;SnapT=.12f;}else SetActorRotation(ActionDir.Rotation());
- Play(Anim,false,Rate,Start,.075f,true);if(New!=EAction::Melee)++Specials;
+ if(M){BeginMove(*M,ContactT,ActionLength);if(New==EAction::Melee)++MoveStrikes;else ++MoveSpecials;}
+ else Play(Anim,false,Rate,Start,.075f,true);
+ if(New!=EAction::Melee)++Specials;
  if(New==EAction::Throw){HeldBottle->SetVisibility(true);CombatState=TEXT("throw");}
  else if(New==EAction::Scream)CombatState=TEXT("scream");
  else if(New==EAction::Pounce)CombatState=TEXT("pounce");
@@ -283,10 +316,14 @@ void ADvorEnemy::StartAction(EAction New,UAnimSequence* Anim,float Start,float E
  else if(New==EAction::Grab)CombatState=TEXT("grab");
  else if(New==EAction::Dodge)CombatState=TEXT("dodge");
  else CombatState=TEXT("windup");
- UE_LOG(LogTemp,Display,TEXT("DVOR_ROLE %s action=%s"),*GetActorNameOrLabel(),*CombatState);
+ UE_LOG(LogTemp,Display,TEXT("DVOR_ROLE %s action=%s wind=%.2f len=%.2f move=%s step=%.0f"),*GetActorNameOrLabel(),*CombatState,ContactT,ActionLength,M?*M->Name.ToString():TEXT("clip"),StepLeft);
 }
 void ADvorEnemy::FinishAction(float Recovery)
-{Action=EAction::None;AttackT=-1;CoolT=Recovery;PathT=0;ActualSpeed=0;ActualVel=FVector::ZeroVector;YawRate=0;HeldBottle->SetVisibility(false);CombatState=TEXT("recover");Play(IdleAnim,true,1,0,.12f);}
+{
+ Action=EAction::None;AttackT=-1;CoolT=Recovery;PathT=0;ActualSpeed=0;ActualVel=FVector::ZeroVector;YawRate=0;HeldBottle->SetVisibility(false);CombatState=TEXT("recover");
+ if(bActionClip)Play(IdleAnim,true,1,0,.12f);   // a recorded move ends by itself and the walking layer never left
+ bActionClip=true;
+}
 bool ADvorEnemy::StrikePlayer(float Damage,float Reach,float Push,bool Radial)
 {
  ADvorCharacter* P=TargetPlayer.Get();if(!P||P->CombatHealth<=0||P->IsInCar()||P->IsLying())return false;
@@ -328,7 +365,7 @@ void ADvorEnemy::ReleaseBottle(ADvorCharacter* P)
 void ADvorEnemy::BreakHold()
 {
  if(TargetPlayer.IsValid())TargetPlayer->ReleaseGrab(this);
- if(Action==EAction::Grab){Action=EAction::None;AttackT=-1;StaggerT=.85f;CoolT=1.2f;Play(HitAnim,false,1,0,.06f,true);}
+ if(Action==EAction::Grab){Action=EAction::None;AttackT=-1;StaggerT=.85f;CoolT=1.2f;HitPose(0,-GetActorForwardVector(),GetActorLocation().Z,0.f,1.f,.06f);}
 }
 void ADvorEnemy::TickAction(float Dt,ADvorCharacter* P)
 {
@@ -356,10 +393,10 @@ void ADvorEnemy::TickAction(float Dt,ADvorCharacter* P)
     if(IsBear()){StrikePlayer(20,145,620);FinishAction(1.1f);return;}
     int32 Blocks=P->Blocks,HitsBefore=HitsGiven;StrikePlayer(6,145,0);
     if(HitsGiven==HitsBefore){FinishAction(.8f);return;}
-    if(P->Blocks>Blocks){FinishAction(1);StaggerT=.6f;Play(HitAnim,false,1,0,.06f,true);return;}
+    if(P->Blocks>Blocks){FinishAction(1);StaggerT=.6f;HitPose(1,-ActionDir,GetActorLocation().Z,0.f,1.f,.06f);return;}
     StartAction(EAction::Grab,SpecialAnim,SpecialStart,SpecialEnd,SpecialContact,SpecialRate);P->BeginGrab(this);return;
    }
-   if(FVector::Dist2D(Before,GetActorLocation())<Dt*90){FinishAction(1.4f);StaggerT=1.4f;Play(HitAnim,false,1,0,.08f,true);return;}
+   if(FVector::Dist2D(Before,GetActorLocation())<Dt*90){FinishAction(1.4f);StaggerT=1.4f;HitPose(2,-ActionDir,GetActorLocation().Z,1.4f,1.f,.08f);return;}
   }
  }else if(Action==EAction::Grab){
   if(!P->IsGrabbedBy(this)){FinishAction(1);return;}
@@ -385,7 +422,31 @@ void ADvorEnemy::TickAction(float Dt,ADvorCharacter* P)
  }else if(Action==EAction::Melee){
   CombatState=ActionT<ContactT?TEXT("windup"):TEXT("recover");
   if(ActionT<ContactT*.45f){FRotator R=(P->GetActorLocation()-GetActorLocation()).Rotation();R.Pitch=0;SetActorRotation(FMath::RInterpTo(GetActorRotation(),R,Dt,4));ActionDir=GetActorForwardVector();}
-  if(!bActionHit&&ActionT>=ContactT){bActionHit=true;StrikePlayer(AttackDamage,AttackRange,IsBear()?330.f:65.f);}
+  if(!bActionClip)
+  {
+   // stage 40: the body steps into the blow on its own legs and stands as the paw lands
+   const float V=ActionT<ContactT&&StepLeft>1.f?FMath::Clamp(2.f*StepLeft/FMath::Max(.08f,ContactT-ActionT),0.f,320.f):0.f;
+   MoveVelocity=FMath::VInterpConstantTo(MoveVelocity,ActionDir*V,Dt,2400.f);
+   const FVector Was=GetActorLocation();MoveGround(MoveVelocity,Dt);
+   const float Went=float(FVector::Dist2D(Was,GetActorLocation()));StepLeft=FMath::Max(0.f,StepLeft-Went);StepGone+=Went;
+  }
+  if(!bActionHit&&ActionT>=ContactT-.12f){const float G=PawGap();if(G>=0.f)GapMin=FMath::Min(GapMin,G);}
+  if(!bActionHit&&ActionT>=ContactT)
+  {
+   // how near the paw came to his body over the last moments before the blow
+   bActionHit=true;LastPawGap=GapMin<1e8f?GapMin:-1.f;if(LastPawGap>=0.f){PawGapSum+=LastPawGap;++PawGapN;}
+   // the reach is counted from where the blow began, so the step changes how it looks and not whom it hits
+   StrikePlayer(AttackDamage,AttackRange-(bActionClip?0.f:StepGone),IsBear()?330.f:65.f);
+  }
+ }
+ if(!bActionClip&&Action!=EAction::None)
+ {
+  // a recorded move: the legs go on living under it (they stand, step in or turn), the head stays on the prey
+  if(Action!=EAction::Melee)MoveGround(FVector::ZeroVector,Dt);
+  YawRate=FMath::FInterpTo(YawRate,0.f,Dt,10.f);LeanTilt=FMath::FInterpTo(LeanTilt,0.f,Dt,6.f);LookWant=1.f;
+  if(auto* A=Cast<UDvorBlendAnim>(Body->GetAnimInstance()))
+   A->ChaseLook=Body->GetComponentTransform().InverseTransformPosition(P->Camera?P->Camera->GetComponentLocation():P->GetActorLocation()+FVector(0,0,60.f));
+  AnimateMovement(Dt,ActionDir);
  }
  if(ActionT>=ActionLength){bool Pounced=Action==EAction::Pounce;FinishAction(Pounced?1.2f:AttackCooldown);}
 }
@@ -395,6 +456,7 @@ void ADvorEnemy::Tick(float Dt)
   // stage 39: measure what the last frame showed, then let the chase shaping fade unless this tick asks for it again
   const bool bWasLoco=bLocoFrame;bLocoFrame=false;
   if(!IsDown()&&!bHeld)TickSlide(Dt,bWasLoco);
+  if(!IsDown()&&!bHeld)TickMove(Dt);else if(Act||ActOld)EndMove();
   LookA=FMath::FInterpTo(LookA,LookWant,Dt,4.f);ReachA=FMath::FInterpTo(ReachA,ReachWant,Dt,5.f);Frenzy=FMath::FInterpTo(Frenzy,FrenzyWant,Dt,3.f);
   LookWant=0.f;ReachWant=0.f;FrenzyWant=.2f;
   if(!bWasLoco){YawRate=FMath::FInterpTo(YawRate,0.f,Dt,10.f);LeanTilt=FMath::FInterpTo(LeanTilt,0.f,Dt,6.f);}
@@ -405,6 +467,7 @@ void ADvorEnemy::Tick(float Dt)
  if(IsDown()){CombatState=TEXT("down");HeldBottle->SetVisibility(false);BreakHold();Super::Tick(Dt);return;}
  ADvorCharacter* P=Cast<ADvorCharacter>(UGameplayStatics::GetPlayerPawn(this,0));if(!P)return;TargetPlayer=P;
  if(bDrive){TickDrive(Dt);return;}
+ if(bStage){TickStage(Dt,P);return;}
  CoolT=FMath::Max(0.f,CoolT-Dt);SpecialCool=FMath::Max(0.f,SpecialCool-Dt);DodgeCool=FMath::Max(0.f,DodgeCool-Dt);
  BuffRemaining=FMath::Max(0.f,BuffRemaining-Dt);StaggerT=FMath::Max(0.f,StaggerT-Dt);
  SlipCool=FMath::Max(0.f,SlipCool-Dt);SlipT-=Dt;
@@ -423,6 +486,7 @@ void ADvorEnemy::Tick(float Dt)
  if(StaggerT>0){
   if(CombatState!=TEXT("parried")&&CombatState!=TEXT("stunned"))CombatState=bSlamming?TEXT("kicked"):TEXT("stagger");
   const FVector Before=GetActorLocation();MoveGround(RecoilVelocity,Dt);
+  if(!bStaggerClip&&UseMoves())AnimateMovement(Dt,GetActorForwardVector());   // stage 40: the legs step back with the recoil
   if(bSlamming)
   {
    // stage 35: flying into the wall after a kick - stopped short = the impact
@@ -550,7 +614,13 @@ float ADvorEnemy::TakeDamage(float Damage,const FDamageEvent& Event,AController*
  if(Health<=0){
   BreakHold();if(HeavyProp.IsValid()){HeavyProp->Body->SetSimulatePhysics(true);HeavyProp->SetHeld(nullptr);HeavyProp.Reset();}
   const FVector FallAxis=FVector::CrossProduct(FVector::UpVector,Direction.GetSafeNormal2D());
-  KnockdownSpin(Direction*(Heavy?330.f:190.f)+FVector(0,0,85),FallAxis*125.f);
+  // stage 40: the fall starts as a recorded death - for a moment the joints still follow it, then the body goes limp.
+  // A runner carries its speed into the fall.
+  UAnimSequence* DeathClip=UseMoves()&&!bHeld&&CVarDeathSpring.GetValueOnGameThread()>0.f?PickDeath(Direction,Heavy):nullptr;
+  EndMove();
+  if(DeathClip)Play(DeathClip,false,1.1f,.07f,.05f,true);
+  KnockdownSpin(Direction*(Heavy?330.f:190.f)+FVector(0,0,85)+(DeathClip?ActualVel*.7f:FVector::ZeroVector),FallAxis*(DeathClip?70.f:125.f));
+  if(DeathClip){StartDeathMotors(CVarDeathTime.GetValueOnGameThread(),CVarDeathSpring.GetValueOnGameThread(),CVarDeathDamp.GetValueOnGameThread());++MoveDeaths;LastMove=DeathClip->GetFName();}
   CombatState=TEXT("down");
   // Stage 36: the killing blow may take a part of the body with it (bullet: head bursts or a limb flies; a heavy swing
   // knocks the head off; the knife cuts a paw).
@@ -569,7 +639,7 @@ float ADvorEnemy::TakeDamage(float Damage,const FDamageEvent& Event,AController*
  }
  else if((!IsBear()||Damage>=60)&&!(Action==EAction::Grab&&Damage<30)){
   BreakHold();if(HeavyProp.IsValid()){HeavyProp->Body->SetSimulatePhysics(true);HeavyProp->SetHeld(nullptr);HeavyProp.Reset();}Action=EAction::None;AttackT=-1;MoveVelocity=FVector::ZeroVector;HeldBottle->SetVisibility(false);CoolT=Heavy?.9f:.5f;StaggerT=Heavy?.58f:.30f;
-  Play(HitAnim,false,Heavy?1.05f:1.2f,0,.045f,true);RecoilVelocity=Direction.GetSafeNormal2D()*(Heavy?200.f:85.f);
+  HitPose(Heavy?1:0,Direction,Impact.Z,0.f,Heavy?1.05f:1.2f,.045f);RecoilVelocity=Direction.GetSafeNormal2D()*(Heavy?200.f:85.f);
   AddFlinch(Direction,Heavy?24.f:14.f);
  }else MoveGround(Direction.GetSafeNormal2D()*70,.06f);
  if(auto* FX=GetWorld()->SpawnActor<ADvorBloodFX>(Impact,FRotator::ZeroRotator))FX->Burst(Direction*(Heavy?330.f:180.f),Health<=0?Body.Get():nullptr,Heavy?20:12,this);
@@ -603,7 +673,9 @@ void ADvorEnemy::Slip()
  BreakHold();Action=EAction::None;AttackT=-1;HeldBottle->SetVisibility(false);CoolT=1.2f;StaggerT=1.3f;
  const FVector Run=MoveVelocity.GetSafeNormal2D().IsNearlyZero()?GetActorForwardVector().GetSafeNormal2D():MoveVelocity.GetSafeNormal2D();
  RecoilVelocity=Run*FMath::Clamp(ActualSpeed*1.15f,380.f,640.f);MoveVelocity=FVector::ZeroVector;   // the feet go on without him
- Play(HitAnim,false,.8f,0,.05f,true);AddFlinch(-Run,36.f);
+ // the feet run on without him, the body is thrown back, the arms fly up. (The airborne start of a knockback was tried
+ // here: it lifts the whole body off the ground, and with nothing to land on it popped back onto its feet.)
+ HitPose(2,-Run,GetActorLocation().Z,1.3f,.8f,.05f);AddFlinch(-Run,36.f);
  FDvorGore::AddBlood(Body,GetActorLocation()-FVector(0,0,55.f)+Run*12.f,13.f,.06f);
  if(auto* Pl=Cast<ADvorCharacter>(UGameplayStatics::GetPlayerPawn(this,0)))Pl->OnEnemySlip(this);
  UE_LOG(LogTemp,Display,TEXT("DVOR_COMBAT slip %s speed=%.0f slips=%d"),*GetName(),ActualSpeed,Slips);
@@ -617,7 +689,7 @@ void ADvorEnemy::Shove(const FVector& PushDir,bool bStrong)
  const bool Big=IsBear();
  CoolT=FMath::Max(CoolT,bStrong?.8f:.35f);
  const bool Stunned=StaggerT>.6f;   // parried / slammed: the push adds distance, never shortens the stun
- if(bStrong){if(!Stunned)Play(HitAnim,false,1.15f,0,.05f,true);StaggerT=FMath::Max(StaggerT,Big?.25f:.6f);RecoilVelocity=PushDir.GetSafeNormal2D()*(Big?90.f:300.f);}
+ if(bStrong){if(!Stunned)HitPose(1,PushDir,GetActorLocation().Z,0.f,1.15f,.05f);StaggerT=FMath::Max(StaggerT,Big?.25f:.6f);RecoilVelocity=PushDir.GetSafeNormal2D()*(Big?90.f:300.f);}
  else{StaggerT=FMath::Max(StaggerT,.18f);RecoilVelocity=PushDir.GetSafeNormal2D()*120.f;}
  if(!Stunned)CombatState=TEXT("stagger");
  AddFlinch(PushDir,bStrong?(Big?8.f:18.f):8.f);
@@ -629,7 +701,7 @@ void ADvorEnemy::Parried(const FVector& PushDir)
  BreakHold();++ParriedCount;bSlamming=false;
  Action=EAction::None;AttackT=-1;MoveVelocity=FVector::ZeroVector;HeldBottle->SetVisibility(false);
  StaggerT=IsBear()?.8f:1.35f;CoolT=FMath::Max(CoolT,1.6f);RecoilVelocity=PushDir.GetSafeNormal2D()*140.f;
- Play(HitAnim,false,.8f,0,.05f,true);AddFlinch(PushDir,22.f);CombatState=TEXT("parried");
+ HitPose(2,PushDir,GetActorLocation().Z,StaggerT,.8f,.05f);AddFlinch(PushDir,22.f);CombatState=TEXT("parried");
  UE_LOG(LogTemp,Display,TEXT("DVOR_COMBAT parried %s"),*GetName());
 }
 void ADvorEnemy::Kicked(const FVector& PushDir)
@@ -662,13 +734,14 @@ void ADvorEnemy::Kicked(const FVector& PushDir)
  {
   // into the wall: fly until the contact, then the slam (damage, blood on the wall, stun)
   bSlamming=true;SlamT=.45f;StaggerT=.6f;RecoilVelocity=D*880.f;CoolT=FMath::Max(CoolT,1.5f);
-  CombatState=TEXT("kicked");Play(HitAnim,false,1.1f,0,.04f,true);AddFlinch(D,26.f);
+  CombatState=TEXT("kicked");HitPose(2,D,GetActorLocation().Z,.6f,1.1f,.04f);AddFlinch(D,26.f);
   UE_LOG(LogTemp,Display,TEXT("DVOR_COMBAT kicked_wall %s dist=%.0f"),*GetName(),Chest.Distance);
   return;
  }
  // open floor: a long stumble back
  StaggerT=FMath::Max(StaggerT,.75f);RecoilVelocity=D*(IsBear()?160.f:430.f);CoolT=FMath::Max(CoolT,1.2f);
  CombatState=TEXT("stagger");AddFlinch(D,30.f);
+ if(React(2,D,GetActorLocation().Z,.9f))bStaggerClip=false;
  UE_LOG(LogTemp,Display,TEXT("DVOR_COMBAT kicked_floor %s"),*GetName());
 }
 void ADvorEnemy::SlamImpact()
@@ -695,6 +768,7 @@ void ADvorEnemy::SlamImpact()
  UGameplayStatics::ApplyDamage(this,34.f,TargetPlayer.IsValid()?TargetPlayer->GetController():nullptr,TargetPlayer.Get(),nullptr);
  if(IsDown())return;
  StaggerT=1.4f;RecoilVelocity=-D*70.f;CombatState=TEXT("stunned");AddFlinch(-D,30.f);
+ if(React(2,-D,GetActorLocation().Z,1.4f))bStaggerClip=false;
 }
 
 // ---------------------------------------------------------------- stage 35: knife takedown victim
@@ -728,4 +802,156 @@ bool ADvorEnemy::IsUnawareOf(const FVector& Point) const
 FVector ADvorEnemy::BoneWorld(const TCHAR* Bone,float FallbackZ) const
 {
  return Body&&Body->GetBoneIndex(Bone)!=INDEX_NONE?Body->GetSocketLocation(Bone):GetActorLocation()+FVector(0,0,FallbackZ);
+}
+
+// ---------------------------------------------------------------- stage 40: recorded strikes, reactions and deaths
+bool ADvorEnemy::UseMoves() const
+{return Moves&&Loco&&CVarAnimMoves.GetValueOnGameThread()!=0&&CVarAnimLoco.GetValueOnGameThread()!=0;}
+void ADvorEnemy::BeginMove(const FDvorMove& M,float WindSeconds,float TotalSeconds,float BlendIn,float Gain)
+{
+ // the move it interrupts fades out from where it stood
+ if(Act&&ActW>.02f){ActOld=Act;ActOldClip=Act->ClipTime(ActT,ActWind,ActTotal);ActOldW=ActW;ActOldGain=ActGain;}
+ Act=&M;ActT=0.f;ActWind=WindSeconds;ActTotal=FMath::Max(.1f,TotalSeconds);ActIn=FMath::Max(.01f,BlendIn);ActGain=Gain;ActW=0.f;LastMove=M.Name;
+}
+void ADvorEnemy::EndMove()
+{
+ Act=nullptr;ActOld=nullptr;ActW=ActOldW=0.f;
+ if(auto* A=Cast<UDvorBlendAnim>(Body->GetAnimInstance()))A->ClearActs();
+}
+void ADvorEnemy::TickMove(float Dt)
+{
+ auto* A=Cast<UDvorBlendAnim>(Body->GetAnimInstance());if(!A)return;
+ auto Fill=[](UDvorBlendAnim::FAct& Slot,const FDvorMove* M,float Clip,float W)
+ {
+  Slot=UDvorBlendAnim::FAct();if(!M||W<=0.f)return;
+  Slot.Seq=M->At(Clip,Slot.Time);Slot.Weight=W;Slot.Legs=M->Legs;Slot.Pelvis=M->Pelvis;Slot.Lean=M->Lean;Slot.bAdditive=M->bAdditive;
+  Slot.RefTime=M->Start;   // a reaction is counted from the pose its clip starts in
+ };
+ if(ActOld){ActOldW=FMath::Max(0.f,ActOldW-Dt/.12f);if(ActOldW<=0.f)ActOld=nullptr;}
+ float Clip=0.f;
+ if(Act)
+ {
+  ActT+=Dt;
+  if(ActT>=ActTotal){Act=nullptr;ActW=0.f;}
+  else
+  {
+   const float Out=FMath::Min(.22f,ActTotal*.35f);
+   const float U=FMath::Clamp(ActT/ActIn,0.f,1.f),V=FMath::Clamp((ActTotal-ActT)/Out,0.f,1.f);
+   ActW=FMath::Min(U*U*(3.f-2.f*U),V*V*(3.f-2.f*V));Clip=Act->ClipTime(ActT,ActWind,ActTotal);
+  }
+ }
+ Fill(A->Acts[0],Act,Clip,ActW*ActGain);Fill(A->Acts[1],ActOld,ActOldClip,ActOldW*ActOldGain);
+}
+const FDvorMove* ADvorEnemy::PickStrike(float Dist,float HeroRadius)
+{
+ if(ForcedMove){const FDvorMove* M=ForcedMove;ForcedMove=nullptr;return M;}
+ const int32 Cnt=Moves?Moves->Strikes.Num():0;if(Cnt==0)return nullptr;
+ // The blow fits the distance: a long lunge from close up would send the paw through him, so only the blows whose paw
+ // lands on his body from here (or after a step in) are in the draw; closer than any of them, the shortest one.
+ TArray<int32,TInlineAllocator<8>> Fit;int32 Shortest=0;
+ for(int32 I=0;I<Cnt;++I)
+ {
+  if(Moves->Strikes[I].Reach<Moves->Strikes[Shortest].Reach)Shortest=I;
+  if(Moves->Strikes[I].Reach+HeroRadius-6.f<=Dist+30.f)Fit.Add(I);
+ }
+ if(Fit.Num()==0)Fit.Add(Shortest);
+ int32 K=MoveRng.RandRange(0,Fit.Num()-1);
+ if(Fit.Num()>1&&Fit[K]==LastStrike)K=(K+1+MoveRng.RandRange(0,Fit.Num()-2))%Fit.Num();   // never the same blow twice in a row
+ LastStrike=Fit[K];return &Moves->Strikes[LastStrike];
+}
+bool ADvorEnemy::React(int32 Kind,const FVector& WorldDir,float ImpactZ,float Seconds)
+{
+ if(!UseMoves())return false;
+ const FDvorMove* M=nullptr;float Gain=1.15f;
+ // > 0: pushed the way it faces, so the blow came from behind
+ const float Along=FVector::DotProduct(WorldDir.GetSafeNormal2D(),GetActorForwardVector());
+ if(Kind==3&&Moves->Fly.IsValid()){M=&Moves->Fly;Gain=1.f;}
+ else if(Kind==2&&Moves->Stagger.IsValid()){M=&Moves->Stagger;Gain=1.f;}
+ else if(Along>.4f&&Moves->HitBack.IsValid()){M=&Moves->HitBack;Gain=1.2f;}
+ else if(Kind>=1&&Moves->HitHeavy.Num()>0){M=&Moves->HitHeavy[MoveRng.RandRange(0,Moves->HitHeavy.Num()-1)];Gain=1.f;}
+ else if(ImpactZ>GetActorLocation().Z+52.f&&Moves->HitHead.IsValid()){M=&Moves->HitHead;Gain=1.2f;}
+ else if(Moves->HitLight.Num()>0)M=&Moves->HitLight[MoveRng.RandRange(0,Moves->HitLight.Num()-1)];
+ if(!M)return false;
+ BeginMove(*M,0.f,Seconds>0.f?Seconds:M->End-M->Start,M->bAdditive?.04f:.07f,Gain);++MoveReacts;
+ return true;
+}
+void ADvorEnemy::HitPose(int32 Kind,const FVector& WorldDir,float ImpactZ,float Seconds,float OldRate,float OldBlend)
+{
+ bStaggerClip=!React(Kind,WorldDir,ImpactZ,Seconds);
+ if(bStaggerClip)Play(HitAnim,false,OldRate,0,OldBlend,true);
+}
+UAnimSequence* ADvorEnemy::PickDeath(const FVector& WorldDir,bool bHeavy)
+{
+ if(!Moves)return nullptr;
+ const FVector D=WorldDir.GetSafeNormal2D();
+ const float Along=FVector::DotProduct(D,GetActorForwardVector()),Side=FVector::DotProduct(D,GetActorRightVector());
+ UAnimSequence* C=nullptr;
+ if(Along>.5f)C=Moves->DeathBack;                                     // struck from behind: stumbles on and folds
+ else if(Side>.7f)C=Moves->DeathLeft;                                 // pushed to its right: the blow came from its left
+ else if(Side<-.7f)C=Moves->DeathRight;
+ else if(bHeavy&&Moves->DeathFall&&MoveRng.FRand()<.5f)C=Moves->DeathFall;   // a heavy blow may throw it onto its back
+ if(!C&&Moves->DeathFront.Num()>0)C=Moves->DeathFront[MoveRng.RandRange(0,Moves->DeathFront.Num()-1)];
+ return C;
+}
+float ADvorEnemy::PawGap() const
+{
+ const ADvorCharacter* P=TargetPlayer.Get();if(!P||!Body||!P->GetCapsuleComponent())return -1.f;
+ const FVector C=P->GetActorLocation();
+ const float Half=P->GetCapsuleComponent()->GetScaledCapsuleHalfHeight(),R=P->GetCapsuleComponent()->GetScaledCapsuleRadius();
+ float Best=1e9f;
+ for(const TCHAR* B:{TEXT("LeftHand"),TEXT("RightHand")})
+ {
+  if(Body->GetBoneIndex(B)==INDEX_NONE)continue;
+  const FVector H=Body->GetSocketLocation(B);
+  // the hero is a capsule: the distance to its axis less its radius
+  const float Z=FMath::Clamp(float(H.Z),float(C.Z)-Half+R,float(C.Z)+Half-R);
+  Best=FMath::Min(Best,float(FVector::Dist(H,FVector(C.X,C.Y,Z)))-R);
+ }
+ return Best>1e8f?-1.f:FMath::Max(0.f,Best);
+}
+bool ADvorEnemy::ForceStrike(const FString& Name)
+{
+ if(IsDown()||bHeld||!TargetPlayer.IsValid())return false;
+ ForcedMove=nullptr;
+ if(Moves)
+ {
+  for(const FDvorMove& M:Moves->Strikes)if(M.Name.ToString()==Name)ForcedMove=&M;
+  if(Name==TEXT("chop")&&Moves->Heavy.IsValid())ForcedMove=&Moves->Heavy;
+ }
+ BreakHold();StaggerT=0.f;CoolT=0.f;
+ if(Name==TEXT("throw")&&SpecialAnim){StartAction(EAction::Throw,SpecialAnim,SpecialStart,SpecialEnd,SpecialContact,SpecialRate);return true;}
+ if(Name==TEXT("slam")&&SpecialAnim){StartAction(EAction::Slam,SpecialAnim,SpecialStart,SpecialEnd,SpecialContact,SpecialRate);return true;}
+ StartAction(EAction::Melee,AttackAnim,AttackStartTime,AttackEndTime,AttackContactTime,AttackPlayRate);
+ return true;
+}
+void ADvorEnemy::TickStage(float Dt,ADvorCharacter* P)
+{
+ // Test stage: no will of its own. It stands, turns to the hero, finishes what it was told to do and takes what it gets.
+ CoolT=0.f;StaggerT=FMath::Max(0.f,StaggerT-Dt);
+ if(StaggerT>0.f)
+ {
+  CombatState=TEXT("stagger");
+  MoveGround(RecoilVelocity,Dt);RecoilVelocity*=FMath::Exp(-8.f*Dt);
+  if(!bStaggerClip&&UseMoves())AnimateMovement(Dt,GetActorForwardVector());
+  return;
+ }
+ if(SnapT>0.f)
+ {
+  const float Cur=GetActorRotation().Yaw;
+  SetActorRotation(FRotator(0.f,Cur+FMath::FindDeltaAngleDegrees(Cur,SnapYaw)*FMath::Clamp(Dt/SnapT,0.f,1.f),0.f));SnapT-=Dt;
+  if(Action==EAction::None)SnapT=0.f;
+ }
+ if(Action!=EAction::None){TickAction(Dt,P);return;}
+ CombatState=TEXT("stage");
+ MoveVelocity=FVector::ZeroVector;MoveGround(MoveVelocity,Dt);
+ const FVector To=(P->GetActorLocation()-GetActorLocation()).GetSafeNormal2D();
+ if(Loco&&CVarAnimLoco.GetValueOnGameThread()!=0)
+ {
+  if(!To.IsNearlyZero())TurnTo(To.Rotation().Yaw,Dt,200.f);
+  LookWant=1.f;FrenzyWant=.3f;
+  if(auto* A=Cast<UDvorBlendAnim>(Body->GetAnimInstance()))
+   A->ChaseLook=Body->GetComponentTransform().InverseTransformPosition(P->Camera?P->Camera->GetComponentLocation():P->GetActorLocation()+FVector(0,0,60.f));
+  AnimateMovement(Dt,To);
+ }
+ else{if(!To.IsNearlyZero())SetActorRotation(FRotator(0.f,FMath::FixedTurn(GetActorRotation().Yaw,To.Rotation().Yaw,Dt*200.f),0.f));Play(IdleAnim,true);}
 }

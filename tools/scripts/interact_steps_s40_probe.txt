@@ -1,0 +1,124 @@
+# s40 probe: one fox on the test stage - two strikes, a light hit, a heavy hit, a death. -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.do jab
+cmd;dvor.time 0.35
+shot;p_jab_01;0.0
+shot;p_jab_02;0.0
+shot;p_jab_03;0.0
+shot;p_jab_04;0.0
+shot;p_jab_05;0.0
+shot;p_jab_06;0.0
+shot;p_jab_07;0.0
+shot;p_jab_08;0.0
+shot;p_jab_09;0.0
+shot;p_jab_10;0.0
+shot;p_jab_11;0.0
+shot;p_jab_12;0.0
+shot;p_jab_13;0.0
+shot;p_jab_14;0.0
+shot;p_jab_15;0.0
+shot;p_jab_16;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.hero.health 100
+cmd;dvor.anim.do hook
+cmd;dvor.time 0.35
+shot;p_hook_01;0.0
+shot;p_hook_02;0.0
+shot;p_hook_03;0.0
+shot;p_hook_04;0.0
+shot;p_hook_05;0.0
+shot;p_hook_06;0.0
+shot;p_hook_07;0.0
+shot;p_hook_08;0.0
+shot;p_hook_09;0.0
+shot;p_hook_10;0.0
+shot;p_hook_11;0.0
+shot;p_hook_12;0.0
+shot;p_hook_13;0.0
+shot;p_hook_14;0.0
+shot;p_hook_15;0.0
+shot;p_hook_16;0.0
+shot;p_hook_17;0.0
+shot;p_hook_18;0.0
+shot;p_hook_19;0.0
+shot;p_hook_20;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.hit 12 front 20
+cmd;dvor.time 0.35
+shot;p_hitl_01;0.0
+shot;p_hitl_02;0.0
+shot;p_hitl_03;0.0
+shot;p_hitl_04;0.0
+shot;p_hitl_05;0.0
+shot;p_hitl_06;0.0
+shot;p_hitl_07;0.0
+shot;p_hitl_08;0.0
+shot;p_hitl_09;0.0
+shot;p_hitl_10;0.0
+cmd;dvor.time 1
+sleep;;1.2
+cmd;dvor.anim.hit 34 front 20
+cmd;dvor.time 0.35
+shot;p_hith_01;0.0
+shot;p_hith_02;0.0
+shot;p_hith_03;0.0
+shot;p_hith_04;0.0
+shot;p_hith_05;0.0
+shot;p_hith_06;0.0
+shot;p_hith_07;0.0
+shot;p_hith_08;0.0
+shot;p_hith_09;0.0
+shot;p_hith_10;0.0
+shot;p_hith_11;0.0
+shot;p_hith_12;0.0
+cmd;dvor.time 1
+sleep;;1.4
+cmd;dvor.anim.hit 300 front 20
+cmd;dvor.time 0.35
+shot;p_death_01;0.0
+shot;p_death_02;0.0
+shot;p_death_03;0.0
+shot;p_death_04;0.0
+shot;p_death_05;0.0
+shot;p_death_06;0.0
+shot;p_death_07;0.0
+shot;p_death_08;0.0
+shot;p_death_09;0.0
+shot;p_death_10;0.0
+shot;p_death_11;0.0
+shot;p_death_12;0.0
+shot;p_death_13;0.0
+shot;p_death_14;0.0
+shot;p_death_15;0.0
+shot;p_death_16;0.0
+shot;p_death_17;0.0
+shot;p_death_18;0.0
+shot;p_death_19;0.0
+shot;p_death_20;0.0
+shot;p_death_21;0.0
+shot;p_death_22;0.0
+cmd;dvor.time 1
+sleep;;2.5
+shot;p_death_end;0.0
+cmd;dvor.anim.report
+view_player
+end

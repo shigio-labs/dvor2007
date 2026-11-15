@@ -1,0 +1,376 @@
+# s40 gallery: every strike of every species at the moment its paw lands (the move library). -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+sleep;;6.0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do jab
+wait_blow;DvorDuel;0.012
+shot;g_fox_jab;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_fox_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do hook
+wait_blow;DvorDuel;0.012
+shot;g_fox_hook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do straight
+wait_blow;DvorDuel;0.012
+shot;g_fox_straight;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do jab
+wait_blow;DvorDuel;0.012
+shot;g_hare_jab;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_hare_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do straight
+wait_blow;DvorDuel;0.012
+shot;g_hare_straight;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do lefthook
+wait_blow;DvorDuel;0.012
+shot;g_hare_lefthook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do hook
+wait_blow;DvorDuel;0.012
+shot;g_hyena_hook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do scratch
+wait_blow;DvorDuel;0.012
+shot;g_hyena_scratch;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do lefthook
+wait_blow;DvorDuel;0.012
+shot;g_hyena_lefthook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_hyena_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do scratch
+wait_blow;DvorDuel;0.012
+shot;g_cat_scratch;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do jab
+wait_blow;DvorDuel;0.012
+shot;g_cat_jab;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_cat_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel skunk 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do scratch
+wait_blow;DvorDuel;0.012
+shot;g_skunk_scratch;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel skunk 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_skunk_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel skunk 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do lefthook
+wait_blow;DvorDuel;0.012
+shot;g_skunk_lefthook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do jab
+wait_blow;DvorDuel;0.012
+shot;g_raccoon_jab;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 125 110
+sleep;;2.2
+worldcam;1.5;1330;-3762;105;950 -3762 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_raccoon_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do scratch
+wait_blow;DvorDuel;0.012
+shot;g_raccoon_scratch;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 165 110
+sleep;;2.2
+worldcam;1.5;1510;-3782;130;950 -3782 88 55
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do charged
+wait_blow;DvorDuel;0.012
+shot;g_bear_charged;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 165 110
+sleep;;2.2
+worldcam;1.5;1510;-3782;130;950 -3782 88 55
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do lefthook
+wait_blow;DvorDuel;0.012
+shot;g_bear_lefthook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 150 110
+sleep;;2.2
+worldcam;1.5;1510;-3775;130;950 -3775 88 55
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;g_bear_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 420 110
+sleep;;2.2
+worldcam;1.5;1570;-3910;140;950 -3910 88 58
+sleep;;0.5
+cmd;dvor.anim.do throw
+sleep;;0.62
+shot;g_cat_throw;0.0
+sleep;;2.0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 170 110
+sleep;;2.2
+worldcam;1.5;1510;-3785;130;950 -3785 88 55
+sleep;;0.5
+cmd;dvor.anim.do slam
+sleep;;0.74
+shot;g_bear_slam;0.0
+sleep;;2.0
+cmd;dvor.anim.report
+cmd;dvor.anim.duel off
+view_player
+end

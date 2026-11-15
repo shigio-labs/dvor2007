@@ -1,0 +1,1230 @@
+# s40 clips: strikes, reactions and deaths, each with the old clips and then with the move library. -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+sleep;;6.0
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.do hook
+cmd;dvor.time 0.35
+shot;c_fox_hook_0_01;0.0
+shot;c_fox_hook_0_02;0.0
+shot;c_fox_hook_0_03;0.0
+shot;c_fox_hook_0_04;0.0
+shot;c_fox_hook_0_05;0.0
+shot;c_fox_hook_0_06;0.0
+shot;c_fox_hook_0_07;0.0
+shot;c_fox_hook_0_08;0.0
+shot;c_fox_hook_0_09;0.0
+shot;c_fox_hook_0_10;0.0
+shot;c_fox_hook_0_11;0.0
+shot;c_fox_hook_0_12;0.0
+shot;c_fox_hook_0_13;0.0
+shot;c_fox_hook_0_14;0.0
+shot;c_fox_hook_0_15;0.0
+shot;c_fox_hook_0_16;0.0
+shot;c_fox_hook_0_17;0.0
+shot;c_fox_hook_0_18;0.0
+shot;c_fox_hook_0_19;0.0
+shot;c_fox_hook_0_20;0.0
+shot;c_fox_hook_0_21;0.0
+shot;c_fox_hook_0_22;0.0
+shot;c_fox_hook_0_23;0.0
+shot;c_fox_hook_0_24;0.0
+shot;c_fox_hook_0_25;0.0
+shot;c_fox_hook_0_26;0.0
+shot;c_fox_hook_0_27;0.0
+shot;c_fox_hook_0_28;0.0
+shot;c_fox_hook_0_29;0.0
+shot;c_fox_hook_0_30;0.0
+shot;c_fox_hook_0_31;0.0
+shot;c_fox_hook_0_32;0.0
+shot;c_fox_hook_0_33;0.0
+shot;c_fox_hook_0_34;0.0
+shot;c_fox_hook_0_35;0.0
+shot;c_fox_hook_0_36;0.0
+shot;c_fox_hook_0_37;0.0
+shot;c_fox_hook_0_38;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.do hook
+cmd;dvor.time 0.35
+shot;c_fox_hook_1_01;0.0
+shot;c_fox_hook_1_02;0.0
+shot;c_fox_hook_1_03;0.0
+shot;c_fox_hook_1_04;0.0
+shot;c_fox_hook_1_05;0.0
+shot;c_fox_hook_1_06;0.0
+shot;c_fox_hook_1_07;0.0
+shot;c_fox_hook_1_08;0.0
+shot;c_fox_hook_1_09;0.0
+shot;c_fox_hook_1_10;0.0
+shot;c_fox_hook_1_11;0.0
+shot;c_fox_hook_1_12;0.0
+shot;c_fox_hook_1_13;0.0
+shot;c_fox_hook_1_14;0.0
+shot;c_fox_hook_1_15;0.0
+shot;c_fox_hook_1_16;0.0
+shot;c_fox_hook_1_17;0.0
+shot;c_fox_hook_1_18;0.0
+shot;c_fox_hook_1_19;0.0
+shot;c_fox_hook_1_20;0.0
+shot;c_fox_hook_1_21;0.0
+shot;c_fox_hook_1_22;0.0
+shot;c_fox_hook_1_23;0.0
+shot;c_fox_hook_1_24;0.0
+shot;c_fox_hook_1_25;0.0
+shot;c_fox_hook_1_26;0.0
+shot;c_fox_hook_1_27;0.0
+shot;c_fox_hook_1_28;0.0
+shot;c_fox_hook_1_29;0.0
+shot;c_fox_hook_1_30;0.0
+shot;c_fox_hook_1_31;0.0
+shot;c_fox_hook_1_32;0.0
+shot;c_fox_hook_1_33;0.0
+shot;c_fox_hook_1_34;0.0
+shot;c_fox_hook_1_35;0.0
+shot;c_fox_hook_1_36;0.0
+shot;c_fox_hook_1_37;0.0
+shot;c_fox_hook_1_38;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.6
+cmd;dvor.anim.do jab
+cmd;dvor.time 0.35
+shot;c_fox_jab_0_01;0.0
+shot;c_fox_jab_0_02;0.0
+shot;c_fox_jab_0_03;0.0
+shot;c_fox_jab_0_04;0.0
+shot;c_fox_jab_0_05;0.0
+shot;c_fox_jab_0_06;0.0
+shot;c_fox_jab_0_07;0.0
+shot;c_fox_jab_0_08;0.0
+shot;c_fox_jab_0_09;0.0
+shot;c_fox_jab_0_10;0.0
+shot;c_fox_jab_0_11;0.0
+shot;c_fox_jab_0_12;0.0
+shot;c_fox_jab_0_13;0.0
+shot;c_fox_jab_0_14;0.0
+shot;c_fox_jab_0_15;0.0
+shot;c_fox_jab_0_16;0.0
+shot;c_fox_jab_0_17;0.0
+shot;c_fox_jab_0_18;0.0
+shot;c_fox_jab_0_19;0.0
+shot;c_fox_jab_0_20;0.0
+shot;c_fox_jab_0_21;0.0
+shot;c_fox_jab_0_22;0.0
+shot;c_fox_jab_0_23;0.0
+shot;c_fox_jab_0_24;0.0
+shot;c_fox_jab_0_25;0.0
+shot;c_fox_jab_0_26;0.0
+shot;c_fox_jab_0_27;0.0
+shot;c_fox_jab_0_28;0.0
+shot;c_fox_jab_0_29;0.0
+shot;c_fox_jab_0_30;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+worldcam;1.5;1330;-3770;105;950 -3770 88 50
+sleep;;0.6
+cmd;dvor.anim.do jab
+cmd;dvor.time 0.35
+shot;c_fox_jab_1_01;0.0
+shot;c_fox_jab_1_02;0.0
+shot;c_fox_jab_1_03;0.0
+shot;c_fox_jab_1_04;0.0
+shot;c_fox_jab_1_05;0.0
+shot;c_fox_jab_1_06;0.0
+shot;c_fox_jab_1_07;0.0
+shot;c_fox_jab_1_08;0.0
+shot;c_fox_jab_1_09;0.0
+shot;c_fox_jab_1_10;0.0
+shot;c_fox_jab_1_11;0.0
+shot;c_fox_jab_1_12;0.0
+shot;c_fox_jab_1_13;0.0
+shot;c_fox_jab_1_14;0.0
+shot;c_fox_jab_1_15;0.0
+shot;c_fox_jab_1_16;0.0
+shot;c_fox_jab_1_17;0.0
+shot;c_fox_jab_1_18;0.0
+shot;c_fox_jab_1_19;0.0
+shot;c_fox_jab_1_20;0.0
+shot;c_fox_jab_1_21;0.0
+shot;c_fox_jab_1_22;0.0
+shot;c_fox_jab_1_23;0.0
+shot;c_fox_jab_1_24;0.0
+shot;c_fox_jab_1_25;0.0
+shot;c_fox_jab_1_26;0.0
+shot;c_fox_jab_1_27;0.0
+shot;c_fox_jab_1_28;0.0
+shot;c_fox_jab_1_29;0.0
+shot;c_fox_jab_1_30;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 165 110
+sleep;;2.2
+worldcam;1.5;1510;-3782;130;950 -3782 88 55
+sleep;;0.6
+cmd;dvor.anim.do charged
+cmd;dvor.time 0.35
+shot;c_bear_charged_0_01;0.0
+shot;c_bear_charged_0_02;0.0
+shot;c_bear_charged_0_03;0.0
+shot;c_bear_charged_0_04;0.0
+shot;c_bear_charged_0_05;0.0
+shot;c_bear_charged_0_06;0.0
+shot;c_bear_charged_0_07;0.0
+shot;c_bear_charged_0_08;0.0
+shot;c_bear_charged_0_09;0.0
+shot;c_bear_charged_0_10;0.0
+shot;c_bear_charged_0_11;0.0
+shot;c_bear_charged_0_12;0.0
+shot;c_bear_charged_0_13;0.0
+shot;c_bear_charged_0_14;0.0
+shot;c_bear_charged_0_15;0.0
+shot;c_bear_charged_0_16;0.0
+shot;c_bear_charged_0_17;0.0
+shot;c_bear_charged_0_18;0.0
+shot;c_bear_charged_0_19;0.0
+shot;c_bear_charged_0_20;0.0
+shot;c_bear_charged_0_21;0.0
+shot;c_bear_charged_0_22;0.0
+shot;c_bear_charged_0_23;0.0
+shot;c_bear_charged_0_24;0.0
+shot;c_bear_charged_0_25;0.0
+shot;c_bear_charged_0_26;0.0
+shot;c_bear_charged_0_27;0.0
+shot;c_bear_charged_0_28;0.0
+shot;c_bear_charged_0_29;0.0
+shot;c_bear_charged_0_30;0.0
+shot;c_bear_charged_0_31;0.0
+shot;c_bear_charged_0_32;0.0
+shot;c_bear_charged_0_33;0.0
+shot;c_bear_charged_0_34;0.0
+shot;c_bear_charged_0_35;0.0
+shot;c_bear_charged_0_36;0.0
+shot;c_bear_charged_0_37;0.0
+shot;c_bear_charged_0_38;0.0
+shot;c_bear_charged_0_39;0.0
+shot;c_bear_charged_0_40;0.0
+shot;c_bear_charged_0_41;0.0
+shot;c_bear_charged_0_42;0.0
+shot;c_bear_charged_0_43;0.0
+shot;c_bear_charged_0_44;0.0
+shot;c_bear_charged_0_45;0.0
+shot;c_bear_charged_0_46;0.0
+shot;c_bear_charged_0_47;0.0
+shot;c_bear_charged_0_48;0.0
+shot;c_bear_charged_0_49;0.0
+shot;c_bear_charged_0_50;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 165 110
+sleep;;2.2
+worldcam;1.5;1510;-3782;130;950 -3782 88 55
+sleep;;0.6
+cmd;dvor.anim.do charged
+cmd;dvor.time 0.35
+shot;c_bear_charged_1_01;0.0
+shot;c_bear_charged_1_02;0.0
+shot;c_bear_charged_1_03;0.0
+shot;c_bear_charged_1_04;0.0
+shot;c_bear_charged_1_05;0.0
+shot;c_bear_charged_1_06;0.0
+shot;c_bear_charged_1_07;0.0
+shot;c_bear_charged_1_08;0.0
+shot;c_bear_charged_1_09;0.0
+shot;c_bear_charged_1_10;0.0
+shot;c_bear_charged_1_11;0.0
+shot;c_bear_charged_1_12;0.0
+shot;c_bear_charged_1_13;0.0
+shot;c_bear_charged_1_14;0.0
+shot;c_bear_charged_1_15;0.0
+shot;c_bear_charged_1_16;0.0
+shot;c_bear_charged_1_17;0.0
+shot;c_bear_charged_1_18;0.0
+shot;c_bear_charged_1_19;0.0
+shot;c_bear_charged_1_20;0.0
+shot;c_bear_charged_1_21;0.0
+shot;c_bear_charged_1_22;0.0
+shot;c_bear_charged_1_23;0.0
+shot;c_bear_charged_1_24;0.0
+shot;c_bear_charged_1_25;0.0
+shot;c_bear_charged_1_26;0.0
+shot;c_bear_charged_1_27;0.0
+shot;c_bear_charged_1_28;0.0
+shot;c_bear_charged_1_29;0.0
+shot;c_bear_charged_1_30;0.0
+shot;c_bear_charged_1_31;0.0
+shot;c_bear_charged_1_32;0.0
+shot;c_bear_charged_1_33;0.0
+shot;c_bear_charged_1_34;0.0
+shot;c_bear_charged_1_35;0.0
+shot;c_bear_charged_1_36;0.0
+shot;c_bear_charged_1_37;0.0
+shot;c_bear_charged_1_38;0.0
+shot;c_bear_charged_1_39;0.0
+shot;c_bear_charged_1_40;0.0
+shot;c_bear_charged_1_41;0.0
+shot;c_bear_charged_1_42;0.0
+shot;c_bear_charged_1_43;0.0
+shot;c_bear_charged_1_44;0.0
+shot;c_bear_charged_1_45;0.0
+shot;c_bear_charged_1_46;0.0
+shot;c_bear_charged_1_47;0.0
+shot;c_bear_charged_1_48;0.0
+shot;c_bear_charged_1_49;0.0
+shot;c_bear_charged_1_50;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 135 110
+sleep;;2.2
+worldcam;1.5;1330;-3767;105;950 -3767 88 50
+sleep;;0.6
+cmd;dvor.anim.do scratch
+cmd;dvor.time 0.35
+shot;c_cat_scratch_0_01;0.0
+shot;c_cat_scratch_0_02;0.0
+shot;c_cat_scratch_0_03;0.0
+shot;c_cat_scratch_0_04;0.0
+shot;c_cat_scratch_0_05;0.0
+shot;c_cat_scratch_0_06;0.0
+shot;c_cat_scratch_0_07;0.0
+shot;c_cat_scratch_0_08;0.0
+shot;c_cat_scratch_0_09;0.0
+shot;c_cat_scratch_0_10;0.0
+shot;c_cat_scratch_0_11;0.0
+shot;c_cat_scratch_0_12;0.0
+shot;c_cat_scratch_0_13;0.0
+shot;c_cat_scratch_0_14;0.0
+shot;c_cat_scratch_0_15;0.0
+shot;c_cat_scratch_0_16;0.0
+shot;c_cat_scratch_0_17;0.0
+shot;c_cat_scratch_0_18;0.0
+shot;c_cat_scratch_0_19;0.0
+shot;c_cat_scratch_0_20;0.0
+shot;c_cat_scratch_0_21;0.0
+shot;c_cat_scratch_0_22;0.0
+shot;c_cat_scratch_0_23;0.0
+shot;c_cat_scratch_0_24;0.0
+shot;c_cat_scratch_0_25;0.0
+shot;c_cat_scratch_0_26;0.0
+shot;c_cat_scratch_0_27;0.0
+shot;c_cat_scratch_0_28;0.0
+shot;c_cat_scratch_0_29;0.0
+shot;c_cat_scratch_0_30;0.0
+shot;c_cat_scratch_0_31;0.0
+shot;c_cat_scratch_0_32;0.0
+shot;c_cat_scratch_0_33;0.0
+shot;c_cat_scratch_0_34;0.0
+shot;c_cat_scratch_0_35;0.0
+shot;c_cat_scratch_0_36;0.0
+shot;c_cat_scratch_0_37;0.0
+shot;c_cat_scratch_0_38;0.0
+shot;c_cat_scratch_0_39;0.0
+shot;c_cat_scratch_0_40;0.0
+shot;c_cat_scratch_0_41;0.0
+shot;c_cat_scratch_0_42;0.0
+shot;c_cat_scratch_0_43;0.0
+shot;c_cat_scratch_0_44;0.0
+shot;c_cat_scratch_0_45;0.0
+shot;c_cat_scratch_0_46;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 135 110
+sleep;;2.2
+worldcam;1.5;1330;-3767;105;950 -3767 88 50
+sleep;;0.6
+cmd;dvor.anim.do scratch
+cmd;dvor.time 0.35
+shot;c_cat_scratch_1_01;0.0
+shot;c_cat_scratch_1_02;0.0
+shot;c_cat_scratch_1_03;0.0
+shot;c_cat_scratch_1_04;0.0
+shot;c_cat_scratch_1_05;0.0
+shot;c_cat_scratch_1_06;0.0
+shot;c_cat_scratch_1_07;0.0
+shot;c_cat_scratch_1_08;0.0
+shot;c_cat_scratch_1_09;0.0
+shot;c_cat_scratch_1_10;0.0
+shot;c_cat_scratch_1_11;0.0
+shot;c_cat_scratch_1_12;0.0
+shot;c_cat_scratch_1_13;0.0
+shot;c_cat_scratch_1_14;0.0
+shot;c_cat_scratch_1_15;0.0
+shot;c_cat_scratch_1_16;0.0
+shot;c_cat_scratch_1_17;0.0
+shot;c_cat_scratch_1_18;0.0
+shot;c_cat_scratch_1_19;0.0
+shot;c_cat_scratch_1_20;0.0
+shot;c_cat_scratch_1_21;0.0
+shot;c_cat_scratch_1_22;0.0
+shot;c_cat_scratch_1_23;0.0
+shot;c_cat_scratch_1_24;0.0
+shot;c_cat_scratch_1_25;0.0
+shot;c_cat_scratch_1_26;0.0
+shot;c_cat_scratch_1_27;0.0
+shot;c_cat_scratch_1_28;0.0
+shot;c_cat_scratch_1_29;0.0
+shot;c_cat_scratch_1_30;0.0
+shot;c_cat_scratch_1_31;0.0
+shot;c_cat_scratch_1_32;0.0
+shot;c_cat_scratch_1_33;0.0
+shot;c_cat_scratch_1_34;0.0
+shot;c_cat_scratch_1_35;0.0
+shot;c_cat_scratch_1_36;0.0
+shot;c_cat_scratch_1_37;0.0
+shot;c_cat_scratch_1_38;0.0
+shot;c_cat_scratch_1_39;0.0
+shot;c_cat_scratch_1_40;0.0
+shot;c_cat_scratch_1_41;0.0
+shot;c_cat_scratch_1_42;0.0
+shot;c_cat_scratch_1_43;0.0
+shot;c_cat_scratch_1_44;0.0
+shot;c_cat_scratch_1_45;0.0
+shot;c_cat_scratch_1_46;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.6
+cmd;dvor.anim.do cross
+cmd;dvor.time 0.35
+shot;c_hare_cross_0_01;0.0
+shot;c_hare_cross_0_02;0.0
+shot;c_hare_cross_0_03;0.0
+shot;c_hare_cross_0_04;0.0
+shot;c_hare_cross_0_05;0.0
+shot;c_hare_cross_0_06;0.0
+shot;c_hare_cross_0_07;0.0
+shot;c_hare_cross_0_08;0.0
+shot;c_hare_cross_0_09;0.0
+shot;c_hare_cross_0_10;0.0
+shot;c_hare_cross_0_11;0.0
+shot;c_hare_cross_0_12;0.0
+shot;c_hare_cross_0_13;0.0
+shot;c_hare_cross_0_14;0.0
+shot;c_hare_cross_0_15;0.0
+shot;c_hare_cross_0_16;0.0
+shot;c_hare_cross_0_17;0.0
+shot;c_hare_cross_0_18;0.0
+shot;c_hare_cross_0_19;0.0
+shot;c_hare_cross_0_20;0.0
+shot;c_hare_cross_0_21;0.0
+shot;c_hare_cross_0_22;0.0
+shot;c_hare_cross_0_23;0.0
+shot;c_hare_cross_0_24;0.0
+shot;c_hare_cross_0_25;0.0
+shot;c_hare_cross_0_26;0.0
+shot;c_hare_cross_0_27;0.0
+shot;c_hare_cross_0_28;0.0
+shot;c_hare_cross_0_29;0.0
+shot;c_hare_cross_0_30;0.0
+shot;c_hare_cross_0_31;0.0
+shot;c_hare_cross_0_32;0.0
+shot;c_hare_cross_0_33;0.0
+shot;c_hare_cross_0_34;0.0
+shot;c_hare_cross_0_35;0.0
+shot;c_hare_cross_0_36;0.0
+shot;c_hare_cross_0_37;0.0
+shot;c_hare_cross_0_38;0.0
+shot;c_hare_cross_0_39;0.0
+shot;c_hare_cross_0_40;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 130 110
+sleep;;2.2
+worldcam;1.5;1330;-3765;105;950 -3765 88 50
+sleep;;0.6
+cmd;dvor.anim.do cross
+cmd;dvor.time 0.35
+shot;c_hare_cross_1_01;0.0
+shot;c_hare_cross_1_02;0.0
+shot;c_hare_cross_1_03;0.0
+shot;c_hare_cross_1_04;0.0
+shot;c_hare_cross_1_05;0.0
+shot;c_hare_cross_1_06;0.0
+shot;c_hare_cross_1_07;0.0
+shot;c_hare_cross_1_08;0.0
+shot;c_hare_cross_1_09;0.0
+shot;c_hare_cross_1_10;0.0
+shot;c_hare_cross_1_11;0.0
+shot;c_hare_cross_1_12;0.0
+shot;c_hare_cross_1_13;0.0
+shot;c_hare_cross_1_14;0.0
+shot;c_hare_cross_1_15;0.0
+shot;c_hare_cross_1_16;0.0
+shot;c_hare_cross_1_17;0.0
+shot;c_hare_cross_1_18;0.0
+shot;c_hare_cross_1_19;0.0
+shot;c_hare_cross_1_20;0.0
+shot;c_hare_cross_1_21;0.0
+shot;c_hare_cross_1_22;0.0
+shot;c_hare_cross_1_23;0.0
+shot;c_hare_cross_1_24;0.0
+shot;c_hare_cross_1_25;0.0
+shot;c_hare_cross_1_26;0.0
+shot;c_hare_cross_1_27;0.0
+shot;c_hare_cross_1_28;0.0
+shot;c_hare_cross_1_29;0.0
+shot;c_hare_cross_1_30;0.0
+shot;c_hare_cross_1_31;0.0
+shot;c_hare_cross_1_32;0.0
+shot;c_hare_cross_1_33;0.0
+shot;c_hare_cross_1_34;0.0
+shot;c_hare_cross_1_35;0.0
+shot;c_hare_cross_1_36;0.0
+shot;c_hare_cross_1_37;0.0
+shot;c_hare_cross_1_38;0.0
+shot;c_hare_cross_1_39;0.0
+shot;c_hare_cross_1_40;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 34 front 20
+cmd;dvor.time 0.35
+shot;c_hit_heavy_0_01;0.0
+shot;c_hit_heavy_0_02;0.0
+shot;c_hit_heavy_0_03;0.0
+shot;c_hit_heavy_0_04;0.0
+shot;c_hit_heavy_0_05;0.0
+shot;c_hit_heavy_0_06;0.0
+shot;c_hit_heavy_0_07;0.0
+shot;c_hit_heavy_0_08;0.0
+shot;c_hit_heavy_0_09;0.0
+shot;c_hit_heavy_0_10;0.0
+shot;c_hit_heavy_0_11;0.0
+shot;c_hit_heavy_0_12;0.0
+shot;c_hit_heavy_0_13;0.0
+shot;c_hit_heavy_0_14;0.0
+shot;c_hit_heavy_0_15;0.0
+shot;c_hit_heavy_0_16;0.0
+shot;c_hit_heavy_0_17;0.0
+shot;c_hit_heavy_0_18;0.0
+shot;c_hit_heavy_0_19;0.0
+shot;c_hit_heavy_0_20;0.0
+shot;c_hit_heavy_0_21;0.0
+shot;c_hit_heavy_0_22;0.0
+shot;c_hit_heavy_0_23;0.0
+shot;c_hit_heavy_0_24;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 34 front 20
+cmd;dvor.time 0.35
+shot;c_hit_heavy_1_01;0.0
+shot;c_hit_heavy_1_02;0.0
+shot;c_hit_heavy_1_03;0.0
+shot;c_hit_heavy_1_04;0.0
+shot;c_hit_heavy_1_05;0.0
+shot;c_hit_heavy_1_06;0.0
+shot;c_hit_heavy_1_07;0.0
+shot;c_hit_heavy_1_08;0.0
+shot;c_hit_heavy_1_09;0.0
+shot;c_hit_heavy_1_10;0.0
+shot;c_hit_heavy_1_11;0.0
+shot;c_hit_heavy_1_12;0.0
+shot;c_hit_heavy_1_13;0.0
+shot;c_hit_heavy_1_14;0.0
+shot;c_hit_heavy_1_15;0.0
+shot;c_hit_heavy_1_16;0.0
+shot;c_hit_heavy_1_17;0.0
+shot;c_hit_heavy_1_18;0.0
+shot;c_hit_heavy_1_19;0.0
+shot;c_hit_heavy_1_20;0.0
+shot;c_hit_heavy_1_21;0.0
+shot;c_hit_heavy_1_22;0.0
+shot;c_hit_heavy_1_23;0.0
+shot;c_hit_heavy_1_24;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 34 back 20
+cmd;dvor.time 0.35
+shot;c_hit_back_0_01;0.0
+shot;c_hit_back_0_02;0.0
+shot;c_hit_back_0_03;0.0
+shot;c_hit_back_0_04;0.0
+shot;c_hit_back_0_05;0.0
+shot;c_hit_back_0_06;0.0
+shot;c_hit_back_0_07;0.0
+shot;c_hit_back_0_08;0.0
+shot;c_hit_back_0_09;0.0
+shot;c_hit_back_0_10;0.0
+shot;c_hit_back_0_11;0.0
+shot;c_hit_back_0_12;0.0
+shot;c_hit_back_0_13;0.0
+shot;c_hit_back_0_14;0.0
+shot;c_hit_back_0_15;0.0
+shot;c_hit_back_0_16;0.0
+shot;c_hit_back_0_17;0.0
+shot;c_hit_back_0_18;0.0
+shot;c_hit_back_0_19;0.0
+shot;c_hit_back_0_20;0.0
+shot;c_hit_back_0_21;0.0
+shot;c_hit_back_0_22;0.0
+shot;c_hit_back_0_23;0.0
+shot;c_hit_back_0_24;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 34 back 20
+cmd;dvor.time 0.35
+shot;c_hit_back_1_01;0.0
+shot;c_hit_back_1_02;0.0
+shot;c_hit_back_1_03;0.0
+shot;c_hit_back_1_04;0.0
+shot;c_hit_back_1_05;0.0
+shot;c_hit_back_1_06;0.0
+shot;c_hit_back_1_07;0.0
+shot;c_hit_back_1_08;0.0
+shot;c_hit_back_1_09;0.0
+shot;c_hit_back_1_10;0.0
+shot;c_hit_back_1_11;0.0
+shot;c_hit_back_1_12;0.0
+shot;c_hit_back_1_13;0.0
+shot;c_hit_back_1_14;0.0
+shot;c_hit_back_1_15;0.0
+shot;c_hit_back_1_16;0.0
+shot;c_hit_back_1_17;0.0
+shot;c_hit_back_1_18;0.0
+shot;c_hit_back_1_19;0.0
+shot;c_hit_back_1_20;0.0
+shot;c_hit_back_1_21;0.0
+shot;c_hit_back_1_22;0.0
+shot;c_hit_back_1_23;0.0
+shot;c_hit_back_1_24;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 12 front 62
+cmd;dvor.time 0.35
+shot;c_hit_head_0_01;0.0
+shot;c_hit_head_0_02;0.0
+shot;c_hit_head_0_03;0.0
+shot;c_hit_head_0_04;0.0
+shot;c_hit_head_0_05;0.0
+shot;c_hit_head_0_06;0.0
+shot;c_hit_head_0_07;0.0
+shot;c_hit_head_0_08;0.0
+shot;c_hit_head_0_09;0.0
+shot;c_hit_head_0_10;0.0
+shot;c_hit_head_0_11;0.0
+shot;c_hit_head_0_12;0.0
+shot;c_hit_head_0_13;0.0
+shot;c_hit_head_0_14;0.0
+shot;c_hit_head_0_15;0.0
+shot;c_hit_head_0_16;0.0
+shot;c_hit_head_0_17;0.0
+shot;c_hit_head_0_18;0.0
+shot;c_hit_head_0_19;0.0
+shot;c_hit_head_0_20;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+sleep;;0.6
+cmd;dvor.anim.hit 12 front 62
+cmd;dvor.time 0.35
+shot;c_hit_head_1_01;0.0
+shot;c_hit_head_1_02;0.0
+shot;c_hit_head_1_03;0.0
+shot;c_hit_head_1_04;0.0
+shot;c_hit_head_1_05;0.0
+shot;c_hit_head_1_06;0.0
+shot;c_hit_head_1_07;0.0
+shot;c_hit_head_1_08;0.0
+shot;c_hit_head_1_09;0.0
+shot;c_hit_head_1_10;0.0
+shot;c_hit_head_1_11;0.0
+shot;c_hit_head_1_12;0.0
+shot;c_hit_head_1_13;0.0
+shot;c_hit_head_1_14;0.0
+shot;c_hit_head_1_15;0.0
+shot;c_hit_head_1_16;0.0
+shot;c_hit_head_1_17;0.0
+shot;c_hit_head_1_18;0.0
+shot;c_hit_head_1_19;0.0
+shot;c_hit_head_1_20;0.0
+cmd;dvor.time 1
+sleep;;1.6
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 60 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 34 front 20
+cmd;dvor.time 0.35
+shot;c_death_front_0_01;0.0
+shot;c_death_front_0_02;0.0
+shot;c_death_front_0_03;0.0
+shot;c_death_front_0_04;0.0
+shot;c_death_front_0_05;0.0
+shot;c_death_front_0_06;0.0
+shot;c_death_front_0_07;0.0
+shot;c_death_front_0_08;0.0
+shot;c_death_front_0_09;0.0
+shot;c_death_front_0_10;0.0
+shot;c_death_front_0_11;0.0
+shot;c_death_front_0_12;0.0
+shot;c_death_front_0_13;0.0
+shot;c_death_front_0_14;0.0
+shot;c_death_front_0_15;0.0
+shot;c_death_front_0_16;0.0
+shot;c_death_front_0_17;0.0
+shot;c_death_front_0_18;0.0
+shot;c_death_front_0_19;0.0
+shot;c_death_front_0_20;0.0
+shot;c_death_front_0_21;0.0
+shot;c_death_front_0_22;0.0
+shot;c_death_front_0_23;0.0
+shot;c_death_front_0_24;0.0
+shot;c_death_front_0_25;0.0
+shot;c_death_front_0_26;0.0
+shot;c_death_front_0_27;0.0
+shot;c_death_front_0_28;0.0
+shot;c_death_front_0_29;0.0
+shot;c_death_front_0_30;0.0
+shot;c_death_front_0_31;0.0
+shot;c_death_front_0_32;0.0
+shot;c_death_front_0_33;0.0
+shot;c_death_front_0_34;0.0
+shot;c_death_front_0_35;0.0
+shot;c_death_front_0_36;0.0
+shot;c_death_front_0_37;0.0
+shot;c_death_front_0_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_front_0_end;0.0
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 60 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 34 front 20
+cmd;dvor.time 0.35
+shot;c_death_front_1_01;0.0
+shot;c_death_front_1_02;0.0
+shot;c_death_front_1_03;0.0
+shot;c_death_front_1_04;0.0
+shot;c_death_front_1_05;0.0
+shot;c_death_front_1_06;0.0
+shot;c_death_front_1_07;0.0
+shot;c_death_front_1_08;0.0
+shot;c_death_front_1_09;0.0
+shot;c_death_front_1_10;0.0
+shot;c_death_front_1_11;0.0
+shot;c_death_front_1_12;0.0
+shot;c_death_front_1_13;0.0
+shot;c_death_front_1_14;0.0
+shot;c_death_front_1_15;0.0
+shot;c_death_front_1_16;0.0
+shot;c_death_front_1_17;0.0
+shot;c_death_front_1_18;0.0
+shot;c_death_front_1_19;0.0
+shot;c_death_front_1_20;0.0
+shot;c_death_front_1_21;0.0
+shot;c_death_front_1_22;0.0
+shot;c_death_front_1_23;0.0
+shot;c_death_front_1_24;0.0
+shot;c_death_front_1_25;0.0
+shot;c_death_front_1_26;0.0
+shot;c_death_front_1_27;0.0
+shot;c_death_front_1_28;0.0
+shot;c_death_front_1_29;0.0
+shot;c_death_front_1_30;0.0
+shot;c_death_front_1_31;0.0
+shot;c_death_front_1_32;0.0
+shot;c_death_front_1_33;0.0
+shot;c_death_front_1_34;0.0
+shot;c_death_front_1_35;0.0
+shot;c_death_front_1_36;0.0
+shot;c_death_front_1_37;0.0
+shot;c_death_front_1_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_front_1_end;0.0
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 60 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 34 back 20
+cmd;dvor.time 0.35
+shot;c_death_back_0_01;0.0
+shot;c_death_back_0_02;0.0
+shot;c_death_back_0_03;0.0
+shot;c_death_back_0_04;0.0
+shot;c_death_back_0_05;0.0
+shot;c_death_back_0_06;0.0
+shot;c_death_back_0_07;0.0
+shot;c_death_back_0_08;0.0
+shot;c_death_back_0_09;0.0
+shot;c_death_back_0_10;0.0
+shot;c_death_back_0_11;0.0
+shot;c_death_back_0_12;0.0
+shot;c_death_back_0_13;0.0
+shot;c_death_back_0_14;0.0
+shot;c_death_back_0_15;0.0
+shot;c_death_back_0_16;0.0
+shot;c_death_back_0_17;0.0
+shot;c_death_back_0_18;0.0
+shot;c_death_back_0_19;0.0
+shot;c_death_back_0_20;0.0
+shot;c_death_back_0_21;0.0
+shot;c_death_back_0_22;0.0
+shot;c_death_back_0_23;0.0
+shot;c_death_back_0_24;0.0
+shot;c_death_back_0_25;0.0
+shot;c_death_back_0_26;0.0
+shot;c_death_back_0_27;0.0
+shot;c_death_back_0_28;0.0
+shot;c_death_back_0_29;0.0
+shot;c_death_back_0_30;0.0
+shot;c_death_back_0_31;0.0
+shot;c_death_back_0_32;0.0
+shot;c_death_back_0_33;0.0
+shot;c_death_back_0_34;0.0
+shot;c_death_back_0_35;0.0
+shot;c_death_back_0_36;0.0
+shot;c_death_back_0_37;0.0
+shot;c_death_back_0_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_back_0_end;0.0
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 60 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 34 back 20
+cmd;dvor.time 0.35
+shot;c_death_back_1_01;0.0
+shot;c_death_back_1_02;0.0
+shot;c_death_back_1_03;0.0
+shot;c_death_back_1_04;0.0
+shot;c_death_back_1_05;0.0
+shot;c_death_back_1_06;0.0
+shot;c_death_back_1_07;0.0
+shot;c_death_back_1_08;0.0
+shot;c_death_back_1_09;0.0
+shot;c_death_back_1_10;0.0
+shot;c_death_back_1_11;0.0
+shot;c_death_back_1_12;0.0
+shot;c_death_back_1_13;0.0
+shot;c_death_back_1_14;0.0
+shot;c_death_back_1_15;0.0
+shot;c_death_back_1_16;0.0
+shot;c_death_back_1_17;0.0
+shot;c_death_back_1_18;0.0
+shot;c_death_back_1_19;0.0
+shot;c_death_back_1_20;0.0
+shot;c_death_back_1_21;0.0
+shot;c_death_back_1_22;0.0
+shot;c_death_back_1_23;0.0
+shot;c_death_back_1_24;0.0
+shot;c_death_back_1_25;0.0
+shot;c_death_back_1_26;0.0
+shot;c_death_back_1_27;0.0
+shot;c_death_back_1_28;0.0
+shot;c_death_back_1_29;0.0
+shot;c_death_back_1_30;0.0
+shot;c_death_back_1_31;0.0
+shot;c_death_back_1_32;0.0
+shot;c_death_back_1_33;0.0
+shot;c_death_back_1_34;0.0
+shot;c_death_back_1_35;0.0
+shot;c_death_back_1_36;0.0
+shot;c_death_back_1_37;0.0
+shot;c_death_back_1_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_back_1_end;0.0
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 70 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 25 front 62
+cmd;dvor.time 0.35
+shot;c_death_light_0_01;0.0
+shot;c_death_light_0_02;0.0
+shot;c_death_light_0_03;0.0
+shot;c_death_light_0_04;0.0
+shot;c_death_light_0_05;0.0
+shot;c_death_light_0_06;0.0
+shot;c_death_light_0_07;0.0
+shot;c_death_light_0_08;0.0
+shot;c_death_light_0_09;0.0
+shot;c_death_light_0_10;0.0
+shot;c_death_light_0_11;0.0
+shot;c_death_light_0_12;0.0
+shot;c_death_light_0_13;0.0
+shot;c_death_light_0_14;0.0
+shot;c_death_light_0_15;0.0
+shot;c_death_light_0_16;0.0
+shot;c_death_light_0_17;0.0
+shot;c_death_light_0_18;0.0
+shot;c_death_light_0_19;0.0
+shot;c_death_light_0_20;0.0
+shot;c_death_light_0_21;0.0
+shot;c_death_light_0_22;0.0
+shot;c_death_light_0_23;0.0
+shot;c_death_light_0_24;0.0
+shot;c_death_light_0_25;0.0
+shot;c_death_light_0_26;0.0
+shot;c_death_light_0_27;0.0
+shot;c_death_light_0_28;0.0
+shot;c_death_light_0_29;0.0
+shot;c_death_light_0_30;0.0
+shot;c_death_light_0_31;0.0
+shot;c_death_light_0_32;0.0
+shot;c_death_light_0_33;0.0
+shot;c_death_light_0_34;0.0
+shot;c_death_light_0_35;0.0
+shot;c_death_light_0_36;0.0
+shot;c_death_light_0_37;0.0
+shot;c_death_light_0_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_light_0_end;0.0
+cmd;dvor.anim.moves 1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel raccoon 150 110
+sleep;;2.2
+worldcam;1.5;1570;-3930;150;950 -3990 70 55
+sleep;;0.6
+cmd;dvor.anim.hit 70 front 20
+sleep;;1.3
+cmd;dvor.anim.hit 25 front 62
+cmd;dvor.time 0.35
+shot;c_death_light_1_01;0.0
+shot;c_death_light_1_02;0.0
+shot;c_death_light_1_03;0.0
+shot;c_death_light_1_04;0.0
+shot;c_death_light_1_05;0.0
+shot;c_death_light_1_06;0.0
+shot;c_death_light_1_07;0.0
+shot;c_death_light_1_08;0.0
+shot;c_death_light_1_09;0.0
+shot;c_death_light_1_10;0.0
+shot;c_death_light_1_11;0.0
+shot;c_death_light_1_12;0.0
+shot;c_death_light_1_13;0.0
+shot;c_death_light_1_14;0.0
+shot;c_death_light_1_15;0.0
+shot;c_death_light_1_16;0.0
+shot;c_death_light_1_17;0.0
+shot;c_death_light_1_18;0.0
+shot;c_death_light_1_19;0.0
+shot;c_death_light_1_20;0.0
+shot;c_death_light_1_21;0.0
+shot;c_death_light_1_22;0.0
+shot;c_death_light_1_23;0.0
+shot;c_death_light_1_24;0.0
+shot;c_death_light_1_25;0.0
+shot;c_death_light_1_26;0.0
+shot;c_death_light_1_27;0.0
+shot;c_death_light_1_28;0.0
+shot;c_death_light_1_29;0.0
+shot;c_death_light_1_30;0.0
+shot;c_death_light_1_31;0.0
+shot;c_death_light_1_32;0.0
+shot;c_death_light_1_33;0.0
+shot;c_death_light_1_34;0.0
+shot;c_death_light_1_35;0.0
+shot;c_death_light_1_36;0.0
+shot;c_death_light_1_37;0.0
+shot;c_death_light_1_38;0.0
+cmd;dvor.time 1
+sleep;;2.6
+shot;c_death_light_1_end;0.0
+cmd;dvor.anim.moves 1
+cmd;dvor.anim.duel off
+view_player
+view_player
+tp;100;950;-3250;-90
+look;;-90;-4
+cmd;dvor.anim.sprint 0
+cmd;dvor.anim.parade 700 0 1400 510 280 fox
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_fox;600;-3760;60
+cmd;dvor.time 0.3
+shot;c_sprint_fox_0_01;0.0
+shot;c_sprint_fox_0_02;0.0
+shot;c_sprint_fox_0_03;0.0
+shot;c_sprint_fox_0_04;0.0
+shot;c_sprint_fox_0_05;0.0
+shot;c_sprint_fox_0_06;0.0
+shot;c_sprint_fox_0_07;0.0
+shot;c_sprint_fox_0_08;0.0
+shot;c_sprint_fox_0_09;0.0
+shot;c_sprint_fox_0_10;0.0
+shot;c_sprint_fox_0_11;0.0
+shot;c_sprint_fox_0_12;0.0
+shot;c_sprint_fox_0_13;0.0
+shot;c_sprint_fox_0_14;0.0
+shot;c_sprint_fox_0_15;0.0
+shot;c_sprint_fox_0_16;0.0
+shot;c_sprint_fox_0_17;0.0
+shot;c_sprint_fox_0_18;0.0
+shot;c_sprint_fox_0_19;0.0
+shot;c_sprint_fox_0_20;0.0
+shot;c_sprint_fox_0_21;0.0
+shot;c_sprint_fox_0_22;0.0
+shot;c_sprint_fox_0_23;0.0
+shot;c_sprint_fox_0_24;0.0
+cmd;dvor.time 1
+view_player
+tp;100;950;-3250;-90
+look;;-90;-4
+cmd;dvor.anim.sprint 1
+cmd;dvor.anim.parade 700 0 1400 510 280 fox
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_fox;600;-3760;60
+cmd;dvor.time 0.3
+shot;c_sprint_fox_1_01;0.0
+shot;c_sprint_fox_1_02;0.0
+shot;c_sprint_fox_1_03;0.0
+shot;c_sprint_fox_1_04;0.0
+shot;c_sprint_fox_1_05;0.0
+shot;c_sprint_fox_1_06;0.0
+shot;c_sprint_fox_1_07;0.0
+shot;c_sprint_fox_1_08;0.0
+shot;c_sprint_fox_1_09;0.0
+shot;c_sprint_fox_1_10;0.0
+shot;c_sprint_fox_1_11;0.0
+shot;c_sprint_fox_1_12;0.0
+shot;c_sprint_fox_1_13;0.0
+shot;c_sprint_fox_1_14;0.0
+shot;c_sprint_fox_1_15;0.0
+shot;c_sprint_fox_1_16;0.0
+shot;c_sprint_fox_1_17;0.0
+shot;c_sprint_fox_1_18;0.0
+shot;c_sprint_fox_1_19;0.0
+shot;c_sprint_fox_1_20;0.0
+shot;c_sprint_fox_1_21;0.0
+shot;c_sprint_fox_1_22;0.0
+shot;c_sprint_fox_1_23;0.0
+shot;c_sprint_fox_1_24;0.0
+cmd;dvor.time 1
+view_player
+tp;100;950;-3250;-90
+look;;-90;-4
+cmd;dvor.anim.sprint 0
+cmd;dvor.anim.parade 700 0 1400 510 280 bear
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_bear;600;-3760;60
+cmd;dvor.time 0.3
+shot;c_sprint_bear_0_01;0.0
+shot;c_sprint_bear_0_02;0.0
+shot;c_sprint_bear_0_03;0.0
+shot;c_sprint_bear_0_04;0.0
+shot;c_sprint_bear_0_05;0.0
+shot;c_sprint_bear_0_06;0.0
+shot;c_sprint_bear_0_07;0.0
+shot;c_sprint_bear_0_08;0.0
+shot;c_sprint_bear_0_09;0.0
+shot;c_sprint_bear_0_10;0.0
+shot;c_sprint_bear_0_11;0.0
+shot;c_sprint_bear_0_12;0.0
+shot;c_sprint_bear_0_13;0.0
+shot;c_sprint_bear_0_14;0.0
+shot;c_sprint_bear_0_15;0.0
+shot;c_sprint_bear_0_16;0.0
+shot;c_sprint_bear_0_17;0.0
+shot;c_sprint_bear_0_18;0.0
+shot;c_sprint_bear_0_19;0.0
+shot;c_sprint_bear_0_20;0.0
+shot;c_sprint_bear_0_21;0.0
+shot;c_sprint_bear_0_22;0.0
+shot;c_sprint_bear_0_23;0.0
+shot;c_sprint_bear_0_24;0.0
+cmd;dvor.time 1
+view_player
+tp;100;950;-3250;-90
+look;;-90;-4
+cmd;dvor.anim.sprint 1
+cmd;dvor.anim.parade 700 0 1400 510 280 bear
+sleep;;5.0
+worldcam;1.5;900;-3290;85;900 -3760 88 50
+wait_near;Parade_bear;600;-3760;60
+cmd;dvor.time 0.3
+shot;c_sprint_bear_1_01;0.0
+shot;c_sprint_bear_1_02;0.0
+shot;c_sprint_bear_1_03;0.0
+shot;c_sprint_bear_1_04;0.0
+shot;c_sprint_bear_1_05;0.0
+shot;c_sprint_bear_1_06;0.0
+shot;c_sprint_bear_1_07;0.0
+shot;c_sprint_bear_1_08;0.0
+shot;c_sprint_bear_1_09;0.0
+shot;c_sprint_bear_1_10;0.0
+shot;c_sprint_bear_1_11;0.0
+shot;c_sprint_bear_1_12;0.0
+shot;c_sprint_bear_1_13;0.0
+shot;c_sprint_bear_1_14;0.0
+shot;c_sprint_bear_1_15;0.0
+shot;c_sprint_bear_1_16;0.0
+shot;c_sprint_bear_1_17;0.0
+shot;c_sprint_bear_1_18;0.0
+shot;c_sprint_bear_1_19;0.0
+shot;c_sprint_bear_1_20;0.0
+shot;c_sprint_bear_1_21;0.0
+shot;c_sprint_bear_1_22;0.0
+shot;c_sprint_bear_1_23;0.0
+shot;c_sprint_bear_1_24;0.0
+cmd;dvor.time 1
+cmd;dvor.anim.sprint 1
+view_player
+end

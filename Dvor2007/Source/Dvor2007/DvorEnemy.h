@@ -94,12 +94,38 @@ public:
  void StopDrive(){bDrive=false;}
  bool IsDriven() const { return bDrive; }
  int32 GetDriveIndex() const { return DriveIdx; }
+ // ---------------------------------------------------------------- stage 40: recorded strikes, reactions and deaths
+ /** The moves of this species (null: the old single attack and hit clips). */
+ const struct FDvorMoveSet* Moves=nullptr;
+ bool UseMoves() const;
+ /** How often the library was used, the last move, and how far the nearer paw was from the hero's body when a blow landed. */
+ int32 MoveStrikes=0,MoveReacts=0,MoveDeaths=0,MoveSpecials=0;FName LastMove;float LastPawGap=-1.f,PawGapSum=0.f;int32 PawGapN=0;
+ /** Test stage: stands where it was put, faces the hero and does only what it is told (dvor.anim.duel / .do / .hit). */
+ void SetStage(bool bOn){bStage=bOn;if(bOn){Alert=true;bDrive=false;}}
+ bool IsStage() const { return bStage; }
+ /** Test: start a strike now. Name = a move of the species ("jab", "hook" ...), "chop", or empty for the next of its list. */
+ bool ForceStrike(const FString& Name);
 protected:
  bool bDrive=false,bToeValid=false,bLocoFrame=false;
  TArray<FVector> DriveTrack;int32 DriveIdx=0;
  FVector ToePrev[2]={FVector::ZeroVector,FVector::ZeroVector};
  float DriveSpeed=0.f,DriveFace=0.f,ToeLow[2]={1e6f,1e6f},AnkleLow[2]={1e6f,1e6f},ToeLowT[2]={0.f,0.f},FloorPrev=0.f,MeterYaw=0.f,MeterSpeed=0.f,SteadyT=0.f;
  float LookWant=0.f,ReachWant=0.f,FrenzyWant=.2f,SnapYaw=0.f,SnapT=0.f;
+ // stage 40
+ const struct FDvorMove* Act=nullptr;const struct FDvorMove* ActOld=nullptr;const struct FDvorMove* ForcedMove=nullptr;
+ float ActT=0.f,ActWind=0.f,ActTotal=0.f,ActIn=.08f,ActGain=1.f,ActW=0.f,ActOldClip=0.f,ActOldW=0.f,ActOldGain=1.f;
+ FRandomStream MoveRng;
+ float StepLeft=0.f,StepGone=0.f,GapMin=1e9f;int32 LastStrike=-1;bool bActionClip=true,bStaggerClip=true,bStage=false;
+ void BeginMove(const struct FDvorMove& M,float WindSeconds,float TotalSeconds,float BlendIn=.08f,float Gain=1.f);
+ void TickMove(float Dt);
+ void EndMove();
+ const struct FDvorMove* PickStrike(float Dist,float HeroRadius);
+ /** Kind: 0 a light hit, 1 a heavy one, 2 a long stagger, 3 thrown off the feet. False: no library, play the old clip. */
+ bool React(int32 Kind,const FVector& WorldDir,float ImpactZ,float Seconds);
+ void HitPose(int32 Kind,const FVector& WorldDir,float ImpactZ,float Seconds,float OldRate,float OldBlend);
+ class UAnimSequence* PickDeath(const FVector& WorldDir,bool bHeavy);
+ float PawGap() const;
+ void TickStage(float Dt,class ADvorCharacter* Player);
  void TickSlide(float Dt,bool bMeasure);
  void TickDrive(float Dt);
  void TickFeet();

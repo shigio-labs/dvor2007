@@ -1,0 +1,118 @@
+# s40 fp: strikes, a hit and a death seen through the hero's eyes (the move library). -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+sleep;;6.0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do hook
+wait_blow;DvorDuel;0.012
+shot;fp_fox_hook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 140 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do jab
+wait_blow;DvorDuel;0.012
+shot;fp_fox_jab;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 165 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do charged
+wait_blow;DvorDuel;0.012
+shot;fp_bear_charged;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 130 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do scratch
+wait_blow;DvorDuel;0.012
+shot;fp_cat_scratch;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hare 125 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do cross
+wait_blow;DvorDuel;0.012
+shot;fp_hare_cross;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel hyena 140 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.do lefthook
+wait_blow;DvorDuel;0.012
+shot;fp_hyena_lefthook;0.0
+cmd;dvor.time 1
+sleep;;1.2
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox 150 110
+sleep;;2.2
+sleep;;0.5
+cmd;dvor.time 0.3
+cmd;dvor.anim.hit 34 front 20
+sleep;;0.35
+shot;fp_hit_1;0.0
+sleep;;0.5
+shot;fp_hit_2;0.0
+cmd;dvor.time 1
+sleep;;1.4
+cmd;dvor.time 0.3
+cmd;dvor.anim.hit 300 front 20
+sleep;;0.5
+shot;fp_death_1;0.0
+sleep;;0.9
+shot;fp_death_2;0.0
+sleep;;1.2
+shot;fp_death_3;0.0
+cmd;dvor.time 1
+sleep;;2.0
+shot;fp_death_4;0.0
+cmd;dvor.anim.duel off
+end

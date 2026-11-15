@@ -1,4 +1,5 @@
 #include "DvorPedestrian.h"
+#include "PhysicsEngine/ConstraintInstance.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimSequence.h"
@@ -198,6 +199,7 @@ void ADvorPedestrian::KnockdownSpin(FVector V, FVector SpinDeg)
 		return;
 	}
 	bDown = true; DownT = 0.f; LieA = 0.f; ++DownCount;
+	DeathFloorZ = GetActorLocation().Z - Capsule->GetUnscaledCapsuleHalfHeight(); MaxFallSpeed = 0.f;
 	State = TEXT("down");
 	Capsule->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	if(Body->GetAnimationMode()==EAnimationMode::AnimationSingleNode)Body->Stop();
@@ -221,6 +223,14 @@ void ADvorPedestrian::KnockdownSpin(FVector V, FVector SpinDeg)
 void ADvorPedestrian::TickDown(float Dt)
 {
 	DownT += Dt;
+	if (MotorLen > 0.f)
+	{
+		// stage 40: the joints let go of the recorded death little by little
+		MotorT += Dt;
+		const float K = 1.f - MotorT / MotorLen;
+		if (K <= 0.f) StopDeathMotors();
+		else for (FConstraintInstance* CI : Body->Constraints) if (CI) CI->SetAngularDriveParams(MotorSpring * K * K, MotorDamp * K, 0.f);
+	}
 	if (bPersistentCorpse && bRagdoll)
 	{
 		// Stage 35: freeze the ragdoll once it has settled (or late, if it keeps sliding) - it stays exactly as it fell.
@@ -230,6 +240,7 @@ void ADvorPedestrian::TickDown(float Dt)
 		for (const FBodyInstance* BI : Body->Bodies)
 			if (BI && BI->IsValidBodyInstance()) V2 = FMath::Max(V2, float(BI->GetUnrealWorldVelocity().SizeSquared()));
 		const float V = FMath::Sqrt(V2);
+		MaxFallSpeed = FMath::Max(MaxFallSpeed, V);
 		const FBodyInstance* Root = Body->GetBodyInstance();
 		const float VRoot = Root && Root->IsValidBodyInstance() ? float(Root->GetUnrealWorldVelocity().Size()) : V;
 		StillT = (VRoot < 15.f && V < 40.f) ? StillT + Dt : 0.f;
@@ -274,6 +285,7 @@ void ADvorPedestrian::TickDown(float Dt)
 
 void ADvorPedestrian::Recover()
 {
+	StopDeathMotors();
 	Body->bPauseAnims=false;
 	if (bRagdoll)
 	{
@@ -339,6 +351,7 @@ bool ADvorPedestrian::CorpseHit(const FHitResult& H, const FVector& HitDir, floa
 void ADvorPedestrian::FreezeCorpse()
 {
 	if (bCorpseFrozen || !bDown) return;
+	StopDeathMotors();
 	bCorpseFrozen = true; StillT = 0.f;
 	// Keep exactly the pose the body fell into: no animation, no bone refresh; the bodies turn kinematic where they lie
 	// (still blocking other ragdolls and thrown props, so bodies pile up instead of sinking into each other).
@@ -365,3 +378,33 @@ void ADvorPedestrian::WakeCorpse()
 	UE_LOG(LogTemp, Display, TEXT("DVOR_GORE wake %s"), *GetName());
 }
 
+
+// ---------------------------------------------------------------- stage 40: a recorded death drives the joints for a moment
+void ADvorPedestrian::StartDeathMotors(float Seconds, float Spring, float Damping)
+{
+	if (!bDown || !bRagdoll || bCorpseFrozen || Seconds <= 0.f || Spring <= 0.f) return;
+	MotorT = 0.f; MotorLen = Seconds; MotorSpring = Spring; MotorDamp = Damping;
+	Body->bPauseAnims = false;                    // the death clip plays on under the physics: its joint angles are the targets
+	Body->bUpdateJointsFromAnimation = true;
+	for (FConstraintInstance* CI : Body->Constraints) if (CI)
+	{
+		CI->SetAngularDriveMode(EAngularDriveMode::TwistAndSwing);
+		CI->SetOrientationDriveTwistAndSwing(true, true);
+		CI->SetAngularDriveParams(Spring, Damping, 0.f);
+	}
+}
+
+void ADvorPedestrian::StopDeathMotors()
+{
+	if (MotorLen <= 0.f) return;
+	MotorLen = 0.f;
+	// every joint goes back to what the physics asset says (drives off or whatever damping the asset keeps for a limp body)
+	Body->SetConstraintProfileForAll(NAME_None, true);
+	Body->bUpdateJointsFromAnimation = false;
+	Body->bPauseAnims = true;
+}
+
+float ADvorPedestrian::CorpseHipHeight() const
+{
+	return Body && Body->GetBoneIndex(TEXT("Hips")) != INDEX_NONE ? float(Body->GetSocketLocation(TEXT("Hips")).Z) - DeathFloorZ : 0.f;
+}

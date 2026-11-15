@@ -1,0 +1,78 @@
+# s40 horde: the first wave of the yard horde reaches the hero and fights him (he only stands); where the paw is when a blow lands.
+# -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+cmd;dvor.anim.moves 0
+press;E
+release;E
+wait_stand
+sleep;;4.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+worldcam;1.5;900;-4150;260;
+shot;s40h_0_5;0.0
+view_player
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+worldcam;1.5;900;-4150;260;
+shot;s40h_0_9;0.0
+view_player
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.hero.health 100
+sleep;;1.6
+cmd;dvor.anim.report
+enemy_log
+end

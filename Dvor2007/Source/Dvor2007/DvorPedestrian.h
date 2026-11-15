@@ -59,6 +59,13 @@ public:
 	bool IsCorpseFrozen() const { return bCorpseFrozen; }
 	void FreezeCorpse();
 	void WakeCorpse();
+	/** Stage 40: for the first moments of a ragdoll the joints still try to follow the animation that plays on (the start of
+	 *  a recorded death), then the body goes limp. Strength and damping of the joint motors; both fade to nothing. */
+	void StartDeathMotors(float Seconds, float Spring, float Damping);
+	bool IsMotorDeath() const { return MotorLen > 0.f; }
+	/** The fastest any part of the falling body went (cm/s) and how high its pelvis lies over the floor it stood on. */
+	float MaxFallSpeed = 0.f, DeathFloorZ = 0.f;
+	float CorpseHipHeight() const;
 	/** Stage 36: a bullet or a blow into the dead body. It twitches and bleeds; enough damage to a limb or the head takes it off
 	 *  (FDvorDismember). Kind: 0 blunt, 1 bullet, 2 blade, 3 heavy blunt. False when the body is not a corpse. */
 	bool CorpseHit(const FHitResult& Hit, const FVector& HitDir, float Damage, int32 Kind);
@@ -89,6 +96,8 @@ protected:
 
 	bool bDown = false, bRagdoll = false, bCorpseFrozen = false;
 	float StillT = 0.f;
+	float MotorT = 0.f, MotorLen = 0.f, MotorSpring = 0.f, MotorDamp = 0.f;
+	void StopDeathMotors();
 	int32 DownCount = 0;
 	float DownT = 0.f, LieA = 0.f;
 	FVector TumbleVel = FVector::ZeroVector, HomeLoc = FVector::ZeroVector;

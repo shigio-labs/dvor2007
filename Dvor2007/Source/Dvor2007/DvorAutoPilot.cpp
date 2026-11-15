@@ -7,6 +7,8 @@
 #include "Components/AudioComponent.h"
 #include "Sound/SoundWave.h"
 #include "DvorEnemy.h"
+#include "DvorBlendAnim.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/GameUserSettings.h"
@@ -1321,6 +1323,12 @@ void ADvorAutoPilot::TickInteract(float RealDt)
       for(TActorIterator<AActor> It(W);It;++It)if(It->ActorHasTag(WantTag)){bNear=FVector::Dist2D(It->GetActorLocation(),FVector(X.A,X.B,0))<=FMath::Max(10.f,X.C);break;}
       if(bNear||StepT>20.f)NextWp();return;
     }
+    if(X.Op==TEXT("wait_blow")){
+      // stage 40 (review frames): wait until the blow of a furry tagged S is A seconds away or has landed (4 s at most)
+      bool bNow=false,bAny=false;const FName WantTag(*X.S);
+      for(TActorIterator<ADvorEnemy> It(W);It;++It)if(It->ActorHasTag(WantTag)){bAny=true;const float T=It->TimeToContact();if(T<0.f||T<=X.A){bNow=true;break;}}
+      if(bNow||!bAny||StepT>4.f)NextWp();return;
+    }
     if(X.Op==TEXT("enemy_alert")){
       if(auto* E=Cast<ADvorEnemy>(DvorFindLabel(W,X.S)))E->AlertAt(P->GetActorLocation());NextWp();return;
     }
@@ -1787,6 +1795,28 @@ void ADvorAutoPilot::TickInteract(float RealDt)
           }
           const float N=K==TEXT("anim_n")?Cnt:(K==TEXT("anim_sets")?Sets:(K==TEXT("anim_slide")?(Cnt?Slide/Cnt:-1.f):(Body>1.f?100.f*Slide/Body:-1.f)));
           b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f (enemies %d, body %.0f cm/s, slide %.1f cm/s)"),*K,N,X.A,X.B,Cnt,Cnt?Body/Cnt:0.f,Cnt?Slide/Cnt:0.f);
+        }
+        else if(K==TEXT("anim_sprint")){
+          // stage 40: mean share of the sprint loop in the moving furries (Arg "parade": the review line only)
+          float Sum=0;int32 Cnt=0;
+          for(TActorIterator<ADvorEnemy> It(W);It;++It){
+            if(It->IsDown()||(Arg==TEXT("parade")&&!It->ActorHasTag(TEXT("DvorParade"))))continue;
+            const USkeletalMeshComponent* M=Cast<USkeletalMeshComponent>(It->GetBodyComp());
+            if(const UDvorBlendAnim* A=M?Cast<UDvorBlendAnim>(M->GetAnimInstance()):nullptr){Sum+=A->LocoSprint;++Cnt;}
+          }
+          const float N=Cnt?Sum/Cnt:-1.f;
+          b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f (enemies %d)"),*K,N,X.A,X.B,Cnt);
+        }
+        else if(K==TEXT("moves_strikes")||K==TEXT("moves_reacts")||K==TEXT("moves_deaths")||K==TEXT("moves_pawgap")||K==TEXT("moves_sets")||K==TEXT("moves_fall")||K==TEXT("moves_hips")||K==TEXT("moves_blows")||K==TEXT("moves_specials")){
+          // stage 40: use of the recorded move library (Arg: only the furries with this tag, e.g. DvorDuel)
+          int32 St=0,Re=0,De=0,Sets=0,GapN=0,Spc=0;float Gap=0,Fall=0,Hip=-1000.f;
+          for(TActorIterator<ADvorEnemy> It(W);It;++It){
+            if(!Arg.IsEmpty()&&!It->ActorHasTag(FName(*Arg)))continue;
+            St+=It->MoveStrikes;Re+=It->MoveReacts;De+=It->MoveDeaths;Spc+=It->MoveSpecials;if(It->Moves)++Sets;Gap+=It->PawGapSum;GapN+=It->PawGapN;
+            if(It->IsDown()){Fall=FMath::Max(Fall,It->MaxFallSpeed);Hip=FMath::Max(Hip,It->CorpseHipHeight());}
+          }
+          const float N=K==TEXT("moves_strikes")?St:(K==TEXT("moves_reacts")?Re:(K==TEXT("moves_deaths")?De:(K==TEXT("moves_sets")?Sets:(K==TEXT("moves_fall")?Fall:(K==TEXT("moves_hips")?Hip:(K==TEXT("moves_blows")?GapN:(K==TEXT("moves_specials")?Spc:(GapN?Gap/GapN:-1.f))))))));
+          b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f (strikes %d, reacts %d, deaths %d, blows %d, paw gap %.1f)"),*K,N,X.A,X.B,St,Re,De,GapN,GapN?Gap/GapN:-1.f);
         }
         else if(K==TEXT("enemy_clear")){
           b=true;

@@ -158,11 +158,11 @@ struct FDvorLocoNode : FAnimNode_Base
  // set by the proxy on the game thread
  const FDvorLocoSet* Set=nullptr;const UAnimSequence* Idle=nullptr;
  FVector2D Vel=FVector2D::ZeroVector;float Tilt=0.f,Frenzy=0.f,ReachAlpha=0.f;FVector Reach=FVector::ZeroVector;float Ground[2]={0.f,0.f};int32 Seed=0;
- // state: slots 0..7 walk, 8..15 run
- enum{NC=16};
+ // state: slots 0..7 walk, 8..15 run, 16 the sprint (stage 40)
+ enum{NC=17};
  float W[NC]={},T[NC]={};
- float Phase=0.f,IdleT=0.f,Move=0.f,Gait=0.f,Rate=1.f,Stride=1.f,Natural=0.f,Clock=0.f,HipsMean=90.f,GroundSm[2]={0.f,0.f};
- FVector2D Dir=FVector2D(0.f,1.f);bool bFresh=true;
+ float Phase=0.f,IdleT=0.f,Move=0.f,Gait=0.f,Sprint=0.f,Rate=1.f,Stride=1.f,Natural=0.f,Clock=0.f,HipsMean=90.f,GroundSm[2]={0.f,0.f};
+ FVector2D Dir=FVector2D(0.f,1.f);bool bFresh=true,bNoSprint=false;
  // foot lock: the toe of a standing foot is held at one place of the world (0 left, 1 right)
  bool bLock[2]={false,false};FVector LockW[2]={FVector::ZeroVector,FVector::ZeroVector},Corr[2]={FVector::ZeroVector,FVector::ZeroVector};
  float LowT[2]={0.f,0.f},LastDt=0.f,Trim=1.f,ToePlant=5.f,BodySpeed=0.f;int32 Locks=0,Breaks=0;
@@ -174,6 +174,7 @@ struct FDvorLocoNode : FAnimNode_Base
  FBoneReference Arm[2]={FBoneReference(TEXT("LeftArm")),FBoneReference(TEXT("RightArm"))},Fore[2]={FBoneReference(TEXT("LeftForeArm")),FBoneReference(TEXT("RightForeArm"))},Hand[2]={FBoneReference(TEXT("LeftHand")),FBoneReference(TEXT("RightHand"))};
  const FDvorLocoClip* Clip(int32 I) const
  {
+  if(I==16)return Set->bSprint?&Set->Sprint:nullptr;
   if(I<8)return Set->Walk.IsValidIndex(I)?&Set->Walk[I]:nullptr;
   return Set->Jog.IsValidIndex(I-8)?&Set->Jog[I-8]:nullptr;
  }
@@ -216,8 +217,13 @@ struct FDvorLocoNode : FAnimNode_Base
   // in a frenzy the body breaks into the run as soon as it is faster than its walk: shorter steps, but a run
   G=FMath::Max(G,FMath::Clamp((Frenzy-.4f)/.3f,0.f,1.f)*.92f*FMath::Clamp((S-Sw*1.05f)/(Sw*.22f),0.f,1.f));
   Gait=bFresh?G:FMath::FInterpTo(Gait,G,Dt,8.f);
+  // stage 40: faster than its run and going straight ahead, the body breaks into a sprint
+  float G2=0.f;
+  if(Set->bSprint&&!bNoSprint&&Set->Sprint.Speed>Sj+20.f)G2=FMath::Clamp((S-Sj)/(Set->Sprint.Speed-Sj),0.f,1.f)*FMath::Clamp((Dir.Y-.75f)/.2f,0.f,1.f);
+  Sprint=bFresh?G2:FMath::FInterpTo(Sprint,G2,Dt,6.f);
+  const float Low=1.f-Sprint;
   float Target[NC]={};
-  Target[WA]+=(1.f-Gait)*(1.f-WU);Target[WB]+=(1.f-Gait)*WU;Target[8+JA]+=Gait*(1.f-JU);Target[8+JB]+=Gait*JU;
+  Target[WA]+=Low*(1.f-Gait)*(1.f-WU);Target[WB]+=Low*(1.f-Gait)*WU;Target[8+JA]+=Low*Gait*(1.f-JU);Target[8+JB]+=Low*Gait*JU;Target[16]=Sprint;
   float Sum=0.f;
   for(int32 i=0;i<NC;++i)
   {
@@ -297,8 +303,9 @@ struct FDvorLocoNode : FAnimNode_Base
   const FBoneContainer& BC=Out.Pose.GetBoneContainer();
   const FDvorLocoTraits& Tr=Set->Traits;
   const float K=FMath::Lerp(1.f,Stride,M),Ph=2.f*PI*Phase,Ahead=FMath::Max(0.f,Dir.Y);
-  const float RollDeg=Tilt+Tr.Roll*FMath::Sin(Ph)*M,PitchDeg=Frenzy*3.f*Gait*M*Ahead;
-  const float LeanDeg=(Tr.Lean*(.35f+.65f*Gait)+Frenzy*5.f*Gait)*M*Ahead;
+  // the sprint loop leans by itself: the added lean fades as it takes over
+  const float RollDeg=Tilt+Tr.Roll*FMath::Sin(Ph)*M,PitchDeg=Frenzy*3.f*Gait*M*Ahead*(1.f-.8f*Sprint);
+  const float LeanDeg=(Tr.Lean*(.35f+.65f*Gait)+Frenzy*5.f*Gait)*M*Ahead*(1.f-.8f*Sprint);
   const float Flail=Tr.Flail*(.3f+.7f*Frenzy)*Gait*M,ReachA=FMath::Clamp(ReachAlpha*Tr.Reach,0.f,1.f);
   bool bLegs=Hips.IsValidToEvaluate(BC);
   for(int32 S=0;S<2;++S)bLegs=bLegs&&Up[S].IsValidToEvaluate(BC)&&Leg[S].IsValidToEvaluate(BC)&&Foot[S].IsValidToEvaluate(BC);
@@ -417,33 +424,149 @@ struct FDvorLocoNode : FAnimNode_Base
  virtual void GatherDebugData(FNodeDebugData& D) override{}
 };
 
+/** Stage 40 action layer: a recorded move over the body (UDvorBlendAnim::FAct). A strike is laid on in mesh space: the
+ *  pelvis takes the crouch and the turn of the clip, the legs are bent so that the feet stay where the walking layer put
+ *  them, and the back, the head and the arms are the clip. A reaction to a hit is added on top of what the body does. */
+struct FDvorActNode : FAnimNode_Base
+{
+ FPoseLink In;
+ UDvorBlendAnim::FAct Acts[2];
+ FBoneReference Hips=FBoneReference(TEXT("Hips"));
+ FBoneReference Up[2]={FBoneReference(TEXT("LeftUpLeg")),FBoneReference(TEXT("RightUpLeg"))},Leg[2]={FBoneReference(TEXT("LeftLeg")),FBoneReference(TEXT("RightLeg"))},Foot[2]={FBoneReference(TEXT("LeftFoot")),FBoneReference(TEXT("RightFoot"))};
+ enum{NU=13};
+ // parents first
+ FBoneReference Upper[NU]={FBoneReference(TEXT("Spine02")),FBoneReference(TEXT("Spine01")),FBoneReference(TEXT("Spine")),FBoneReference(TEXT("neck")),FBoneReference(TEXT("Head")),
+  FBoneReference(TEXT("LeftShoulder")),FBoneReference(TEXT("LeftArm")),FBoneReference(TEXT("LeftForeArm")),FBoneReference(TEXT("LeftHand")),
+  FBoneReference(TEXT("RightShoulder")),FBoneReference(TEXT("RightArm")),FBoneReference(TEXT("RightForeArm")),FBoneReference(TEXT("RightHand"))};
+ float UpperW[NU]={.6f,.85f,1.f,1.f,1.f,1.f,1.f,1.f,1.f,1.f,1.f,1.f,1.f};
+ float AddW[NU]={.9f,1.f,1.f,1.f,1.f,1.f,1.f,1.f,.6f,1.f,1.f,1.f,.6f};
+ virtual void Initialize_AnyThread(const FAnimationInitializeContext& C) override{In.Initialize(C);}
+ virtual void CacheBones_AnyThread(const FAnimationCacheBonesContext& C) override
+ {
+  In.CacheBones(C);const FBoneContainer& B=C.AnimInstanceProxy->GetRequiredBones();Hips.Initialize(B);
+  for(int32 S=0;S<2;++S){Up[S].Initialize(B);Leg[S].Initialize(B);Foot[S].Initialize(B);}
+  for(auto& R:Upper)R.Initialize(B);
+ }
+ virtual void Update_AnyThread(const FAnimationUpdateContext& C) override{In.Update(C);}
+ virtual void Evaluate_AnyThread(FPoseContext& Out) override
+ {
+  In.Evaluate(Out);
+  for(int32 K=1;K>=0;--K)if(Acts[K].Seq&&Acts[K].Weight>.002f)Apply(Out,Acts[K]);
+ }
+ void Apply(FPoseContext& Out,const UDvorBlendAnim::FAct& A)
+ {
+  const FBoneContainer& BC=Out.Pose.GetBoneContainer();
+  FCompactPose Clip;Clip.SetBoneContainer(&BC);
+  FBlendedCurve ClipCurve;ClipCurve.InitFrom(Out.Curve);
+  UE::Anim::FStackAttributeContainer ClipAttr;
+  {FAnimationPoseData D(Clip,ClipCurve,ClipAttr);A.Seq->GetAnimationPose(D,FAnimExtractContext(double(A.Time),true));}
+  if(A.bAdditive)
+  {
+   // what the clip does against its own rest pose, joint by joint, on top of the body
+   FCompactPose Ref;Ref.SetBoneContainer(&BC);
+   FBlendedCurve RefCurve;RefCurve.InitFrom(Out.Curve);
+   UE::Anim::FStackAttributeContainer RefAttr;
+   {FAnimationPoseData D(Ref,RefCurve,RefAttr);A.Seq->GetAnimationPose(D,FAnimExtractContext(double(A.RefTime),true));}
+   const float G=FMath::Clamp(A.Weight,0.f,1.8f);
+   if(Hips.IsValidToEvaluate(BC))
+   {
+    const FCompactPoseBoneIndex X=Hips.GetCompactPoseIndex(BC);
+    const FQuat Delta=(Clip[X].GetRotation()*Ref[X].GetRotation().Inverse()).GetNormalized();
+    Out.Pose[X].SetRotation((FQuat::Slerp(FQuat::Identity,Delta,G*.4f)*Out.Pose[X].GetRotation()).GetNormalized());
+   }
+   for(int32 I=0;I<NU;++I)if(Upper[I].IsValidToEvaluate(BC))
+   {
+    const FCompactPoseBoneIndex X=Upper[I].GetCompactPoseIndex(BC);
+    const FQuat Delta=(Clip[X].GetRotation()*Ref[X].GetRotation().Inverse()).GetNormalized();
+    Out.Pose[X].SetRotation((FQuat::Slerp(FQuat::Identity,Delta,G*AddW[I])*Out.Pose[X].GetRotation()).GetNormalized());
+   }
+   return;
+  }
+  const float W=FMath::Clamp(A.Weight,0.f,1.f);
+  FCSPose<FCompactPose> CS;CS.InitPose(Out.Pose);
+  FCSPose<FCompactPose> CB;CB.InitPose(Clip);
+  bool bLegs=Hips.IsValidToEvaluate(BC);
+  for(int32 S=0;S<2;++S)bLegs=bLegs&&Up[S].IsValidToEvaluate(BC)&&Leg[S].IsValidToEvaluate(BC)&&Foot[S].IsValidToEvaluate(BC);
+  if(bLegs)
+  {
+   const float L=W*FMath::Clamp(A.Legs,0.f,1.f);
+   FVector FootAt[2],Bend[2];FQuat FootRot[2];
+   for(int32 S=0;S<2;++S)
+   {
+    const FCompactPoseBoneIndex I0=Up[S].GetCompactPoseIndex(BC),I1=Leg[S].GetCompactPoseIndex(BC),I2=Foot[S].GetCompactPoseIndex(BC);
+    const FTransform F=CS.GetComponentSpaceTransform(I2),FB=CB.GetComponentSpaceTransform(I2);
+    FootAt[S]=FMath::Lerp(F.GetLocation(),FB.GetLocation(),L);FootRot[S]=FQuat::Slerp(F.GetRotation(),FB.GetRotation(),L).GetNormalized();
+    // the way the knee bends: off the line from the hip to the foot, in the body and in the clip
+    const FVector K0=CS.GetComponentSpaceTransform(I1).GetLocation()-(CS.GetComponentSpaceTransform(I0).GetLocation()+F.GetLocation())*.5f;
+    const FVector K1=CB.GetComponentSpaceTransform(I1).GetLocation()-(CB.GetComponentSpaceTransform(I0).GetLocation()+FB.GetLocation())*.5f;
+    Bend[S]=FMath::Lerp(K0.GetSafeNormal(),K1.GetSafeNormal(),L).GetSafeNormal();
+    if(Bend[S].IsNearlyZero())Bend[S]=FVector(0,1,0);
+   }
+   const FCompactPoseBoneIndex IH=Hips.GetCompactPoseIndex(BC);
+   FTransform H=CS.GetComponentSpaceTransform(IH);const FTransform HB=CB.GetComponentSpaceTransform(IH);
+   const float PW=W*FMath::Clamp(FMath::Max(A.Pelvis,A.Legs),0.f,1.f);
+   H.SetLocation(FMath::Lerp(H.GetLocation(),HB.GetLocation(),PW));H.SetRotation(FQuat::Slerp(H.GetRotation(),HB.GetRotation(),PW).GetNormalized());
+   {TArray<FBoneTransform> One;One.Add(FBoneTransform(IH,H));CS.LocalBlendCSBoneTransforms(One,1.f);}
+   for(int32 S=0;S<2;++S)
+   {
+    const FCompactPoseBoneIndex I0=Up[S].GetCompactPoseIndex(BC),I1=Leg[S].GetCompactPoseIndex(BC),I2=Foot[S].GetCompactPoseIndex(BC);
+    FTransform A0=CS.GetComponentSpaceTransform(I0),B0=CS.GetComponentSpaceTransform(I1),E0=CS.GetComponentSpaceTransform(I2);
+    AnimationCore::SolveTwoBoneIK(A0,B0,E0,(A0.GetLocation()+FootAt[S])*.5f+Bend[S]*60.f,FootAt[S],false,1.,1.);
+    E0.SetRotation(FootRot[S]);
+    TArray<FBoneTransform> T3;T3.Add(FBoneTransform(I0,A0));T3.Add(FBoneTransform(I1,B0));T3.Add(FBoneTransform(I2,E0));
+    CS.LocalBlendCSBoneTransforms(T3,1.f);
+   }
+  }
+  for(int32 I=0;I<NU;++I)if(Upper[I].IsValidToEvaluate(BC))
+  {
+   const FCompactPoseBoneIndex X=Upper[I].GetCompactPoseIndex(BC);
+   FTransform T=CS.GetComponentSpaceTransform(X);
+   const float Bend=FMath::Clamp(A.Lean,0.f,1.f);
+   FQuat Want=CB.GetComponentSpaceTransform(X).GetRotation();
+   if(I>=5&&Bend<.999f)
+   {
+    // with a straighter back the arms keep what they do against the chest, not against the ground
+    const FQuat Rel=(CS.GetComponentSpaceTransform(BC.GetParentBoneIndex(X)).GetRotation()*Clip[X].GetRotation()).GetNormalized();
+    Want=FQuat::Slerp(Rel,Want,Bend);
+   }
+   // the first five are the back, the neck and the head: a move may take only a share of their bend
+   T.SetRotation(FQuat::Slerp(T.GetRotation(),Want,W*UpperW[I]*(I<5?Bend:1.f)).GetNormalized());
+   TArray<FBoneTransform> One;One.Add(FBoneTransform(X,T));CS.LocalBlendCSBoneTransforms(One,1.f);
+  }
+  FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CS),Out.Pose);
+ }
+ virtual void GatherDebugData(FNodeDebugData& D) override{In.GatherDebugData(D);}
+};
+
 struct FDvorBlendProxy : FAnimInstanceProxy
 {
  FAnimNode_SequencePlayer_Standalone Old,Now;
  FAnimNode_TwoWayBlend Mix;
  FDvorLocoNode Loco;
  FAnimNode_TwoWayBlend Final;   // stage 39: clip players <-> locomotion layer
+ FDvorActNode Act;              // stage 40: a recorded move over the body
  FDvorHandIKNode IK;
  int32 Seen=-1;float Elapsed=1.f,Duration=.18f,LocoAlpha=0.f;
  FDvorBlendProxy(UAnimInstance* I):FAnimInstanceProxy(I)
- {Mix.A.SetLinkNode(&Old);Mix.B.SetLinkNode(&Now);Mix.Alpha=1.f;Final.A.SetLinkNode(&Mix);Final.B.SetLinkNode(&Loco);Final.Alpha=0.f;IK.In.SetLinkNode(&Final);}
+ {Mix.A.SetLinkNode(&Old);Mix.B.SetLinkNode(&Now);Mix.Alpha=1.f;Final.A.SetLinkNode(&Mix);Final.B.SetLinkNode(&Loco);Final.Alpha=0.f;Act.In.SetLinkNode(&Final);IK.In.SetLinkNode(&Act);}
  virtual FAnimNode_Base* GetCustomRootNode() override{return &IK;}
- virtual void GetCustomNodes(TArray<FAnimNode_Base*>& N) override{N.Add(&Old);N.Add(&Now);N.Add(&Mix);N.Add(&Loco);N.Add(&Final);N.Add(&IK);}
+ virtual void GetCustomNodes(TArray<FAnimNode_Base*>& N) override{N.Add(&Old);N.Add(&Now);N.Add(&Mix);N.Add(&Loco);N.Add(&Final);N.Add(&Act);N.Add(&IK);}
  virtual void PreUpdate(UAnimInstance* I,float Dt) override
  {
   FAnimInstanceProxy::PreUpdate(I,Dt);auto* A=Cast<UDvorBlendAnim>(I);if(!A)return;
   IK.Goals[0]=A->HandGoals[0];IK.Goals[1]=A->HandGoals[1];IK.LookTarget=A->LookTarget;IK.LookAlpha=A->LookAlpha;IK.BendForward=A->BendForward;IK.BendDegrees=A->BendDegrees;IK.BendAlpha=A->BendAlpha;IK.FlinchDir=A->FlinchDir;IK.FlinchDeg=A->FlinchDeg;A->HandCS[0]=IK.HandCS[0];A->HandCS[1]=IK.HandCS[1];
   IK.LookNeckWeight=A->LookNeckWeight;IK.LookLimitDegrees=A->LookLimitDegrees;
   IK.ChaseLook=A->ChaseLook;IK.ChaseLookAlpha=A->ChaseLookAlpha;
+  Act.Acts[0]=A->Acts[0];Act.Acts[1]=A->Acts[1];
   {
    // stage 39: the locomotion layer fades in over the clip players while the owner drives it, and out when a clip is asked for
    Loco.Set=A->LocoSet;Loco.Idle=A->LocoIdle;Loco.Vel=A->LocoVel;Loco.Tilt=A->LocoTilt;Loco.Frenzy=A->LocoFrenzy;
-   Loco.ReachAlpha=A->LocoReachAlpha;Loco.Reach=A->LocoReach;Loco.Ground[0]=A->LocoGround[0];Loco.Ground[1]=A->LocoGround[1];Loco.Seed=A->LocoSeed;
+   Loco.ReachAlpha=A->LocoReachAlpha;Loco.Reach=A->LocoReach;Loco.Ground[0]=A->LocoGround[0];Loco.Ground[1]=A->LocoGround[1];Loco.Seed=A->LocoSeed;Loco.bNoSprint=A->bLocoNoSprint;
    const float Want=A->bLoco&&A->LocoSet?1.f:0.f;
    if(Want>0.f&&LocoAlpha<=0.f)Loco.bFresh=true;   // comes in on the speed of this moment, not on the weights it left with
    LocoAlpha=FMath::FInterpConstantTo(LocoAlpha,Want,Dt,1.f/FMath::Max(.05f,Want>0.f?A->LocoBlend:A->BlendSeconds));
    Final.Alpha=LocoAlpha*LocoAlpha*(3.f-2.f*LocoAlpha);
-   A->LocoRate=Loco.Rate;A->LocoStride=Loco.Stride;A->LocoGait=Loco.Gait;A->LocoMove=Loco.Move;A->LocoNatural=Loco.Natural;A->LocoPhase=Loco.Phase;A->LocoWeight=LocoAlpha;A->LocoTrim=Loco.Trim;A->LocoLocks=Loco.Locks;A->LocoBreaks=Loco.Breaks;
+   A->LocoRate=Loco.Rate;A->LocoStride=Loco.Stride;A->LocoGait=Loco.Gait;A->LocoMove=Loco.Move;A->LocoNatural=Loco.Natural;A->LocoPhase=Loco.Phase;A->LocoWeight=LocoAlpha;A->LocoTrim=Loco.Trim;A->LocoLocks=Loco.Locks;A->LocoBreaks=Loco.Breaks;A->LocoSprint=Loco.Sprint;
   }
   {
    // stage 37: bone turns; the references are rebuilt only when the list of bones changes

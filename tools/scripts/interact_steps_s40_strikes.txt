@@ -1,0 +1,104 @@
+# s40 strikes: the move library on the test stage - blows land on the hero, hits get a reaction, deaths start as a recorded
+# fall and end lying, the charge is a sprint; then the same with the old clips for comparison. -DvorStory -DvorStoryJump=yard
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;4.6
+tp;100;950;-3700;-90
+look;;-90;-4
+sleep;;1.0
+cmd;dvor.gore.severchance 0
+expect;moves_sets;7;300
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox,hare,cat 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+cmd;dvor.anim.report reset
+cmd;dvor.anim.do
+sleep;;2.4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.do
+sleep;;2.4
+shot;s40s_new_stage;0.0
+expect;moves_strikes:DvorDuel;6;6
+expect;moves_blows:DvorDuel;6;6
+expect;moves_pawgap:DvorDuel;0;30
+cmd;dvor.anim.report
+cmd;dvor.anim.hit 12 front 20
+sleep;;1.2
+expect;moves_reacts:DvorDuel;3;3
+cmd;dvor.anim.hit 34 back 20
+sleep;;1.5
+expect;moves_reacts:DvorDuel;6;6
+cmd;dvor.anim.hit 300 front 20
+sleep;;5.0
+shot;s40s_new_dead;0.0
+expect;moves_deaths:DvorDuel;3;3
+expect;moves_fall:DvorDuel;100;1500
+expect;moves_hips:DvorDuel;-40;50
+cmd;dvor.anim.report
+# ---------- the old clips: the same stage, for the numbers of the report
+cmd;dvor.anim.moves 0
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel fox,hare,cat 150 110
+sleep;;2.2
+worldcam;1.5;1330;-3775;105;950 -3775 88 50
+cmd;dvor.anim.report reset
+cmd;dvor.anim.do
+sleep;;2.4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.do
+sleep;;2.4
+shot;s40s_old_stage;0.0
+expect;moves_strikes:DvorDuel;0;0
+expect;moves_blows:DvorDuel;6;6
+cmd;dvor.anim.report
+cmd;dvor.anim.hit 300 front 20
+sleep;;5.0
+shot;s40s_old_dead;0.0
+expect;moves_deaths:DvorDuel;0;0
+expect;moves_hips:DvorDuel;-40;60
+cmd;dvor.anim.report
+cmd;dvor.anim.moves 1
+# ---------- the bottle throw and the slam are recorded moves too
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel cat 600 110
+sleep;;2.2
+cmd;dvor.anim.report reset
+cmd;dvor.anim.do throw
+sleep;;3.2
+expect;moves_specials:DvorDuel;1;1
+view_player
+tp;100;950;-3700;-90
+look;;-90;-4
+cmd;dvor.hero.health 100
+cmd;dvor.anim.duel bear 170 110
+sleep;;2.2
+cmd;dvor.anim.do slam
+sleep;;3.4
+expect;moves_specials:DvorDuel;1;1
+cmd;dvor.anim.report
+cmd;dvor.anim.duel off
+view_player
+tp;100;950;-3450;-90
+look;;-90;-4
+sleep;;0.5
+# ---------- the charge is a sprint
+cmd;dvor.anim.parade 700 0 1400 310 280
+sleep;;3.0
+cmd;dvor.anim.report reset
+sleep;;6.0
+expect;anim_sprint:parade;0.3;1
+cmd;dvor.anim.report
+end

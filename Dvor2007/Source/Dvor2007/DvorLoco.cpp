@@ -196,6 +196,19 @@ const FDvorLocoSet* FDvorLoco::Get(USkeletalMeshComponent* Comp)
 		}
 		Arr.Sort([](const FDvorLocoClip& A, const FDvorLocoClip& B) { return A.AngleDeg < B.AngleDeg; });
 	}
+	// stage 40: a real sprint for the charge, measured the same way
+	if (UAnimSequence* Seq = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/Dvor2007/Anim/Lib/%s/Sprint_Loop.Sprint_Loop"), *Sp), nullptr, LOAD_NoWarn))
+	{
+		Seq->AddToRoot();
+		FDvorLocoClip C;
+		C.Seq = Seq; C.Length = Seq->GetPlayLength();
+		FTrack K; float Low = 0.f;
+		if (Sample(Seq, BC, 64, K))
+		{
+			Analyse(K, C, Low);
+			if (C.Speed > 300.f && FMath::Abs(C.AngleDeg) < 20.f) { S->Sprint = C; S->bSprint = true; }
+		}
+	}
 	S->bValid = S->Walk.Num() >= 4 && S->Jog.Num() >= 4;
 	if (LowN > 0) S->ToePlantZ = LowSum / LowN;
 	auto Forward = [](const TArray<FDvorLocoClip>& A) { float Best = 1e9f, Sp2 = 0.f; for (const FDvorLocoClip& C : A) if (FMath::Abs(C.AngleDeg) < Best) { Best = FMath::Abs(C.AngleDeg); Sp2 = C.Speed; } return Sp2; };
@@ -210,5 +223,6 @@ FString FDvorLoco::Describe(const FDvorLocoSet& S)
 	for (int32 G = 0; G < 2; ++G)
 		for (const FDvorLocoClip& C : (G ? S.Jog : S.Walk))
 			Out += FString::Printf(TEXT(" %s%+.0f:%.0fcm/s,%dx%.2fs@%.2f"), G ? TEXT("J") : TEXT("W"), C.AngleDeg, C.Speed, C.Cycles, C.Period, C.Start);
+	if (S.bSprint) Out += FString::Printf(TEXT(" | sprint %.0fcm/s,%dx%.2fs@%.2f"), S.Sprint.Speed, S.Sprint.Cycles, S.Sprint.Period, S.Sprint.Start);
 	return Out;
 }
