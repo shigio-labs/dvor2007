@@ -5,10 +5,12 @@
 # Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...] [-NeedGb 18 [-WaitMin 240]]
 # Stage 38, -NeedGb: the test game takes 12-15 GB of memory at once, and the author runs other heavy things on this PC
 # (an Android emulator, a game launcher). With -NeedGb the list is patient: before every scenario it waits (up to -WaitMin
-# minutes) until Windows has that much to give (free commit + the room the page file has left on C:), and until no other
-# -game instance runs (the author playing). A scenario the memory watchdog ended is run again, up to three times.
+# minutes) until Windows has that much memory to give (free commit), and until no other -game instance runs (the author
+# playing). A scenario the memory watchdog ended is run again, up to three times. The room the page file has on C: is NOT
+# counted: a run started on it squeezed the whole machine (a first scenario started with 11 GB free ate C: down to 213 MB
+# and the author's Telegram restarted). 15 GB lets it run when nothing else heavy is up; with a page file on D: it is always met.
 param([string[]]$Only=@(),[double]$NeedGb=0,[int]$WaitMin=240)
-function MemGb { $os=Get-CimInstance Win32_OperatingSystem; [math]::Round($os.FreeVirtualMemory/1MB + [math]::Max(0,((Get-PSDrive C).Free/1GB)-0.9),1) }
+function MemGb { [math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB,1) }
 function GameRuns { [bool](Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe'" | ? { $_.CommandLine -match '-game' }) }
 $R='D:\dvor2007_work\scripts\run_auto_s30.ps1'
 $S='D:\dvor2007_work\scripts'
