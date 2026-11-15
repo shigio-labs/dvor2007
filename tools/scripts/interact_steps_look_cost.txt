@@ -1,0 +1,61 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+cmd;dvor.look 1
+tp;100;1500;-4200;185
+look;;185;0
+sleep;;4.0
+tp;100;-1500;-3700;0
+look;;0;2
+sleep;;4.0
+tp;100;1500;-4200;185
+sleep;;1.5
+look;;185;0
+sleep;;1.5
+cmd;dvor.look 0
+sleep;;2.5
+measure_start;yard_along_old1
+sleep;;5.0
+measure_stop
+cmd;dvor.look 1
+sleep;;2.5
+measure_start;yard_along_new1
+sleep;;5.0
+measure_stop
+cmd;dvor.look 0
+sleep;;2.5
+measure_start;yard_along_old2
+sleep;;5.0
+measure_stop
+cmd;dvor.look 1
+sleep;;2.5
+measure_start;yard_along_new2
+sleep;;5.0
+measure_stop
+tp;100;-1500;-3700;0
+sleep;;1.5
+look;;0;2
+sleep;;1.5
+cmd;dvor.look 0
+sleep;;2.5
+measure_start;yard_long_old1
+sleep;;5.0
+measure_stop
+cmd;dvor.look 1
+sleep;;2.5
+measure_start;yard_long_new1
+sleep;;5.0
+measure_stop
+cmd;dvor.look 0
+sleep;;2.5
+measure_start;yard_long_old2
+sleep;;5.0
+measure_stop
+cmd;dvor.look 1
+sleep;;2.5
+measure_start;yard_long_new2
+sleep;;5.0
+measure_stop
+end

@@ -1,0 +1,178 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+cmd;dvor.look 1
+tp;100;-250;-4280;-8
+look;;-8;2
+sleep;;2.5
+tp;100;1500;-4200;185
+look;;185;0
+sleep;;2.5
+tp;100;300;-3900;20
+look;;20;-5
+sleep;;2.5
+tp;100;-1500;-3700;0
+look;;0;2
+sleep;;2.5
+tp;100;-4350;-1500;134
+look;;134;2
+sleep;;2.5
+cmd;dvor.look.fog 0.28
+cmd;dvor.look.start 500
+cmd;dvor.look.sky 1.5
+cmd;dvor.look.skyr 1.0
+cmd;dvor.look.skyg 0.8
+cmd;dvor.look.skyb 0.49
+cmd;dvor.look.albedo 0.9
+cmd;dvor.look.emit 0.4
+cmd;dvor.look.foglum 0.6
+cmd;dvor.look.halo 1.0
+cmd;dvor.look.lamptemp 2400
+cmd;dvor.look.fogr 0.162
+cmd;dvor.look.fogg 0.16
+cmd;dvor.look.fogb 0.17
+cmd;dvor.look.sun 0.15
+cmd;dvor.look.bloom 0.6
+cmd;dvor.look.volume 1
+cmd;dvor.look.ev 0.0
+sleep;;1.5
+tp;100;-250;-4280;-8
+sleep;;1.6
+look;;-8;2
+shot;look_v1_entrance_a;0.8
+tp;100;1500;-4200;185
+sleep;;1.6
+look;;185;0
+shot;look_v2_yard_along_a;0.8
+tp;100;300;-3900;20
+sleep;;1.6
+look;;20;-5
+shot;look_v9_island_a;0.8
+tp;100;-1500;-3700;0
+sleep;;1.6
+look;;0;2
+shot;look_v8_yard_long_a;0.8
+tp;100;-4350;-1500;134
+sleep;;1.6
+look;;134;2
+shot;look_v5_bus_a;0.8
+cmd;dvor.look.fog 0.4
+cmd;dvor.look.start 500
+cmd;dvor.look.sky 1.5
+cmd;dvor.look.skyr 1.0
+cmd;dvor.look.skyg 0.8
+cmd;dvor.look.skyb 0.49
+cmd;dvor.look.albedo 0.9
+cmd;dvor.look.emit 0.4
+cmd;dvor.look.foglum 0.6
+cmd;dvor.look.halo 1.0
+cmd;dvor.look.lamptemp 2400
+cmd;dvor.look.fogr 0.162
+cmd;dvor.look.fogg 0.16
+cmd;dvor.look.fogb 0.17
+cmd;dvor.look.sun 0.15
+cmd;dvor.look.bloom 0.6
+cmd;dvor.look.volume 1
+cmd;dvor.look.ev 0.0
+sleep;;1.5
+tp;100;-250;-4280;-8
+sleep;;1.6
+look;;-8;2
+shot;look_v1_entrance_b;0.8
+tp;100;1500;-4200;185
+sleep;;1.6
+look;;185;0
+shot;look_v2_yard_along_b;0.8
+tp;100;300;-3900;20
+sleep;;1.6
+look;;20;-5
+shot;look_v9_island_b;0.8
+tp;100;-1500;-3700;0
+sleep;;1.6
+look;;0;2
+shot;look_v8_yard_long_b;0.8
+tp;100;-4350;-1500;134
+sleep;;1.6
+look;;134;2
+shot;look_v5_bus_b;0.8
+cmd;dvor.look.fog 0.28
+cmd;dvor.look.start 500
+cmd;dvor.look.sky 2.2
+cmd;dvor.look.skyr 1.0
+cmd;dvor.look.skyg 0.8
+cmd;dvor.look.skyb 0.49
+cmd;dvor.look.albedo 0.9
+cmd;dvor.look.emit 0.55
+cmd;dvor.look.foglum 0.8
+cmd;dvor.look.halo 1.0
+cmd;dvor.look.lamptemp 2400
+cmd;dvor.look.fogr 0.162
+cmd;dvor.look.fogg 0.16
+cmd;dvor.look.fogb 0.17
+cmd;dvor.look.sun 0.15
+cmd;dvor.look.bloom 0.6
+cmd;dvor.look.volume 1
+cmd;dvor.look.ev 0.0
+sleep;;1.5
+tp;100;-250;-4280;-8
+sleep;;1.6
+look;;-8;2
+shot;look_v1_entrance_c;0.8
+tp;100;1500;-4200;185
+sleep;;1.6
+look;;185;0
+shot;look_v2_yard_along_c;0.8
+tp;100;300;-3900;20
+sleep;;1.6
+look;;20;-5
+shot;look_v9_island_c;0.8
+tp;100;-1500;-3700;0
+sleep;;1.6
+look;;0;2
+shot;look_v8_yard_long_c;0.8
+tp;100;-4350;-1500;134
+sleep;;1.6
+look;;134;2
+shot;look_v5_bus_c;0.8
+cmd;dvor.look.fog 0.28
+cmd;dvor.look.start 500
+cmd;dvor.look.sky 1.0
+cmd;dvor.look.skyr 1.0
+cmd;dvor.look.skyg 0.8
+cmd;dvor.look.skyb 0.49
+cmd;dvor.look.albedo 0.9
+cmd;dvor.look.emit 0.3
+cmd;dvor.look.foglum 0.45
+cmd;dvor.look.halo 1.0
+cmd;dvor.look.lamptemp 2400
+cmd;dvor.look.fogr 0.162
+cmd;dvor.look.fogg 0.16
+cmd;dvor.look.fogb 0.17
+cmd;dvor.look.sun 0.15
+cmd;dvor.look.bloom 0.6
+cmd;dvor.look.volume 1
+cmd;dvor.look.ev 0.0
+sleep;;1.5
+tp;100;-250;-4280;-8
+sleep;;1.6
+look;;-8;2
+shot;look_v1_entrance_d;0.8
+tp;100;1500;-4200;185
+sleep;;1.6
+look;;185;0
+shot;look_v2_yard_along_d;0.8
+tp;100;300;-3900;20
+sleep;;1.6
+look;;20;-5
+shot;look_v9_island_d;0.8
+tp;100;-1500;-3700;0
+sleep;;1.6
+look;;0;2
+shot;look_v8_yard_long_d;0.8
+tp;100;-4350;-1500;134
+sleep;;1.6
+look;;134;2
+shot;look_v5_bus_d;0.8
+end

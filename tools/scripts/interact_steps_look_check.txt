@@ -1,0 +1,51 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;1.2
+expect;gun_look;1;1
+expect;gun_look_lamps;20;200
+expect;gun_look_fog;279;281
+expect;gun_look_sky;149;151
+expect;gun_look_indoor;100;100
+expect;gun_look_start;2490;2510
+tp;100;-250;-4280;-8
+look;;-8;2
+sleep;;2.5
+expect;gun_look_indoor;0;0
+expect;gun_look_start;495;505
+shot;look_check_on;1.0
+cmd;dvor.look 0
+sleep;;1.2
+expect;gun_look;0;0
+expect;gun_look_fog;25;27
+expect;gun_look_sky;69;71
+expect;gun_look_start;299;301
+shot;look_check_off;1.0
+cmd;dvor.look 1
+sleep;;1.2
+expect;gun_look;1;1
+expect;gun_look_lamps;20;200
+expect;gun_look_fog;279;281
+expect;gun_look_sky;149;151
+expect;gun_look_indoor;0;0
+expect;gun_look_start;495;505
+cmd;dvor.look.fog 0.05
+sleep;;1.0
+expect;gun_look_fog;49;51
+cmd;dvor.look.fog 0.28
+sleep;;1.0
+expect;gun_look_fog;279;281
+tp;150;600;-4800;-90
+look;;-90;5
+sleep;;2.5
+expect;gun_look_indoor;100;100
+expect;gun_look_start;2490;2510
+shot;look_check_lobby;0.6
+tp;100;-250;-4280;-8
+look;;-8;2
+sleep;;2.5
+expect;gun_look_indoor;0;0
+expect;gun_look_start;495;505
+end

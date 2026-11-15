@@ -2,6 +2,8 @@
 # Stage 38 added two: "tied" (the hero tied to the chair, the whole talk of the captors, the ropes left on the floor) and
 # "stake" (the chair leg driven into the head of the furry on the landing below). Stage 38b: "syringe" (the doctor holds
 # the syringe in his paw; close frames of it).
+# Realism trial (2026-11-16): "look" (the switchable light and air of the yard: dvor.look changes the level's fog and sky
+# light and puts the built numbers back, a tuning value works at once, the fog steps back in a room).
 # The shop scenario runs with -DvorQuickWake: it checks the shop, not the awakening (the awakening has its own scenarios).
 # Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...] [-NeedGb 18 [-WaitMin 240]]
 # Stage 38, -NeedGb: the test game takes 12-15 GB of memory at once, and the author runs other heavy things on this PC
@@ -51,7 +53,8 @@ $list=@(
  @{n='yarddeath';e="-DvorSteps=`"$S\interact_steps_s36_yarddeath.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='heroanim';e="-DvorSteps=`"$S\interact_steps_s41_check.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"}
+ @{n='heroanim';e="-DvorSteps=`"$S\interact_steps_s41_check.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
+ @{n='look';    e="-DvorSteps=`"$S\interact_steps_look_check.txt`" -DvorStory -DvorQuickWake"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }

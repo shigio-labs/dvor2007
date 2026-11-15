@@ -1,4 +1,5 @@
 #include "DvorAutoPilot.h"
+#include "DvorLook.h"
 #include "DvorTv.h"
 #include "DvorCharacter.h"
 #include "DvorPrologue.h"
@@ -1360,6 +1361,9 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("gun_kills"))N=P->GunKills;else if(K==TEXT("gun_spread"))N=P->CurrentSpreadDeg();else if(K==TEXT("gun_ads"))N=P->AdsW;
    else if(K==TEXT("gun_bloom"))N=P->GunBloom;else if(K==TEXT("gun_ammo"))N=P->Ammo;else if(K==TEXT("gun_reserve"))N=P->ReserveAmmo;
    else if(K==TEXT("gun_marks"))N=P->BulletMarks;else if(K==TEXT("gun_equipped"))N=P->bWeaponEquipped?1:0;else if(K==TEXT("gun_reload"))N=P->ReloadT;
+   else if(K==TEXT("gun_look"))N=FDvorLook::Applied;else if(K==TEXT("gun_look_lamps"))N=FDvorLook::Lamps;   // realism trial
+   else if(K==TEXT("gun_look_fog"))N=FDvorLook::FogDensityNow()*1000.f;else if(K==TEXT("gun_look_sky"))N=FDvorLook::SkyIntensityNow()*100.f;
+   else if(K==TEXT("gun_look_start"))N=FDvorLook::FogStartNow();else if(K==TEXT("gun_look_indoor"))N=FDvorLook::Indoor*100.f;
    else if(K==TEXT("gun_equip_t"))N=P->GunEquipT;else if(K==TEXT("gun_reload_work"))N=P->GunReloadWork;   // stage 41
    else if(K==TEXT("gun_view_z"))N=P->WeaponView?P->WeaponView->GetRelativeLocation().Z:-999.f;else if(K==TEXT("gun_view_roll"))N=P->WeaponView?P->WeaponView->GetRelativeRotation().Roll:-999.f;
    else if(K==TEXT("gun_fov"))N=P->Camera?P->Camera->FieldOfView:-1;

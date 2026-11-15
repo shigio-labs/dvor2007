@@ -1,0 +1,17 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+cmd;dvor.look 1
+tp;140;-5100;-2600;180
+look;;180;0
+sleep;;24.0
+expect;gun_look_indoor;100;100
+shot;look_v10_shop_in_new;1.0
+cmd;dvor.look 0
+sleep;;2.0
+shot;look_v10_shop_in_old;1.0
+cmd;dvor.look 1
+sleep;;1.0
+end

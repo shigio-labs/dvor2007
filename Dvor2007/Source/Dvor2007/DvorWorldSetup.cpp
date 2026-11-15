@@ -1,4 +1,5 @@
 #include "DvorWorldSetup.h"
+#include "DvorLook.h"
 #include "DvorKnockable.h"
 #include "DvorMatrixScreen.h"
 #include "DvorDrivableCar.h"
@@ -56,6 +57,7 @@ void ADvorWorldSetup::Tick(float Dt)
 	Super::Tick(Dt);
 	UWorld* W = GetWorld();
 	if (!W) return;
+	FDvorLook::Tick(W);   // realism trial: the switchable light and air of the yard
 	for (ULevel* L : W->GetLevels())
 	{
 		if (!L || !L->bIsVisible || Done.Contains(L)) continue;
