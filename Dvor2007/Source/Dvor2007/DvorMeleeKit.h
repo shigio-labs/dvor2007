@@ -55,6 +55,10 @@ public:
  FString HintLine() const;
  FString PromptLine() const;
  ADvorEnemy* FindFinisherTarget() const;
+ /** Stage 38b: the living, free enemy in front of the hero (the finisher's cone), whatever its health; and its health
+  *  as a share of the full one (-1: nobody there). */
+ ADvorEnemy* FrontEnemy(float Reach=180.f) const;
+ float FrontEnemyHealth() const;
 
  FRotator KickRot=FRotator::ZeroRotator;
  FVector KickLoc=FVector::ZeroVector;
@@ -69,7 +73,8 @@ public:
  /** Automation: the oldest age a spray reached before it was removed, how many were added. */
  float SplatMaxAge=0.f;
  int32 SplatsAdded=0;
- /** Stage 37 HUD: 0 = nothing to finish, 1 = F finishes, 2 = the enemy is open (stunned), 3 = he does not see the hero. */
+ /** Stage 37 HUD: 0 = nothing to finish, 1 = F finishes, 2 = the enemy is open (stunned), 3 = he does not see the hero.
+  *  Stage 38b: 1 and 2 only on an enemy with little health left (dvor.kit.finishhp); 3 = he has not noticed the hero at all. */
  int32 FinisherPrompt() const;
  int32 Kills=0,Hits=0,Swings=0,Finishers=0,WallHits=0;
  FString LastEvent;

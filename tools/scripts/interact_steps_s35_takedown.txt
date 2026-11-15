@@ -4,9 +4,21 @@ press;E
 release;E
 wait_stand
 sleep;;8.5
-# a parried furry is stunned and within reach: the takedown always has its victim
+# a parried furry is stunned and within reach. Stage 38b: the finisher opens only on a furry that has lost most of its
+# health (dvor.kit.finishhp, 0.4) - on this healthy one no F is offered and F does nothing ...
 parry_auto;;16;1
 sleep;;0.12
+expect;s38_fin_hp;0.9;1
+expect;s38_fin_prompt;0;0
+tap;F
+sleep;;0.15
+expect;combat_takedowns;0;0
+shot;s35t_00_healthy_no_f;0.0
+# ... the same furry with little health left: F is offered and the takedown has its victim
+cmd;dvor.kit.weaken 0.3
+sleep;;0.06
+expect;s38_fin_hp;0.25;0.35
+expect;s38_fin_prompt;1;2
 shot;s35t_00_before;0.0
 tap;F
 sleep;;0.12

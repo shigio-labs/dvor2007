@@ -9,6 +9,7 @@
 #include "DvorHands.h"
 #include "HAL/IConsoleManager.h"
 
+static TAutoConsoleVariable<float> CVarKitFinishHp(TEXT("dvor.kit.finishhp"), .4f, TEXT("The knife finisher (F) opens when the enemy has this share of its health left, or less."));
 static TAutoConsoleVariable<FString> CVarKitRest(TEXT("dvor.kit.rest"), TEXT(""), TEXT("Review: rest pose of the held weapon \"x y z pitch yaw roll\" (camera space). Empty = authored."));
 #include "Components/PoseableMeshComponent.h"
 #include "Camera/CameraComponent.h"
@@ -268,6 +269,26 @@ bool UDvorMeleeKit::TestAttack(int32 Kind)
  }
 }
 
+ADvorEnemy* UDvorMeleeKit::FrontEnemy(float Reach) const
+{
+ const ADvorCharacter* C=Owner();if(!C||!C->Camera)return nullptr;
+ const FVector Eye=C->Camera->GetComponentLocation(),Fwd=C->Camera->GetForwardVector().GetSafeNormal2D();
+ ADvorEnemy* Best=nullptr;float BestD=Reach;
+ for(TActorIterator<ADvorEnemy> It(GetWorld());It;++It)
+ {
+  ADvorEnemy* E=*It;if(!E||E->IsDown()||E->IsHidden()||E->IsHeld())continue;
+  const FVector To=E->GetActorLocation()-Eye;const float D=To.Size2D();
+  if(D>BestD||FMath::Abs(To.Z)>170.f)continue;
+  if(FVector::DotProduct(To.GetSafeNormal2D(),Fwd)<.55f)continue;
+  Best=E;BestD=D;
+ }
+ return Best;
+}
+float UDvorMeleeKit::FrontEnemyHealth() const
+{
+ const ADvorEnemy* E=FrontEnemy();return E&&E->MaxHealth>0.f?E->Health/E->MaxHealth:-1.f;
+}
+
 ADvorEnemy* UDvorMeleeKit::FindFinisherTarget() const
 {
  const ADvorCharacter* C=Owner();if(!C||!C->Camera)return nullptr;
@@ -279,9 +300,12 @@ ADvorEnemy* UDvorMeleeKit::FindFinisherTarget() const
   const FVector To=E->GetActorLocation()-Eye;const float D=To.Size2D();
   if(D>BestD||FMath::Abs(To.Z)>170.f)continue;
   if(FVector::DotProduct(To.GetSafeNormal2D(),Fwd)<.55f)continue;
-  const float* Hit=RecentHit.Find(E);
-  const bool Weak=E->Health<=E->MaxHealth*.5f||(Hit&&Time-*Hit<.9f)||E->IsStunned()||E->IsUnawareOf(C->GetActorLocation());
-  if(!Weak||E->IsHeld())continue;
+  // stage 38b: the finisher ends a fight with a furry, it does not start one. It used to open after any hit (0.9 s), any
+  // stun and from the side; now only when most of the health is gone. A furry that has not noticed the hero at all can
+  // still be taken from behind.
+  const bool Weak=E->Health<=E->MaxHealth*FMath::Clamp(CVarKitFinishHp.GetValueOnGameThread(),.05f,1.f);
+  const bool Unseen=!E->IsAlerted();
+  if(!(Weak||Unseen)||E->IsHeld())continue;
   if(E->IsHeavy()&&E->Health>E->MaxHealth*.25f)continue;   // a bear shrugs the grab off until it is nearly done
   Best=E;BestD=D;
  }
@@ -381,9 +405,8 @@ int32 UDvorMeleeKit::FinisherPrompt() const
 {
  if(IsArmed()&&FinT<0&&bHasKnife)if(ADvorEnemy* E=FindFinisherTarget())
  {
-  const ADvorCharacter* C=Owner();
+  if(!E->IsAlerted())return 3;
   if(E->IsStunned())return 2;
-  if(C&&E->IsUnawareOf(C->GetActorLocation()))return 3;
   return 1;
  }
  return 0;
@@ -783,3 +806,19 @@ void UDvorMeleeKit::TickFinisher(float Dt,APlayerController* PC)
   if(FinReturn!=EDvorKitWeapon::None&&FinReturn!=Weapon){Weapon=FinReturn;EquipT=.4f;}
  }
 }
+
+// Stage 38b (tests): leaves the enemy in front of the hero with a share of its health, so the finisher can be tried on a
+// weak one without a fight before it.
+static FAutoConsoleCommandWithWorldAndArgs GKitWeaken(TEXT("dvor.kit.weaken"), TEXT("dvor.kit.weaken [share 0..1]: leave the enemy in front of the hero with this share of its health (default 0.3)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* W)
+	{
+		ADvorCharacter* C = W ? Cast<ADvorCharacter>(UGameplayStatics::GetPlayerPawn(W, 0)) : nullptr;
+		if (!C || !C->MeleeKit) return;
+		const float Share = FMath::Clamp(Args.Num() > 0 ? FCString::Atof(*Args[0]) : .3f, .01f, 1.f);
+		if (ADvorEnemy* E = C->MeleeKit->FrontEnemy(260.f))
+		{
+			E->Health = FMath::Max(1.f, E->MaxHealth * Share);
+			UE_LOG(LogTemp, Display, TEXT("DVOR_KIT weaken %s health=%.0f of %.0f"), *E->GetName(), E->Health, E->MaxHealth);
+		}
+		else UE_LOG(LogTemp, Display, TEXT("DVOR_KIT weaken: nobody in front"));
+	}));

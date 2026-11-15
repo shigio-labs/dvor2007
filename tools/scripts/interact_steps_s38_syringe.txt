@@ -1,0 +1,67 @@
+# s38b syringe: the doctor holds the syringe in his paw - while he draws the serum, shows it, carries it in and brings the
+# needle to the hero's neck. Close frames from a camera beside the paw and frames from the hero's own eyes.
+# Run with -DvorStory -DvorStoryJump=captive
+# The doctor's clock (wait_s38;raccoon): 8 = the syringe goes up, 19 = he walks in, 24 = the needle starts for the neck,
+# 29.5 = it is there, 30 = the shot.
+# worldcam offsets (the doctor faces the chair along about (-0.34, 0.94)): "-20 55 8" = from the hero's side, "-55 -20 8" =
+# from the doctor's right, "55 20 8" = from his left.
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_s38;bound;1;0;150
+# ---- he draws the serum: the vial stands on the left palm, the syringe is upright in the right paw
+sleep;;4.6
+expect;s38_syringe_off;4;9
+expect;s38_syringe_grip;14;26
+look;;-69;-2
+sleep;;0.3
+shot;s38y_01_draw_hero;0.0
+worldcam;0.9;-20;55;14;@DvorCaptiveSyringe 46
+sleep;;0.4
+shot;s38y_02_draw_front;0.0
+view_player
+# ---- his first line: the syringe goes up, two flicks
+wait_s38;raccoon;8.9;0;60
+sleep;;0.5
+shot;s38y_03_show_hero;0.0
+worldcam;0.9;-20;55;8;@DvorCaptiveSyringe 46
+sleep;;0.4
+shot;s38y_04_show_front;0.0
+view_player
+worldcam;0.9;-55;-20;8;@DvorCaptiveSyringe 46
+sleep;;0.4
+shot;s38y_05_show_right;0.0
+view_player
+worldcam;0.9;55;20;8;@DvorCaptiveSyringe 46
+sleep;;0.4
+shot;s38y_06_show_left;0.0
+view_player
+expect;s38_syringe_off;4;9
+# ---- the fox's word: he walks in with it
+wait_s38;needle;0;0;120
+wait_s38;raccoon;22.0;0;20
+shot;s38y_07_carry_hero;0.0
+worldcam;0.9;-20;55;12;@DvorCaptiveSyringe 46
+sleep;;0.3
+shot;s38y_08_carry_front;0.0
+view_player
+# ---- the needle comes to the neck
+wait_s38;raccoon;27.2;0;20
+look;;-72;-12
+sleep;;0.2
+shot;s38y_09_needle_hero;0.0
+worldcam;0.9;-55;-20;14;@DvorCaptiveSyringe 50
+sleep;;0.3
+shot;s38y_10_needle_side;0.0
+view_player
+wait_s38;raccoon;29.3;0;20
+expect;s38_needle_aim;0;28
+expect;s38_needle_neck;0;12
+expect;s38_syringe_off;4;9
+shot;s38y_11_at_neck_hero;0.0
+worldcam;0.9;-55;-20;14;@DvorCaptiveSyringe 50
+sleep;;0.15
+shot;s38y_12_at_neck_side;0.0
+view_player
+end

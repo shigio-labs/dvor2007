@@ -213,7 +213,8 @@ sec = MARK + """
 anchor = '<h2>Проверка</h2>'
 assert s.count(anchor) == 1
 s = s.replace(anchor, sec + anchor)
-for old_top in ('<!-- s36top -->', '<!-- s37top -->', '<!-- s37btop -->', '<!-- s37ctop -->', '<!-- s37dtop -->', '<!-- s38top -->'):
+# (after this script run s38b_report_section.py again: it puts its own note on top and its section after this one)
+for old_top in ('<!-- s36top -->', '<!-- s37top -->', '<!-- s37btop -->', '<!-- s37ctop -->', '<!-- s37dtop -->', '<!-- s38top -->', '<!-- s38btop -->'):
     if old_top in s:
         a = s.index(old_top); close = old_top.replace('<!-- ', '<!-- /'); b = s.index(close) + len(close)
         s = s[:a] + s[b:]

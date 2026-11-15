@@ -67,10 +67,14 @@ public:
  bool IsNeedle() const { return NeedleAt>=0.f; }
  /** Degrees between the front of the chair and the way to the middle of the captors (0 = the chair faces them). */
  float ChairFacingError=0.f;
+ // stage 38b (autotest): the syringe in the doctor's paw - how far its middle is from the wrist joint (cm), how far the
+ // point of the needle is from the hero's neck (cm) and how far off it the needle points (degrees); -1 = no syringe
+ float SyringeGrip=-1.f,NeedleNeck=-1.f,NeedleAim=-1.f,SyringeOffPaw=-1.f;
  float GetChairYaw() const { return ChairYaw; }
  // stage 38 (autotest): where the consent form the cat holds out is
  bool SheetPoint(FVector& Out) const { if(!Sheet.IsValid())return false; Out=Sheet->GetActorLocation(); return true; }
  float GetChairFacing() const { return ChairFacing; }
+ float GetRaccoonT() const { return RaccoonT; }     // stage 38b (autotest): the doctor's own clock
  bool InCaptivity() const { return Enabled&&Stage==EDvorPrologue::Captive; }
  bool GetCameraOffset(FRotator& R,FVector& L) const;
  bool TryInteract();
@@ -151,7 +155,10 @@ private:
  void Announce(const FString& Text,float Seconds=4.8f);
  struct FLine {FString Who,Text;float Seconds;FName Cue;};
  struct FPuppet { TWeakObjectPtr<ASkeletalMeshActor> A; FString Species; FVector Stand=FVector::ZeroVector,Home=FVector::ZeroVector; FRotator Facing=FRotator::ZeroRotator;
-  FVector SmL=FVector::ZeroVector,SmR=FVector::ZeroVector,SmLook=FVector::ZeroVector; bool bSm=false,bWalking=false; };
+  FVector SmL=FVector::ZeroVector,SmR=FVector::ZeroVector,SmLook=FVector::ZeroVector; bool bSm=false,bWalking=false;
+  // stage 38b: the paws in the hand bones' own frames (0 left, 1 right) and where the scene points them now
+  FVector PawAxis[2]={FVector::ForwardVector,FVector::ForwardVector},PawPalm[2]={FVector::UpVector,FVector::UpVector};
+  FVector SmAim[2]={FVector::ZeroVector,FVector::ZeroVector},SmPalm[2]={FVector::ZeroVector,FVector::ZeroVector}; bool bPaw=false; };
  TArray<FLine> Pending;
  TWeakObjectPtr<ADvorCharacter> Player;
  TArray<TWeakObjectPtr<ASkeletalMeshActor>> EncounterActors;

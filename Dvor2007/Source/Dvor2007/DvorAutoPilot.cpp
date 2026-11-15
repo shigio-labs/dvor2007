@@ -873,6 +873,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
 	 if(X.S==TEXT("lines")){bDone=S&&S->LinesShown>=int32(X.A);Got=FString::Printf(TEXT("lines=%d"),S?S->LinesShown:-1);}
 	 else if(X.S==TEXT("needle")){bDone=S&&S->IsNeedle();Got=FString::Printf(TEXT("needle=%d t=%.1f"),bDone?1:0,S?S->GetSceneTime():-1.f);}
 	 else if(X.S==TEXT("bound")){bDone=(Tie&&Tie->IsBound())==(X.A>.5f);Got=FString::Printf(TEXT("bound=%d"),Tie&&Tie->IsBound()?1:0);}
+	 else if(X.S==TEXT("raccoon")){bDone=S&&S->GetRaccoonT()>=X.A;Got=FString::Printf(TEXT("raccoon_t=%.2f"),S?S->GetRaccoonT():-1.f);}   // stage 38b: the doctor's clock
 	 else if(X.S==TEXT("stake")){const UDvorStake* St=S?S->Stake.Get():nullptr;bDone=St&&int32(St->Phase)>=int32(X.A);Got=FString::Printf(TEXT("phase=%d"),St?int32(St->Phase):-1);}   // A = phase of UDvorStake
 	 if(bDone||StepT>(X.C>0?X.C:60.f)){HRecord(Id+TEXT("wait_s38_")+X.S,bDone,FString::Printf(TEXT("%s waited=%.2f"),*Got,StepT));NextWp();}
 	 return;
@@ -1075,11 +1076,19 @@ void ADvorAutoPilot::TickInteract(float RealDt)
  if(X.Op==TEXT("worldcam")){
   // stage 38 (report frames): a camera at a point of the world looking at another point. S = exposure bias (EV, optional),
   // A, B, C = where it stands, X = "TX TY TZ [FOV]" = what it looks at
+  // stage 38b: X = "@Tag [FOV]" looks at the first actor with that tag; A, B, C are then the offset of the camera from it
   TArray<FString> T;X.X.ParseIntoArrayWS(T);
-  const FVector Pos(X.A,X.B,X.C);
-  const FVector At=T.Num()>2?FVector(FCString::Atof(*T[0]),FCString::Atof(*T[1]),FCString::Atof(*T[2])):P->GetActorLocation();
+  FVector Pos(X.A,X.B,X.C);
+  FVector At=T.Num()>2?FVector(FCString::Atof(*T[0]),FCString::Atof(*T[1]),FCString::Atof(*T[2])):P->GetActorLocation();
+  float CamFov=T.Num()>3?FCString::Atof(*T[3]):60.f;
+  if(T.Num()>0&&T[0].StartsWith(TEXT("@")))
+  {
+   const FName Tag(*T[0].RightChop(1));
+   for(TActorIterator<AActor> It(W);It;++It)if(It->ActorHasTag(Tag)){At=It->GetActorLocation();break;}
+   Pos=At+FVector(X.A,X.B,X.C);CamFov=T.Num()>1?FCString::Atof(*T[1]):60.f;
+  }
   auto* A=W->SpawnActor<ACameraActor>(Pos,(At-Pos).Rotation());
-  A->GetCameraComponent()->SetFieldOfView(T.Num()>3?FCString::Atof(*T[3]):60.f);A->GetCameraComponent()->bConstrainAspectRatio=false;
+  A->GetCameraComponent()->SetFieldOfView(CamFov);A->GetCameraComponent()->bConstrainAspectRatio=false;
   if(!X.S.IsEmpty()){auto& PS=A->GetCameraComponent()->PostProcessSettings;PS.bOverride_AutoExposureBias=true;PS.AutoExposureBias=FCString::Atof(*X.S);A->GetCameraComponent()->PostProcessBlendWeight=1.f;}
   PC->SetViewTarget(A);NextWp();return;
  }
@@ -1447,6 +1456,11 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("s38_lines"))N=S?S->LinesShown:-1;else if(K==TEXT("s38_script"))N=S?S->ScriptLines:-1;else if(K==TEXT("s38_needle"))N=S&&S->IsNeedle()?1:0;
    else if(K==TEXT("s38_body_visible"))N=(P->GetMesh()->IsVisible()&&!P->GetMesh()->bOwnerNoSee)?1:0;
    else if(K==TEXT("s38_pitch"))N=FRotator::NormalizeAxis(P->Camera->GetComponentRotation().Pitch);
+   else if(K==TEXT("s38_syringe_grip"))N=S?S->SyringeGrip:-1;else if(K==TEXT("s38_syringe_off"))N=S?S->SyringeOffPaw:-1;
+   else if(K==TEXT("s38_needle_neck"))N=S?S->NeedleNeck:-1;else if(K==TEXT("s38_needle_aim"))N=S?S->NeedleAim:-1;
+   else if(K==TEXT("s38_raccoon_t"))N=S?S->GetRaccoonT():-1;
+   else if(K==TEXT("s38_fin_prompt"))N=P->MeleeKit?P->MeleeKit->FinisherPrompt():-1;
+   else if(K==TEXT("s38_fin_hp"))N=P->MeleeKit?P->MeleeKit->FrontEnemyHealth():-1;
    else if(K==TEXT("s38_sheet_cm")||K==TEXT("s38_sheet_off"))
    {
     FVector At;

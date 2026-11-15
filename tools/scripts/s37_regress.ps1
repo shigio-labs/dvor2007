@@ -1,6 +1,7 @@
 # Stage 37 regression: the scenarios of the new opening (stages 37, 37b, 37c) + the whole stage 36 list (17 scenarios).
 # Stage 38 added two: "tied" (the hero tied to the chair, the whole talk of the captors, the ropes left on the floor) and
-# "stake" (the chair leg driven into the head of the furry on the landing below).
+# "stake" (the chair leg driven into the head of the furry on the landing below). Stage 38b: "syringe" (the doctor holds
+# the syringe in his paw; close frames of it).
 # The shop scenario runs with -DvorQuickWake: it checks the shop, not the awakening (the awakening has its own scenarios).
 # Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...] [-NeedGb 18 [-WaitMin 240]]
 # Stage 38, -NeedGb: the test game takes 12-15 GB of memory at once, and the author runs other heavy things on this PC
@@ -23,6 +24,7 @@ $list=@(
  @{n='captive'; e="-DvorSteps=`"$S\interact_steps_s37_captive.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='tied';    e="-DvorSteps=`"$S\interact_steps_s38_captive.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='stake';   e="-DvorSteps=`"$S\interact_steps_s38_stake.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
+ @{n='syringe'; e="-DvorSteps=`"$S\interact_steps_s38_syringe.txt`" -DvorStory -DvorStoryJump=captive"},
  @{n='desk';    e="-DvorSteps=`"$S\interact_steps_s37b_desk.txt`" -DvorStory -DvorQuickWake"},
  @{n='pets';    e="-DvorSteps=`"$S\interact_steps_s37b_pets.txt`" -DvorStory -DvorQuickWake"},
  @{n='door';    e="-DvorSteps=`"$S\interact_steps_s37b_door.txt`" -DvorStory -DvorQuickWake"},

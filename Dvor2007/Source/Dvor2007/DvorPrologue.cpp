@@ -97,6 +97,34 @@ namespace
   {TEXT("Кот"),TEXT("Ничего. Потом. Лапой."),0}};
  constexpr int32 CaptiveNeedleLine=18;
  constexpr float NeedleWalk=5.f,NeedleSeconds=11.f;      // the doctor walks in, then the needle rises; the shot lands at the end
+ // stage 38b: the syringe in the doctor's paw (fitted in the game; the paw of a generated rig has no finger bones)
+ // (the fursuit paw is about 20 cm long, 17 wide and 9 thick; its pads are on the side that looks UP in the reference pose)
+ static TAutoConsoleVariable<float> CvSyrAlong(TEXT("dvor.syringe.along"),18.f,TEXT("Captive doctor: the middle of the syringe, cm from the wrist along the paw"));
+ static TAutoConsoleVariable<float> CvSyrOut(TEXT("dvor.syringe.out"),7.f,TEXT("Captive doctor: the syringe off the line of the paw toward the palm, cm"));
+ static TAutoConsoleVariable<float> CvSyrSide(TEXT("dvor.syringe.side"),0.f,TEXT("Captive doctor: the syringe across the palm, cm"));
+ static TAutoConsoleVariable<float> CvSyrPalm(TEXT("dvor.syringe.palm"),-1.f,TEXT("Captive doctor: which side of the paw is the palm (1 = the side that looks down in the reference pose, -1 = the other)"));
+ static TAutoConsoleVariable<float> CvSyrRoll(TEXT("dvor.syringe.roll"),0.f,TEXT("Captive doctor: extra turn of the right paw about its own line, degrees"));
+ static TAutoConsoleVariable<float> CvVialAlong(TEXT("dvor.syringe.vialalong"),11.f,TEXT("Captive doctor: the vial, cm from the left wrist along the paw"));
+ static TAutoConsoleVariable<float> CvVialOut(TEXT("dvor.syringe.vialout"),7.5f,TEXT("Captive doctor: the middle of the vial above the left palm, cm"));
+ static TAutoConsoleVariable<float> CvSyrLean(TEXT("dvor.syringe.lean"),24.f,TEXT("Captive doctor: how far he bends over the tied man with the needle, degrees"));
+ constexpr float SyrScale=1.4f;      // the syringe is a big one: in a fursuit paw a life-size one is a toothpick
+ static TAutoConsoleVariable<float> CvSyrStand(TEXT("dvor.syringe.stand"),72.f,TEXT("Captive doctor: how near the chair he stops with the needle, cm"));
+ // The paw in the hand bone's own frame: its long line is the forearm's line of the reference pose, its palm the side
+ // that looks down there (arms spread, palms to the floor).
+ bool PawFrame(const USkeletalMeshComponent* M,bool bRight,FVector& Axis,FVector& Palm)
+ {
+  const USkeletalMesh* SM=M?M->GetSkeletalMeshAsset():nullptr;if(!SM)return false;
+  const FReferenceSkeleton& RS=SM->GetRefSkeleton();
+  const int32 H=RS.FindBoneIndex(bRight?TEXT("RightHand"):TEXT("LeftHand")),A=RS.FindBoneIndex(bRight?TEXT("RightForeArm"):TEXT("LeftForeArm"));
+  if(H==INDEX_NONE||A==INDEX_NONE)return false;
+  auto Ref=[&RS](int32 I){FTransform T=FTransform::Identity;for(;I!=INDEX_NONE;I=RS.GetParentIndex(I))T=T*RS.GetRefBonePose()[I];return T;};
+  const FTransform HT=Ref(H),AT=Ref(A);
+  const FVector Along=(HT.GetLocation()-AT.GetLocation()).GetSafeNormal();
+  const FVector Down=(FVector(0,0,-1)-Along*(FVector(0,0,-1)|Along)).GetSafeNormal();
+  if(Along.IsNearlyZero()||Down.IsNearlyZero())return false;
+  Axis=HT.GetRotation().UnrotateVector(Along).GetSafeNormal();Palm=HT.GetRotation().UnrotateVector(Down).GetSafeNormal();
+  return true;
+ }
  // the cat with the consent form: how long it walks and where it stops, from the chair along the hero's look / to his right
  constexpr float CatWalk=1.7f,CatAhead=149.f,CatSide=-13.f;
  int32 TalkerOf(const FString& Who)
@@ -537,6 +565,9 @@ void UDvorPrologue::SetupPuppets()
   M->bEnableUpdateRateOptimizations=false;M->AddTickPrerequisiteComponent(this);
   PlayPuppet(A,Pp.Species,TEXT("idle"),true,0.f);   // frozen neutral frame; life comes from the procedural layer
   if(auto* B=Cast<UDvorBlendAnim>(M->GetAnimInstance()))B->ClearHandGoals();
+  Pp.bPaw=PawFrame(M,false,Pp.PawAxis[0],Pp.PawPalm[0])&&PawFrame(M,true,Pp.PawAxis[1],Pp.PawPalm[1]);
+  if(Pp.Species==TEXT("raccoon"))UE_LOG(LogTemp,Display,TEXT("DVOR_CAPTIVE paw raccoon ok=%d axisR=%s palmR=%s axisL=%s palmL=%s"),Pp.bPaw?1:0,
+   *Pp.PawAxis[1].ToCompactString(),*Pp.PawPalm[1].ToCompactString(),*Pp.PawAxis[0].ToCompactString(),*Pp.PawPalm[0].ToCompactString());
   Puppets.Add(Pp);
   UE_LOG(LogTemp,Display,TEXT("DVOR_CAPTIVE stand %s %s"),*Pp.Species,*Pp.Stand.ToCompactString());
  }
@@ -569,9 +600,11 @@ void UDvorPrologue::TickPuppets(float Dt)
   if(Moving!=Pp.bWalking){Pp.bWalking=Moving;PlayPuppet(A,Pp.Species,Moving?TEXT("walk"):TEXT("idle"),true,Moving?(Cat?.85f:.55f):0.f);}
   if(Raccoon&&Captive)
   {
-   // Walk in on the fox's word, stop ~75 cm in front of the chair.
+   // Walk in on the fox's word and stop by the tied man's knees (stage 38b: near enough for the needle to reach his neck;
+   // from 95 cm the arm fell 30 cm short, from 82 cm 16).
    const FVector ToChair=(ChairSpot-Pp.Stand).GetSafeNormal2D();
-   const FVector Close(ChairSpot.X-ToChair.X*95.f,ChairSpot.Y-ToChair.Y*95.f,Pp.Stand.Z);
+   const float Near=CvSyrStand.GetValueOnGameThread();
+   const FVector Close(ChairSpot.X-ToChair.X*Near,ChairSpot.Y-ToChair.Y*Near,Pp.Stand.Z);
    const FVector Want=FMath::Lerp(Pp.Stand,Close,Ease((RT-19.f)/NeedleWalk));
    A->SetActorLocation(Want);Base=Want;
   }
@@ -599,9 +632,18 @@ void UDvorPrologue::TickPuppets(float Dt)
   const float Breath=FMath::Sin(Elapsed*1.3f+I*1.7f),Shift=FMath::Sin(Elapsed*.21f+I*2.3f);
   // the hyena's giggle shakes its shoulders; whoever speaks leans in a little
   const float Giggle=(Me==3?Talk:0.f)*FMath::Sin(Elapsed*23.f);
-  B->BendForward=FVector(.12f*Shift,1.f,0.f);B->BendDegrees=3.f+1.2f*Breath+2.2f*Talk+2.4f*Giggle;B->BendAlpha=1.f;
+  // stage 38b: the doctor bends over the tied man while the needle goes to his neck
+  const float NeedleN=(Raccoon&&Captive&&RT>19.f+NeedleWalk)?Ease((RT-19.f-NeedleWalk)/(NeedleSeconds-NeedleWalk-.5f)):0.f;
+  B->BendForward=FVector(.12f*Shift,1.f,0.f);B->BendDegrees=3.f+1.2f*Breath+2.2f*Talk+2.4f*Giggle+CvSyrLean.GetValueOnGameThread()*NeedleN;B->BendAlpha=1.f;
   FVector LH,RH,Look=Eye,PL,PR;
   const FVector Up(0,0,1);
+  // stage 38b: the way the needle comes to the neck (up from under the chin) and where the palm looks then
+  auto NeedleFrame=[&](FVector& Dir,FVector& PalmDir)
+  {
+   const FVector Toward=(Neck-Base).GetSafeNormal2D();
+   Dir=(Toward*.72f+Up*.5f).GetSafeNormal();
+   PalmDir=Toward*.5f-Up*.72f;PalmDir=(PalmDir-Dir*(PalmDir|Dir)).GetSafeNormal();
+  };
   // Pose targets hang off the body (chest / hips bones), so they fit each fursuit's proportions.
   const FVector Chest=M->GetBoneIndex(TEXT("Spine02"))!=INDEX_NONE?M->GetBoneLocation(TEXT("Spine02")):Base+Up*120.f;
   const FVector Hips=M->GetBoneIndex(TEXT("Hips"))!=INDEX_NONE?M->GetBoneLocation(TEXT("Hips")):Base+Up*90.f;
@@ -631,7 +673,11 @@ void UDvorPrologue::TickPuppets(float Dt)
    {   // the needle comes to the neck; the free paw steadies the hero's shoulder
     const float N=Ease((RT-19.f-NeedleWalk)/(NeedleSeconds-NeedleWalk-.5f));
     const FVector Side=FVector::CrossProduct(Up,(Neck-Base).GetSafeNormal2D());
-    RH=FMath::Lerp(RH,Neck+Side*10.f-(Neck-Base).GetSafeNormal2D()*22.f-Up*6.f,N);   // the needle rises into view under the chin
+    // stage 38b: the wrist stops where the needle - it lies along the paw, on the palm - comes to the neck. It comes up from
+    // under the chin (the paw stays low in the tied man's view; brought in level it covered half of it), to the side of
+    // the neck that is nearer the doctor.
+    FVector NeedleDir,NeedlePalm;NeedleFrame(NeedleDir,NeedlePalm);
+    RH=FMath::Lerp(RH,Neck-Side*4.f-NeedleDir*(CvSyrAlong.GetValueOnGameThread()+8.f*SyrScale-1.f)-NeedlePalm*CvSyrOut.GetValueOnGameThread(),N);
     LH=FMath::Lerp(LH,Chest+F*30.f-R*6.f,N*.6f);
     Look=FMath::Lerp(Eye,Neck,N*.6f);
     SetCaptiveFocus(FVector::Dist(Eye,RH),FMath::Lerp(4.f,1.6f,N));
@@ -659,17 +705,67 @@ void UDvorPrologue::TickPuppets(float Dt)
   Pp.SmL=FMath::VInterpTo(Pp.SmL,LH,Dt,6.f);Pp.SmR=FMath::VInterpTo(Pp.SmR,RH,Dt,6.f);Pp.SmLook=FMath::VInterpTo(Pp.SmLook,Look,Dt,3.f);
   const FTransform X=M->GetComponentTransform();
   const FVector CPL=X.InverseTransformPosition(PL),CPR=X.InverseTransformPosition(PR);
-  B->SetHandGoal(0,X.InverseTransformPosition(Pp.SmL),1.f,&CPL);
-  B->SetHandGoal(1,X.InverseTransformPosition(Pp.SmR),1.f,&CPR);
+  FQuat PawQ[2];const FQuat* PawRot[2]={nullptr,nullptr};
+  const float PalmSign=CvSyrPalm.GetValueOnGameThread()<0.f?-1.f:1.f;
+  if(Raccoon&&Pp.bPaw)
+  {
+   // stage 38b: where the paws point (Aim) and where their palms look (Palm), in the world.
+   //  right: upright while he draws the serum and shows the syringe, its back to the hero; up and ahead while he walks
+   //         in; at the neck, palm down, when the needle comes;
+   //  left:  palm up under the vial; then down at the hip; then forward to steady the shoulder.
+   FVector Aim[2],Palm[2];
+   Aim[1]=Up*.95f+F*.28f-R*.06f;Palm[1]=-F*.55f-R*.83f;
+   Aim[0]=F*.62f+R*.72f+Up*.18f;Palm[0]=Up;
+   if(RT>11.f){Aim[0]=-Up*.9f+F*.35f;Palm[0]=R;}
+   if(RT>19.f){Aim[1]=Up*.72f+F*.68f;Palm[1]=-R*.9f-F*.3f;}
+   if(RT>19.f+NeedleWalk)
+   {
+    const float N=Ease((RT-19.f-NeedleWalk)/(NeedleSeconds-NeedleWalk-.5f));
+    FVector NeedleDir,NeedlePalm;NeedleFrame(NeedleDir,NeedlePalm);     // the same line the wrist is put on
+    Aim[1]=FMath::Lerp(Aim[1],NeedleDir,FMath::Min(1.f,N*1.6f));Palm[1]=FMath::Lerp(Palm[1],NeedlePalm,FMath::Min(1.f,N*1.6f));
+    Aim[0]=FMath::Lerp(Aim[0],F*.9f-Up*.25f,N*.6f);Palm[0]=FMath::Lerp(Palm[0],-Up,N*.6f);
+   }
+   for(int32 S=0;S<2;++S)
+   {
+    if(Pp.SmAim[S].IsNearlyZero()){Pp.SmAim[S]=Aim[S].GetSafeNormal();Pp.SmPalm[S]=Palm[S].GetSafeNormal();}
+    Pp.SmAim[S]=FMath::VInterpTo(Pp.SmAim[S],Aim[S].GetSafeNormal(),Dt,5.f).GetSafeNormal();
+    Pp.SmPalm[S]=FMath::VInterpTo(Pp.SmPalm[S],Palm[S].GetSafeNormal(),Dt,5.f).GetSafeNormal();
+    const FVector AimC=X.GetRotation().UnrotateVector(Pp.SmAim[S]).GetSafeNormal(),PalmC=X.GetRotation().UnrotateVector(Pp.SmPalm[S]).GetSafeNormal();
+    PawQ[S]=FRotationMatrix::MakeFromXZ(AimC,PalmC).ToQuat()*FRotationMatrix::MakeFromXZ(Pp.PawAxis[S],Pp.PawPalm[S]*PalmSign).ToQuat().Inverse();
+    if(S==1)PawQ[S]=FQuat(AimC,FMath::DegreesToRadians(CvSyrRoll.GetValueOnGameThread()))*PawQ[S];
+    PawQ[S].Normalize();PawRot[S]=&PawQ[S];
+   }
+  }
+  B->SetHandGoal(0,X.InverseTransformPosition(Pp.SmL),1.f,&CPL,PawRot[0]);
+  B->SetHandGoal(1,X.InverseTransformPosition(Pp.SmR),1.f,&CPR,PawRot[1]);
   B->LookTarget=X.InverseTransformPosition(Pp.SmLook);B->LookAlpha=Raccoon?.7f:.5f;
   if(FMath::FloorToInt(Elapsed)!=FMath::FloorToInt(Elapsed-Dt)&&FParse::Param(FCommandLine::Get(),TEXT("DvorPoseLog")))
    UE_LOG(LogTemp,Display,TEXT("DVOR_POSE %s t=%.1f goalL=%s handL=%.1f goalR=%s handR=%.1f scale=%s"),*Pp.Species,T,*Pp.SmL.ToCompactString(),
     FVector::Dist(Pp.SmL,M->GetSocketLocation(TEXT("LeftHand"))),*Pp.SmR.ToCompactString(),FVector::Dist(Pp.SmR,M->GetSocketLocation(TEXT("RightHand"))),*M->GetComponentScale().ToCompactString());
   if(Raccoon)
   {
-   const FQuat PropQ=FRotationMatrix::MakeFromXZ(F,FVector::UpVector).ToQuat();
-   if(Syringe.IsValid())Syringe->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("RightHand"))+F*12.f+R*2.f+FVector(0,0,7),PropQ*FQuat(FVector::RightVector,FMath::DegreesToRadians(RT>19.f+NeedleWalk?-70.f:-18.f)));
-   if(Vial.IsValid())Vial->SetActorLocationAndRotation(M->GetSocketLocation(TEXT("LeftHand"))+F*3.f+FVector(0,0,3),PropQ);
+   // stage 38b: the syringe lies along the right palm, the needle past the finger tips, its scale to whoever sees the
+   // palm; the vial stands on the left palm until he is done with it, then it is in his pocket.
+   const FTransform HR=M->GetSocketTransform(TEXT("RightHand")),HL=M->GetSocketTransform(TEXT("LeftHand"));
+   const FVector AxR=HR.GetRotation().RotateVector(Pp.PawAxis[1]).GetSafeNormal(),PaR=HR.GetRotation().RotateVector(Pp.PawPalm[1]*PalmSign).GetSafeNormal();
+   const FVector AxL=HL.GetRotation().RotateVector(Pp.PawAxis[0]).GetSafeNormal(),PaL=HL.GetRotation().RotateVector(Pp.PawPalm[0]*PalmSign).GetSafeNormal();
+   if(Syringe.IsValid())
+   {
+    const FVector At=HR.GetLocation()+AxR*CvSyrAlong.GetValueOnGameThread()+PaR*CvSyrOut.GetValueOnGameThread()+FVector::CrossProduct(PaR,AxR)*CvSyrSide.GetValueOnGameThread();
+    Syringe->SetActorLocationAndRotation(At,FRotationMatrix::MakeFromZX(AxR,PaR).ToQuat());
+    const FVector Tip=At+AxR*(8.f*SyrScale);
+    SyringeGrip=float(FVector::Dist(At,HR.GetLocation()));NeedleNeck=float(FVector::Dist(Tip,Neck));
+    // (measured from the wrist: at the neck itself the point of the needle is too near for a direction to mean anything)
+    NeedleAim=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(float(AxR|(Neck-HR.GetLocation()).GetSafeNormal()),-1.f,1.f)));
+    // how far the syringe is from the line of the paw (it must lie on the paw, not beside it)
+    SyringeOffPaw=float(FVector::Dist(At,HR.GetLocation()+AxR*((At-HR.GetLocation())|AxR)));
+   }
+   if(Vial.IsValid())
+   {
+    // once in the pocket it stays there (a new one is made when the scene starts again)
+    if(Captive&&RT>=11.7f)Vial->SetActorHiddenInGame(true);
+    if(!Vial->IsHidden())Vial->SetActorLocationAndRotation(HL.GetLocation()+AxL*CvVialAlong.GetValueOnGameThread()+PaL*CvVialOut.GetValueOnGameThread(),FRotationMatrix::MakeFromZX(PaL,AxL).ToQuat());
+   }
   }
   if(Cat&&Sheet.IsValid())
   {
@@ -725,6 +821,8 @@ void UDvorPrologue::CreateVaccineProps()
   return A;
  };
  Syringe=Make(true);Vial=Make(false);
+ if(Syringe.IsValid()){Syringe->Tags.Add(TEXT("DvorCaptiveSyringe"));Syringe->SetActorScale3D(FVector(SyrScale));}
+ SyringeGrip=NeedleNeck=NeedleAim=SyringeOffPaw=-1.f;
 }
 void UDvorPrologue::CreateSheet()
 {
