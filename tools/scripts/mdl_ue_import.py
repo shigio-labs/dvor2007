@@ -17,7 +17,33 @@ READY = r'D:\dvor2007_work\models\ready'
 DST = '/Game/Dvor2007/Models43'
 ONLY = [k for k in os.environ.get('MDL_KEYS', '').split(',') if k]
 res = {'errors': [], 'keys': {}}
-SMS = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+OUT = r'D:\dvor2007_work\auto\mdl_ue_import.json'
+if os.path.exists(OUT):                      # keys imported by earlier runs stay in the report
+    try:
+        res['keys'] = json.load(io.open(OUT, encoding='utf-8')).get('keys', {})
+    except Exception:
+        pass
+
+
+def ensure_collision(sm):
+    # The static mesh editor subsystem does not exist in the commandlet: the box is written into the body setup by hand.
+    bs = sm.get_editor_property('body_setup')
+    if bs is None:
+        return 'no body setup'
+    agg = bs.get_editor_property('agg_geom')
+    if len(agg.get_editor_property('box_elems')) or len(agg.get_editor_property('convex_elems')):
+        return ''
+    bb = sm.get_bounding_box()
+    c = (bb.min + bb.max) * 0.5
+    s = bb.max - bb.min
+    be = unreal.KBoxElem()
+    be.set_editor_property('center', c)
+    be.set_editor_property('x', max(s.x, 1.0))
+    be.set_editor_property('y', max(s.y, 1.0))
+    be.set_editor_property('z', max(s.z, 1.0))
+    agg.set_editor_property('box_elems', [be])
+    bs.set_editor_property('agg_geom', agg)
+    return 'box'
 
 
 def log(s):
@@ -240,25 +266,11 @@ for key in keys:
                 opaque = False if mi is not None else opaque
         tris = sm.get_num_triangles(0)
         try:
-            SMS.add_simple_collisions_with_notification(sm, unreal.ScriptCollisionShapeType.BOX, False)
+            ensure_collision(sm)
         except Exception as e:
             res['errors'].append('collision %s %s' % (sm.get_name(), e))
         nan = False
-        if tris >= 3000:
-            try:
-                opts = unreal.StaticMeshReductionOptions()
-                opts.set_editor_property('auto_compute_lod_screen_size', False)
-                rs = []
-                for pct, scr in ((1.0, 1.0), (0.5, 0.35), (0.22, 0.14), (0.08, 0.05)):
-                    r = unreal.StaticMeshReductionSettings()
-                    r.set_editor_property('percent_triangles', pct)
-                    r.set_editor_property('screen_size', scr)
-                    rs.append(r)
-                opts.set_editor_property('reduction_settings', rs)
-                SMS.set_lods_with_notification(sm, opts, False)
-            except Exception as e:
-                res['errors'].append('lods %s %s' % (sm.get_name(), e))
-        if tris >= 25000 and opaque:
+        if tris >= 3000 and opaque:
             try:
                 ns = sm.get_editor_property('nanite_settings')
                 ns.set_editor_property('enabled', True)
@@ -273,6 +285,26 @@ for key in keys:
                                'min': [round(bb.min.x, 1), round(bb.min.y, 1), round(bb.min.z, 1)], 'slots': len(sms), 'opaque': opaque})
     res['keys'][key] = info
     log('%s: meshes %d (%s), materials %d, textures %d' % (key, len(meshes), ', '.join('%s %d tri' % (m['name'], m['tris']) for m in info['meshes'])[:300], len(mats), info['textures']))
-    json.dump(res, io.open(r'D:\dvor2007_work\auto\mdl_ue_import.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-json.dump(res, io.open(r'D:\dvor2007_work\auto\mdl_ue_import.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-log('done: keys %d, errors %d %s' % (len(res['keys']), len(res['errors']), res['errors'][:6]))
+    json.dump(res, io.open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+# ---------------------------------------------------------------- every mesh of the folder gets its box (also those of earlier runs)
+fixed = 0
+flt = unreal.ARFilter(class_paths=[unreal.TopLevelAssetPath('/Script/Engine', 'StaticMesh')], package_paths=[DST], recursive_paths=True)
+allm = AR.get_assets(flt)
+col = {}
+for a in allm:
+    sm = a.get_asset()
+    try:
+        r = ensure_collision(sm)
+        if r == 'box':
+            EA.save_loaded_asset(sm, False)
+            fixed += 1
+        bs = sm.get_editor_property('body_setup')
+        col[sm.get_name()] = len(bs.get_editor_property('agg_geom').get_editor_property('box_elems')) if bs else -1
+    except Exception as e:
+        res['errors'].append('box %s %s' % (sm.get_name(), e))
+for k, info in res['keys'].items():
+    for m in info['meshes']:
+        m['boxes'] = col.get(m['name'], -1)
+json.dump(res, io.open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+log('done: keys %d, meshes in folder %d, boxes added now %d, errors %d %s' % (len(res['keys']), len(allm), fixed, len(res['errors']), res['errors'][:6]))
