@@ -1,0 +1,7 @@
+{
+ "sov_yard": {"q": ["soviet playground", "soviet bench", "soviet yard", "soviet courtyard", "soviet street", "russian yard", "post-soviet", "soviet lamp post", "soviet trash", "soviet fence"], "min_faces": 1000, "min_tex": 1024, "keep": 30},
+ "sov_house": {"q": ["soviet door", "soviet entrance", "soviet intercom", "soviet mailbox", "soviet stairwell", "soviet window", "khrushchevka", "soviet balcony", "podyezd", "soviet elevator", "russian door"], "min_faces": 1000, "min_tex": 1024, "keep": 30},
+ "sov_flat": {"q": ["soviet furniture", "soviet sofa", "soviet armchair", "soviet wardrobe", "soviet table", "soviet lamp", "soviet carpet", "soviet apartment", "soviet room", "soviet kitchen", "soviet bathroom", "soviet bed", "soviet chair"], "min_faces": 1000, "min_tex": 1024, "keep": 30},
+ "sov_things": {"q": ["soviet", "ussr", "soviet props", "soviet radio", "soviet phone", "soviet clock", "soviet kettle", "soviet dishes", "soviet toys", "soviet tv", "soviet vacuum"], "min_faces": 1000, "min_tex": 1024, "keep": 30},
+ "sov_shop": {"q": ["soviet shop", "soviet store", "russian shop", "soviet scales", "cash register", "soviet vending", "shop counter", "supermarket", "grocery store", "store shelves products"], "min_faces": 1000, "min_tex": 1024, "keep": 30}
+}

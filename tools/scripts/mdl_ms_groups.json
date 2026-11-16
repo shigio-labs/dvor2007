@@ -1,0 +1,13 @@
+{
+ "wreck": ["^Industrial Junkyard Vehicle", "^Urban Australian Desolation Vehicle", "^Burnt Debris", "^Rusty Car Exhaust", "^Rusty Wheel$", "^Steering Wheel"],
+ "barrier": ["^Concrete Barrier", "^Old Concrete Barrier", "^Broken Concrete Barrier", "^Modular Concrete Barrier", "^Urban Japanese Street Barrier", "^Traffic Cone", "^Traffic Delineator", "^Hazard Light", "^Orange Bollard", "^Construction Helmet", "^Sandbag"],
+ "boxes": ["^Cardboard Box", "^Taped Cardboard", "^Cardboard Boxes Pack", "^Plastic Crate", "^Dirty Plastic Crate", "^Urban Trash Box", "^Urban Trash Crate", "^Fiberboard Box"],
+ "trash": ["^Urban Trash Dustbin", "^Urban Trash Bag", "^Trash Bag", "^Trash Can", "^Urban Japanese Street Dustbin", "^Urban Miscellaneous Bin", "^Urban Trash Pile", "^Urban Office Equipment Dustbin", "^Urban Trash Can"],
+ "street": ["^Urban Miscellaneous Lamp Street", "^Urban Japanese Street Bench", "^Wooden Bench", "^Old Wooden Bench", "^Urban Miscellaneous Box Electrical", "^Electrical Box", "^Electrical Cabinet", "^Urban Japanese Street Railing", "^Urban Japanese Street Shutter", "^Urban Race Track Tires", "^Parking Block", "^Urban Australian Desolation Bench", "^Traffic Signal Control"],
+ "office": ["^Urban Office Equipment Desk", "^Urban Office Equipment Chair", "^Urban Office Equipment Cabinet", "^Urban Office Equipment Couch", "^Urban Office Equipment Armchair", "^Urban Office Equipment Shelf", "^Urban Office Equipment Radiator", "^Urban Office Equipment Lamp", "^Urban Office Equipment Fan", "^Urban Office Equipment Drawer Wood", "^Urban Office Equipment Rack"],
+ "home": ["^Residential European Rural Furniture", "^Urban Australian Desolation (Bathtub|Sink|Stove|Oven|Kettle|Basin)", "^Urban Ruin Bathtub", "^Old Stove", "^Urban Miscellaneous Cabinet Kitchen", "^Residential European Rural (Heater|Radiator|Door|Tub)", "^Urban Gas Station Couch"],
+ "stairwell": ["^Industrial Abandoned Factory (Radiator|Box Electrical|Cable Wall|Door|Railing|Staircase|Switch|Doormat|Vent)", "^Urban Miscellaneous Door", "^Urban Gas Station Door", "^Fluorescent Ceiling Lamp", "^Rusty Bulkhead Light", "^Metal Pendant Light", "^Urban Miscellaneous Window Interior"],
+ "shop": ["^Metal Pallet Racking", "^Rusty Metal Shelf", "^Metal Hand Truck", "^Wooden Pallet", "Bread$", "^Bread", "^Baguette", "^Smoked Sausage", "^Sliced Sausage", "^Urban Office Equipment Safe", "^Urban Office Equipment Box Cardboard"],
+ "cloth": ["^Wrinkled Tarp", "^Tarped Crate", "^Old Cushion", "^Folded Towel", "^Urban Trash (Towel|Rag|Shirt|Pant)", "^Historic Bazaar Rug"],
+ "trees": ["^Dead Tree", "^Pruned Tree", "^Tundra Dead Tree", "^Broken Tree Branch", "^Birch Tree Trunk", "^Nordic Forest Tree Stump Birch", "^Dead Shrubs", "^Fallen Branch", "^Dry Branch"]
+}

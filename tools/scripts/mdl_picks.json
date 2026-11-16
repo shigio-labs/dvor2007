@@ -1,0 +1,1113 @@
+{
+ "groups": [
+  {
+   "id": "cars",
+   "title": "Машины",
+   "lead": "Сейчас почти все машины двора — генерации Meshy: 5–9 тысяч треугольников, одна сплошная «оплывшая» форма, стёкла и колёса слиты с кузовом. Кандидаты — модели и сканы настоящих машин с Sketchfab (лицензия CC-BY: можно в коммерческой игре, автор указывается в титрах).",
+   "items": [
+    {
+     "what": "«Каблучок» развозки «Гармония-Фарм» (ИЖ-2715)",
+     "now": "now_car_van",
+     "note": "6 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "Pirozhok Scan Retopo"
+      ],
+      [
+       "sf",
+       "ИЖ-2715 (IZH-2715)"
+      ],
+      [
+       "sf",
+       "Abandoned Soviet Car — IZH-2715"
+      ]
+     ]
+    },
+    {
+     "what": "«Нива»",
+     "now": "now_car_niva",
+     "note": "8 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "Lada Niva"
+      ],
+      [
+       "sf",
+       "Good Old Niva"
+      ]
+     ]
+    },
+    {
+     "what": "«Запорожец»",
+     "now": "now_car_zaz_uaz",
+     "note": "6,6 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "ZAZ - 968М / Lowpoly",
+       "7016c3eb17e24dca8c2cdbbf335d32d4"
+      ],
+      [
+       "sf",
+       "Car Scene"
+      ],
+      [
+       "sf",
+       "Old Soviet Russian Car"
+      ]
+     ]
+    },
+    {
+     "what": "«Жигули»",
+     "now": "now_car_2109",
+     "note": "4,8 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "VAZ-2104 FREE"
+      ],
+      [
+       "sf",
+       "Old Car - VAZ 2107"
+      ],
+      [
+       "sf",
+       "Lada 2107"
+      ]
+     ]
+    },
+    {
+     "what": "«Москвич» (тот, что горит)",
+     "now": "now_car_moskvich",
+     "note": "7 тыс. треугольников; при вспышке — та же целая машина в копоти",
+     "c": [
+      [
+       "ms",
+       "Industrial Junkyard Vehicle Chassis Burned 01"
+      ],
+      [
+       "sf",
+       "AZLH-2140 SL Moskvich"
+      ],
+      [
+       "sf",
+       "Free Burned Police Cars"
+      ],
+      [
+       "fab",
+       "Burned-out Cars",
+       "27b166cf-8de6-47c0-9cc3-928db828cff1"
+      ]
+     ]
+    },
+    {
+     "what": "«Волга»",
+     "now": "now_car_volga",
+     "note": "9 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "GAZ 24 Volga"
+      ],
+      [
+       "sf",
+       "Relic Volga 21 - Raw Scan"
+      ]
+     ]
+    },
+    {
+     "what": "Иномарка с сигнализацией у дома",
+     "now": "now_car_passat",
+     "note": "5 тыс. треугольников, генерация",
+     "c": [
+      [
+       "sf",
+       "Daewoo - Nexia"
+      ],
+      [
+       "sf",
+       "(FREE) 1995 Fiat Punto GT"
+      ],
+      [
+       "sf",
+       "Car Pack 1"
+      ]
+     ]
+    },
+    {
+     "what": "Машина бригады у кордона, автобус",
+     "now": "",
+     "note": "сейчас УАЗ из старого набора",
+     "c": [
+      [
+       "sf",
+       "Uaz 452",
+       "94397cdca6044e6c9cb0caaf01156a84"
+      ],
+      [
+       "sf",
+       "U469"
+      ],
+      [
+       "sf",
+       "PAZ 3205 Apocalypse"
+      ]
+     ]
+    },
+    {
+     "what": "Разбитые машины для аварии",
+     "now": "",
+     "note": "сейчас авария — две целые машины",
+     "c": [
+      [
+       "sf",
+       "VAZ 2104 - RAW scan"
+      ],
+      [
+       "sf",
+       "Red car wreck"
+      ],
+      [
+       "ms",
+       "Industrial Junkyard Vehicle Chassis Rusty 01"
+      ],
+      [
+       "fab",
+       "Red car wreck",
+       "04d70886-30fc-460e-91f0-2c6aa389862b"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yard",
+   "title": "Двор",
+   "lead": "Скамейки, гаражи, фонари и деревья собраны из кубов и цилиндров движка; у «ракушки» и лебедей из шин нет ни одной картинки, только цвет.",
+   "items": [
+    {
+     "what": "Скамейка",
+     "now": "now_bench_cubes",
+     "note": "семь кубов",
+     "c": [
+      [
+       "ms",
+       "Urban Japanese Street Bench Wood Worn 01"
+      ],
+      [
+       "sf",
+       "Old Soviet Bench Rework"
+      ],
+      [
+       "ms",
+       "Urban Japanese Street Bench Wood Weathered"
+      ]
+     ]
+    },
+    {
+     "what": "Урна и мусорные баки",
+     "now": "now_bin",
+     "note": "урна Poly Haven в 1К; баков нет",
+     "c": [
+      [
+       "sf",
+       "Trash can"
+      ],
+      [
+       "sf",
+       "Concrete trash bin"
+      ],
+      [
+       "ms",
+       "Urban Trash Dustbin Capped Metal Old"
+      ],
+      [
+       "fab",
+       "Dumpster scan LOWPOLY",
+       "ea0c1800-c4fb-4015-9d6b-4e1e61b18a31"
+      ]
+     ]
+    },
+    {
+     "what": "Гаражи",
+     "now": "now_garages",
+     "note": "301 куб",
+     "c": [
+      [
+       "sf",
+       "Abandoned Soviet Garages Pack"
+      ],
+      [
+       "sf",
+       "Old red rusty garage door"
+      ],
+      [
+       "sf",
+       "Abandoned Garage Block Rusty Ruined"
+      ],
+      [
+       "fab",
+       "Urban garages",
+       "349bec7f-666d-4354-8ebd-c9d3b982131c"
+      ],
+      [
+       "fab",
+       "Old garage",
+       "02911d3b-84b3-4232-bbdd-e03a78b147a0"
+      ]
+     ]
+    },
+    {
+     "what": "«Ракушка»",
+     "now": "now_rakushka",
+     "note": "5 тыс. треугольников, без картинок",
+     "c": [
+      [
+       "sf",
+       "Dirty metal garage doors"
+      ],
+      [
+       "ms",
+       "Urban Japanese Street Shutter Metal Large"
+      ]
+     ]
+    },
+    {
+     "what": "Подстанция",
+     "now": "now_transformer",
+     "note": "коробка из кубов",
+     "c": [
+      [
+       "sf",
+       "Soviet Electrical Substation Old"
+      ],
+      [
+       "sf",
+       "Brick Building #free"
+      ],
+      [
+       "ph",
+       "power_box_01"
+      ]
+     ]
+    },
+    {
+     "what": "Детская площадка",
+     "now": "",
+     "note": "набор PostSovietWorld — у него карты есть, это не худшее место двора",
+     "c": [
+      [
+       "sf",
+       "Abandoned Playground"
+      ],
+      [
+       "sf",
+       "Abandoned children's slide"
+      ],
+      [
+       "sf",
+       "TIRES DECOR"
+      ],
+      [
+       "fab",
+       "Old Swings",
+       "083beb63-c939-4096-86fd-ace051475419"
+      ],
+      [
+       "fab",
+       "Old Roundabout / Merry-go-round",
+       "c36776d1-4173-4c61-9c41-509555661c6d"
+      ],
+      [
+       "fab",
+       "Old Playground Slide",
+       "f8b35f17-6bad-4164-b6dc-ac85216e43fa"
+      ]
+     ]
+    },
+    {
+     "what": "Вход в подъезд",
+     "now": "now_entrance",
+     "note": "дверь — генерация, 1,3 тыс. треугольников; козырёк из кубов",
+     "c": [
+      [
+       "sf",
+       "Soviet Building Entrance with a Roof"
+      ],
+      [
+       "sf",
+       "Russian entrance door"
+      ]
+     ]
+    },
+    {
+     "what": "Фонари и столбы",
+     "now": "",
+     "note": "дальние фонари — цилиндр и два куба",
+     "c": [
+      [
+       "sf",
+       "Abandoned street lights pack"
+      ],
+      [
+       "ph",
+       "street_lamp_02"
+      ],
+      [
+       "ms",
+       "Urban Miscellaneous Lamp Street Metal Weathered"
+      ]
+     ]
+    },
+    {
+     "what": "Заборы",
+     "now": "",
+     "note": "забор с граффити — плоские кубы по 10 метров",
+     "c": [
+      [
+       "sf",
+       "PO-2 concrete fence wall triplet"
+      ],
+      [
+       "sf",
+       "Pripyat chainlink fence"
+      ],
+      [
+       "ph",
+       "modular_chainlink_fence"
+      ]
+     ]
+    },
+    {
+     "what": "Деревья",
+     "now": "",
+     "note": "дальние деревья — по шесть цилиндров",
+     "c": [
+      [
+       "ms",
+       "Pruned Tree",
+       "264d9d6c-d7b8-437e-8267-881ec53d9f8c"
+      ],
+      [
+       "ms",
+       "Dead Tree",
+       "32d7481a-1d30-4d41-a269-b05bde869a9d"
+      ]
+     ]
+    },
+    {
+     "what": "Остановка, таксофон, бельё на верёвке",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "sf",
+       "Old Soviet Bus Stop"
+      ],
+      [
+       "sf",
+       "Payphone"
+      ],
+      [
+       "sf",
+       "Clothes Line"
+      ]
+     ]
+    },
+    {
+     "what": "Мелочь на стенах домов",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "ph",
+       "exterior_aircon_unit"
+      ],
+      [
+       "ph",
+       "security_camera_01"
+      ],
+      [
+       "ph",
+       "old_tyre"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outbreak",
+   "title": "Вспышка во дворе (этап 42)",
+   "lead": "Всё, что я поставил ночью, собрано в коде из простых фигур. Это первое, что стоит заменить: сканы уже скачаны.",
+   "items": [
+    {
+     "what": "Заграждение кордона",
+     "now": "now_cordon",
+     "note": "козлы из кубов с полосатой краской",
+     "c": [
+      [
+       "ms",
+       "Concrete Barrier",
+       "3428eb34-4e96-4a57-86af-2a73dedfe7b7"
+      ],
+      [
+       "ph",
+       "concrete_road_barrier"
+      ],
+      [
+       "sf",
+       "Street Asset Pack"
+      ],
+      [
+       "fab",
+       "Construction Site VOL. 1 - Supply and Material Props",
+       "ba44a508-bfa5-444c-bbf4-69e8b5dee530"
+      ]
+     ]
+    },
+    {
+     "what": "Конусы",
+     "now": "",
+     "note": "нет",
+     "c": [
+      [
+       "ms",
+       "Traffic Cone",
+       "df4cf621-d2b3-4981-a788-1fb9573f5bfa"
+      ],
+      [
+       "sf",
+       "Barrier & Traffic Cone Pack"
+      ]
+     ]
+    },
+    {
+     "what": "Прожекторы и генератор",
+     "now": "now_floods",
+     "note": "тренога из цилиндров",
+     "c": [
+      [
+       "ph",
+       "flood_lights"
+      ],
+      [
+       "sf",
+       "Industrial Work Light"
+      ],
+      [
+       "ph",
+       "portable_generator"
+      ]
+     ]
+    },
+    {
+     "what": "«Отдыхающие» под одеялами",
+     "now": "now_blanket",
+     "note": "диск, шар и два бруска",
+     "c": [
+      [
+       "ms",
+       "Wrinkled Tarp",
+       "fedee3ea-952a-4b57-987f-dc4e60acc50e"
+      ],
+      [
+       "sf",
+       "smartinius body bag"
+      ]
+     ]
+    },
+    {
+     "what": "Ящики «НЯ!» и коробки",
+     "now": "now_crates",
+     "note": "кубы",
+     "c": [
+      [
+       "ms",
+       "Plastic Crate",
+       "3db0d8da-b63a-4e2e-ac04-060614b8e0e0"
+      ],
+      [
+       "ms",
+       "Cardboard Boxes Pack",
+       "f2e1c0c1-2b0e-443c-b2d4-c7ed79e5ece7"
+      ],
+      [
+       "ph",
+       "cardboard_box_01"
+      ],
+      [
+       "fab",
+       "Beer Crates | Drinks | Game Ready | PBR",
+       "52a134c9-7185-42c6-8912-e287c0a9ed50"
+      ]
+     ]
+    },
+    {
+     "what": "Мусор, мешки",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "ms",
+       "Trash Bag Pack"
+      ],
+      [
+       "sf",
+       "Trash bags"
+      ],
+      [
+       "sf",
+       "Old Paper & Cardboard Boxes"
+      ]
+     ]
+    },
+    {
+     "what": "Громкоговоритель",
+     "now": "",
+     "note": "сейчас его не видно, только голос",
+     "c": [
+      [
+       "ph",
+       "Megaphone_01"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stairwell",
+   "title": "Подъезд",
+   "lead": "Ступени, перила, щиток и батарея — кубы. Двери квартир — генерации по 2–3 тысячи треугольников.",
+   "items": [
+    {
+     "what": "Дверь квартиры",
+     "now": "now_aptdoor",
+     "note": "генерация, 3 тыс. треугольников",
+     "c": [
+      [
+       "sf",
+       "Russian entrance door"
+      ],
+      [
+       "sf",
+       "Aluminum door"
+      ],
+      [
+       "ms",
+       "Industrial Abandoned Factory Door Double Metal L 01"
+      ]
+     ]
+    },
+    {
+     "what": "Перила и лестница",
+     "now": "now_stairs",
+     "note": "кубы",
+     "c": [
+      [
+       "ms",
+       "Industrial Abandoned Factory Railing Metal Modular"
+      ],
+      [
+       "sf",
+       "Metal Railing Modular"
+      ],
+      [
+       "sf",
+       "Abandoned Building – Modular Environment"
+      ]
+     ]
+    },
+    {
+     "what": "Электрощиток",
+     "now": "now_elpanel",
+     "note": "куб 60 × 115 см",
+     "c": [
+      [
+       "sf",
+       "Switchboard USSR"
+      ],
+      [
+       "sf",
+       "Electric meter"
+      ],
+      [
+       "ms",
+       "Urban Miscellaneous Box Electrical Metal Clean"
+      ],
+      [
+       "fab",
+       "Electric meter",
+       "09654068-964a-4a5b-a7cd-fdb9aebb9bb8"
+      ]
+     ]
+    },
+    {
+     "what": "Почтовые ящики",
+     "now": "now_mailbox",
+     "note": "уже модель с Sketchfab — оставить или взять подробнее",
+     "c": [
+      [
+       "sf",
+       "Soviet Era Apartment Building Mailbox"
+      ]
+     ]
+    },
+    {
+     "what": "Батарея, плафон",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "ms",
+       "Industrial Abandoned Factory Radiator Metal Rusted"
+      ],
+      [
+       "sf",
+       "Old Radiator"
+      ],
+      [
+       "sf",
+       "Old Glass Ceilling Lamp",
+       "5747a012d6df466ca0e93665d67f5ac3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "title": "Квартира",
+   "lead": "Письменный стол героя — три куба, «стенка» — двадцать, холодильник — 252 треугольника без карт. Кухня и ванная из набора SovietKitchen выглядят лучше, но у ванны нет карты шероховатости.",
+   "items": [
+    {
+     "what": "Письменный стол",
+     "now": "now_desk",
+     "note": "3 куба с картинкой дерева",
+     "c": [
+      [
+       "ms",
+       "Urban Office Equipment Desk Wood Large 01"
+      ],
+      [
+       "ph",
+       "metal_office_desk"
+      ],
+      [
+       "sf",
+       "Antique Desk"
+      ]
+     ]
+    },
+    {
+     "what": "«Стенка»",
+     "now": "now_stenka",
+     "note": "20 кубов",
+     "c": [
+      [
+       "sf",
+       "Soviet Furniture Pack"
+      ],
+      [
+       "sf",
+       "Old Wooden Cabinet"
+      ],
+      [
+       "ms",
+       "Residential European Rural Furniture Dresser Wood 02"
+      ],
+      [
+       "fab",
+       "Post Soviet Furniture - Living Room",
+       "6aa461c1-7809-4d19-a45b-d59a6a95ca93"
+      ]
+     ]
+    },
+    {
+     "what": "Холодильник",
+     "now": "now_fridge",
+     "note": "252 треугольника, картинка 1К, карт нет",
+     "c": [
+      [
+       "sf",
+       "Soviet Fridge \"ZIL Moskva\""
+      ],
+      [
+       "sf",
+       "Old Soviet Fridge \"MINSK 12E\""
+      ],
+      [
+       "sf",
+       "Old Fridge"
+      ],
+      [
+       "fab",
+       "Fridge",
+       "4c8ac069-4587-4325-a39f-5ab8bf129966"
+      ]
+     ]
+    },
+    {
+     "what": "Плита и кухня",
+     "now": "now_kitchen",
+     "note": "шкафы по 300 треугольников",
+     "c": [
+      [
+       "sf",
+       "Old Soviet Gas Stove"
+      ],
+      [
+       "sf",
+       "Gas Stove"
+      ],
+      [
+       "sf",
+       "Old kitchen set"
+      ],
+      [
+       "fab",
+       "Old Gas Stove and Oven",
+       "1bc12846-9cc4-472f-b56a-7092fc81dc2c"
+      ]
+     ]
+    },
+    {
+     "what": "Ванная",
+     "now": "now_bath",
+     "note": "ванна без карты шероховатости",
+     "c": [
+      [
+       "sf",
+       "The Bathroom (Free)"
+      ],
+      [
+       "sf",
+       "Photorealistic Bathtub"
+      ],
+      [
+       "sf",
+       "Dirty Toilet"
+      ],
+      [
+       "fab",
+       "Old Bath",
+       "b517e936-ca15-402c-88e4-2fab887ca976"
+      ]
+     ]
+    },
+    {
+     "what": "Кровать, диван",
+     "now": "now_bed",
+     "note": "",
+     "c": [
+      [
+       "sf",
+       "Old Sofa"
+      ],
+      [
+       "sf",
+       "Old hospital bed"
+      ],
+      [
+       "sf",
+       "Old Couch"
+      ],
+      [
+       "fab",
+       "Vintage Sofa (23MB)",
+       "9d015485-02d9-420c-a1de-e1dd61377f9d"
+      ]
+     ]
+    },
+    {
+     "what": "Стул, табурет",
+     "now": "",
+     "note": "стул у стола — генерация без карты рельефа",
+     "c": [
+      [
+       "sf",
+       "Old Soviet Chair"
+      ],
+      [
+       "ms",
+       "Urban Office Equipment Chair Mixed Old 01"
+      ],
+      [
+       "sf",
+       "Old Stool"
+      ]
+     ]
+    },
+    {
+     "what": "Ковёр на стену и на пол",
+     "now": "",
+     "note": "сейчас плоский прямоугольник",
+     "c": [
+      [
+       "ms",
+       "Historic Bazaar Rug Fabric Old 02"
+      ],
+      [
+       "sf",
+       "Old Persian Carpet"
+      ],
+      [
+       "ms",
+       "Historic Bazaar Rug Fabric Old 04"
+      ]
+     ]
+    },
+    {
+     "what": "Телевизор, компьютер",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "sf",
+       "Electronica 408D"
+      ],
+      [
+       "sf",
+       "Old PC"
+      ],
+      [
+       "sf",
+       "Old Soviet Portable TV"
+      ],
+      [
+       "fab",
+       "Vintage soviet TV",
+       "d03fdf4a-4409-4c2a-9d1e-0da23e411155"
+      ]
+     ]
+    },
+    {
+     "what": "Мелочи",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "sf",
+       "USSR Teapot"
+      ],
+      [
+       "sf",
+       "Old Soviet Desk Lamp"
+      ],
+      [
+       "sf",
+       "Soviet old tin cans"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "Магазин",
+   "lead": "Самое «коробочное» место игры: 271 товар — бруски по 20–230 треугольников, стеллажи и касса без единой картинки рельефа. Здесь нужна оговорка: свои названия товаров («Сиксеновочка») надо сохранить, поэтому упаковки с чужими марками не годятся — годятся хлеб, банки без этикеток, бытовая химия и оборудование.",
+   "items": [
+    {
+     "what": "Стеллажи",
+     "now": "now_shop_aisle",
+     "note": "плоские панели",
+     "c": [
+      [
+       "sf",
+       "Modular Shelves"
+      ],
+      [
+       "sf",
+       "General Supermarket - Furniture"
+      ],
+      [
+       "ph",
+       "steel_frame_shelves_03"
+      ],
+      [
+       "fab",
+       "Double Metal Shelving Unit",
+       "0ae68265-4aa1-4538-9213-051e260448da"
+      ]
+     ]
+    },
+    {
+     "what": "Товары",
+     "now": "now_shop_shelf",
+     "note": "бруски с этикеткой",
+     "c": [
+      [
+       "ms",
+       "Black Bread"
+      ],
+      [
+       "ph",
+       "bleach_bottle"
+      ],
+      [
+       "sf",
+       "Soviet old tin cans"
+      ]
+     ]
+    },
+    {
+     "what": "Ещё товары",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "ms",
+       "Bread"
+      ],
+      [
+       "ph",
+       "wine_bottles_01"
+      ],
+      [
+       "ph",
+       "multi_cleaner_5_litre"
+      ]
+     ]
+    },
+    {
+     "what": "Касса",
+     "now": "now_shop_checkout",
+     "note": "9 цветов без картинок",
+     "c": [
+      [
+       "sf",
+       "Cash Register"
+      ],
+      [
+       "ph",
+       "CashRegister_01"
+      ],
+      [
+       "sf",
+       "Scales \"ТЮМЕНЬ\" USSR"
+      ]
+     ]
+    },
+    {
+     "what": "Холодильные витрины",
+     "now": "now_shop_fridges",
+     "note": "коробки",
+     "c": [
+      [
+       "sf",
+       "Display Case for Groceries"
+      ],
+      [
+       "sf",
+       "Canarian Cafe - refrigerated display"
+      ],
+      [
+       "sf",
+       "Post-Soviet Shop Asset Pack"
+      ],
+      [
+       "fab",
+       "Market refrigerator",
+       "f215626f-bacb-4195-ba28-a8ad6ae96c11"
+      ]
+     ]
+    },
+    {
+     "what": "Свет, тележки, поддоны",
+     "now": "",
+     "note": "",
+     "c": [
+      [
+       "ph",
+       "mounted_fluorescent_lights"
+      ],
+      [
+       "ms",
+       "Metal Hand Truck"
+      ],
+      [
+       "ms",
+       "Wooden Pallet",
+       "98414e3e-166e-4471-beb3-820d94e69aac"
+      ],
+      [
+       "fab",
+       "Shopping Basket",
+       "d59b7eb8-7943-421f-8224-1a75603ab39c"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weapons",
+   "title": "Оружие и предметы в руках",
+   "lead": "У автомата 17 тысяч треугольников, но нет карт рельефа и шероховатости — поэтому он выглядит пластиковым именно вблизи, в руках.",
+   "items": [
+    {
+     "what": "Автомат",
+     "now": "",
+     "note": "17 тыс. треугольников, карт нет",
+     "c": [
+      [
+       "sf",
+       "AKM | Free Lowpoly"
+      ],
+      [
+       "sf",
+       "AKM Assault Rifle | Game Ready Model"
+      ],
+      [
+       "sf",
+       "AK-47 (Assault rifle)"
+      ],
+      [
+       "fab",
+       "Soviet Assault Rifle",
+       "d14e05e8-553a-409a-8df0-7c9a8d2c69f4"
+      ]
+     ]
+    },
+    {
+     "what": "Ружьё соседа (следующий этап)",
+     "now": "",
+     "note": "ещё нет",
+     "c": [
+      [
+       "sf",
+       "Stoeger Condor Outback"
+      ],
+      [
+       "sf",
+       "Dual Shotguns"
+      ],
+      [
+       "sf",
+       "Hunting Rifle"
+      ]
+     ]
+    },
+    {
+     "what": "Нож, шприц, бита",
+     "now": "",
+     "note": "нож — 1,1 тыс. треугольников, три цвета",
+     "c": [
+      [
+       "sf",
+       "Knife collection"
+      ],
+      [
+       "sf",
+       "Medical Syringe"
+      ],
+      [
+       "sf",
+       "Bloody Baseball Bat with Nails"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

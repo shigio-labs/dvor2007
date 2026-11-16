@@ -24,3 +24,6 @@
 __pycache__/
 *.pyc
 Thumbs.db
+
+# превью чужих моделей для страницы выбора (картинки авторов с Sketchfab, Fab, Poly Haven): только для просмотра, в репозиторий не идут
+/reports/models/thumbs/
