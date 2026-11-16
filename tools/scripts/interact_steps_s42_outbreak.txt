@@ -1,0 +1,64 @@
+# stage 42: the outbreak in the yard - the set is there, a neighbour is caught before the hero and gets up as a furry,
+# the crates of the delivery van give «НЯ!», the fire and the cordon answer when the hero comes near
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;2.0
+expect;story_stage;16;16
+expect;horde_active;1;1
+expect;outbreak_built;1;1
+expect;outbreak_fires;3;3
+expect;outbreak_wrecks;4;4
+expect;outbreak_blankets;5;8
+expect;outbreak_barriers;5;5
+expect;outbreak_floodlights;2;2
+expect;outbreak_alarms;1;1
+expect;outbreak_navblocks;4;4
+expect;outbreak_van;1;1
+expect;outbreak_firelight;40;900
+expect;horde_waves;0;0
+look;;118;2
+shot;s42_00_exit;0.3
+sleep;;1.5
+expect;outbreak_scenes;1;1
+expect;outbreak_victims;1;1
+shot;s42_01_chase;0.0
+sleep;;5.0
+expect;outbreak_caught;1;1
+shot;s42_02_caught;0.0
+sleep;;7.5
+expect;outbreak_converted;1;1
+expect;horde_waves;1;2
+shot;s42_03_converted;0.0
+# the car that burns: the loudspeaker has a word for it
+tp;100;-67;-3900;90
+look;;90;8
+sleep;;1.2
+expect;outbreak_fire_dist;0;700
+shot;s42_04_fire;0.0
+# the crates of the delivery van; coming here starts the second pair
+tp;100;-1681;-3820;90
+sleep;;0.5
+expect;horde_stand_dist;0;240
+expect;horde_stand_left;6;6
+shot;s42_05_van;0.0
+tap;E
+sleep;;0.25
+expect;horde_stand_taken;1;1
+expect;horde_stand_left;5;5
+expect;outbreak_scenes;2;2
+sleep;;4.0
+expect;outbreak_victims;2;2
+look;;185;0
+shot;s42_06_second;0.0
+# the cordon
+tp;100;1380;-3900;0
+look;;0;4
+sleep;;1.0
+expect;outbreak_cordon_dist;0;600
+shot;s42_07_cordon;0.0
+expect;horde_announcements;2;14
+expect;horde_high;0;0
+end

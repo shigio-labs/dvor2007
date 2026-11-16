@@ -1,0 +1,55 @@
+# stage 42: what the outbreak costs and where the cost sits (run in the yard chapter; the horde is held back)
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+cmd;dvor.horde.max 0
+cmd;dvor.outbreak.scenes 0
+sleep;;3.0
+tp;100;180;-3960;135
+look;;135;-2
+sleep;;2.0
+measure_start;fire_all
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.shadows 0
+sleep;;1.0
+measure_start;fire_noshadow
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.floods 0
+sleep;;1.0
+measure_start;fire_noshadow_nofloods
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.fire 0
+sleep;;1.0
+measure_start;fire_nolights
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.fire 1
+cmd;dvor.outbreak.floods 1
+cmd;dvor.outbreak.shadows 1
+tp;100;1500;-4200;185
+look;;185;0
+sleep;;2.0
+measure_start;along_all
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.shadows 0
+sleep;;1.0
+measure_start;along_noshadow
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.floods 0
+sleep;;1.0
+measure_start;along_noshadow_nofloods
+sleep;;4.0
+measure_stop
+cmd;dvor.outbreak.fire 0
+sleep;;1.0
+measure_start;along_nolights
+sleep;;4.0
+measure_stop
+end

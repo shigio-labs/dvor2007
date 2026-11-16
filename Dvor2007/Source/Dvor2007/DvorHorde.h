@@ -26,6 +26,8 @@ public:
 	void End(bool bKillRest = false);
 	/** The hero fell: the living leave, the rhythm starts from a short relax again (bodies and blood stay). */
 	void Restart();
+	/** Stage 42: while relaxing, the next wave does not start for at least this long (a staged scene plays first). */
+	void HoldRelax(float Seconds) { if (Phase == EPhase::Relax) RelaxLen = FMath::Max(RelaxLen, PhaseT + Seconds); }
 	bool IsActive() const { return bActive; }
 	/** Alarm / scream: Extra fighters at once, regardless of the phase. */
 	void Panic(int32 Extra);

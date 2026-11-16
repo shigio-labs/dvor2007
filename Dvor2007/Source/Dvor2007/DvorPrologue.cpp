@@ -10,6 +10,7 @@
 #include "DvorBlendAnim.h"
 #include "DvorMeleeKit.h"
 #include "DvorHorde.h"
+#include "DvorOutbreak.h"
 #include "DvorDismember.h"
 #include "DvorKnockable.h"
 #include "DvorSwitch.h"
@@ -1222,6 +1223,7 @@ bool UDvorPrologue::TryInteract()
 }
 
 // ------------------------------------------------------------------ stage 36: stairwell, entrance door, the yard horde
+static TAutoConsoleVariable<int32> CVarOutbreak(TEXT("dvor.outbreak"),1,TEXT("1 = the yard after the entrance door is an outbreak (fire, wrecks, the cordon, neighbours caught before the hero's eyes, the crates of the delivery van); 0 = the old quiet yard with the tasting table. Read when the yard is built."));
 void UDvorPrologue::Announce(const FString& Text,float Seconds)
 {
  ++Announcements;Queue(TEXT("Громкоговоритель"),Text,Seconds);
@@ -1276,10 +1278,21 @@ void UDvorPrologue::TickYardLoading(float Dt)
   for(TActorIterator<AActor> It(GetWorld());It;++It)
    if(It->ActorHasTag(TEXT("S29Owned"))&&!It->ActorHasTag(TEXT("S29Encounter"))&&(It->IsA<ASkeletalMeshActor>()||It->ActorHasTag(TEXT("S29Civilian"))))
    {It->SetActorHiddenInGame(true);It->SetActorEnableCollision(false);It->SetActorTickEnabled(false);}
-  BuildStand(FVector(-1250,-4180,0),0.f);   // on the kerb of the drive along the house, facing the road
+  // stage 42: the outbreak set; the crates of «НЯ!» lie by the delivery van instead of the tasting table
+  bStandIsVan=false;
+  if(CVarOutbreak.GetValueOnGameThread()!=0)
+  {
+   if(!Outbreak){Outbreak=NewObject<UDvorOutbreak>(P);Outbreak->RegisterComponent();}
+   Outbreak->Build(this,Horde);
+   FVector VanAt;float VanYaw=0.f;
+   if(Outbreak->GetVanSpot(VanAt,VanYaw)){bStandIsVan=true;BuildStand(VanAt,VanYaw,true);}
+  }
+  if(!bStandIsVan)BuildStand(FVector(-1250,-4180,0),0.f);   // on the kerb of the drive along the house, facing the road
   TArray<FVector> Doors;
   Doors.Add(FVector(-2650,-4250,95));Doors.Add(FVector(3350,-4250,95));Doors.Add(FVector(3638,-1660,95));Doors.Add(FVector(1748,-353,95));Doors.Add(FVector(470,-4420,95));
   Horde->Begin(Doors,FVector(-4750,-2650,95));
+  // stage 42: the first wave waits for the scene on the road (a neighbour is caught before the hero's eyes)
+  if(Outbreak&&Outbreak->IsBuilt())Horde->HoldRelax(6.5f);
   CutsAtYard=FDvorDismember::NumSevered;KicksAtYard=P->GibKicks;TripsAtYard=P->KawaiiTrips;ShotsAtYard=P->CorpseShots;SlipsAtYard=P->EnemySlips;
  }
  LoadingIcon=0.f;Black=1.f-Ease((SceneTime-1.3f)/.5f);
@@ -1288,9 +1301,10 @@ void UDvorPrologue::TickYardLoading(float Dt)
 void UDvorPrologue::StartYard()
 {
  SetStage(EDvorPrologue::Yard,TEXT("Добежать до «Сиксеновочки»"));YardT=0;
- Queue(TEXT("Серёга"),TEXT("Двор как двор. Только шариков многовато."),3.6f);
+ if(Outbreak&&Outbreak->IsBuilt())Queue(TEXT("Серёга"),TEXT("Так. Вчера тут было тише."),3.2f);
+ else Queue(TEXT("Серёга"),TEXT("Двор как двор. Только шариков многовато."),3.6f);
 }
-void UDvorPrologue::BuildStand(const FVector& Want,float Yaw)
+void UDvorPrologue::BuildStand(const FVector& Want,float Yaw,bool bCrates)
 {
  // «Гармония-Фарм» tasting table: a pink cloth to the ground, six bottles, a sign, three balloons. Built from basic shapes.
  FVector At=Want;
@@ -1320,6 +1334,20 @@ void UDvorPrologue::BuildStand(const FVector& Want,float Yaw)
  };
  const TCHAR* Cube=TEXT("/Engine/BasicShapes/Cube.Cube");const TCHAR* Cyl=TEXT("/Engine/BasicShapes/Cylinder.Cylinder");const TCHAR* Sph=TEXT("/Engine/BasicShapes/Sphere.Sphere");
  const FLinearColor Pink(1.f,.36f,.62f),Milk(1.f,.86f,.92f),Hot(1.f,.16f,.48f);
+ // stage 42: with the outbreak the bottles stand on crates spilled from the delivery van, not on a tasting table
+ const float Top=bCrates?34.f:79.2f;
+ if(bCrates)
+ {
+  // two crates side by side (they block like a low table), one more thrown on its side, a few broken slats
+  for(float Cx:{-52.f,52.f})if(AStaticMeshActor* T=Part(Cube,FVector(Cx,0,16.5f),FRotator(0,Cx<0?4.f:-6.f,0),FVector(.98f,.62f,.33f),Col,Hot))
+  {T->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);T->GetStaticMeshComponent()->SetCollisionResponseToAllChannels(ECR_Block);}
+  Part(Cube,FVector(0,0,33.4f),FRotator::ZeroRotator,FVector(2.0f,.5f,.012f),Col,Milk);
+  Part(Cube,FVector(150,-52,31.f),FRotator(0,24,90),FVector(.98f,.62f,.33f),Col,Hot);
+  Part(Cube,FVector(-140,-70,2.5f),FRotator(0,-35,0),FVector(.9f,.07f,.02f),Col,Milk);
+  Part(Cube,FVector(96,68,2.5f),FRotator(0,50,0),FVector(.7f,.07f,.02f),Col,Milk);
+ }
+ else
+ {
  // the table: a cloth box to the ground (it blocks like a table) and a darker runner on top
  if(AStaticMeshActor* T=Part(Cube,FVector(0,0,39),FRotator::ZeroRotator,FVector(1.7f,.72f,.78f),Col,Milk))
  {T->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);T->GetStaticMeshComponent()->SetCollisionResponseToAllChannels(ECR_Block);}
@@ -1328,28 +1356,30 @@ void UDvorPrologue::BuildStand(const FVector& Want,float Yaw)
  for(float Sx:{-78.f,78.f})Part(Cyl,FVector(Sx,-44,95),FRotator::ZeroRotator,FVector(.035f,.035f,1.9f),Col,Milk);
  if(AStaticMeshActor* S=Part(Cube,FVector(0,-44,168),FRotator::ZeroRotator,FVector(1.7f,.03f,.62f),LabelM,Pink))
   if(auto* D=Cast<UMaterialInstanceDynamic>(S->GetStaticMeshComponent()->GetMaterial(0)))if(SignT)D->SetTextureParameterValue(TEXT("Label"),SignT);
+ }
  // six bottles in a row
  for(int32 I=0;I<6;++I)
  {
   const float X=-62.5f+I*25.f;
-  AStaticMeshActor* B=Part(Cyl,FVector(X,2,79.2f+7.6f),FRotator::ZeroRotator,FVector(.066f,.066f,.152f),LabelM,FLinearColor(.78f,.2f,.44f));
+  AStaticMeshActor* B=Part(Cyl,FVector(X,2,Top+7.6f),FRotator::ZeroRotator,FVector(.066f,.066f,.152f),LabelM,FLinearColor(.78f,.2f,.44f));
   if(B)if(auto* D=Cast<UMaterialInstanceDynamic>(B->GetStaticMeshComponent()->GetMaterial(0)))if(LabelT)D->SetTextureParameterValue(TEXT("Label"),LabelT);
-  AStaticMeshActor* N=Part(Cyl,FVector(X,2,79.2f+15.2f+4.6f),FRotator::ZeroRotator,FVector(.028f,.028f,.092f),GlassM,FLinearColor(.78f,.2f,.44f));
+  AStaticMeshActor* N=Part(Cyl,FVector(X,2,Top+15.2f+4.6f),FRotator::ZeroRotator,FVector(.028f,.028f,.092f),GlassM,FLinearColor(.78f,.2f,.44f));
   StandBottles.Add(B);StandNecks.Add(N);
  }
  // balloons on strings
  const FVector Bl[3]={FVector(-92,-40,238),FVector(92,-40,226),FVector(100,-30,262)};const FLinearColor Bc[3]={Hot,Milk,Pink};
- for(int32 I=0;I<3;++I)
+ for(int32 I=0;I<(bCrates?0:3);++I)   // by the van the balloons are the outbreak's own
  {
   Part(Cyl,FVector(Bl[I].X,Bl[I].Y,(190.f+Bl[I].Z-17.f)*.5f),FRotator::ZeroRotator,FVector(.006f,.006f,(Bl[I].Z-17.f-190.f)/100.f),Col,Milk);
   if(AStaticMeshActor* A=Part(Sph,Bl[I],FRotator::ZeroRotator,FVector(.34f,.34f,.4f),Col,Bc[I],.35f)){Balloons.Add(A);BalloonBase.Add(A->GetActorLocation());}
  }
- // a pink lamp over the table: the yard is dark, the stand must call from afar
- if(APointLight* Lt=GetWorld()->SpawnActor<APointLight>(Base.TransformPosition(FVector(0,45,215)),FRotator::ZeroRotator))
+ // a pink lamp over the table: the yard is dark, the stand must call from afar. By the van it is a low glow on the road
+ // side of the crates (right by the white van a strong lamp bleached its whole side).
+ if(APointLight* Lt=GetWorld()->SpawnActor<APointLight>(Base.TransformPosition(FVector(0,bCrates?-70.f:45.f,bCrates?85.f:215.f)),FRotator::ZeroRotator))
  {
   Lt->Tags.Add(TEXT("DvorNyaStand"));Spawned.Add(Lt);
   if(UPointLightComponent* C=Lt->PointLightComponent)
-  {C->SetMobility(EComponentMobility::Movable);C->SetIntensityUnits(ELightUnits::Candelas);C->SetIntensity(26.f);C->SetAttenuationRadius(750.f);C->SetLightColor(FLinearColor(1.f,.55f,.78f));C->SetCastShadows(false);}
+  {C->SetMobility(EComponentMobility::Movable);C->SetIntensityUnits(ELightUnits::Candelas);C->SetIntensity(bCrates?5.f:26.f);C->SetAttenuationRadius(bCrates?420.f:750.f);C->SetLightColor(FLinearColor(1.f,.55f,.78f));C->SetCastShadows(false);}
  }
  UE_LOG(LogTemp,Display,TEXT("DVOR_STORY stand built at %s bottles=%d sign=%d"),*At.ToCompactString(),StandBottles.Num(),SignT?1:0);
 }
@@ -1364,7 +1394,7 @@ void UDvorPrologue::TickYard(float Dt)
  StoryPrompt.Empty();
  if(StandLeft()>0&&FVector::Dist2D(L,StandAt)<240.f)
  {
-  if(!bStandSeen){bStandSeen=true;Queue(TEXT("Серёга"),TEXT("«Дегустация. Бесплатно. С любовью». Ну, раз с любовью…"),4.4f);}
+  if(!bStandSeen){bStandSeen=true;Queue(TEXT("Серёга"),bStandIsVan?TEXT("«Гармония-Фарм», развозка. Ящики целые. Ну, раз целые…"):TEXT("«Дегустация. Бесплатно. С любовью». Ну, раз с любовью…"),4.4f);}
   const bool Full=P->Hands&&P->Hands->BeerTotal()>=UDvorHandsComponent::MaxBeer;
   StoryPrompt=Full?TEXT("Больше трёх бутылок не унести"):TEXT("E — взять «НЯ!»");
   StoryKey=Full?-1:int32(DvorHud::KeyE);StoryIcon=Full?int32(DvorHud::BottleEmpty):int32(DvorHud::Bottle);

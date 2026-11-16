@@ -209,9 +209,13 @@ ADvorEnemy* UDvorHordeDirector::SpawnNow(const FString& Species, const FVector* 
 	E->AlertAt(P->GetActorLocation(), true);
 	Live.Add(E);
 	++Spawned;
-	LastSpawnDist = FVector::Dist2D(Spot, P->GetActorLocation());
-	if (OnTopOfThing(Spot)) ++HighSpawns;
-	UE_LOG(LogTemp, Display, TEXT("DVOR_HORDE spawn %s %s at %s dist=%.0f alive=%d wave=%d"), *E->GetName(), *Species, *Spot.ToCompactString(), LastSpawnDist, Alive(), Waves);
+	// a fighter put at a given place is staged (a test, a scene of the outbreak): it says nothing about how waves pick spots
+	if (!At)
+	{
+		LastSpawnDist = FVector::Dist2D(Spot, P->GetActorLocation());
+		if (OnTopOfThing(Spot)) ++HighSpawns;
+	}
+	UE_LOG(LogTemp, Display, TEXT("DVOR_HORDE spawn %s %s at %s dist=%.0f alive=%d wave=%d"), *E->GetName(), *Species, *Spot.ToCompactString(), float(FVector::Dist2D(Spot, P->GetActorLocation())), Alive(), Waves);
 	return E;
 }
 

@@ -39,6 +39,7 @@
 #include "Animation/AnimSingleNodeInstance.h"
 #include "Engine/OverlapResult.h"
 #include "DvorRain.h"
+#include "DvorOutbreak.h"
 #include "EngineUtils.h"
 #include "DvorTrafficCar.h"
 #include "DvorPedestrian.h"
@@ -1451,6 +1452,18 @@ void ADvorAutoPilot::TickInteract(float RealDt)
     else if(K==TEXT("hands_visible"))N=Hd->IsArmsVisible()?1:0;}
    if(X.S.EndsWith(TEXT(":reset"))&&Hd){Hd->MaxWristBend[0]=Hd->MaxWristBend[1]=0.f;}
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.1f expected %.1f..%.1f"),*K,N,X.A,X.B);
+  }
+		else if(K.StartsWith(TEXT("outbreak_"))){
+   // stage 42: the outbreak in the yard
+   float N=-1.f;auto* S=P->Prologue.Get();UDvorOutbreak* O=S?S->Outbreak.Get():nullptr;
+   if(K==TEXT("outbreak_built"))N=O&&O->IsBuilt()?1:0;else if(!O)N=-1.f;
+   else if(K==TEXT("outbreak_fires"))N=O->Fires;else if(K==TEXT("outbreak_wrecks"))N=O->Wrecks;else if(K==TEXT("outbreak_blankets"))N=O->Blankets;
+   else if(K==TEXT("outbreak_barriers"))N=O->Barriers;else if(K==TEXT("outbreak_floodlights"))N=O->Floodlights;else if(K==TEXT("outbreak_alarms"))N=O->Alarms;
+   else if(K==TEXT("outbreak_litter"))N=O->Litter;else if(K==TEXT("outbreak_navblocks"))N=O->NavBlocks;else if(K==TEXT("outbreak_scenes"))N=O->ScenesStarted;
+   else if(K==TEXT("outbreak_victims"))N=O->VictimsSpawned;else if(K==TEXT("outbreak_caught"))N=O->VictimsCaught;else if(K==TEXT("outbreak_converted"))N=O->Converted;
+   else if(K==TEXT("outbreak_saved"))N=O->Saved;else if(K==TEXT("outbreak_firelight"))N=O->FireLight;else if(K==TEXT("outbreak_fire_dist"))N=O->NearestFire;
+   else if(K==TEXT("outbreak_cordon_dist"))N=O->CordonDist;else if(K==TEXT("outbreak_van"))N=S&&S->bStandIsVan?1:0;
+   b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f"),*K,N,X.A,X.B);
   }
 		else if(K.StartsWith(TEXT("horde_"))){
    // stage 36: the yard horde and the tasting table

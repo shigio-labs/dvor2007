@@ -149,9 +149,9 @@ void ADvorPedestrian::Tick(float Dt)
 	const FVector D(Target.X - Pos.X, Target.Y - Pos.Y, 0.f);
 	if (D.Size() < 40.f) { Advance(true); return; }
 	const float Desired = D.Rotation().Yaw;
-	Yaw = FMath::FixedTurn(Yaw, Desired, 220.f * Dt);
+	Yaw = FMath::FixedTurn(Yaw, Desired, (bFlee ? 460.f : 220.f) * Dt);
 	const FVector Fwd = FRotator(0.f, Yaw, 0.f).Vector();
-	if (Blocked(Fwd))
+	if (!bFlee && Blocked(Fwd))
 	{
 		WaitT += Dt; SetWalking(false); State = TEXT("wait");
 		if (WaitT > 10.f) { WaitT = 0.f; Dir = -Dir; Advance(false); }
@@ -167,7 +167,27 @@ void ADvorPedestrian::Tick(float Dt)
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorPedMove), false, this);
 		FHitResult H;
 		const FVector A = Pos + FVector(0.f, 0.f, 20.f);
-		if (GetWorld()->SweepSingleByChannel(H, A, A + Step + Fwd * 5.f, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 70.f), Q) && !H.bStartPenetrating)
+		bool bHit = GetWorld()->SweepSingleByChannel(H, A, A + Step + Fwd * 5.f, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 70.f), Q) && !H.bStartPenetrating;
+		if (bHit && bFlee)
+		{
+			// running for his life he does not stop in front of somebody: a step to the freer side and on
+			const FVector Side(-Fwd.Y, Fwd.X, 0.f);
+			for (float Sg : { 1.f, -1.f })
+			{
+				const FVector Try = (Fwd * .35f + Side * Sg * .94f) * V * Dt;
+				FHitResult H2;
+				if (!GetWorld()->SweepSingleByChannel(H2, A, A + Try + Side * Sg * 5.f, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 70.f), Q))
+				{
+					FVector SidePos = Pos + Try;
+					SidePos.Z = FMath::FInterpTo(Pos.Z, GroundZ, Dt, 10.f);
+					SetActorLocationAndRotation(SidePos, FRotator(0.f, Yaw, 0.f));
+					Travelled += V * Dt; BlockT = 0.f;
+					SetWalking(true); State = TEXT("dodge");
+					return;
+				}
+			}
+		}
+		if (bHit)
 		{
 			BlockT += Dt; SetWalking(false); State = TEXT("bump");
 			if (BlockT > 1.5f) { BlockT = 0.f; ++StuckCount; Dir = -Dir; Advance(false); }

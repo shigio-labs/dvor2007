@@ -92,6 +92,8 @@ public:
   *  (0 runs forward, 90 steps sideways, 180 backs away). No fighting meanwhile. */
  void Drive(const TArray<FVector>& Track,int32 First,float Speed,float FaceOffsetDeg);
  void StopDrive(){bDrive=false;}
+ /** Stage 42: the speed of a scripted run can change while it runs (a hunter that closes on its prey). */
+ void SetDriveSpeed(float Speed){DriveSpeed=Speed;}
  bool IsDriven() const { return bDrive; }
  int32 GetDriveIndex() const { return DriveIdx; }
  // ---------------------------------------------------------------- stage 40: recorded strikes, reactions and deaths

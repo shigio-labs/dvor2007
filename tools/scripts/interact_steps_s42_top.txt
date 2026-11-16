@@ -1,0 +1,18 @@
+# stage 42: the road along the hero's house from above (image up = +X, right = +Y)
+warm
+cmd;DisableAllScreenMessages
+cmd;dvor.horde.max 0
+press;E
+release;E
+wait_stand
+sleep;;3.0
+overview;2.5;-2600;-3800;2600
+shot;s42_top_a;1.2
+overview;2.5;-1300;-3800;2600
+shot;s42_top_b;1.2
+overview;2.5;0;-3800;2600
+shot;s42_top_c;1.2
+overview;2.5;1300;-3800;2600
+shot;s42_top_d;1.2
+view_player
+end

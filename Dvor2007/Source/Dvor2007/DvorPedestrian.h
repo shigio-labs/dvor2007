@@ -40,6 +40,10 @@ public:
 	int32 GetStuckCount() const { return StuckCount; }
 	FString GetState() const { return State; }
 	bool IsWalkingAnim() const { return bWalkingAnim; }
+	/** Stage 42: runs for his life - no pause before the first step, no waiting for the player or for cars, quick turns,
+	 *  a side-step round whoever stands in the way. */
+	void StartFlee() { bFlee = true; PauseT = 0.f; WaitT = 0.f; BlockT = 0.f; }
+	bool IsFleeing() const { return bFlee; }
 
 	/** Hit by a car (stage 14): ragdoll on the physics asset (kinematic tumble if there is none), stops patrolling,
 	 *  comes back at the first patrol point after RecoverSeconds (when the player is not right next to it). VelocityChange in cm/s. */
@@ -86,7 +90,7 @@ protected:
 	int32 Idx = 1, Dir = 1, StuckCount = 0;
 	float PauseT = 0.f, BlockT = 0.f, WaitT = 0.f, GroundT = 0.f, GroundZ = 0.f, Yaw = 0.f, Travelled = 0.f;
 	FString State = TEXT("init");
-	bool bWalkingAnim = false, bAnimSet = false, bGathered = false;
+	bool bWalkingAnim = false, bAnimSet = false, bGathered = false, bFlee = false;
 	FRandomStream Rng;
 	TArray<TWeakObjectPtr<AActor>> Cars, Peds;
 	void SetWalking(bool bWalk);

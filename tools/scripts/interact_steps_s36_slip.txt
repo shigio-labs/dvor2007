@@ -5,7 +5,7 @@ release;E
 wait_stand
 sleep;;4.6
 expect;story_stage;16;16
-tp;200;300;-3900;0
+tp;200;250;-3740;180
 sleep;;0.3
 expect;gore_slippery;0;0
 # the hero first, before the wave arrives: a slide across a pool placed ahead

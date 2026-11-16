@@ -91,6 +91,9 @@ public:
  /** Stage 36: the way out. Stairs (two come up from the lobby) -> entrance door (loading) -> the yard horde up to the shop.
   *  On the way stands the «НЯ!» tasting table of «Гармония-Фарм»; the yard loudspeaker comments on what the hero does. */
  UPROPERTY(Transient) TObjectPtr<class UDvorHordeDirector> Horde;
+ /** Stage 42: the outbreak in the yard (fire, wrecks, the cordon, neighbours caught in front of the hero); null with dvor.outbreak 0. */
+ UPROPERTY(Transient) TObjectPtr<class UDvorOutbreak> Outbreak;
+ bool bStandIsVan=false;
  float GoalDistance=0.f;
  int32 StandTaken=0,Announcements=0;
  int32 StandLeft() const { return StandBottles.Num()-StandTaken; }
@@ -128,6 +131,7 @@ public:
  void NoteJoy(const FString& Kind){if(!JoysSeen.Contains(Kind)){JoysSeen.Add(Kind);++JoysFound;}}
  bool bSmoked=false;
  UPROPERTY(Transient) TObjectPtr<class ADvorYardLife> YardLife;
+ friend class UDvorOutbreak;   // stage 42: the outbreak speaks through the yard loudspeaker
 private:
  TArray<FString> JoysSeen;
  TArray<TWeakObjectPtr<AActor>> JoyActors;
@@ -151,7 +155,7 @@ private:
  void TickYardLoading(float Dt);
  void StartYard();
  void TickYard(float Dt);
- void BuildStand(const FVector& At,float Yaw);
+ void BuildStand(const FVector& At,float Yaw,bool bCrates=false);
  void Announce(const FString& Text,float Seconds=4.8f);
  struct FLine {FString Who,Text;float Seconds;FName Cue;};
  struct FPuppet { TWeakObjectPtr<ASkeletalMeshActor> A; FString Species; FVector Stand=FVector::ZeroVector,Home=FVector::ZeroVector; FRotator Facing=FRotator::ZeroRotator;

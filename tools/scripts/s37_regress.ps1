@@ -23,6 +23,8 @@ function GameRuns { [bool](Get-CimInstance Win32_Process -Filter "Name='UnrealEd
 $R='D:\dvor2007_work\scripts\run_auto_s30.ps1'
 $S='D:\dvor2007_work\scripts'
 $fight='-DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup -DvorStoryAutoAim'
+# Stage 42: 'anim' and 'strikes' use the open road by the entrance as their test stage; the outbreak puts a crash there,
+# so these two run with the quiet yard (dvor.outbreak 0). Every other yard scenario runs in the yard as it is played.
 $list=@(
  @{n='wake';    e="-DvorSteps=`"$S\interact_steps_s37_wake.txt`" -DvorStory"},
  @{n='story';   e="-DvorSteps=`"$S\interact_steps_s37_story.txt`" -DvorStory"},
@@ -54,12 +56,13 @@ $list=@(
  @{n='yard';    e="-DvorSteps=`"$S\interact_steps_s36_yard.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='slip';    e="-DvorSteps=`"$S\interact_steps_s36_slip.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='yarddeath';e="-DvorSteps=`"$S\interact_steps_s36_yarddeath.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard"},
+ @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard -ExecCmds=`"dvor.outbreak 0`""},
+ @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard -ExecCmds=`"dvor.outbreak 0`""},
  @{n='heroanim';e="-DvorSteps=`"$S\interact_steps_s41_check.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
  @{n='look';    e="-DvorSteps=`"$S\interact_steps_look_check.txt`" -DvorStory -DvorQuickWake"},
  @{n='rain';    e="-DvorSteps=`"$S\interact_steps_rain_check.txt`" -DvorStory -DvorQuickWake"},
- @{n='spots';   e="-DvorSteps=`"$S\interact_steps_horde_spots.txt`" -DvorStory -DvorStoryJump=yard"}
+ @{n='spots';   e="-DvorSteps=`"$S\interact_steps_horde_spots.txt`" -DvorStory -DvorStoryJump=yard"},
+ @{n='outbreak';e="-DvorSteps=`"$S\interact_steps_s42_outbreak.txt`" -DvorStory -DvorStoryJump=yard"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }
