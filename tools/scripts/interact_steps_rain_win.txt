@@ -1,0 +1,12 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+tp;770;495;-4606;90
+aim;S37_Balcony_Door
+shot;rain_w1_window;6.5
+tp;770;560;-4760;90
+aim;S37_Balcony_Door
+shot;rain_w2_room;1.5
+end

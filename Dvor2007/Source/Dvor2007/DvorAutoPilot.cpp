@@ -1364,6 +1364,8 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("gun_look"))N=FDvorLook::Applied;else if(K==TEXT("gun_look_lamps"))N=FDvorLook::Lamps;   // realism trial
    else if(K==TEXT("gun_look_fog"))N=FDvorLook::FogDensityNow()*1000.f;else if(K==TEXT("gun_look_sky"))N=FDvorLook::SkyIntensityNow()*100.f;
    else if(K==TEXT("gun_look_start"))N=FDvorLook::FogStartNow();else if(K==TEXT("gun_look_indoor"))N=FDvorLook::Indoor*100.f;
+   else if(K.StartsWith(TEXT("gun_rain_"))){for(TActorIterator<ADvorRain> It(GetWorld());It;++It){   // rain pass
+     if(K==TEXT("gun_rain_lens"))N=It->LensWet*100.f;else if(K==TEXT("gun_rain_sky"))N=It->bSkyOpen?1:0;else if(K==TEXT("gun_rain_drops"))N=It->GetActiveDropCount();break;}}
    else if(K==TEXT("gun_equip_t"))N=P->GunEquipT;else if(K==TEXT("gun_reload_work"))N=P->GunReloadWork;   // stage 41
    else if(K==TEXT("gun_view_z"))N=P->WeaponView?P->WeaponView->GetRelativeLocation().Z:-999.f;else if(K==TEXT("gun_view_roll"))N=P->WeaponView?P->WeaponView->GetRelativeRotation().Roll:-999.f;
    else if(K==TEXT("gun_fov"))N=P->Camera?P->Camera->FieldOfView:-1;
@@ -1458,6 +1460,8 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("horde_active"))N=Hd&&Hd->IsActive()?1:0;else if(K==TEXT("horde_spawn_dist"))N=Hd?Hd->LastSpawnDist:-1;else if(K==TEXT("horde_fails"))N=Hd?Hd->SpawnFails:-1;
    else if(K==TEXT("horde_goal"))N=S?S->GoalDistance:-1;else if(K==TEXT("horde_stand_left"))N=S?S->StandLeft():-1;else if(K==TEXT("horde_stand_taken"))N=S?S->StandTaken:-1;
    else if(K==TEXT("horde_stand_dist"))N=S?FVector::Dist2D(P->GetActorLocation(),S->GetStandLocation()):-1;else if(K==TEXT("horde_announcements"))N=S?S->Announcements:-1;
+   else if(K==TEXT("horde_high"))N=Hd?Hd->HighSpawns:-1;else if(K==TEXT("horde_probe_high"))N=Hd?Hd->ProbeHigh:-1;else if(K==TEXT("horde_probe_ok"))N=Hd?Hd->ProbeOk:-1;
+   else if(K==TEXT("horde_probe_dz"))N=Hd?Hd->ProbeMaxDz:-1;else if(K==TEXT("horde_unreachable"))N=Hd?Hd->Unreachable:-1;
    else if(K==TEXT("horde_deaths"))N=S?S->YardDeaths:-1;else if(K==TEXT("horde_door_dist"))N=FVector::Dist2D(P->GetActorLocation(),FVector(470,-4400,0));
    b=N>=X.A&&N<=X.B;D=FString::Printf(TEXT("%s=%.2f expected %.2f..%.2f phase=%s"),*K,N,X.A,X.B,Hd?*Hd->PhaseName():TEXT("-"));
   }

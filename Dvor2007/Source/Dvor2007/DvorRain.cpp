@@ -5,6 +5,23 @@
 #include "Kismet/GameplayStatics.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/World.h"
+#include "DvorScreenFilter.h"
+#include "GameFramework/Pawn.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInstanceDynamic.h"
+
+// Rain pass: the streaks used to have one flat brightness everywhere; now the lamps and the sky light them (they flare
+// in a lamp's cone and go dark between the lamps), with a little glow of their own kept so they never vanish.
+static TAutoConsoleVariable<float> CVarRainLit(TEXT("dvor.rain.lit"), 0.55f, TEXT("Rain: how much of the light that falls on them the streaks and splashes give back (0 = the old flat rain)."));
+static TAutoConsoleVariable<float> CVarRainGlow(TEXT("dvor.rain.glow"), 0.05f, TEXT("Rain: the streaks' own brightness, whatever the light (the old rain had 0.32)."));
+static TAutoConsoleVariable<float> CVarRainOpacity(TEXT("dvor.rain.opacity"), 0.18f, TEXT("Rain: how solid a streak is (the old rain had 0.2)."));
+// A streak 3.5 mm wide is thinner than a pixel a few steps away and the picture loses it; wider, longer, and more of them
+// near the eye (the fog hides the far ones anyway).
+static TAutoConsoleVariable<float> CVarRainWidth(TEXT("dvor.rain.width"), 0.45f, TEXT("Rain: width of a streak, cm (0 = as placed in the level, 0.35)."));
+static TAutoConsoleVariable<float> CVarRainLength(TEXT("dvor.rain.length"), 65.f, TEXT("Rain: length of a streak, cm (0 = as placed in the level, 34)."));
+static TAutoConsoleVariable<float> CVarRainRadius(TEXT("dvor.rain.radius"), 1500.f, TEXT("Rain: the drops fall within this distance of the eye, cm (0 = as placed in the level, 2200)."));
+static TAutoConsoleVariable<float> CVarRainHeight(TEXT("dvor.rain.height"), 1100.f, TEXT("Rain: and from this height above it, cm (0 = as placed in the level, 1400)."));
+static TAutoConsoleVariable<float> CVarRainLens(TEXT("dvor.rain.lens"), 1.0f, TEXT("Rain: drops on the lens while looking up into the rain, 0..1.5 (0 = none)."));
 
 ADvorRain::ADvorRain()
 {
@@ -35,9 +52,12 @@ void ADvorRain::BeginPlay()
 {
 	Super::BeginPlay();
 	if (DropMaterial) Drops->SetMaterial(0, DropMaterial);
+	DropMid = Drops->GetMaterial(0) ? Drops->CreateDynamicMaterialInstance(0) : nullptr;
 	Drops->ClearInstances();
 	Pos.SetNum(NumDrops); KillZ.SetNum(NumDrops); Live.SetNum(NumDrops); Xf.SetNum(NumDrops); HitSurface.SetNum(NumDrops);
 	if (SplashMaterial) Splashes->SetMaterial(0, SplashMaterial); else if (DropMaterial) Splashes->SetMaterial(0, DropMaterial);
+	SplashMid = Splashes->GetMaterial(0) ? Splashes->CreateDynamicMaterialInstance(0) : nullptr;
+	PushMaterialNumbers();
 	Splashes->ClearInstances();
 	SplashPos.Init(FVector::ZeroVector, NumSplashes); SplashAge.Init(1000.f, NumSplashes); SplashXf.SetNum(NumSplashes);
 	{ TArray<FTransform> S0; S0.Init(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), NumSplashes); Splashes->AddInstances(S0, false, true); }
@@ -69,12 +89,53 @@ void ADvorRain::Respawn(int32 i, const FVector& Center, bool bAnyHeight)
 	Live[i] = bCovered ? 0 : 1;
 }
 
+void ADvorRain::PushMaterialNumbers()
+{
+	const float Lit = CVarRainLit.GetValueOnGameThread(), Glow = CVarRainGlow.GetValueOnGameThread(), Op = CVarRainOpacity.GetValueOnGameThread();
+	const float Sig = Lit * 7.f + Glow * 13.f + Op * 29.f;
+	if (FMath::IsNearlyEqual(Sig, MatSig, 1e-5f)) return;
+	MatSig = Sig;
+	if (DropMid) { DropMid->SetScalarParameterValue(TEXT("Lit"), Lit); DropMid->SetScalarParameterValue(TEXT("Brightness"), Glow); DropMid->SetScalarParameterValue(TEXT("Opacity"), Op); }
+	if (SplashMid) { SplashMid->SetScalarParameterValue(TEXT("Lit"), Lit); SplashMid->SetScalarParameterValue(TEXT("Brightness"), Glow * 1.2f); }
+}
+
+void ADvorRain::TickLens(float Dt, const FVector& Cam, float CamPitch)
+{
+	// under the open sky? looked for along the way the rain falls, a few times a second
+	SkyT -= Dt;
+	if (SkyT <= 0.f)
+	{
+		SkyT = 0.15f;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorRainSky), false, this);
+		if (APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0)) Q.AddIgnoredActor(Pawn);
+		const FVector FallDir = FVector(Wind.X, Wind.Y, -FallSpeed).GetSafeNormal();
+		bSkyOpen = !IsHidden() && !GetWorld()->LineTraceTestByChannel(Cam, Cam - FallDir * 4000.f, ECC_Visibility, Q);
+	}
+	// a few drops find the lens even when the hero looks ahead; turned up into the rain it gets wet in two seconds,
+	// and under a roof it dries in four or five
+	// no drops while the hero looks at his feet: the lens faces the ground then
+	const float Up = FMath::Clamp((CamPitch + 6.f) / 50.f, 0.f, 1.f);
+	const float Target = bSkyOpen ? Up : 0.f;
+	LensWet = FMath::FInterpConstantTo(LensWet, Target, Dt, Target > LensWet ? 0.55f : 0.22f);
+	if (!Filter.IsValid())
+		if (APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0)) Filter = Pawn->FindComponentByClass<UDvorScreenFilter>();
+	if (UDvorScreenFilter* F = Filter.Get()) F->SetLensRain(LensWet * FMath::Clamp(CVarRainLens.GetValueOnGameThread(), 0.f, 1.5f));
+}
+
 void ADvorRain::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	if (Pos.Num() != NumDrops) return;
+	// the numbers of the level, unless the console says otherwise
+	if (BuiltRadius < 0.f) { BuiltRadius = Radius; BuiltHeight = Height; BuiltScale = DropScale; }
+	const float Wd = CVarRainWidth.GetValueOnGameThread(), Ln = CVarRainLength.GetValueOnGameThread(), Rd = CVarRainRadius.GetValueOnGameThread(), Hg = CVarRainHeight.GetValueOnGameThread();
+	Radius = Rd > 0.f ? Rd : BuiltRadius; Height = Hg > 0.f ? Hg : BuiltHeight;
+	DropScale = FVector(Wd > 0.f ? Wd * 0.01f : BuiltScale.X, Wd > 0.f ? Wd * 0.01f : BuiltScale.Y, Ln > 0.f ? Ln * 0.01f : BuiltScale.Z);
 	FVector C = GetActorLocation();
-	if (APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(this, 0)) C = PCM->GetCameraLocation();
+	float CamPitch = 0.f;
+	if (APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(this, 0)) { C = PCM->GetCameraLocation(); CamPitch = FRotator::NormalizeAxis(PCM->GetCameraRotation().Pitch); }
+	PushMaterialNumbers();
+	TickLens(DeltaSeconds, C, CamPitch);
 	const FVector Vel = FVector(Wind.X, Wind.Y, -FallSpeed);
 	const FQuat Rot = FRotationMatrix::MakeFromZ(-Vel.GetSafeNormal()).ToQuat();
 	const float R2 = Radius * Radius;

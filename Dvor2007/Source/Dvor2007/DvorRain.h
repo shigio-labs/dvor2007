@@ -4,11 +4,16 @@
 #include "DvorRain.generated.h"
 
 class UInstancedStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UDvorScreenFilter;
 class UMaterialInterface;
 class UStaticMesh;
 
 /** Runtime rain around the active camera. Each drop is respawned only where an upward trace sees open sky,
- *  and dies at the first surface below it -> no rain inside flats/stairwells/under canopies. */
+ *  and dies at the first surface below it -> no rain inside flats/stairwells/under canopies.
+ *  Rain pass (2026-11-16): the streaks and splashes are lit by the lamps and the sky (console: dvor.rain.lit / glow /
+ *  opacity), and drops gather on the lens while the hero looks up into the rain under the open sky; they dry in a few
+ *  seconds under a roof (dvor.rain.lens, 0 = no drops on the lens). */
 UCLASS()
 class DVOR2007_API ADvorRain : public AActor
 {
@@ -36,6 +41,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dvor") int32 GetSplashCount() const { return SplashSpawned; }
 
 	UFUNCTION(BlueprintCallable, Category = "Dvor") int32 GetActiveDropCount() const { return ActiveCount; }
+	/** How wet the lens is, 0..1, and whether the camera stands under the open sky (automation). */
+	float LensWet = 0.f;
+	bool bSkyOpen = false;
 	UFUNCTION(BlueprintCallable, Category = "Dvor") int32 GetRespawnCount() const { return Respawns; }
 	/** Visible (live) drops whose position lies inside the box - used to prove that no rain falls indoors. */
 	UFUNCTION(BlueprintCallable, Category = "Dvor") int32 CountLiveDropsInBox(FVector BoxMin, FVector BoxMax) const
@@ -61,4 +69,11 @@ protected:
 	int32 ActiveCount = 0;
 	int32 Respawns = 0;
 	FRandomStream Rng;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DropMid;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> SplashMid;
+	TWeakObjectPtr<UDvorScreenFilter> Filter;
+	float SkyT = 0.f, MatSig = -1.f, BuiltRadius = -1.f, BuiltHeight = 0.f;
+	FVector BuiltScale = FVector::OneVector;
+	void TickLens(float Dt, const FVector& Cam, float CamPitch);
+	void PushMaterialNumbers();
 };

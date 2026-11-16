@@ -380,7 +380,10 @@ void ADvorEnemy::TickAction(float Dt,ADvorCharacter* P)
    FHitResult H;SetActorLocation(Dest,true,&H);
    if(!bActionHit&&FVector::Dist2D(GetActorLocation(),P->GetActorLocation())<135&&FMath::Abs(GetActorLocation().Z-P->GetActorLocation().Z)<110){int32 Before=HitsGiven;bool Landed=StrikePlayer(10,135,0);bActionHit=HitsGiven>Before;
     if(Landed&&!P->Grabber.IsValid()){StartAction(EAction::Grab,AttackAnim,AttackStartTime,AttackEndTime,AttackContactTime,AttackPlayRate);P->BeginGrab(this);return;}}
-   if(H.bBlockingHit&&H.GetActor()!=P){UE_LOG(LogTemp,Display,TEXT("DVOR_ROLE pounce obstacle=%s"),*GetNameSafe(H.GetActor()));ActionT=Launch+Flight;}
+   if(H.bBlockingHit&&H.GetActor()!=P){UE_LOG(LogTemp,Display,TEXT("DVOR_ROLE pounce obstacle=%s"),*GetNameSafe(H.GetActor()));ActionT=Launch+Flight;
+    // stopped in the air against a thing: step back off it, so the landing is on the ground it jumped from and not on
+    // the bonnet or the bench it touched (the floor is looked for straight under the body)
+    SetActorLocation(GetActorLocation()+(ActionFrom-ActionTarget).GetSafeNormal2D()*36.f,true);}
   }
   if(ActionT>=Launch+Flight){MoveGround(FVector::ZeroVector,Dt);CombatState=TEXT("pounce_recover");}
  }else if(Action==EAction::Charge){

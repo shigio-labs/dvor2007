@@ -33,6 +33,14 @@ public:
 	FString PhaseName() const;
 	int32 Spawned = 0, Waves = 0, MaxAlive = 0, Panics = 0, Killed = 0, SpawnFails = 0;
 	float LastSpawnDist = 0.f;
+	/** Fighters that appeared up on a thing: well above the hero's ground and under the open sky (a car roof, a shed). */
+	int32 HighSpawns = 0;
+	/** Automation: picks Count spots the way a wave does without spawning; returns how many were up on a thing. */
+	int32 ProbeSpots(int32 Count);
+	int32 ProbeOk = 0, ProbeHigh = 0;
+	float ProbeMaxDz = 0.f;
+	/** Spots refused because no path on foot leads from them to the hero. */
+	mutable int32 Unreachable = 0;
 	/** Test hook: one fighter of a species right now ("fox", "hare", "hyena", "raccoon", "cat", "skunk", "bear"). */
 	ADvorEnemy* SpawnNow(const FString& Species, const FVector* At = nullptr);
 
@@ -49,6 +57,7 @@ private:
 	ADvorCharacter* Hero() const;
 	void FindTemplates();
 	bool PickSpot(FVector& Out) const;
+	bool OnTopOfThing(const FVector& Spot) const;
 	FString PickSpecies() const;
 	bool SpawnOne();
 };

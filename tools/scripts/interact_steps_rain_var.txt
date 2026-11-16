@@ -1,0 +1,111 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+tp;770;800;-4650;90
+look;;90;0
+shot;rain_w1_window;2.0
+tp;770;600;-4800;90
+look;;75;0
+shot;rain_w2_room;1.5
+tp;100;300;-3900;20
+look;;20;0
+sleep;;2.5
+tp;100;-1500;-3700;0
+look;;0;0
+sleep;;2.5
+tp;100;-250;-4280;-8
+look;;-8;0
+sleep;;2.5
+tp;100;1500;-4200;185
+look;;185;0
+sleep;;2.5
+tp;100;300;-3900;20
+look;;20;0
+sleep;;2.5
+cmd;dvor.rain.width 0.5
+cmd;dvor.rain.length 55
+cmd;dvor.rain.opacity 0.15
+cmd;dvor.rain.lit 0.45
+cmd;dvor.rain.glow 0.06
+cmd;dvor.look.mirror 0.35
+sleep;;1.0
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;-5
+shot;rain_r1_puddle_far_a;1.6
+tp;100;-1500;-3700;0
+sleep;;1.0
+look;;0;8
+shot;rain_r4_lamp_a;1.6
+tp;100;-250;-4280;-8
+sleep;;1.0
+look;;-8;2
+shot;rain_r5_entrance_a;1.6
+tp;100;1500;-4200;185
+sleep;;1.0
+look;;185;0
+shot;rain_r7_along_a;1.6
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;30
+shot;rain_r9_lamp_near_a;3.0
+cmd;dvor.rain.width 0.4
+cmd;dvor.rain.length 70
+cmd;dvor.rain.opacity 0.2
+cmd;dvor.rain.lit 0.6
+cmd;dvor.rain.glow 0.05
+cmd;dvor.look.mirror 0.5
+sleep;;1.0
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;-5
+shot;rain_r1_puddle_far_b;1.6
+tp;100;-1500;-3700;0
+sleep;;1.0
+look;;0;8
+shot;rain_r4_lamp_b;1.6
+tp;100;-250;-4280;-8
+sleep;;1.0
+look;;-8;2
+shot;rain_r5_entrance_b;1.6
+tp;100;1500;-4200;185
+sleep;;1.0
+look;;185;0
+shot;rain_r7_along_b;1.6
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;30
+shot;rain_r9_lamp_near_b;3.0
+cmd;dvor.rain.width 0.6
+cmd;dvor.rain.length 45
+cmd;dvor.rain.opacity 0.12
+cmd;dvor.rain.lit 0.35
+cmd;dvor.rain.glow 0.08
+cmd;dvor.look.mirror 0.25
+sleep;;1.0
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;-5
+shot;rain_r1_puddle_far_c;1.6
+tp;100;-1500;-3700;0
+sleep;;1.0
+look;;0;8
+shot;rain_r4_lamp_c;1.6
+tp;100;-250;-4280;-8
+sleep;;1.0
+look;;-8;2
+shot;rain_r5_entrance_c;1.6
+tp;100;1500;-4200;185
+sleep;;1.0
+look;;185;0
+shot;rain_r7_along_c;1.6
+tp;100;300;-3900;20
+sleep;;1.0
+look;;20;30
+shot;rain_r9_lamp_near_c;3.0
+tp;100;-4300;-2900;146
+look;;146;4
+shot;rain_w3_shop;2.0
+end

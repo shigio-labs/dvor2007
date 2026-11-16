@@ -4,6 +4,9 @@
 # the syringe in his paw; close frames of it).
 # Realism trial (2026-11-16): "look" (the switchable light and air of the yard: dvor.look changes the level's fog and sky
 # light and puts the built numbers back, a tuning value works at once, the fog steps back in a room).
+# Rain pass (2026-11-16): "rain" (drops fall under the open sky, the lens gets wet looking up and dries under a roof, the
+# switch dvor.rain.lens) and "spots" (horde fighters never appear on car roofs or on each other's heads: the picker is
+# probed 1700 times from four places of the yard, by the old rule and by the new one).
 # The shop scenario runs with -DvorQuickWake: it checks the shop, not the awakening (the awakening has its own scenarios).
 # Prints one summary line per scenario.   Usage: s37_regress.ps1 [-Only wake,story,...] [-NeedGb 18 [-WaitMin 240]]
 # Stage 38, -NeedGb: the test game takes 12-15 GB of memory at once, and the author runs other heavy things on this PC
@@ -54,7 +57,9 @@ $list=@(
  @{n='anim';    e="-DvorSteps=`"$S\interact_steps_s39_parade.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='strikes'; e="-DvorSteps=`"$S\interact_steps_s40_strikes.txt`" -DvorStory -DvorStoryJump=yard"},
  @{n='heroanim';e="-DvorSteps=`"$S\interact_steps_s41_check.txt`" -DvorStory -DvorStoryJump=fight -DvorStoryAutoPickup"},
- @{n='look';    e="-DvorSteps=`"$S\interact_steps_look_check.txt`" -DvorStory -DvorQuickWake"}
+ @{n='look';    e="-DvorSteps=`"$S\interact_steps_look_check.txt`" -DvorStory -DvorQuickWake"},
+ @{n='rain';    e="-DvorSteps=`"$S\interact_steps_rain_check.txt`" -DvorStory -DvorQuickWake"},
+ @{n='spots';   e="-DvorSteps=`"$S\interact_steps_horde_spots.txt`" -DvorStory -DvorStoryJump=yard"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }

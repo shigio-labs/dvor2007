@@ -30,10 +30,10 @@ INST = {
     # game run with Tint 1.7-2.0 and "water in the low places only" looked dry and brown beside the old wet black one, so:
     # greyer (Saturation), barely lighter than scanned, wet nearly everywhere, a stronger grain for the sparkle
     'MI_Scan_Asphalt':      ('Asphalt', {'TileCm': 200, 'FarStart': 500, 'FarRange': 1800, 'FarAmount': 0.6, 'FarScale': 0.23, 'MacroAmount': 0.28, 'MacroCm': 900, 'AOColor': 0.7,
-                                         'Saturation': 0.45, 'NormalStrength': 1.3, 'WetResponse': 0.85, 'WetRoughness': 0.2, 'WetDarken': 0.55, 'WetByHeight': 0.3,
+                                         'Saturation': 0.45, 'NormalStrength': 1.3, 'WetResponse': 0.85, 'WetRoughness': 0.2, 'WetDarken': 0.55, 'WetByHeight': 0.3, 'WaterSheets': 0.6,
                                          'RoughMin': 0.3, 'RoughMax': 0.9, 'HeightCm': 2.0}, {'Tint': (1.1, 1.1, 1.12, 1)}),
     'MI_Scan_AsphaltWalk':  ('Asphalt', {'TileCm': 170, 'Rot90': 1, 'FarStart': 500, 'FarRange': 1800, 'FarAmount': 0.6, 'FarScale': 0.23, 'MacroAmount': 0.22, 'MacroCm': 600, 'AOColor': 0.7,
-                                         'Saturation': 0.45, 'NormalStrength': 1.3, 'WetResponse': 1.0, 'WetRoughness': 0.2, 'WetDarken': 0.6, 'WetByHeight': 0.25,
+                                         'Saturation': 0.45, 'NormalStrength': 1.3, 'WetResponse': 1.0, 'WetRoughness': 0.2, 'WetDarken': 0.6, 'WetByHeight': 0.25, 'WaterSheets': 0.45,
                                          'RoughMin': 0.3, 'RoughMax': 0.9, 'HeightCm': 2.0}, {'Tint': (1.2, 1.18, 1.16, 1), 'OffsetCm': (71, 39, 0, 0)}),
     # ---------------- the second wave (2026-11-15)
     # the stairwell ceilings: whitewash coming off in flakes. Dark and yellowish on purpose: the stairwell is lit by one

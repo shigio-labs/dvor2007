@@ -69,6 +69,7 @@ void UDvorScreenFilter::BeginPlay()
 		else UE_LOG(LogTemp, Warning, TEXT("DVOR_FILTER missing %s"), GFilterMaterials[i]);
 	}
 	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Dvor2007/PostProcess/M_PP_Kawaii.M_PP_Kawaii"))) OverlayMid = UMaterialInstanceDynamic::Create(M, this);
+	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Dvor2007/PostProcess/M_PP_LensRain.M_PP_LensRain"))) LensMid = UMaterialInstanceDynamic::Create(M, this);
 	int32 Start = 0;
 	GConfig->GetInt(GIniSection, TEXT("Mode"), Start, GGameUserSettingsIni);
 	FParse::Value(FCommandLine::Get(), TEXT("DvorFilter="), Start);   // tests and quick looks
@@ -150,9 +151,21 @@ void UDvorScreenFilter::ApplyBlendables()
 	if (!Volume) return;
 	FPostProcessSettings& S = Volume->Settings;
 	S.WeightedBlendables.Array.Reset();
+	// drops on the lens lie under everything else
+	if (LensMid && LensW > 0.01f) S.WeightedBlendables.Array.Add(FWeightedBlendable(1.f, LensMid));
 	// the overlay first (lower blendable priority in the material too): the chosen look is applied over the pink world
 	if (OverlayMid && OverlayW > 0.003f) S.WeightedBlendables.Array.Add(FWeightedBlendable(OverlayW, OverlayMid));
 	if (Mids.IsValidIndex(Mode) && Mids[Mode]) S.WeightedBlendables.Array.Add(FWeightedBlendable(1.f, Mids[Mode]));
+}
+
+void UDvorScreenFilter::SetLensRain(float Amount)
+{
+	Amount = FMath::Clamp(Amount, 0.f, 1.5f);
+	if (FMath::IsNearlyEqual(Amount, LensW, 0.002f) && !(Amount <= 0.f && LensW > 0.f)) return;
+	const bool bWas = LensW > 0.01f, bNow = Amount > 0.01f;
+	LensW = Amount;
+	if (LensMid) LensMid->SetScalarParameterValue(TEXT("Amount"), Amount);
+	if (bWas != bNow) ApplyBlendables();
 }
 
 void UDvorScreenFilter::SetOverlay(float Weight)

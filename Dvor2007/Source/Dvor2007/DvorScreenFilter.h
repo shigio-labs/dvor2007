@@ -31,6 +31,9 @@ public:
 	/** Stage 35: a temporary whole-world overlay under the chosen look (the craft beer's pink world), weight 0..1. */
 	void SetOverlay(float Weight);
 	float GetOverlay() const { return OverlayW; }
+	/** Rain pass: drops on the lens, 0..1 = how many (each bends the picture like a small lens). Set by the rain actor. */
+	void SetLensRain(float Amount);
+	float GetLensRain() const { return LensW; }
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -39,6 +42,8 @@ private:
 	void ApplyBlendables();
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> OverlayMid;
 	float OverlayW = 0.f;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> LensMid;
+	float LensW = 0.f;
 	void SetCVar(const TCHAR* Name, const FString& Value);
 	void RestoreCVars();
 	UPROPERTY(Transient) TObjectPtr<APostProcessVolume> Volume;

@@ -1,0 +1,30 @@
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+tp;100;-250;-4280;-8
+look;;-8;0
+sleep;;2.0
+expect;gun_rain_sky;1;1
+expect;gun_rain_drops;1500;6000
+expect;gun_rain_lens;3;25
+look;;-8;45
+sleep;;3.5
+expect;gun_rain_lens;70;100
+shot;rain_check_up;0.3
+tp;150;600;-4800;-90
+look;;-90;5
+sleep;;6.0
+expect;gun_rain_sky;0;0
+expect;gun_rain_lens;0;2
+shot;rain_check_lobby;0.3
+tp;100;-250;-4280;-8
+look;;-8;45
+cmd;dvor.rain.lens 0
+sleep;;3.0
+expect;gun_rain_sky;1;1
+expect;gun_rain_lens;70;100
+shot;rain_check_lens_off;0.3
+cmd;dvor.rain.lens 1
+end

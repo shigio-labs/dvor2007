@@ -1,0 +1,43 @@
+# 2026-11-16: horde fighters must not appear on car roofs (the navigation mesh has islands on top of cars and sheds).
+# The picker is asked for spots without spawning anybody: first by the old rule (it does find roofs), then by the new one.
+warm
+press;E
+release;E
+wait_stand
+sleep;;4.6
+expect;story_stage;16;16
+expect;horde_active;1;1
+cmd;dvor.horde.reach 0
+cmd;dvor.horde.probe 500
+sleep;;0.3
+expect;horde_probe_high;1;500
+expect;horde_probe_dz;100;330
+cmd;dvor.horde.reach 1
+cmd;dvor.horde.probe 500
+sleep;;0.3
+expect;horde_probe_high;0;0
+expect;horde_probe_ok;250;500
+# the same from three other places of the yard and the street
+tp;100;1500;-4200;185
+sleep;;0.5
+cmd;dvor.horde.probe 400
+sleep;;0.3
+expect;horde_probe_high;0;0
+expect;horde_probe_ok;150;400
+tp;100;-1500;-3700;0
+sleep;;0.5
+cmd;dvor.horde.probe 400
+sleep;;0.3
+expect;horde_probe_high;0;0
+expect;horde_probe_ok;150;400
+tp;100;-4300;-2900;146
+sleep;;0.5
+cmd;dvor.horde.probe 400
+sleep;;0.3
+expect;horde_probe_high;0;0
+expect;horde_probe_ok;150;400
+# the fighters that really appeared during this run
+sleep;;6.0
+expect;horde_spawned;3;60
+expect;horde_high;0;0
+end

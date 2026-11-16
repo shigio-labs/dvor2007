@@ -9,9 +9,25 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "NavigationSystem.h"
+#include "NavigationData.h"
+#include "UObject/UObjectIterator.h"
 #include "Sound/SoundBase.h"
 
 static TAutoConsoleVariable<int32> CVarHordeMax(TEXT("dvor.horde.max"), 14, TEXT("Living horde fighters at once."));
+// Realism trial follow-up (2026-11-16): the navigation mesh has islands on car roofs, kiosks and sheds, and a spot taken
+// from one of them put the fighter on top of the thing (the author saw the hares up there; his play log had 4 such
+// spawns of 24). A spot now has to have a whole path on foot to the hero.
+static TAutoConsoleVariable<int32> CVarHordeReach(TEXT("dvor.horde.reach"), 1, TEXT("1 = a horde fighter appears only where a path on foot leads to the hero (not on car roofs); 0 = the old rule."));
+
+// automation: "dvor.horde.probe 300" picks that many spots the way a wave does (nobody is spawned) and logs how many
+// were off the hero's ground; read back by the expects horde_probe_*
+static FAutoConsoleCommandWithWorldAndArgs CmdHordeProbe(TEXT("dvor.horde.probe"), TEXT("Pick N horde spawn spots without spawning; logs how many are above or below the hero's ground."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* W)
+	{
+		const int32 N = Args.Num() > 0 ? FMath::Clamp(FCString::Atoi(*Args[0]), 1, 2000) : 200;
+		for (TObjectIterator<UDvorHordeDirector> It; It; ++It)
+			if (It->GetWorld() == W && It->IsActive()) It->ProbeSpots(N);
+	}));
 
 UDvorHordeDirector::UDvorHordeDirector()
 {
@@ -97,6 +113,11 @@ bool UDvorHordeDirector::PickSpot(FVector& Out) const
 		const float A = FMath::FRandRange(0.f, 2.f * PI), R = FMath::FRandRange(1500.f, 2700.f);
 		Cand.Add(Me + FVector(FMath::Cos(A) * R, FMath::Sin(A) * R, 0.f));
 	}
+	// where the hero stands on the navigation mesh, for the "can walk to him" test
+	FNavLocation HeroNav;
+	const ANavigationData* NavData = Nav ? Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate) : nullptr;
+	const bool bReach = CVarHordeReach.GetValueOnGameThread() != 0 && Nav && NavData
+		&& Nav->ProjectPointToNavigation(Me - FVector(0, 0, 60), HeroNav, FVector(160.f, 160.f, 260.f));
 	FVector Best = FVector::ZeroVector; float BestScore = -1e9f;
 	for (FVector C : Cand)
 	{
@@ -107,9 +128,14 @@ bool UDvorHordeDirector::PickSpot(FVector& Out) const
 			FNavLocation L;
 			if (!Nav->ProjectPointToNavigation(FVector(C.X, C.Y, Me.Z), L, FVector(260.f, 260.f, 500.f))) continue;
 			C = L.Location;
+			// a roof of a car or of a shed is a piece of the mesh nothing leads to: no whole path, no spot
+			if (bReach && !Nav->TestPathSync(FPathFindingQuery(P, *NavData, C, HeroNav.Location))) { ++Unreachable; continue; }
 		}
 		FHitResult H;
-		if (!W->LineTraceSingleByChannel(H, C + FVector(0, 0, 220), C - FVector(0, 0, 500), ECC_Visibility, Q)) continue;
+		// The floor is looked for from knee height above the point of the navigation mesh, not from above head height: a ray
+		// from 2.2 m found the head of a fighter who stood there, or the roof of the car the hero can drive (it is not cut
+		// out of the mesh), and the newcomer was put on top of them.
+		if (!W->LineTraceSingleByChannel(H, C + FVector(0, 0, Nav ? 45.f : 220.f), C - FVector(0, 0, 500), ECC_Visibility, Q)) continue;
 		C = H.ImpactPoint + FVector(0, 0, 92.f);
 		if (FMath::Abs(C.Z - Me.Z) > 320.f) continue;   // same ground as the hero, not a roof or a cellar
 		// room to stand
@@ -184,11 +210,54 @@ ADvorEnemy* UDvorHordeDirector::SpawnNow(const FString& Species, const FVector* 
 	Live.Add(E);
 	++Spawned;
 	LastSpawnDist = FVector::Dist2D(Spot, P->GetActorLocation());
+	if (OnTopOfThing(Spot)) ++HighSpawns;
 	UE_LOG(LogTemp, Display, TEXT("DVOR_HORDE spawn %s %s at %s dist=%.0f alive=%d wave=%d"), *E->GetName(), *Species, *Spot.ToCompactString(), LastSpawnDist, Alive(), Waves);
 	return E;
 }
 
 bool UDvorHordeDirector::SpawnOne() { return SpawnNow(PickSpecies()) != nullptr; }
+
+bool UDvorHordeDirector::OnTopOfThing(const FVector& Spot) const
+{
+	// "up on a thing" = well above the hero's own ground AND under the open sky: a car roof, a shed, a kiosk. A landing of a
+	// staircase inside an entrance is also higher than the yard, but it has a ceiling and the fighters walk out of it.
+	const ADvorCharacter* P = Hero();
+	UWorld* W = GetWorld();
+	if (!P || !W || Spot.Z - P->GetActorLocation().Z < 60.f) return false;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorHordeSky), false, P);
+	return !W->LineTraceTestByChannel(Spot + FVector(0, 0, 60), Spot + FVector(0, 0, 3000), ECC_Visibility, Q);
+}
+
+int32 UDvorHordeDirector::ProbeSpots(int32 Count)
+{
+	// automation: pick spots as a wave would, spawn nobody; count the ones up on a thing under the open sky
+	ProbeOk = 0; ProbeHigh = 0; ProbeMaxDz = 0.f;
+	const ADvorCharacter* P = Hero();
+	UWorld* W = GetWorld();
+	if (!P || !W) return 0;
+	int32 Shown = 0, Raised = 0;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		FVector S;
+		if (!PickSpot(S)) continue;
+		const float Dz = S.Z - P->GetActorLocation().Z;
+		if (Dz > 60.f) ++Raised;
+		if (OnTopOfThing(S))
+		{
+			++ProbeHigh; ProbeMaxDz = FMath::Max(ProbeMaxDz, Dz);
+			if (Shown++ < 5)
+			{
+				FHitResult H; FCollisionQueryParams Q(SCENE_QUERY_STAT(DvorHordeProbe), false, P);
+				W->LineTraceSingleByChannel(H, S, S - FVector(0, 0, 200), ECC_Visibility, Q);
+				UE_LOG(LogTemp, Display, TEXT("DVOR_HORDE probe on_top at %s dz=%.0f stands_on=%s"), *S.ToCompactString(), Dz, *GetNameSafe(H.GetActor()));
+			}
+		}
+		else ++ProbeOk;
+	}
+	UE_LOG(LogTemp, Display, TEXT("DVOR_HORDE probe count=%d ok=%d on_top=%d max_dz=%.0f raised_under_roof=%d reach=%d unreachable_skipped=%d"), Count, ProbeOk, ProbeHigh,
+		ProbeMaxDz, Raised - ProbeHigh, CVarHordeReach.GetValueOnGameThread(), Unreachable);
+	return ProbeHigh;
+}
 
 void UDvorHordeDirector::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Fn)
 {
