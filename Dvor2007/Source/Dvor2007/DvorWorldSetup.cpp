@@ -1,5 +1,6 @@
 #include "DvorWorldSetup.h"
 #include "DvorLook.h"
+#include "DvorModels.h"
 #include "DvorKnockable.h"
 #include "DvorMatrixScreen.h"
 #include "DvorDrivableCar.h"
@@ -58,6 +59,7 @@ void ADvorWorldSetup::Tick(float Dt)
 	UWorld* W = GetWorld();
 	if (!W) return;
 	FDvorLook::Tick(W);   // realism trial: the switchable light and air of the yard
+	FDvorModels::Tick(W);   // stage 43: the trial of the new models (dvor.models), off by default
 	for (ULevel* L : W->GetLevels())
 	{
 		if (!L || !L->bIsVisible || Done.Contains(L)) continue;

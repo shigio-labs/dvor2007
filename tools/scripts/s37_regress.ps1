@@ -62,7 +62,8 @@ $list=@(
  @{n='look';    e="-DvorSteps=`"$S\interact_steps_look_check.txt`" -DvorStory -DvorQuickWake"},
  @{n='rain';    e="-DvorSteps=`"$S\interact_steps_rain_check.txt`" -DvorStory -DvorQuickWake"},
  @{n='spots';   e="-DvorSteps=`"$S\interact_steps_horde_spots.txt`" -DvorStory -DvorStoryJump=yard"},
- @{n='outbreak';e="-DvorSteps=`"$S\interact_steps_s42_outbreak.txt`" -DvorStory -DvorStoryJump=yard"}
+ @{n='outbreak';e="-DvorSteps=`"$S\interact_steps_s42_outbreak.txt`" -DvorStory -DvorStoryJump=yard"},
+ @{n='models';  e="-DvorSteps=`"$S\interact_steps_s43_models.txt`" -DvorStory -DvorStoryJump=yard"}
 )
 foreach($t in $list){
  if($Only.Count -gt 0 -and $Only -notcontains $t.n){ continue }

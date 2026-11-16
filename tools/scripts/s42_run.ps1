@@ -1,4 +1,4 @@
-# Stage 42: one game run of a step file in the yard chapter, with the lines that matter printed.
+﻿# Stage 42: one game run of a step file in the yard chapter, with the lines that matter printed.
 #   s42_run.ps1 -Steps s42_outbreak -Tag s42_outbreak [-Exec "dvor.outbreak 0"] [-TimeoutSec 420] [-Jump yard]
 param([string]$Steps = 's42_outbreak', [string]$Tag = 's42_outbreak', [string]$Exec = '', [int]$TimeoutSec = 420, [string]$Jump = 'yard', [double]$NeedGb = 11)
 $ErrorActionPreference = 'Continue'
@@ -18,10 +18,10 @@ if (-not $log -or $log.LastWriteTime -lt $t0) { 'NO LOG'; exit 4 }
 "log $($log.FullName)"
 $t = Get-Content $log.FullName
 function Cut($l) { $x = $l -replace '^\[[^\]]+\]\[[ \d]+\]', ''; if ($x.Length -gt 330) { $x.Substring(0, 330) } else { $x } }
-$t | Select-String -Pattern 'DVOR_OUTBREAK|Failed to compile Material|Default Material will be used|DVOR_AUTO tp .*ok=0|WATCHDOG|BLOCKER|Fatal error|Ensure condition failed|LogSpawn: Warning|template' | Select-Object -First 40 | % { Cut $_.Line }
+$t | Select-String -Pattern 'DVOR_OUTBREAK|DVOR_MODELS|Failed to compile Material|Default Material will be used|DVOR_AUTO tp .*ok=0|WATCHDOG|BLOCKER|Fatal error|Ensure condition failed|LogSpawn: Warning|template' | Select-Object -First 40 | % { Cut $_.Line }
 '--- checks'
 $t | Select-String -Pattern 'hands check FAIL' | Select-Object -First 30 | % { Cut $_.Line }
-$t | Select-String -Pattern 'hands check PASS .*outbreak' | Select-Object -First 30 | % { (Cut $_.Line) -replace 'LogTemp: Display: DVOR_AUTO hands check ', '' }
+$t | Select-String -Pattern 'hands check PASS .*(outbreak|models|missing)' | Select-Object -First 30 | % { (Cut $_.Line) -replace 'LogTemp: Display: DVOR_AUTO hands check ', '' }
 $t | Select-String -Pattern 'interact summary' | % { Cut $_.Line }
 $dir = Get-ChildItem 'D:\dvor2007_work\auto' -Directory -Filter "${Tag}_*" | Sort-Object LastWriteTime | Select-Object -Last 1
 "frames $($dir.FullName)"

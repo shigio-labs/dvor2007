@@ -1,0 +1,33 @@
+# stage 43: the downloaded models are in the game, nothing of the yard chapter broke with them, and the game as it was
+# is one console command away (and comes back)
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;2.0
+expect;story_stage;16;16
+expect;gun_models;1;1
+expect;gun_models_missing;0;0
+expect;gun_models_placed;600;700
+expect;gun_models_remeshed;40;120
+expect;gun_models_hidden;50;70
+expect;outbreak_built;1;1
+expect;outbreak_van;1;1
+expect;outbreak_wrecks;4;4
+expect;outbreak_floodlights;2;2
+look;;118;2
+shot;s43_models_on;0.6
+cmd;dvor.models 0
+sleep;;1.2
+expect;gun_models;0;0
+expect;gun_models_placed;0;0
+expect;gun_models_remeshed;0;0
+expect;gun_models_hidden;0;0
+shot;s43_models_off;0.6
+cmd;dvor.models 1
+sleep;;1.2
+expect;gun_models;1;1
+expect;gun_models_missing;0;0
+expect;gun_models_placed;600;700
+expect;gun_models_remeshed;40;120

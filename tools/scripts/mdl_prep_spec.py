@@ -72,6 +72,9 @@ items = [
     {'key': 'switchboard', 'src': sf.get('switchboard')},
     # ---- shop
     {'key': 'shop_shelves', 'src': sf.get('shop_shelves'), 'unit': 0.01, 'pieces': [{'id': '', 'long_x': True}]},
+    # the same model taken apart: it is modular (an upright section, a short one, a shelf board) - the shop's gondolas are built from these
+    {'key': 'shop_gondola', 'src': sf.get('shop_shelves'), 'unit': 0.01,
+     'pieces': [{'id': 'base', 'nodes': ['^shelf_Base_Expo$']}, {'id': 'short', 'nodes': ['^shelf_Base_shortexp$']}, {'id': 'board', 'nodes': ['^shelf_piece_exp003$']}]},
     {'key': 'ph_shelves', 'src': ph('steel_frame_shelves_03'), 'pieces': [{'id': '', 'long_x': True}]},
     {'key': 'shop_cash', 'src': sf.get('shop_cash'), 'pieces': [{'id': '', 'long_x': True}]},
     {'key': 'ph_cashregister', 'src': ph('CashRegister_01')},

@@ -1,0 +1,36 @@
+# stage 43 views of the shop, the flat and the stairwell: the peaceful opening (-DvorStory -DvorQuickWake; in the yard
+# chapter stepping into the shop ends the chapter); add -ExecCmds="dvor.models 0" for "was"
+warm
+cmd;DisableAllScreenMessages
+press;E
+release;E
+wait_stand
+sleep;;9.5
+tp;40;-5050;-2740;180
+aimp;;-5600;-2700;110
+shot;s43_shop_wide;1.6
+tp;40;-5525;-3120;90
+aimp;;-5525;-2500;105
+shot;s43_shop_aisle;1.4
+tp;40;-5250;-2700;180
+aimp;;-5400;-2700;100
+shot;s43_shop_gondola;1.4
+tp;40;-5255;-2560;180
+aimp;;-5374;-2520;100
+shot;s43_shop_goods;1.4
+tp;40;-5290;-3170;0
+aimp;;-5140;-3210;85
+shot;s43_shop_bread;1.4
+tp;40;-5130;-2300;90
+aimp;;-5063;-2105;128
+shot;s43_shop_impulse;1.4
+tp;700;1010;-4790;120
+aimp;;899;-4586;730
+shot;s43_flat_chair;1.4
+tp;130;650;-5176;180
+aimp;;405;-5176;222
+shot;s43_stairs_door;1.4
+tp;690;560;-5210;60
+aimp;;720;-5118;848
+shot;s43_stairs_panel;1.4
+expect;gun_models_missing;0;0

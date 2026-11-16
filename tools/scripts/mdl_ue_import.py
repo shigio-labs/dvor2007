@@ -75,7 +75,7 @@ Nrm = normalize(float3(nxy * NStr * (1.0 - 0.4 * wet), max(nz, 0.05)));
 Rough = r;
 Metal = saturate(mr.b * MetalScale);
 AO = lerp(1.0, ao, AOAmt);
-Alpha = dd.a * Tint.a;
+Alpha = dd.a;                // the Tint pin arrives as three numbers: no fourth one to take
 return col;
 """
 

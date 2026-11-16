@@ -1,4 +1,5 @@
 #include "DvorOutbreak.h"
+#include "DvorModels.h"
 #include "DvorAudio.h"
 #include "DvorCharacter.h"
 #include "DvorEnemy.h"
@@ -63,6 +64,7 @@ void UDvorOutbreak::EndPlay(const EEndPlayReason::Type Reason)
 {
 	for (auto& A : Made) if (A.IsValid()) A->Destroy();
 	Made.Reset();
+	FDvorModels::SetFlag(TEXT("outbreak"), false);   // stage 43: the table's cordon props go with the set
 	Super::EndPlay(Reason);
 }
 
@@ -117,7 +119,8 @@ AStaticMeshActor* UDvorOutbreak::FindCar(const TCHAR* MeshName, const FVector* N
 	for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
 	{
 		const UStaticMeshComponent* C = It->GetStaticMeshComponent();
-		if (!C || !C->GetStaticMesh() || C->GetStaticMesh()->GetName() != MeshName || It->IsHidden() || !C->IsVisible() || It->ActorHasTag(GTag)) continue;
+		// stage 43: a car that got a better model is still found by the name of the model the level gave it
+		if (!C || !C->GetStaticMesh() || FDvorModels::NameOf(C) != MeshName || It->IsHidden() || !C->IsVisible() || It->ActorHasTag(GTag)) continue;
 		const float D = Near ? float(FVector::DistSquared2D(It->GetActorLocation(), *Near)) : 0.f;
 		if (D < BestD) { BestD = D; Best = *It; }
 		if (!Near) break;
@@ -278,8 +281,9 @@ void UDvorOutbreak::BuildPileUp()
 		UE_LOG(LogTemp, Warning, TEXT("DVOR_OUTBREAK no room for the pile-up"));
 		return;
 	}
-	AStaticMeshActor* Ca = Prop(GNiva, FTransform(Ra, A, FVector::OneVector), true);
-	AStaticMeshActor* Cb = Prop(GZaz, FTransform(Rb, B, FVector::OneVector), true);
+	// stage 43: the two wrecks take the downloaded models when the table has them
+	AStaticMeshActor* Ca = Prop(*FDvorModels::Alias(TEXT("wreck_a"), GNiva), FTransform(Ra, A, FVector::OneVector), true);
+	AStaticMeshActor* Cb = Prop(*FDvorModels::Alias(TEXT("wreck_b"), GZaz), FTransform(Rb, B, FVector::OneVector), true);
 	if (Ca) { BlockNav(Ca, FVector(215, 125, 120)); ++Wrecks; }
 	if (Cb) { BlockNav(Cb, FVector(215, 115, 120)); ++Wrecks; }
 	const FLinearColor Amber(1.f, .55f, .08f);
@@ -340,6 +344,16 @@ void UDvorOutbreak::BuildCordon()
 	{
 		FVector P(X + 60.f, Y, 0);
 		if (!FloorAt(P)) continue;
+		float LampZ = 345.f;
+		if (FDvorModels::HasAlias(TEXT("flood")))
+		{
+			// stage 43: a real builders' floodlight on a tripod instead of the mast of cylinders; the light sits in its lamp head
+			const float K = FDvorModels::AliasScale(TEXT("flood"), 1.f);
+			if (AStaticMeshActor* F = Prop(*FDvorModels::Alias(TEXT("flood"), GCyl), FTransform(FRotator(0, 180.f + FDvorModels::AliasYaw(TEXT("flood"), 0.f), 0), P, FVector(K)), true))
+				LampZ = float(F->GetStaticMeshComponent()->Bounds.GetBox().Max.Z - P.Z) * .93f;
+		}
+		else
+		{
 		// a tripod mast of dark iron, the lamp head on top
 		Prop(GCyl, FTransform(FRotator::ZeroRotator, P + FVector(0, 0, 165), FVector(.045f, .045f, 3.3f)), false, Col, &Iron);
 		for (int32 Leg = 0; Leg < 3; ++Leg)
@@ -349,7 +363,8 @@ void UDvorOutbreak::BuildCordon()
 		}
 		Prop(GCube, FTransform(FRotator(-12, 180, 0), P + FVector(0, 0, 340), FVector(.14f, .46f, .30f)), false, Col, &Iron);
 		Prop(GCube, FTransform(FRotator(-12, 180, 0), P + FVector(-8, 0, 340), FVector(.02f, .40f, .24f)), false, Col, &GMilk, 9.f);
-		if (ASpotLight* L = GetWorld()->SpawnActor<ASpotLight>(P + FVector(-20, 0, 345), FRotator(-9, 180.f + (Y < -3900.f ? -7.f : 7.f), 0)))
+		}
+		if (ASpotLight* L = GetWorld()->SpawnActor<ASpotLight>(P + FVector(-20, 0, LampZ), FRotator(LampZ < 300.f ? -3.f : -9.f, 180.f + (Y < -3900.f ? -7.f : 7.f), 0)))
 		{
 			L->Tags.Add(GTag); Made.Add(L);
 			if (USpotLightComponent* C = L->SpotLightComponent)
@@ -405,6 +420,7 @@ void UDvorOutbreak::Build(UDvorPrologue* Story, UDvorHordeDirector* Horde)
 {
 	if (bBuilt) return;
 	bBuilt = true;
+	FDvorModels::SetFlag(TEXT("outbreak"), true);   // stage 43: the props of the table that belong to this set (concrete blocks, cones, the generator)
 	Owner = Story; Director = Horde;
 	UWorld* W = GetWorld();
 	if (!W) return;

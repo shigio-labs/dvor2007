@@ -1,0 +1,8763 @@
+{
+ "_": "written by tools/scripts/mdl_layout.py - edit that file, not this one",
+ "place": [
+  {
+   "id": "vaz2104",
+   "mesh": "/Game/Dvor2007/Models43/car_vaz2104/StaticMeshes/car_vaz2104.car_vaz2104",
+   "group": "cars",
+   "pos": [
+    2510,
+    -3481,
+    0.0
+   ],
+   "yaw": 0,
+   "ground": true,
+   "collide": true
+  },
+  {
+   "id": "picnic",
+   "mesh": "/Game/Dvor2007/Models43/ph_picnic_table/StaticMeshes/ph_picnic_table.ph_picnic_table",
+   "group": "yard",
+   "pos": [
+    -700,
+    -2800,
+    0.0
+   ],
+   "yaw": 0,
+   "ground": true,
+   "collide": true
+  },
+  {
+   "id": "powerbox",
+   "mesh": "/Game/Dvor2007/Models43/ph_power_box/StaticMeshes/ph_power_box.ph_power_box",
+   "group": "yard",
+   "pos": [
+    -2500,
+    -3662,
+    0.0
+   ],
+   "yaw": 180,
+   "ground": true,
+   "collide": true
+  },
+  {
+   "id": "bag_a",
+   "mesh": "/Game/Dvor2007/Models43/ms_bags/StaticMeshes/ms_bags_0.ms_bags_0",
+   "group": "yard",
+   "pos": [
+    1125,
+    -4335,
+    0.0
+   ],
+   "yaw": 20,
+   "ground": true,
+   "collide": false
+  },
+  {
+   "id": "bag_b",
+   "mesh": "/Game/Dvor2007/Models43/ms_bags/StaticMeshes/ms_bags_2.ms_bags_2",
+   "group": "yard",
+   "pos": [
+    1160,
+    -4285,
+    0.0
+   ],
+   "yaw": 140,
+   "ground": true,
+   "collide": false
+  },
+  {
+   "id": "tree_a",
+   "mesh": "/Game/Dvor2007/Models43/ms_tree_pruned/StaticMeshes/ms_tree_pruned.ms_tree_pruned",
+   "group": "yard",
+   "pos": [
+    -3300,
+    -4300,
+    0.0
+   ],
+   "yaw": 30,
+   "ground": true,
+   "collide": false
+  },
+  {
+   "id": "tree_b",
+   "mesh": "/Game/Dvor2007/Models43/ms_tree_pruned/StaticMeshes/ms_tree_pruned.ms_tree_pruned",
+   "group": "yard",
+   "pos": [
+    2620,
+    -4310,
+    0.0
+   ],
+   "yaw": 200,
+   "ground": true,
+   "collide": false
+  },
+  {
+   "id": "block_a",
+   "mesh": "/Game/Dvor2007/Models43/ms_barrier/StaticMeshes/ms_barrier.ms_barrier",
+   "group": "outbreak",
+   "pos": [
+    1705,
+    -4020,
+    0.0
+   ],
+   "yaw": 93,
+   "ground": true,
+   "collide": true,
+   "when": "outbreak"
+  },
+  {
+   "id": "block_b",
+   "mesh": "/Game/Dvor2007/Models43/ms_barrier/StaticMeshes/ms_barrier.ms_barrier",
+   "group": "outbreak",
+   "pos": [
+    1708,
+    -3790,
+    0.0
+   ],
+   "yaw": 86,
+   "ground": true,
+   "collide": true,
+   "when": "outbreak"
+  },
+  {
+   "id": "block_c",
+   "mesh": "/Game/Dvor2007/Models43/ph_barrier/StaticMeshes/ph_barrier.ph_barrier",
+   "group": "outbreak",
+   "pos": [
+    1560,
+    -3610,
+    0.0
+   ],
+   "yaw": 70,
+   "ground": true,
+   "collide": true,
+   "when": "outbreak"
+  },
+  {
+   "id": "megaphone",
+   "mesh": "/Game/Dvor2007/Models43/ph_megaphone/StaticMeshes/ph_megaphone.ph_megaphone",
+   "group": "outbreak",
+   "pos": [
+    1708,
+    -3760,
+    52
+   ],
+   "yaw": 200,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "cone_0",
+   "mesh": "/Game/Dvor2007/Models43/ms_cone/StaticMeshes/ms_cone.ms_cone",
+   "group": "outbreak",
+   "pos": [
+    1570,
+    -4105,
+    0.0
+   ],
+   "yaw": 0,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "cone_1",
+   "mesh": "/Game/Dvor2007/Models43/ms_cone/StaticMeshes/ms_cone.ms_cone",
+   "group": "outbreak",
+   "pos": [
+    1566,
+    -3905,
+    0.0
+   ],
+   "yaw": 37,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "cone_2",
+   "mesh": "/Game/Dvor2007/Models43/ms_cone/StaticMeshes/ms_cone.ms_cone",
+   "group": "outbreak",
+   "pos": [
+    1574,
+    -3705,
+    0.0
+   ],
+   "yaw": 74,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "cone_3",
+   "mesh": "/Game/Dvor2007/Models43/ms_cone/StaticMeshes/ms_cone.ms_cone",
+   "group": "outbreak",
+   "pos": [
+    640,
+    -4075,
+    0.0
+   ],
+   "yaw": 111,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "cone_4",
+   "mesh": "/Game/Dvor2007/Models43/ms_cone/StaticMeshes/ms_cone.ms_cone",
+   "group": "outbreak",
+   "pos": [
+    1290,
+    -3745,
+    0.0
+   ],
+   "yaw": 148,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "generator",
+   "mesh": "/Game/Dvor2007/Models43/ph_generator/StaticMeshes/ph_generator.ph_generator",
+   "group": "outbreak",
+   "pos": [
+    1800,
+    -4185,
+    0.0
+   ],
+   "yaw": 15,
+   "ground": true,
+   "collide": true,
+   "when": "outbreak"
+  },
+  {
+   "id": "chassis",
+   "mesh": "/Game/Dvor2007/Models43/ms_chassis_burned/StaticMeshes/ms_chassis_burned.ms_chassis_burned",
+   "group": "outbreak",
+   "pos": [
+    2620,
+    -3930,
+    0.0
+   ],
+   "yaw": 12,
+   "ground": true,
+   "collide": true,
+   "when": "outbreak"
+  },
+  {
+   "id": "box_a",
+   "mesh": "/Game/Dvor2007/Models43/ph_box/StaticMeshes/ph_box.ph_box",
+   "group": "outbreak",
+   "pos": [
+    1905,
+    -4125,
+    0.0
+   ],
+   "yaw": 25,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "box_b",
+   "mesh": "/Game/Dvor2007/Models43/ms_boxes/StaticMeshes/ms_boxes_3.ms_boxes_3",
+   "group": "outbreak",
+   "pos": [
+    1950,
+    -4150,
+    0.0
+   ],
+   "yaw": 70,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "box_c",
+   "mesh": "/Game/Dvor2007/Models43/ms_boxes/StaticMeshes/ms_boxes_4.ms_boxes_4",
+   "group": "outbreak",
+   "pos": [
+    1880,
+    -4170,
+    0.0
+   ],
+   "yaw": -15,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "bag_c",
+   "mesh": "/Game/Dvor2007/Models43/ms_bags/StaticMeshes/ms_bags_1.ms_bags_1",
+   "group": "outbreak",
+   "pos": [
+    905,
+    -4172,
+    0.0
+   ],
+   "yaw": 60,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "bag_d",
+   "mesh": "/Game/Dvor2007/Models43/ms_bags/StaticMeshes/ms_bags_3.ms_bags_3",
+   "group": "outbreak",
+   "pos": [
+    968,
+    -4180,
+    0.0
+   ],
+   "yaw": 215,
+   "ground": true,
+   "collide": false,
+   "when": "outbreak"
+  },
+  {
+   "id": "gond0_0_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2951.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_0_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2951.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2951.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2951.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2951.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2951.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_0_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2951.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2951.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2951.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_0_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2951.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2850.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_1_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2850.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2850.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2850.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2850.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2850.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_1_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2850.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2850.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2850.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_1_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2850.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2750.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_2_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2750.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2750.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2750.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2750.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2750.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_2_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2750.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2750.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2750.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_2_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2750.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2649.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_3_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2649.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2649.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2649.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2649.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2649.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_3_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2649.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2649.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2649.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_3_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2649.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2549.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_4_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2549.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2549.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2549.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2549.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2549.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_4_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2549.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2549.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2549.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_4_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2549.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5425.1,
+    -2448.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_5_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2448.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2448.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2448.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5428.0,
+    -2448.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5374.9,
+    -2448.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond0_5_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2448.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2448.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2448.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond0_5_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5372.0,
+    -2448.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2951.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_0_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2951.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2951.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2951.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2951.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2951.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_0_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2951.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2951.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2951.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_0_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2951.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2850.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_1_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2850.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2850.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2850.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2850.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2850.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_1_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2850.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2850.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2850.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_1_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2850.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2750.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_2_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2750.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2750.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2750.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2750.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2750.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_2_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2750.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2750.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2750.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_2_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2750.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2649.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_3_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2649.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2649.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2649.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2649.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2649.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_3_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2649.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2649.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2649.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_3_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2649.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2549.2,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_4_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2549.2,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2549.2,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2549.2,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2549.2,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2549.2,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_4_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2549.2,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2549.2,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2549.2,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_4_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2549.2,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_a",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5675.1,
+    -2448.8,
+    14.0
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_5_a_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2448.8,
+    44.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_a_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2448.8,
+    82.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_a_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2448.8,
+    120.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_a_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5678.0,
+    -2448.8,
+    158.5
+   ],
+   "yaw": 0.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_b",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5624.9,
+    -2448.8,
+    14.0
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.0,
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "id": "gond1_5_b_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2448.8,
+    44.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_b_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2448.8,
+    82.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_b_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2448.8,
+    120.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "gond1_5_b_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5622.0,
+    -2448.8,
+    158.5
+   ],
+   "yaw": 180.0,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "bread_base",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_base.shop_gondola_base",
+   "group": "shop",
+   "pos": [
+    -5138.9,
+    -3210,
+    14.0
+   ],
+   "yaw": 0,
+   "ground": false,
+   "collide": true,
+   "scale3": [
+    1.45,
+    1.29,
+    1.12
+   ]
+  },
+  {
+   "id": "bread_b0",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5143.1,
+    -3210,
+    44.5
+   ],
+   "yaw": 0,
+   "ground": false,
+   "collide": false,
+   "scale3": [
+    1.45,
+    1.29,
+    1.0
+   ]
+  },
+  {
+   "id": "bread_b1",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5143.1,
+    -3210,
+    82.5
+   ],
+   "yaw": 0,
+   "ground": false,
+   "collide": false,
+   "scale3": [
+    1.45,
+    1.29,
+    1.0
+   ]
+  },
+  {
+   "id": "bread_b2",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5143.1,
+    -3210,
+    120.5
+   ],
+   "yaw": 0,
+   "ground": false,
+   "collide": false,
+   "scale3": [
+    1.45,
+    1.29,
+    1.0
+   ]
+  },
+  {
+   "id": "bread_b3",
+   "mesh": "/Game/Dvor2007/Models43/shop_gondola/StaticMeshes/shop_gondola_board.shop_gondola_board",
+   "group": "shop",
+   "pos": [
+    -5143.1,
+    -3210,
+    158.5
+   ],
+   "yaw": 0,
+   "ground": false,
+   "collide": false,
+   "scale3": [
+    1.45,
+    1.29,
+    1.0
+   ]
+  },
+  {
+   "id": "g0_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2728.1,
+    58.0
+   ],
+   "yaw": 345.38628583037564,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g1_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2728.2,
+    60.6
+   ],
+   "yaw": 34.66238948068113,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g2_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2728.3,
+    63.2
+   ],
+   "yaw": 185.06827380999906,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g3_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2728.3,
+    65.8
+   ],
+   "yaw": 340.9566071399614,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g4_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.8,
+    -2728.8,
+    58.0
+   ],
+   "yaw": 38.6295680350005,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g5_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.2,
+    -2728.7,
+    60.6
+   ],
+   "yaw": 57.82161760684045,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g6_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.3,
+    -2728.8,
+    63.2
+   ],
+   "yaw": 139.2666504904485,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g7_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2682.9,
+    58.0
+   ],
+   "yaw": 17.611106995764594,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g8_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2682.4,
+    67.1
+   ],
+   "yaw": 302.0753525172278,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g9_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.2,
+    -2683.2,
+    58.0
+   ],
+   "yaw": 224.46793852071949,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g10_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2634.2,
+    58.0
+   ],
+   "yaw": 5.16395035124272,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g11_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5434.6,
+    -2634.1,
+    58.0
+   ],
+   "yaw": -1.101793505231071,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g12_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2591.2,
+    58.0
+   ],
+   "yaw": 212.90700120125513,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g13_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2591.1,
+    68.1
+   ],
+   "yaw": 217.61293102298976,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g14_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5431.9,
+    -2590.4,
+    58.0
+   ],
+   "yaw": 262.2872595778285,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g15_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5431.9,
+    -2590.8,
+    68.1
+   ],
+   "yaw": 170.30262073844506,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g16_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2545.6,
+    58.0
+   ],
+   "yaw": 314.4648715803719,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g17_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2545.7,
+    66.1
+   ],
+   "yaw": 110.70831953897085,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g18_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5430.1,
+    -2546.2,
+    58.0
+   ],
+   "yaw": 0.9070080375088452,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g19_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2496.8,
+    58.0
+   ],
+   "yaw": 4.912205489491855,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g20_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5435.4,
+    -2496.3,
+    58.0
+   ],
+   "yaw": -4.338251807747815,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g21_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2961.0,
+    96.0
+   ],
+   "yaw": 138.8141711903571,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g22_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2961.8,
+    98.5
+   ],
+   "yaw": 74.19376600597117,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g23_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.5,
+    -2961.5,
+    101.0
+   ],
+   "yaw": 246.61695224549064,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g24_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2961.6,
+    103.5
+   ],
+   "yaw": 211.07657363364825,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g25_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.8,
+    -2961.8,
+    96.0
+   ],
+   "yaw": 193.52985668196507,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g26_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.4,
+    -2961.7,
+    98.5
+   ],
+   "yaw": 265.55638691335395,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g27_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5433.2,
+    -2961.7,
+    101.0
+   ],
+   "yaw": 107.96944111508635,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g28_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2949.5,
+    96.0
+   ],
+   "yaw": 352.8453828257314,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g29_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2949.9,
+    98.5
+   ],
+   "yaw": 21.849240995901567,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g30_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.0,
+    -2950.2,
+    101.0
+   ],
+   "yaw": 8.547726843450025,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g31_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2949.5,
+    103.5
+   ],
+   "yaw": 319.6713752246151,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g32_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.6,
+    -2950.0,
+    96.0
+   ],
+   "yaw": 46.77966297860372,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g33_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.4,
+    -2950.1,
+    98.5
+   ],
+   "yaw": 2.2016405986627863,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g34_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.5,
+    -2950.2,
+    101.0
+   ],
+   "yaw": 224.08040038927078,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g35_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5433.1,
+    -2949.9,
+    103.5
+   ],
+   "yaw": 5.305404568185814,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g36_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2916.7,
+    96.0
+   ],
+   "yaw": 194.73364924812805,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g37_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2917.0,
+    106.1
+   ],
+   "yaw": 85.1395074709195,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g38_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5432.0,
+    -2916.6,
+    96.0
+   ],
+   "yaw": 98.38136897531058,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g39_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5431.5,
+    -2917.2,
+    106.1
+   ],
+   "yaw": 253.20177377964933,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g40_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2906.1,
+    96.0
+   ],
+   "yaw": 262.659357746689,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g41_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5421.0,
+    -2905.7,
+    106.1
+   ],
+   "yaw": 102.98462096614371,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g42_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5431.9,
+    -2905.9,
+    96.0
+   ],
+   "yaw": 159.86028843289262,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g43_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2871.0,
+    96.0
+   ],
+   "yaw": 4.028436197381147,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g44_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5428.9,
+    -2870.7,
+    96.0
+   ],
+   "yaw": 2.50612678433232,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g45_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2860.8,
+    96.0
+   ],
+   "yaw": -8.553249704582656,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g46_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5428.2,
+    -2860.8,
+    96.0
+   ],
+   "yaw": -7.412267593449791,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g47_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2729.1,
+    96.0
+   ],
+   "yaw": 285.7237522513612,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g48_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2729.2,
+    106.1
+   ],
+   "yaw": 61.15380626149155,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g49_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5431.8,
+    -2729.2,
+    96.0
+   ],
+   "yaw": 165.03269820972866,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g50_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_a.ph_wine_a",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2637.4,
+    96.0
+   ],
+   "yaw": -3.009528722115798,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g51_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2591.1,
+    96.0
+   ],
+   "yaw": -3.426562942188821,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g52_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2544.7,
+    96.0
+   ],
+   "yaw": 108.49310426520408,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g53_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.1,
+    -2544.1,
+    98.6
+   ],
+   "yaw": 105.7119070721751,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g54_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2544.0,
+    101.2
+   ],
+   "yaw": 109.05561952986602,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g55_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2544.7,
+    103.8
+   ],
+   "yaw": 50.441159190867005,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g56_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.0,
+    -2544.4,
+    96.0
+   ],
+   "yaw": 328.94263350288475,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g57_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.1,
+    -2544.6,
+    98.6
+   ],
+   "yaw": 317.3995205622569,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g58_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.3,
+    -2544.4,
+    101.2
+   ],
+   "yaw": 48.140164295055186,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g59_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.3,
+    -2544.6,
+    103.8
+   ],
+   "yaw": 272.65736635755496,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g60_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2963.3,
+    134.0
+   ],
+   "yaw": 18.461972887643245,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g61_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2963.2,
+    143.1
+   ],
+   "yaw": 202.27249897631606,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g62_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.5,
+    -2963.1,
+    134.0
+   ],
+   "yaw": 173.34694634818658,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g63_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.4,
+    -2963.7,
+    143.1
+   ],
+   "yaw": 260.25970871754464,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g64_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.1,
+    -2953.9,
+    134.0
+   ],
+   "yaw": 243.0050778075526,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g65_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.1,
+    -2953.9,
+    143.1
+   ],
+   "yaw": 67.03670031677956,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g66_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.4,
+    -2953.7,
+    134.0
+   ],
+   "yaw": 15.447539328690066,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g67_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5430.4,
+    -2953.2,
+    143.1
+   ],
+   "yaw": 66.66500693627896,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g68_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2869.2,
+    134.0
+   ],
+   "yaw": -0.6328865210519563,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g69_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5434.2,
+    -2869.2,
+    134.0
+   ],
+   "yaw": 7.097053318316888,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g70_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2728.0,
+    134.0
+   ],
+   "yaw": 14.16099847698641,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g71_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2728.4,
+    144.1
+   ],
+   "yaw": 26.00086377324304,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g72_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5432.0,
+    -2728.4,
+    134.0
+   ],
+   "yaw": 67.06274036211738,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g73_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5432.1,
+    -2728.0,
+    144.1
+   ],
+   "yaw": 176.857268571138,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g74_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2683.8,
+    134.0
+   ],
+   "yaw": 212.6329692136634,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g75_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2683.8,
+    142.1
+   ],
+   "yaw": 299.8103523843648,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g76_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5429.6,
+    -2683.7,
+    134.0
+   ],
+   "yaw": 294.88184225297226,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g77_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2634.7,
+    134.0
+   ],
+   "yaw": -1.0124158755388875,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g78_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5435.4,
+    -2634.8,
+    134.0
+   ],
+   "yaw": 5.805232543689256,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g79_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2589.6,
+    134.0
+   ],
+   "yaw": 3.972169809415891,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g80_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2590.3,
+    136.5
+   ],
+   "yaw": 30.976035643838813,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g81_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.6,
+    -2589.9,
+    139.0
+   ],
+   "yaw": 25.941758722338918,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g82_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2590.0,
+    141.5
+   ],
+   "yaw": 244.77518963132093,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g83_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.4,
+    -2590.3,
+    134.0
+   ],
+   "yaw": 199.92022970904767,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g84_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.8,
+    -2589.9,
+    136.5
+   ],
+   "yaw": 8.052818541331067,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g85_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.5,
+    -2589.8,
+    139.0
+   ],
+   "yaw": 134.72238407926474,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g86_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.5,
+    -2589.9,
+    141.5
+   ],
+   "yaw": 157.81257048519825,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g87_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5420.9,
+    -2453.2,
+    134.0
+   ],
+   "yaw": 153.7958244795161,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g88_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2452.3,
+    144.1
+   ],
+   "yaw": 107.44656539881855,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g89_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5431.8,
+    -2453.2,
+    134.0
+   ],
+   "yaw": 338.16735678829326,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g90_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2963.2,
+    172.0
+   ],
+   "yaw": 15.829552156131598,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g91_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2962.7,
+    182.1
+   ],
+   "yaw": 149.8980572746601,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g92_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5431.6,
+    -2963.0,
+    172.0
+   ],
+   "yaw": 39.46387900766879,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g93_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2951.4,
+    172.0
+   ],
+   "yaw": 322.5153997493425,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g94_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5421.1,
+    -2951.9,
+    182.1
+   ],
+   "yaw": 62.46760517257941,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g95_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5432.0,
+    -2951.7,
+    172.0
+   ],
+   "yaw": 36.72884515595439,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g96_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2915.9,
+    172.0
+   ],
+   "yaw": 183.07476776844942,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g97_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2916.1,
+    174.6
+   ],
+   "yaw": 324.8497245716491,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g98_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2916.1,
+    177.2
+   ],
+   "yaw": 237.98293714887635,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g99_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2916.1,
+    179.8
+   ],
+   "yaw": 309.11048571357657,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g100_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.3,
+    -2916.1,
+    172.0
+   ],
+   "yaw": 60.8273165279505,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g101_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.1,
+    -2916.6,
+    174.6
+   ],
+   "yaw": 224.59066178095534,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g102_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.9,
+    -2916.4,
+    177.2
+   ],
+   "yaw": 184.56952242885768,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g103_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.2,
+    -2916.3,
+    179.8
+   ],
+   "yaw": 97.33418111675483,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g104_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2904.7,
+    172.0
+   ],
+   "yaw": 109.17339459883223,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g105_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2905.3,
+    174.6
+   ],
+   "yaw": 355.085529242263,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g106_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2905.2,
+    177.2
+   ],
+   "yaw": 256.05086321850075,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g107_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5421.4,
+    -2904.3,
+    179.8
+   ],
+   "yaw": 162.88220096849366,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g108_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5433.0,
+    -2904.6,
+    172.0
+   ],
+   "yaw": 10.364132562770392,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g109_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.3,
+    -2905.0,
+    174.6
+   ],
+   "yaw": 61.991878795671994,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g110_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5432.8,
+    -2904.8,
+    177.2
+   ],
+   "yaw": 16.58081245546721,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g111_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2871.1,
+    172.0
+   ],
+   "yaw": 214.9747774655038,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g112_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.0,
+    -2871.2,
+    181.1
+   ],
+   "yaw": 271.30700287766496,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g113_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.1,
+    -2871.4,
+    172.0
+   ],
+   "yaw": 129.4068963482438,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g114_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5431.4,
+    -2870.9,
+    181.1
+   ],
+   "yaw": 212.87220436524882,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g115_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2861.8,
+    172.0
+   ],
+   "yaw": 174.88034002199706,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g116_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2861.7,
+    181.1
+   ],
+   "yaw": 142.11975525405617,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g117_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5430.8,
+    -2861.3,
+    172.0
+   ],
+   "yaw": 357.7017829745906,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g118_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2725.9,
+    172.0
+   ],
+   "yaw": 1.4474612053416465,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g119_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5434.0,
+    -2725.9,
+    172.0
+   ],
+   "yaw": 7.132679027796183,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g120_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2683.2,
+    172.0
+   ],
+   "yaw": 120.27204104923085,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g121_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5421.2,
+    -2683.1,
+    182.1
+   ],
+   "yaw": 71.5482297104106,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g122_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5431.2,
+    -2683.0,
+    172.0
+   ],
+   "yaw": 85.9519573666953,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g123_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5421.3,
+    -2637.3,
+    172.0
+   ],
+   "yaw": 315.7416723185635,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g124_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5420.8,
+    -2638.1,
+    180.1
+   ],
+   "yaw": 14.627915106227896,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g125_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5429.4,
+    -2638.0,
+    172.0
+   ],
+   "yaw": 3.649873290168344,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g126_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5420.7,
+    -2497.0,
+    172.0
+   ],
+   "yaw": 6.371693872265931,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g127_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5434.9,
+    -2496.5,
+    172.0
+   ],
+   "yaw": -4.716743587295582,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g128_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.5,
+    -2452.2,
+    172.0
+   ],
+   "yaw": 205.0952529433616,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g129_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5420.6,
+    -2452.8,
+    174.5
+   ],
+   "yaw": 189.14793468635236,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g130_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2452.6,
+    177.0
+   ],
+   "yaw": 10.075456523034791,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g131_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5421.5,
+    -2452.7,
+    179.5
+   ],
+   "yaw": 258.62187866020645,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g132_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.6,
+    -2452.1,
+    172.0
+   ],
+   "yaw": 242.84364128133166,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g133_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.3,
+    -2452.5,
+    174.5
+   ],
+   "yaw": 134.9710239743249,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g134_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5432.2,
+    -2452.5,
+    177.0
+   ],
+   "yaw": 112.29569678621942,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g135_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2958.8,
+    58.0
+   ],
+   "yaw": 317.00831496467777,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g136_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5378.7,
+    -2958.6,
+    68.1
+   ],
+   "yaw": 320.76809329453084,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g137_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5368.8,
+    -2959.0,
+    58.0
+   ],
+   "yaw": 154.7221955960358,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g138_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5367.9,
+    -2958.4,
+    68.1
+   ],
+   "yaw": 266.50834545866894,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g139_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2912.7,
+    58.0
+   ],
+   "yaw": 173.9560849552337,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g140_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5371.7,
+    -2913.6,
+    58.0
+   ],
+   "yaw": 176.8727371937194,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g141_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2866.8,
+    58.0
+   ],
+   "yaw": 19.50203092593144,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g142_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2866.6,
+    68.1
+   ],
+   "yaw": 16.47433272592682,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g143_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5367.8,
+    -2866.6,
+    58.0
+   ],
+   "yaw": 201.4124279519234,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g144_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5368.1,
+    -2866.8,
+    68.1
+   ],
+   "yaw": 49.92992646305927,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g145_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_a.ph_wine_a",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2775.4,
+    58.0
+   ],
+   "yaw": 180.9064639182583,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g146_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5378.7,
+    -2729.0,
+    58.0
+   ],
+   "yaw": 181.94732027443578,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g147_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2682.0,
+    58.0
+   ],
+   "yaw": 47.000371024391484,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g148_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2681.9,
+    60.6
+   ],
+   "yaw": 159.18385730949043,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g149_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2682.4,
+    63.2
+   ],
+   "yaw": 203.62009359494667,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g150_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2681.8,
+    65.8
+   ],
+   "yaw": 0.629525250425198,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g151_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5366.8,
+    -2681.7,
+    58.0
+   ],
+   "yaw": 185.66421934595678,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g152_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.4,
+    -2682.2,
+    60.6
+   ],
+   "yaw": 164.079468101852,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g153_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5366.7,
+    -2682.2,
+    63.2
+   ],
+   "yaw": 223.14971952336367,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g154_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5379.4,
+    -2636.7,
+    58.0
+   ],
+   "yaw": 347.91013085889915,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g155_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2637.1,
+    67.1
+   ],
+   "yaw": 329.742934341163,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g156_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5368.9,
+    -2636.8,
+    58.0
+   ],
+   "yaw": 185.63943568251943,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g157_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5379.2,
+    -2588.5,
+    58.0
+   ],
+   "yaw": 171.02223870644607,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g158_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5365.4,
+    -2588.3,
+    58.0
+   ],
+   "yaw": 183.44001306991757,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g159_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2453.0,
+    58.0
+   ],
+   "yaw": 148.58943326617654,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g160_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2453.0,
+    68.1
+   ],
+   "yaw": 10.928837984878577,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g161_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5368.5,
+    -2452.6,
+    58.0
+   ],
+   "yaw": 350.07470670362704,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g162_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5368.7,
+    -2453.0,
+    68.1
+   ],
+   "yaw": 120.91583322979629,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g163_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2959.5,
+    96.0
+   ],
+   "yaw": 120.18187611810974,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g164_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2959.5,
+    104.1
+   ],
+   "yaw": 294.2696635054711,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g165_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5370.6,
+    -2959.4,
+    96.0
+   ],
+   "yaw": 162.37430941167813,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g166_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5379.5,
+    -2910.9,
+    96.0
+   ],
+   "yaw": 174.52088252281442,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g167_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5365.2,
+    -2910.5,
+    96.0
+   ],
+   "yaw": 181.66132836553794,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g168_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2866.7,
+    96.0
+   ],
+   "yaw": 83.65054628080372,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g169_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2866.8,
+    98.5
+   ],
+   "yaw": 274.5793776702088,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g170_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.5,
+    -2866.9,
+    101.0
+   ],
+   "yaw": 264.22849171876476,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g171_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5378.7,
+    -2866.1,
+    103.5
+   ],
+   "yaw": 132.93767065865168,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g172_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.0,
+    -2866.7,
+    96.0
+   ],
+   "yaw": 44.03230559733761,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g173_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.8,
+    -2866.6,
+    98.5
+   ],
+   "yaw": 279.20401192736153,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g174_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.6,
+    -2866.1,
+    101.0
+   ],
+   "yaw": 234.22238445117668,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g175_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5366.8,
+    -2866.6,
+    103.5
+   ],
+   "yaw": 349.7951716514414,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g176_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5379.6,
+    -2820.3,
+    96.0
+   ],
+   "yaw": 3.8705974777486896,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g177_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5379.4,
+    -2820.1,
+    106.1
+   ],
+   "yaw": 76.03976688494686,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g178_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5368.5,
+    -2820.2,
+    96.0
+   ],
+   "yaw": 180.657701375406,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g179_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5378.7,
+    -2775.0,
+    96.0
+   ],
+   "yaw": 177.8410393663707,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g180_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5371.6,
+    -2774.1,
+    96.0
+   ],
+   "yaw": 187.52028895540354,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g181_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5378.4,
+    -2727.9,
+    96.0
+   ],
+   "yaw": 130.4842422375731,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g182_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5378.7,
+    -2728.6,
+    106.1
+   ],
+   "yaw": 10.998399997066377,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g183_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5368.9,
+    -2728.6,
+    96.0
+   ],
+   "yaw": 157.91616419828966,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g184_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_a.ph_wine_a",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2637.8,
+    96.0
+   ],
+   "yaw": 171.60796069491175,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g185_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2559.6,
+    96.0
+   ],
+   "yaw": 185.66276857301017,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g186_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2550.5,
+    96.0
+   ],
+   "yaw": 174.10528353918212,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g187_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2540.3,
+    96.0
+   ],
+   "yaw": 182.30486077054476,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g188_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2498.1,
+    96.0
+   ],
+   "yaw": 114.17323944273437,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g189_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.5,
+    -2498.3,
+    98.6
+   ],
+   "yaw": 26.236353932524864,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g190_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.6,
+    -2498.7,
+    101.2
+   ],
+   "yaw": 124.9446623164914,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g191_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.4,
+    -2497.9,
+    103.8
+   ],
+   "yaw": 246.65622578006204,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g192_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5366.9,
+    -2498.9,
+    96.0
+   ],
+   "yaw": 34.8019600755173,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g193_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.1,
+    -2498.3,
+    98.6
+   ],
+   "yaw": 29.855402338615285,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g194_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.8,
+    -2498.0,
+    101.2
+   ],
+   "yaw": 100.5470697331066,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g195_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2453.1,
+    96.0
+   ],
+   "yaw": 301.63769874319576,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g196_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2453.3,
+    105.1
+   ],
+   "yaw": 204.97040354174607,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g197_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5369.6,
+    -2453.1,
+    96.0
+   ],
+   "yaw": 98.27459204709447,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g198_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2956.8,
+    134.0
+   ],
+   "yaw": 181.40191499722215,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g199_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5365.7,
+    -2956.7,
+    134.0
+   ],
+   "yaw": 172.50345480075487,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g200_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2912.0,
+    134.0
+   ],
+   "yaw": 297.0898366004522,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g201_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5379.6,
+    -2912.2,
+    144.1
+   ],
+   "yaw": 57.884090388468266,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g202_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5368.1,
+    -2912.4,
+    134.0
+   ],
+   "yaw": 196.89556536792512,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g203_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2866.9,
+    134.0
+   ],
+   "yaw": 196.9639454504963,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g204_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2867.2,
+    142.1
+   ],
+   "yaw": 58.57949216742884,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g205_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5370.1,
+    -2867.7,
+    134.0
+   ],
+   "yaw": 301.07189032435605,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g206_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5370.3,
+    -2866.8,
+    142.1
+   ],
+   "yaw": 81.96076619295897,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g207_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2818.4,
+    134.0
+   ],
+   "yaw": 176.36444446253694,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g208_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5365.5,
+    -2818.9,
+    134.0
+   ],
+   "yaw": 171.8116285500894,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g209_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2774.4,
+    134.0
+   ],
+   "yaw": 211.01056026796974,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g210_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.6,
+    -2774.4,
+    136.5
+   ],
+   "yaw": 132.22943642943136,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g211_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.2,
+    -2774.0,
+    139.0
+   ],
+   "yaw": 67.85124548542169,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g212_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2774.4,
+    141.5
+   ],
+   "yaw": 204.25471657600266,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g213_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.5,
+    -2774.2,
+    134.0
+   ],
+   "yaw": 348.7112436444548,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g214_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.9,
+    -2774.7,
+    136.5
+   ],
+   "yaw": 46.75514376136552,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g215_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.2,
+    -2774.1,
+    139.0
+   ],
+   "yaw": 120.7632382024499,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g216_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5366.9,
+    -2774.9,
+    141.5
+   ],
+   "yaw": 31.963450005315217,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g217_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2729.2,
+    134.0
+   ],
+   "yaw": 252.37392664629604,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g218_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2728.8,
+    144.1
+   ],
+   "yaw": 174.28661697468704,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g219_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5368.9,
+    -2728.7,
+    134.0
+   ],
+   "yaw": 26.346899952779033,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g220_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5368.5,
+    -2728.4,
+    144.1
+   ],
+   "yaw": 243.1966483098789,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g221_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2683.3,
+    134.0
+   ],
+   "yaw": 172.46607711376367,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g222_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5371.5,
+    -2682.7,
+    134.0
+   ],
+   "yaw": 176.7904741036588,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g223_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2544.8,
+    134.0
+   ],
+   "yaw": 90.21328212521031,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g224_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2544.4,
+    144.1
+   ],
+   "yaw": 219.16893813804262,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g225_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5368.7,
+    -2544.5,
+    134.0
+   ],
+   "yaw": 97.07564834354376,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g226_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2958.2,
+    172.0
+   ],
+   "yaw": 202.23604833551107,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g227_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2957.6,
+    174.6
+   ],
+   "yaw": 318.4193159323446,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g228_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2957.5,
+    177.2
+   ],
+   "yaw": 184.55987419939757,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g229_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5379.5,
+    -2957.6,
+    179.8
+   ],
+   "yaw": 18.00635606185829,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g230_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.5,
+    -2957.5,
+    172.0
+   ],
+   "yaw": 176.81091463980582,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g231_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.7,
+    -2958.3,
+    174.6
+   ],
+   "yaw": 264.9114376391546,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g232_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.4,
+    -2958.1,
+    177.2
+   ],
+   "yaw": 134.5189851352788,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g233_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5367.9,
+    -2958.0,
+    179.8
+   ],
+   "yaw": 252.52114391681067,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g234_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2912.9,
+    172.0
+   ],
+   "yaw": 215.67337287202048,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g235_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5378.9,
+    -2912.8,
+    181.1
+   ],
+   "yaw": 186.88418580728404,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g236_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5369.0,
+    -2912.8,
+    172.0
+   ],
+   "yaw": 27.72424112289646,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g237_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5379.6,
+    -2864.8,
+    172.0
+   ],
+   "yaw": 188.5702329094504,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g238_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5365.0,
+    -2864.6,
+    172.0
+   ],
+   "yaw": 180.71944697171642,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g239_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2820.3,
+    172.0
+   ],
+   "yaw": 268.3024624323831,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g240_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2820.0,
+    182.1
+   ],
+   "yaw": 320.650058431897,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g241_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5367.8,
+    -2820.4,
+    172.0
+   ],
+   "yaw": 164.97796318499104,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g242_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5379.5,
+    -2775.6,
+    172.0
+   ],
+   "yaw": 277.32495417782593,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g243_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2775.7,
+    180.1
+   ],
+   "yaw": 110.42878714505407,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g244_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5369.5,
+    -2776.0,
+    172.0
+   ],
+   "yaw": 276.4432965541226,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g245_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5378.4,
+    -2726.8,
+    172.0
+   ],
+   "yaw": 187.7153138763824,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g246_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5364.6,
+    -2726.5,
+    172.0
+   ],
+   "yaw": 178.03068486486916,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g247_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.0,
+    -2590.2,
+    172.0
+   ],
+   "yaw": 325.0456422412717,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g248_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5379.4,
+    -2590.6,
+    174.5
+   ],
+   "yaw": 109.6782498254063,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g249_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5378.6,
+    -2590.1,
+    177.0
+   ],
+   "yaw": 96.32209360102175,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g250_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5378.8,
+    -2590.3,
+    179.5
+   ],
+   "yaw": 258.6370520621453,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g251_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.7,
+    -2590.3,
+    172.0
+   ],
+   "yaw": 336.658464895422,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g252_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.1,
+    -2590.7,
+    174.5
+   ],
+   "yaw": 113.15799882980944,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g253_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5367.4,
+    -2590.1,
+    177.0
+   ],
+   "yaw": 11.529962674377522,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g254_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5366.8,
+    -2590.8,
+    179.5
+   ],
+   "yaw": 163.44544614001398,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g255_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2545.2,
+    172.0
+   ],
+   "yaw": 85.69440786828564,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g256_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5379.1,
+    -2545.1,
+    182.1
+   ],
+   "yaw": 224.0550424993629,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g257_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5367.8,
+    -2544.5,
+    172.0
+   ],
+   "yaw": 335.03067136685894,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g258_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5379.2,
+    -2498.8,
+    172.0
+   ],
+   "yaw": 269.6608504710139,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g259_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5378.5,
+    -2498.5,
+    182.1
+   ],
+   "yaw": 182.00429688530244,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g260_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5367.9,
+    -2498.3,
+    172.0
+   ],
+   "yaw": 328.25660495737026,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g261_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5368.1,
+    -2498.7,
+    182.1
+   ],
+   "yaw": 352.38677614577364,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g262_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_a.ph_wine_a",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2866.9,
+    58.0
+   ],
+   "yaw": 8.06061919098757,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g263_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_wine/StaticMeshes/ph_wine_c.ph_wine_c",
+   "group": "shop",
+   "pos": [
+    -5671.1,
+    -2821.2,
+    58.0
+   ],
+   "yaw": -0.7244941534742786,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g264_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5670.7,
+    -2774.5,
+    58.0
+   ],
+   "yaw": 99.54978476068196,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g265_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.6,
+    -2774.0,
+    60.6
+   ],
+   "yaw": 130.2483721189139,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g266_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5670.7,
+    -2774.7,
+    63.2
+   ],
+   "yaw": 276.6121823215513,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g267_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.3,
+    -2774.3,
+    65.8
+   ],
+   "yaw": 91.92356885872888,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g268_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.4,
+    -2774.2,
+    58.0
+   ],
+   "yaw": 270.7863708638105,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g269_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.3,
+    -2774.3,
+    60.6
+   ],
+   "yaw": 279.3329001980324,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g270_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5683.2,
+    -2774.0,
+    63.2
+   ],
+   "yaw": 62.73636660205939,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g271_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5670.6,
+    -2729.6,
+    58.0
+   ],
+   "yaw": 357.14154252338636,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g272_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2729.8,
+    67.1
+   ],
+   "yaw": 348.128177699899,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g273_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5681.1,
+    -2729.5,
+    58.0
+   ],
+   "yaw": 60.750776811541556,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g274_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5671.0,
+    -2680.7,
+    58.0
+   ],
+   "yaw": -1.9795836655130499,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g275_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5684.2,
+    -2680.7,
+    58.0
+   ],
+   "yaw": 0.399475156563474,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g276_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2637.1,
+    58.0
+   ],
+   "yaw": 22.844301985872843,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g277_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2637.0,
+    68.1
+   ],
+   "yaw": 289.98670364838745,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g278_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5681.7,
+    -2637.1,
+    58.0
+   ],
+   "yaw": 355.68645695125446,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g279_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2592.2,
+    58.0
+   ],
+   "yaw": 113.3522575293384,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g280_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2591.7,
+    66.1
+   ],
+   "yaw": 350.7984852736974,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g281_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5679.7,
+    -2592.1,
+    58.0
+   ],
+   "yaw": 224.63328156668373,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g282_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2542.5,
+    58.0
+   ],
+   "yaw": 6.868839991687928,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g283_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5685.1,
+    -2543.1,
+    58.0
+   ],
+   "yaw": 6.46429118160977,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g284_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5671.4,
+    -2957.6,
+    96.0
+   ],
+   "yaw": 201.75268591712936,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g285_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5671.0,
+    -2957.8,
+    98.5
+   ],
+   "yaw": 164.65376039842937,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g286_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.9,
+    -2958.3,
+    101.0
+   ],
+   "yaw": 248.31835178504576,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g287_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2958.2,
+    103.5
+   ],
+   "yaw": 149.78758275112594,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g288_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.5,
+    -2957.5,
+    96.0
+   ],
+   "yaw": 349.7626188997443,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g289_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5683.3,
+    -2957.5,
+    98.5
+   ],
+   "yaw": 81.22918882725173,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g290_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.5,
+    -2958.1,
+    101.0
+   ],
+   "yaw": 178.74576782911845,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g291_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.3,
+    -2958.3,
+    103.5
+   ],
+   "yaw": 195.30052770979668,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g292_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5671.4,
+    -2912.7,
+    96.0
+   ],
+   "yaw": 49.95507384590124,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g293_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2911.8,
+    106.1
+   ],
+   "yaw": 352.230213546733,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g294_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5681.5,
+    -2911.9,
+    96.0
+   ],
+   "yaw": 191.56189187423098,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g295_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2866.5,
+    96.0
+   ],
+   "yaw": -8.118216469069496,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g296_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5678.1,
+    -2866.9,
+    96.0
+   ],
+   "yaw": 4.5584383226604075,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g297_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5671.4,
+    -2821.2,
+    96.0
+   ],
+   "yaw": 35.37959279571879,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g298_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5670.7,
+    -2821.1,
+    106.1
+   ],
+   "yaw": 80.63733229254801,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g299_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5681.8,
+    -2820.8,
+    96.0
+   ],
+   "yaw": 225.67496547699568,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g300_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.1,
+    -2728.6,
+    96.0
+   ],
+   "yaw": 5.5676772401114905,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g301_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.3,
+    -2728.5,
+    98.6
+   ],
+   "yaw": 250.84887924674393,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g302_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.3,
+    -2728.5,
+    101.2
+   ],
+   "yaw": 189.82264413790529,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g303_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.1,
+    -2728.5,
+    103.8
+   ],
+   "yaw": 95.65600991784855,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g304_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.4,
+    -2727.9,
+    96.0
+   ],
+   "yaw": 352.02184060963225,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g305_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.6,
+    -2728.4,
+    98.6
+   ],
+   "yaw": 6.607967024581849,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g306_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.2,
+    -2728.7,
+    101.2
+   ],
+   "yaw": 269.6941434543903,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g307_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5671.1,
+    -2683.3,
+    96.0
+   ],
+   "yaw": 217.9686143034433,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g308_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2683.6,
+    105.1
+   ],
+   "yaw": 249.73582443685729,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g309_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5681.1,
+    -2682.9,
+    96.0
+   ],
+   "yaw": 357.866749246365,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g310_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5670.6,
+    -2634.4,
+    96.0
+   ],
+   "yaw": 2.0165251626847525,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g311_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5684.7,
+    -2634.5,
+    96.0
+   ],
+   "yaw": -4.207720023238305,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g312_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2590.9,
+    96.0
+   ],
+   "yaw": 122.82595469758525,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g313_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2591.1,
+    106.1
+   ],
+   "yaw": 108.31703084584097,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g314_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5682.1,
+    -2590.6,
+    96.0
+   ],
+   "yaw": 10.527137883994762,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g315_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5682.1,
+    -2590.7,
+    106.1
+   ],
+   "yaw": 131.32535971855202,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g316_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5670.6,
+    -2959.0,
+    134.0
+   ],
+   "yaw": 303.976529768738,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g317_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2959.0,
+    142.1
+   ],
+   "yaw": 35.09342539454472,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g318_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5679.8,
+    -2959.4,
+    134.0
+   ],
+   "yaw": 108.04721187640838,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g319_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5679.9,
+    -2959.0,
+    142.1
+   ],
+   "yaw": 48.16189794765212,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g320_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2909.9,
+    134.0
+   ],
+   "yaw": -1.8218040697767197,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g321_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5684.5,
+    -2910.6,
+    134.0
+   ],
+   "yaw": 0.8053307481747041,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g322_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.4,
+    -2866.4,
+    134.0
+   ],
+   "yaw": 307.1234105166381,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g323_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2866.1,
+    136.5
+   ],
+   "yaw": 41.41374085084867,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g324_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.9,
+    -2866.4,
+    139.0
+   ],
+   "yaw": 238.57598783207303,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g325_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.9,
+    -2866.5,
+    141.5
+   ],
+   "yaw": 149.030865618776,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g326_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.7,
+    -2866.5,
+    134.0
+   ],
+   "yaw": 228.0946289037889,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g327_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.6,
+    -2866.1,
+    136.5
+   ],
+   "yaw": 313.85543726275256,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g328_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5683.0,
+    -2866.0,
+    139.0
+   ],
+   "yaw": 57.680122918825894,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g329_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5671.0,
+    -2820.3,
+    134.0
+   ],
+   "yaw": 305.8913854425727,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g330_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2820.6,
+    144.1
+   ],
+   "yaw": 203.8117889128312,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g331_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5681.9,
+    -2820.9,
+    134.0
+   ],
+   "yaw": 348.78107314764685,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g332_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5681.4,
+    -2821.2,
+    144.1
+   ],
+   "yaw": 166.32493762639305,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g333_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2774.8,
+    134.0
+   ],
+   "yaw": -3.99733925122249,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g334_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5678.6,
+    -2775.1,
+    134.0
+   ],
+   "yaw": -6.866517324491023,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g335_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5671.0,
+    -2728.7,
+    134.0
+   ],
+   "yaw": 278.5915529387028,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g336_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2728.6,
+    144.1
+   ],
+   "yaw": 142.47085116200302,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g337_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5681.9,
+    -2729.2,
+    134.0
+   ],
+   "yaw": 352.04828315541863,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g338_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2681.9,
+    134.0
+   ],
+   "yaw": 302.58568897883265,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g339_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.3,
+    -2682.0,
+    136.6
+   ],
+   "yaw": 160.94108796305667,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g340_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5671.4,
+    -2682.1,
+    139.2
+   ],
+   "yaw": 285.5618884207026,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g341_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2682.8,
+    141.8
+   ],
+   "yaw": 353.48829664759285,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g342_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.2,
+    -2681.9,
+    134.0
+   ],
+   "yaw": 118.75167406214257,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g343_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.4,
+    -2682.6,
+    136.6
+   ],
+   "yaw": 273.1260215743358,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g344_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5682.6,
+    -2682.5,
+    139.2
+   ],
+   "yaw": 195.44704332381974,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g345_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2637.6,
+    134.0
+   ],
+   "yaw": 341.979720737054,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g346_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2637.0,
+    143.1
+   ],
+   "yaw": 205.80831165290985,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g347_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5680.6,
+    -2637.0,
+    134.0
+   ],
+   "yaw": 159.8276263535771,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g348_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2956.3,
+    172.0
+   ],
+   "yaw": -8.393703529478177,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g349_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5684.1,
+    -2955.8,
+    172.0
+   ],
+   "yaw": 0.6462187567887963,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g350_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2912.5,
+    172.0
+   ],
+   "yaw": 304.50991466723264,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g351_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2912.2,
+    182.1
+   ],
+   "yaw": 185.51519824563704,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g352_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5682.0,
+    -2911.8,
+    172.0
+   ],
+   "yaw": 342.69083205406105,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g353_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5670.4,
+    -2868.1,
+    172.0
+   ],
+   "yaw": 111.06607951755223,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g354_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2867.8,
+    180.1
+   ],
+   "yaw": 156.21646367038244,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g355_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5680.2,
+    -2867.5,
+    172.0
+   ],
+   "yaw": 303.3017385084851,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g356_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5679.5,
+    -2867.6,
+    180.1
+   ],
+   "yaw": 66.33009764242551,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g357_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2818.4,
+    172.0
+   ],
+   "yaw": 0.11029257491138011,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g358_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5685.2,
+    -2818.8,
+    172.0
+   ],
+   "yaw": -7.579745304713566,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g359_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5671.6,
+    -2774.1,
+    172.0
+   ],
+   "yaw": 239.95262112058845,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g360_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2774.8,
+    174.5
+   ],
+   "yaw": 120.97105149341547,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g361_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5670.5,
+    -2774.5,
+    177.0
+   ],
+   "yaw": 328.4457267564327,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g362_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5671.2,
+    -2774.3,
+    179.5
+   ],
+   "yaw": 242.12317922523252,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g363_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.9,
+    -2774.6,
+    172.0
+   ],
+   "yaw": 16.449701321499482,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g364_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.8,
+    -2774.6,
+    174.5
+   ],
+   "yaw": 227.63174331352795,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g365_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5682.2,
+    -2774.1,
+    177.0
+   ],
+   "yaw": 42.60679818186111,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g366_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5683.0,
+    -2774.1,
+    179.5
+   ],
+   "yaw": 46.76613131956664,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g367_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5670.7,
+    -2728.5,
+    172.0
+   ],
+   "yaw": 112.84589779401095,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g368_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5670.8,
+    -2728.3,
+    182.1
+   ],
+   "yaw": 357.93976907163835,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g369_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5681.8,
+    -2729.1,
+    172.0
+   ],
+   "yaw": 311.47615179300976,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g370_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5671.1,
+    -2682.8,
+    172.0
+   ],
+   "yaw": 16.617545192673514,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g371_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5671.5,
+    -2682.9,
+    182.1
+   ],
+   "yaw": 171.98177610117642,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g372_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5681.2,
+    -2682.6,
+    172.0
+   ],
+   "yaw": 143.3872940068698,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g373_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5681.6,
+    -2682.9,
+    182.1
+   ],
+   "yaw": 149.67457423109073,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g374_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5629.1,
+    -2912.0,
+    58.0
+   ],
+   "yaw": 146.56239837997703,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g375_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2912.2,
+    60.6
+   ],
+   "yaw": 202.54763115774054,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g376_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2912.6,
+    63.2
+   ],
+   "yaw": 139.35539253131796,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g377_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.7,
+    -2912.7,
+    65.8
+   ],
+   "yaw": 49.565987846420036,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g378_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.7,
+    -2912.7,
+    58.0
+   ],
+   "yaw": 174.75815672652058,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g379_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.9,
+    -2912.5,
+    60.6
+   ],
+   "yaw": 155.58694263116362,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g380_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5616.9,
+    -2912.4,
+    63.2
+   ],
+   "yaw": 177.38716148018537,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g381_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5616.8,
+    -2912.1,
+    65.8
+   ],
+   "yaw": 279.0284049420827,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g382_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2867.3,
+    58.0
+   ],
+   "yaw": 208.28540003384222,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g383_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2867.6,
+    67.1
+   ],
+   "yaw": 335.3792717239079,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g384_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5619.5,
+    -2867.5,
+    58.0
+   ],
+   "yaw": 21.72190368994189,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g385_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2819.1,
+    58.0
+   ],
+   "yaw": 188.64926326630274,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g386_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5615.4,
+    -2818.8,
+    58.0
+   ],
+   "yaw": 171.0977115347383,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g387_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2774.7,
+    58.0
+   ],
+   "yaw": 3.8671652987788585,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g388_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2775.0,
+    68.1
+   ],
+   "yaw": 59.07349373592885,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g389_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5618.2,
+    -2774.8,
+    58.0
+   ],
+   "yaw": 26.75255639287945,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g390_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5618.5,
+    -2775.2,
+    68.1
+   ],
+   "yaw": 224.45596532144756,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g391_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2959.3,
+    96.0
+   ],
+   "yaw": 332.7043204986219,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g392_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5628.5,
+    -2959.9,
+    104.1
+   ],
+   "yaw": 74.94706045541962,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g393_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5619.5,
+    -2959.8,
+    96.0
+   ],
+   "yaw": 115.08791012835485,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g394_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5619.4,
+    -2959.7,
+    104.1
+   ],
+   "yaw": 56.57863250623074,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g395_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2910.2,
+    96.0
+   ],
+   "yaw": 184.5067809983405,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g396_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5614.7,
+    -2910.1,
+    96.0
+   ],
+   "yaw": 173.269802691936,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g397_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2866.3,
+    96.0
+   ],
+   "yaw": 319.2762751663407,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g398_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2866.9,
+    98.5
+   ],
+   "yaw": 83.16647353280428,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g399_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2866.6,
+    101.0
+   ],
+   "yaw": 235.77489381717066,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g400_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.6,
+    -2866.8,
+    103.5
+   ],
+   "yaw": 324.1955146036759,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g401_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5616.7,
+    -2866.4,
+    96.0
+   ],
+   "yaw": 195.04194847508288,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g402_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.8,
+    -2866.7,
+    98.5
+   ],
+   "yaw": 96.38100502046176,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g403_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.7,
+    -2866.3,
+    101.0
+   ],
+   "yaw": 185.3963620332308,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g404_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.0,
+    -2866.0,
+    103.5
+   ],
+   "yaw": 168.07350278637577,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g405_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5628.5,
+    -2820.9,
+    96.0
+   ],
+   "yaw": 323.8219240151078,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g406_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2821.2,
+    106.1
+   ],
+   "yaw": 359.76760420216976,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g407_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5618.2,
+    -2820.7,
+    96.0
+   ],
+   "yaw": 75.88236737613067,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g408_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5618.0,
+    -2820.4,
+    106.1
+   ],
+   "yaw": 218.40265693651017,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g409_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2775.2,
+    96.0
+   ],
+   "yaw": 187.29301878529378,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g410_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_bleach/StaticMeshes/ph_bleach.ph_bleach",
+   "group": "shop",
+   "pos": [
+    -5620.9,
+    -2774.7,
+    96.0
+   ],
+   "yaw": 178.15948547956515,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g411_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5629.6,
+    -2689.8,
+    96.0
+   ],
+   "yaw": 263.72283686195675,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g412_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2690.1,
+    106.1
+   ],
+   "yaw": 159.33938116897528,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g413_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5617.8,
+    -2690.3,
+    96.0
+   ],
+   "yaw": 125.99345070515558,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g414_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5617.7,
+    -2690.3,
+    106.1
+   ],
+   "yaw": 63.6789672517424,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g415_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2679.5,
+    96.0
+   ],
+   "yaw": 55.98159762075883,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g416_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2679.1,
+    106.1
+   ],
+   "yaw": 279.89280716410457,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g417_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5618.6,
+    -2679.3,
+    96.0
+   ],
+   "yaw": 136.27989918349763,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g418_0",
+   "mesh": "/Game/Dvor2007/Models43/ph_cleaner/StaticMeshes/ph_cleaner.ph_cleaner",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2638.2,
+    96.0
+   ],
+   "yaw": 179.94154576137305,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g419_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2610.8,
+    96.0
+   ],
+   "yaw": 270.10358831679156,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g420_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2610.9,
+    98.6
+   ],
+   "yaw": 115.66311082695327,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g421_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.5,
+    -2611.1,
+    101.2
+   ],
+   "yaw": 59.574408930373075,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g422_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.5,
+    -2611.0,
+    103.8
+   ],
+   "yaw": 204.1140556742724,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g423_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5616.8,
+    -2610.5,
+    96.0
+   ],
+   "yaw": 28.392822822765794,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g424_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.1,
+    -2611.1,
+    98.6
+   ],
+   "yaw": 347.791989287261,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g425_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.3,
+    -2611.2,
+    101.2
+   ],
+   "yaw": 258.1537243196038,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g426_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2958.8,
+    134.0
+   ],
+   "yaw": 321.8613017151001,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g427_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2959.1,
+    143.1
+   ],
+   "yaw": 244.3931099906861,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g428_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5619.6,
+    -2959.8,
+    134.0
+   ],
+   "yaw": 4.663620417516134,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g429_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5628.4,
+    -2910.7,
+    134.0
+   ],
+   "yaw": 181.82011440114113,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g430_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5615.5,
+    -2910.5,
+    134.0
+   ],
+   "yaw": 173.78814738726766,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g431_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5629.6,
+    -2867.1,
+    134.0
+   ],
+   "yaw": 173.21665813301226,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g432_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5629.3,
+    -2866.7,
+    144.1
+   ],
+   "yaw": 130.3204701100194,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g433_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5617.8,
+    -2866.7,
+    134.0
+   ],
+   "yaw": 216.04276916840283,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g434_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2821.9,
+    134.0
+   ],
+   "yaw": 121.08661393723514,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g435_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2822.1,
+    142.1
+   ],
+   "yaw": 345.40098356230527,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g436_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5620.0,
+    -2822.0,
+    134.0
+   ],
+   "yaw": 277.24946169215417,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g437_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2772.6,
+    134.0
+   ],
+   "yaw": 187.47424029681108,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g438_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5615.4,
+    -2773.2,
+    134.0
+   ],
+   "yaw": 184.4384545498797,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g439_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2689.5,
+    134.0
+   ],
+   "yaw": 153.8966419985158,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g440_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.3,
+    -2689.7,
+    136.5
+   ],
+   "yaw": 131.7860203584679,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g441_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2689.6,
+    139.0
+   ],
+   "yaw": 122.04001245943252,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g442_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2689.8,
+    141.5
+   ],
+   "yaw": 53.89016882007505,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g443_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.1,
+    -2690.1,
+    134.0
+   ],
+   "yaw": 275.15629594093446,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g444_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5616.9,
+    -2689.9,
+    136.5
+   ],
+   "yaw": 230.11044034318627,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g445_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5616.9,
+    -2690.0,
+    139.0
+   ],
+   "yaw": 94.01064702426658,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g446_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.3,
+    -2678.1,
+    134.0
+   ],
+   "yaw": 356.07956293056367,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g447_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.4,
+    -2677.9,
+    136.5
+   ],
+   "yaw": 219.78493886305012,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g448_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.1,
+    -2678.4,
+    139.0
+   ],
+   "yaw": 114.75298506658434,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g449_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2678.1,
+    141.5
+   ],
+   "yaw": 89.17894967490645,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g450_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5616.8,
+    -2678.0,
+    134.0
+   ],
+   "yaw": 110.23887165284371,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g451_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.3,
+    -2678.0,
+    136.5
+   ],
+   "yaw": 264.3201151332367,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g452_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.5,
+    -2678.0,
+    139.0
+   ],
+   "yaw": 28.325735912456842,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g453_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2452.8,
+    134.0
+   ],
+   "yaw": 281.6443913451008,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g454_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2452.8,
+    144.1
+   ],
+   "yaw": 19.691796180396636,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g455_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5618.0,
+    -2453.6,
+    134.0
+   ],
+   "yaw": 66.2731155791068,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g456_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2959.0,
+    172.0
+   ],
+   "yaw": 37.064267598428664,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g457_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2959.1,
+    182.1
+   ],
+   "yaw": 167.5730154844383,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g458_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5618.3,
+    -2958.9,
+    172.0
+   ],
+   "yaw": 112.63495245859255,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g459_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_c.goods_ussr_can_c",
+   "group": "shop",
+   "pos": [
+    -5618.2,
+    -2959.2,
+    182.1
+   ],
+   "yaw": 103.38625276080218,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g460_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2912.6,
+    172.0
+   ],
+   "yaw": 47.21166718676649,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g461_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2912.4,
+    174.6
+   ],
+   "yaw": 329.64024549439335,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g462_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2912.1,
+    177.2
+   ],
+   "yaw": 29.293730128610747,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g463_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2912.0,
+    179.8
+   ],
+   "yaw": 126.2042463278046,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g464_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.3,
+    -2912.3,
+    172.0
+   ],
+   "yaw": 244.32129841157177,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g465_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.6,
+    -2912.2,
+    174.6
+   ],
+   "yaw": 321.23364336729446,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g466_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.2,
+    -2912.1,
+    177.2
+   ],
+   "yaw": 161.20469529469543,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g467_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_a.goods_tins_fish_a",
+   "group": "shop",
+   "pos": [
+    -5617.3,
+    -2912.6,
+    179.8
+   ],
+   "yaw": 152.6281676852281,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g468_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5629.1,
+    -2866.9,
+    172.0
+   ],
+   "yaw": 232.49249360512908,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g469_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2867.6,
+    181.1
+   ],
+   "yaw": 100.49034115837652,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g470_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_meat.goods_tins_meat",
+   "group": "shop",
+   "pos": [
+    -5618.7,
+    -2867.7,
+    172.0
+   ],
+   "yaw": 157.12685943257608,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g471_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5629.3,
+    -2818.6,
+    172.0
+   ],
+   "yaw": 179.54919054889112,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g472_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_buckwheat.goods_ussr_buckwheat",
+   "group": "shop",
+   "pos": [
+    -5615.6,
+    -2818.5,
+    172.0
+   ],
+   "yaw": 177.8832819892254,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g473_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5628.7,
+    -2774.8,
+    172.0
+   ],
+   "yaw": 16.476245077502398,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g474_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2774.6,
+    182.1
+   ],
+   "yaw": 37.74386421962036,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g475_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5618.7,
+    -2774.4,
+    172.0
+   ],
+   "yaw": 74.81876881235684,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g476_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_a.goods_ussr_can_a",
+   "group": "shop",
+   "pos": [
+    -5617.8,
+    -2775.2,
+    182.1
+   ],
+   "yaw": 149.04194235656968,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g477_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2699.9,
+    172.0
+   ],
+   "yaw": 143.9218710047073,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g478_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2699.5,
+    180.1
+   ],
+   "yaw": 59.91951261097752,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g479_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5619.5,
+    -2699.9,
+    172.0
+   ],
+   "yaw": 236.36056809297554,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g480_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5620.2,
+    -2699.4,
+    180.1
+   ],
+   "yaw": 47.12649453597795,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g481_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2690.7,
+    172.0
+   ],
+   "yaw": 350.23700059480905,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g482_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5629.5,
+    -2691.0,
+    180.1
+   ],
+   "yaw": 59.388712897427105,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g483_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5620.1,
+    -2691.2,
+    172.0
+   ],
+   "yaw": 151.15129096697456,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g484_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5628.9,
+    -2681.5,
+    172.0
+   ],
+   "yaw": 235.17903985559752,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g485_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5628.8,
+    -2682.2,
+    180.1
+   ],
+   "yaw": 92.09915241181645,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g486_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5619.4,
+    -2681.6,
+    172.0
+   ],
+   "yaw": 47.22952553192292,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g487_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_milk.goods_tins_milk",
+   "group": "shop",
+   "pos": [
+    -5620.0,
+    -2681.9,
+    180.1
+   ],
+   "yaw": 234.79246298541509,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g488_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5629.3,
+    -2642.4,
+    172.0
+   ],
+   "yaw": 187.92837941758464,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g489_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_rice.goods_ussr_rice",
+   "group": "shop",
+   "pos": [
+    -5614.5,
+    -2642.7,
+    172.0
+   ],
+   "yaw": 174.85622379574144,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g490_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.0,
+    -2498.9,
+    172.0
+   ],
+   "yaw": 335.77336634687083,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g491_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5628.6,
+    -2499.0,
+    174.5
+   ],
+   "yaw": 86.3040943595935,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g492_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.2,
+    -2499.0,
+    177.0
+   ],
+   "yaw": 15.450056279281693,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g493_3",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2498.5,
+    179.5
+   ],
+   "yaw": 322.77781457708215,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g494_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.8,
+    -2499.2,
+    172.0
+   ],
+   "yaw": 63.891446034997834,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g495_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5617.9,
+    -2499.0,
+    174.5
+   ],
+   "yaw": 138.45930411393044,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g496_2",
+   "mesh": "/Game/Dvor2007/Models43/goods_tins/StaticMeshes/goods_tins_fish_b.goods_tins_fish_b",
+   "group": "shop",
+   "pos": [
+    -5616.8,
+    -2498.4,
+    177.0
+   ],
+   "yaw": 244.732243271021,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g497_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5629.4,
+    -2453.6,
+    172.0
+   ],
+   "yaw": 281.4219415166656,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g498_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5628.5,
+    -2453.7,
+    182.1
+   ],
+   "yaw": 121.68519782931966,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g499_0",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5618.3,
+    -2453.2,
+    172.0
+   ],
+   "yaw": 231.49449169056703,
+   "ground": false,
+   "collide": false
+  },
+  {
+   "id": "g500_1",
+   "mesh": "/Game/Dvor2007/Models43/goods_ussr/StaticMeshes/goods_ussr_can_b.goods_ussr_can_b",
+   "group": "shop",
+   "pos": [
+    -5618.7,
+    -2453.5,
+    182.1
+   ],
+   "yaw": 37.85123054432188,
+   "ground": false,
+   "collide": false
+  }
+ ],
+ "hide": [
+  {
+   "group": "cars",
+   "box": [
+    2510,
+    -3481,
+    80,
+    270,
+    130,
+    130
+   ],
+   "label": "^S15_Car_VAZ2104"
+  },
+  {
+   "group": "shop",
+   "label": "^S26_Gondola\\d(Base|Back|Upright\\d|Board\\d|Red\\d_-?\\d+)$"
+  },
+  {
+   "group": "shop",
+   "label": "^S26_BreadShelf(Base|Back|Upright\\d|Board\\d|Red\\d_-?\\d+)$"
+  }
+ ],
+ "remesh": [
+  {
+   "group": "cars",
+   "meshes": [
+    "/Game/Dvor2007/Models43/car_zaz968/StaticMeshes/car_zaz968.car_zaz968"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_zaz968$"
+  },
+  {
+   "group": "cars",
+   "meshes": [
+    "/Game/Dvor2007/Models43/car_niva2/StaticMeshes/car_niva2.car_niva2"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_niva2121$"
+  },
+  {
+   "group": "cars",
+   "meshes": [
+    "/Game/Dvor2007/Models43/car_izh_scan/StaticMeshes/car_izh_scan.car_izh_scan"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_izh2715_kabluk$"
+  },
+  {
+   "group": "cars",
+   "meshes": [
+    "/Game/Dvor2007/Models43/car_nexia/StaticMeshes/car_nexia.car_nexia"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_sedan_w124style$"
+  },
+  {
+   "group": "cars",
+   "meshes": [
+    "/Game/Dvor2007/Models43/car_moskvich/StaticMeshes/car_moskvich.car_moskvich"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "label": "^Car_Parked_02$"
+  },
+  {
+   "group": "yard",
+   "meshes": [
+    "/Game/Dvor2007/Models43/bench_soviet/StaticMeshes/bench_soviet.bench_soviet"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_Bench_0[12]$",
+   "skip": "^(Bench_A1|S21_ServiceBench)"
+  },
+  {
+   "group": "yard",
+   "meshes": [
+    "/Game/Dvor2007/Models43/trash_containers/StaticMeshes/trash_containers_a.trash_containers_a"
+   ],
+   "fit": "real",
+   "kmin": 0.5,
+   "kmax": 2.0,
+   "mesh": "^SM_Dumpster$"
+  },
+  {
+   "group": "flat",
+   "meshes": [
+    "/Game/Dvor2007/Models43/chair_soviet/StaticMeshes/chair_soviet.chair_soviet"
+   ],
+   "fit": "height",
+   "kmin": 0.9,
+   "kmax": 1.15,
+   "label": "^K_Chair_A$"
+  },
+  {
+   "group": "stairs",
+   "meshes": [
+    "/Game/Dvor2007/Models43/entrance_door/StaticMeshes/entrance_door.entrance_door"
+   ],
+   "fit": "height",
+   "kmin": 0.9,
+   "kmax": 1.1,
+   "label": "^S21_NeighbourDoor_\\d\\d$"
+  },
+  {
+   "group": "stairs",
+   "meshes": [
+    "/Game/Dvor2007/Models43/switchboard/StaticMeshes/switchboard.switchboard"
+   ],
+   "fit": "length",
+   "kmin": 0.6,
+   "kmax": 1.2,
+   "label": "^S7_ElPanel_N\\d+$"
+  },
+  {
+   "group": "shop",
+   "meshes": [
+    "/Game/Dvor2007/Models43/ms_bread_black/StaticMeshes/ms_bread_black.ms_bread_black"
+   ],
+   "fit": "fit",
+   "kmin": 0.7,
+   "kmax": 1.2,
+   "label": "^S26_Bread1_"
+  }
+ ],
+ "alias": [
+  {
+   "key": "wreck_a",
+   "mesh": "/Game/Dvor2007/Models43/car_niva/StaticMeshes/car_niva.car_niva",
+   "group": "outbreak"
+  },
+  {
+   "key": "wreck_b",
+   "mesh": "/Game/Dvor2007/Models43/car_zaz968/StaticMeshes/car_zaz968.car_zaz968",
+   "group": "outbreak"
+  },
+  {
+   "key": "flood",
+   "mesh": "/Game/Dvor2007/Models43/ph_flood/StaticMeshes/ph_flood_tripod.ph_flood_tripod",
+   "group": "outbreak",
+   "yaw": 0,
+   "scale": 1.35
+  },
+  {
+   "key": "crate",
+   "mesh": "/Game/Dvor2007/Models43/ms_crate/StaticMeshes/ms_crate.ms_crate",
+   "group": "outbreak",
+   "scale": 1.25
+  }
+ ]
+}

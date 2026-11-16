@@ -1,4 +1,5 @@
 #include "DvorPrologue.h"
+#include "DvorModels.h"
 #include "DvorTv.h"
 #include "DvorTitle.h"
 #include "DvorGore.h"
@@ -1336,7 +1337,16 @@ void UDvorPrologue::BuildStand(const FVector& Want,float Yaw,bool bCrates)
  const FLinearColor Pink(1.f,.36f,.62f),Milk(1.f,.86f,.92f),Hot(1.f,.16f,.48f);
  // stage 42: with the outbreak the bottles stand on crates spilled from the delivery van, not on a tasting table
  const float Top=bCrates?34.f:79.2f;
- if(bCrates)
+ if(bCrates&&FDvorModels::HasAlias(TEXT("crate")))
+ {
+  // stage 43: real plastic crates from the van, three turned upside down as a low table and one thrown on its side
+  const FString Crate=FDvorModels::Alias(TEXT("crate"),Cube);const float K=FDvorModels::AliasScale(TEXT("crate"),1.25f);
+  for(float Cx:{-50.5f,0.f,50.5f})if(AStaticMeshActor* T=Part(*Crate,FVector(Cx,0,Top-.5f),FRotator(0,Cx<0?3.f:Cx>0?-4.f:1.f,180),FVector(K),nullptr,Hot))
+  {T->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);T->GetStaticMeshComponent()->SetCollisionResponseToAllChannels(ECR_Block);}
+  Part(*Crate,FVector(150,-52,19.f),FRotator(0,24,90),FVector(K),nullptr,Hot);
+  Part(*Crate,FVector(-150,-78,0.f),FRotator(0,-35,0),FVector(K),nullptr,Hot);
+ }
+ else if(bCrates)
  {
   // two crates side by side (they block like a low table), one more thrown on its side, a few broken slats
   for(float Cx:{-52.f,52.f})if(AStaticMeshActor* T=Part(Cube,FVector(Cx,0,16.5f),FRotator(0,Cx<0?4.f:-6.f,0),FVector(.98f,.62f,.33f),Col,Hot))

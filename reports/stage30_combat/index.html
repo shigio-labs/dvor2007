@@ -25,7 +25,8 @@ code{background:#24272b;padding:1px 5px;border-radius:4px;font-size:14px}
 <h1>Этап 30: быстрый бой, подъезд, касса, двор</h1>
 <p class="sub">12 ноября 2026 · Unreal Engine 5.8 · проект Dvor2007. Все кадры ниже сняты в настоящей игре автотестами (1600×900), кроме раздела «Двор», где кадры из редактора.</p>
 
-<!-- s42top --><div class="note"><b>Самое новое — этап 42, вспышка во дворе:</b> <a href="#s42" style="color:inherit">огонь, аварии, кордон «Гармонии», сосед, которого ловят на глазах, фургон с «НЯ!» — было и стало</a>.</div><!-- /s42top -->
+<!-- s43top --><div class="note"><b>Самое новое — этап 43, хорошие модели вместо простых:</b> <a href="#s43" style="color:inherit">машины, скамейки, кордон, ящики у фургона, стеллажи магазина — было и стало</a>.</div><!-- /s43top -->
+<!-- s42top --><div class="note"><b>Этап 42, вспышка во дворе:</b> <a href="#s42" style="color:inherit">огонь, аварии, кордон «Гармонии», сосед, которого ловят на глазах, фургон с «НЯ!» — было и стало</a>.</div><!-- /s42top -->
 <!-- s38btop --><div class="note"><b>Этап 38б:</b> <a href="#s38b" style="color:inherit">шприц лежит в лапе енота, добивание ножом только по ослабленному врагу</a>. Перед ним — <a href="#s38" style="color:inherit">этап 38</a>: герой связан верёвками и сидит лицом к фурри, новый разговор из 22 реплик, ножка стула в голову зайцу на лестнице.</div><!-- /s38btop -->
 <!-- scantop --><div class="note"><b>Проба сканов Megascans:</b> <a href="#scan" style="color:inherit">спальня, подъезд и двор — было и стало на кадрах из игры</a>.</div><!-- /scantop -->
 <!-- raintop --><div class="note"><b>Дождь и звери на крышах:</b> <a href="#rain" style="color:inherit">круги в лужах, свет в струях, капли на объективе; почему враги появлялись на машинах</a>.</div><!-- /raintop -->
@@ -1933,6 +1934,205 @@ code{background:#24272b;padding:1px 5px;border-radius:4px;font-size:14px}
 <p>Новый сценарий «outbreak» в наборе автотестов: декорации на месте, первая волна ждёт сцену, сосед пойман и превращён, бутылка берётся с ящиков у фургона, вторая пара выбегает, громкоговоритель отвечает у огня и у кордона, никто из врагов не появился на крыше — 28 из 28. Полная регрессия: 37 сценариев, 759 проверок, не прошло 0. После регрессии в коде поправлены только тексты подсказок к двум настройкам; на этой последней сборке повторены «yard», «spots», «outbreak»: 59 из 59.</p>
 <p>Сцену я судил по кадрам и ролику, снятым с порога подъезда и с нескольких точек двора. Глазами игрока, на ходу и в драке, её ещё никто не видел — это остаётся вам.</p>
 <!-- /s42 -->
+<!-- s43 -->
+<h2 id="s43">Этап 43 (16 ноября): хорошие модели вместо простых</h2>
+<p>Вы написали: «у нас половина моделей очень простые, нужно прям реально хорошие модели и больше деталей», посмотрели подборку и ответили: «да в целом неплохие, только без мазни… в магазине товар тоже должен быть хорошие модели поставлены ну и можешь приступать». Потом попросили остановиться и сначала нарисовать карту игры, а после — «можешь пока приступать накладывать модели параллельно». Это сделано. Кадры «было» и «стало» сняты в игре с одних и тех же точек.</p>
+<div class="note"><b>Коротко.</b> В игре стоят 33 из скачанных моделей: семь машин двора и аварии, скамейки, мусорные баки, стол и обрезанные деревья во дворе; у кордона — бетонные блоки, конусы, прожектора на треногах, генератор, обгоревший остов; у фургона — настоящие ящики; в магазине — стеллажи вместо досок и пакеты с банками вместо коробок; в подъезде — двери соседей и щиток; на кухне — венский стул. Ни один уровень не изменён: всё ставится по таблице при запуске, а команда <code>dvor.models 0</code> в консоли возвращает игру как была. Цена — около 2% частоты кадров во дворе.</div>
+
+<h3>Двор: машины</h3>
+<div class="pair">
+<figure><img src="img/s43_van_was.jpg" alt=""><figcaption>Было: фургон развозки и розовые кубики</figcaption></figure>
+<figure><img src="img/s43_van_now.jpg" alt=""><figcaption>Стало: настоящий «каблучок», бутылки на ящиках</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_nexia_was.jpg" alt=""><figcaption>Было: седан в ряду</figcaption></figure>
+<figure><img src="img/s43_nexia_now.jpg" alt=""><figcaption>Стало: тот же ряд</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_moskvich_was.jpg" alt=""><figcaption>Было: машина у дальнего проезда</figcaption></figure>
+<figure><img src="img/s43_moskvich_now.jpg" alt=""><figcaption>Стало: «Москвич»</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_niva2_was.jpg" alt=""><figcaption>Было: «Нива»</figcaption></figure>
+<figure><img src="img/s43_niva2_now.jpg" alt=""><figcaption>Стало: «Нива»</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_zaz_was.jpg" alt=""><figcaption>Было: «Запорожец»</figcaption></figure>
+<figure><img src="img/s43_zaz_now.jpg" alt=""><figcaption>Стало: «Запорожец»</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_vaz2104_was.jpg" alt=""><figcaption>Было: «четвёрка» за кордоном</figcaption></figure>
+<figure><img src="img/s43_vaz2104_now.jpg" alt=""><figcaption>Стало: «четвёрка»</figcaption></figure>
+</div>
+
+<p>Заменены шесть машин в рядах: «каблучок» развозки, тёмно-синий седан, «Москвич», «Нива», «Запорожец» и «четвёрка». У новых настоящая ржавчина, грязь, резина и стёкла. Горящая машина и машина с сигнализацией оставлены прежними — вспышка красит и подсвечивает их по старой форме; обе «Волги» тоже: у скачанной оказалась чёрная дверь.</p>
+
+<h3>Двор: скамейки, стол, деревья</h3>
+<div class="pair">
+<figure><img src="img/s43_bench2_was.jpg" alt=""><figcaption>Было: скамейка на острове двора</figcaption></figure>
+<figure><img src="img/s43_bench2_now.jpg" alt=""><figcaption>Стало: скамейка с бетонными боковинами</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_picnic_was.jpg" alt=""><figcaption>Было: остров двора</figcaption></figure>
+<figure><img src="img/s43_picnic_now.jpg" alt=""><figcaption>Стало: стол на острове</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_tree_was.jpg" alt=""><figcaption>Было: газон у дома</figcaption></figure>
+<figure><img src="img/s43_tree_now.jpg" alt=""><figcaption>Стало: обрезанный тополь</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_bags_was.jpg" alt=""><figcaption>Было: урна у подъезда</figcaption></figure>
+<figure><img src="img/s43_bags_now.jpg" alt=""><figcaption>Стало: мешки у урны</figcaption></figure>
+</div>
+
+<p>Все скамейки двора — бетонные боковины с облезлой краской и деревянные рейки. Скамейку у подъезда с газетой и бутылкой не трогал: предметы на ней выставлены по высоте старой. На острове двора появился стол, у дома — два обрезанных тополя, у урны — мешки.</p>
+
+<h3>Вспышка</h3>
+<div class="pair">
+<figure><img src="img/s43_crash_was.jpg" alt=""><figcaption>Было: авария перед подъездом</figcaption></figure>
+<figure><img src="img/s43_crash_now.jpg" alt=""><figcaption>Стало: те же две машины — новые</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_cordon_was.jpg" alt=""><figcaption>Было: кордон</figcaption></figure>
+<figure><img src="img/s43_cordon_now.jpg" alt=""><figcaption>Стало: конусы и бетонный блок перед заграждением</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_cordon_side_was.jpg" alt=""><figcaption>Было: прожектор — мачта из цилиндров</figcaption></figure>
+<figure><img src="img/s43_cordon_side_now.jpg" alt=""><figcaption>Стало: прожектор на строительной треноге</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_behind_was.jpg" alt=""><figcaption>Было: за заграждением</figcaption></figure>
+<figure><img src="img/s43_behind_now.jpg" alt=""><figcaption>Стало: бетонный блок, рупор, тренога</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_crates_was.jpg" alt=""><figcaption>Было: бутылки «НЯ!» на розовых кубиках</figcaption></figure>
+<figure><img src="img/s43_crates_now.jpg" alt=""><figcaption>Стало: на пластиковых ящиках</figcaption></figure>
+</div>
+
+<figure><img src="img/s43_chassis_now.jpg" alt=""><figcaption>За кордоном: обгоревший остов</figcaption></figure>
+
+<ul>
+<li><b>Авария.</b> Две столкнувшиеся машины — новые «Нива» и «Запорожец».</li>
+<li><b>Кордон.</b> Полосатое заграждение осталось ваше; к нему добавились бетонные блоки, дорожные конусы, рупор на блоке, генератор и коробки у машины бригады. Прожектора теперь стоят на строительных треногах вместо мачт из цилиндров; свет идёт из их ламп.</li>
+<li><b>Ящики «НЯ!».</b> Бутылки стоят на трёх перевёрнутых пластиковых ящиках, ещё два валяются рядом. Раньше это были розовые кубики.</li>
+<li><b>За кордоном</b> лежит обгоревший остов машины — его видно сквозь заграждение.</li>
+<li><b>В мирном начале игры ничего этого нет:</b> блоки, конусы и остов появляются только вместе со вспышкой.</li>
+</ul>
+
+<h3>Магазин</h3>
+<div class="pair">
+<figure><img src="img/s43_shop_wide_was.jpg" alt=""><figcaption>Было: магазин от входа</figcaption></figure>
+<figure><img src="img/s43_shop_wide_now.jpg" alt=""><figcaption>Стало: стеллажи из сборных секций</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_shop_gondola_was.jpg" alt=""><figcaption>Было: стеллаж из досок</figcaption></figure>
+<figure><img src="img/s43_shop_gondola_now.jpg" alt=""><figcaption>Стало: стеллаж с ценниками, пакеты и банки</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_shop_aisle_was.jpg" alt=""><figcaption>Было: проход между стеллажами</figcaption></figure>
+<figure><img src="img/s43_shop_aisle_now.jpg" alt=""><figcaption>Стало: проход между стеллажами</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_shop_bread_was.jpg" alt=""><figcaption>Было: хлебная полка</figcaption></figure>
+<figure><img src="img/s43_shop_bread_now.jpg" alt=""><figcaption>Стало: хлебная полка, на средней — чёрный хлеб</figcaption></figure>
+</div>
+
+<p>Товар в магазине уже был моделями — сардины, молоко, яблоки, хлеб, пиво; простыми там были стеллажи из досок. Скачанный стеллаж оказался сборным: из стойки и полок собраны обе гондолы и хлебная полка, товар стоит на тех же высотах. Коробки с надписями (сахар, чай, макароны, печенье) остались: в первой пробе я заменил их мелкими пакетами, и полки стали беднее — вернул. Вместо этого в свободные промежутки на полках поставлено 501 новых предметов: консервы, сгущёнка, гречка, рис, бытовая химия, несколько бутылок вина. На средней хлебной полке лежит чёрный хлеб. Кассу, чай у кассы и холодильники с пивом и молоком не трогал: это сцена Саши и предметы, которые герой берёт.</p>
+
+<h3>Квартира и подъезд</h3>
+<div class="pair">
+<figure><img src="img/s43_flat_chair_was.jpg" alt=""><figcaption>Было: стул на кухне</figcaption></figure>
+<figure><img src="img/s43_flat_chair_now.jpg" alt=""><figcaption>Стало: венский стул</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_stairs_door_was.jpg" alt=""><figcaption>Было: дверь соседей</figcaption></figure>
+<figure><img src="img/s43_stairs_door_now.jpg" alt=""><figcaption>Стало: железная дверь</figcaption></figure>
+</div>
+
+<div class="pair">
+<figure><img src="img/s43_stairs_panel_was.jpg" alt=""><figcaption>Было: щиток — плоская коробка</figcaption></figure>
+<figure><img src="img/s43_stairs_panel_now.jpg" alt=""><figcaption>Стало: щиток со счётчиком</figcaption></figure>
+</div>
+
+<p>На кухне — венский стул, в подъезде — железные двери соседей и щиток со счётчиком. В квартире это пока всё: холодильник открывается, стол с компьютером и стул из сцены плена завязаны на игру, их модели менять нельзя без переделки сцен.</p>
+
+<h3>Что взято и что отложено</h3>
+<p>«Без мазни» я понял так: брать только чёткие модели, без размытых снимков и раскрашенных от руки. Из 59 скачанных в игре 33. Отложены: «Волга» (чёрная дверь), «семёрка» (странные тёмные панели), набор советской мебели (слишком грубый), фонари (не собраны по столбам), плита (идёт вместе с куском стены), красный холодильник (игровой открывается), автомат (у оружия в руках выверенные хваты), гаражи и кассовый узел (до них ещё не дошёл).</p>
+
+<h3>Марки</h3>
+<p>На шине «Нивы» читалась настоящая марка шин, на колпаке синего седана была заводская эмблема. Обе убраны: надпись закрашена ровной резиной и сглажена в рельефе, эмблема стёрта. Номера на машинах остались — это не товарные знаки. Мелкие заводские надписи на крышках багажников (например, у «Москвича») на кадрах не читаются; если хотите, сниму и их.</p>
+
+<h3>Цена</h3>
+<p>Замер в трёх точках двора во время вспышки, орда придержана: у горящей машины — 86 кадров в секунду (со старыми моделями 88); проезд вдоль дома, у кордона — 80 кадров в секунду (со старыми моделями 82); двор в длину, у фургона — 78 кадров в секунду (со старыми моделями 80). Новые модели стоят около 2% частоты кадров.</p>
+<p>На диске модели занимают 3,9 ГБ. Картинки мелких предметов ограничены по размеру вещи: у банки в десять сантиметров они 1024 точки, а не 4096. Машины со стёклами рисуются целиком, без упрощённых копий для дали, — это следующий шаг, если понадобится запас по частоте кадров.</p>
+
+<h3>Откуда модели</h3>
+<p>Только свободные библиотеки: Megascans (Fab, стандартная лицензия), Poly Haven (CC0) и Sketchfab (CC-BY 4.0 — автора нужно указать в титрах). Полный список — в файле <code>CREDITS_MODELS.md</code> в корне репозитория.</p>
+<table>
+<tr><th>Модель</th><th>Автор</th><th>Откуда</th><th>Лицензия</th></tr>
+<tr><td>Bleach Bottle</td><td>James Ray Cock</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Cardboard Box 01</td><td>Rahul Chaudhary</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Concrete Road Barrier</td><td>Amal Kumar</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Flood Lights</td><td>James Ray Cock</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Megaphone 01</td><td>Ethan Simon-Law</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Multi Cleaner 5 Litre</td><td>James Ray Cock</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Portable Generator</td><td>James Ray Cock</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Power Box 01</td><td>Rico Cilliers, Yann Kervran</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Wine Bottles 01</td><td>Rico Cilliers, Jurita Burger</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Wooden Picnic Table</td><td>Ulan Cabanilla</td><td>Poly Haven</td><td>CC0</td></tr>
+<tr><td>Black Bread</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Cardboard Boxes Pack</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Concrete Barrier</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Industrial Junkyard Vehicle Chassis Burned 01</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Plastic Crate</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Pruned Tree</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Traffic Cone</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>Trash Bag Pack</td><td>Quixel Megascans</td><td>Quixel Megascans (Fab)</td><td>Fab Standard License</td></tr>
+<tr><td>AZLH-2140 SL Moskvich</td><td>zhe_kan</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Daewoo - Nexia\Cielo</td><td>sMoKi</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Food Pack made in USSR</td><td>mafroz</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Good Old Niva</td><td>Ivaskiv Grigory</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Lada Niva</td><td>Greg McKechnie</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Modular Shelves</td><td>billionlioe</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Old Soviet Bench Rework</td><td>MrUnity</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Old Soviet Chair</td><td>shaqsh</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Pirozhok Scan Retopo (Free Scan)</td><td>Renafox</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Russian entrance door</td><td>Neo_minigan</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Soviet old tin cans milk, meat, fish</td><td>TwilightFox</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Switchboard USSR</td><td>AlexJJ</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>Trash can</td><td>bazz4r</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>VAZ-2104 FREE</td><td>sMoKi</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+<tr><td>ZAZ - 968М / Lowpoly</td><td>romunql</td><td>Sketchfab</td><td>CC-BY 4.0</td></tr>
+</table>
+
+
+<h3>Проверка</h3>
+<p>Новый сценарий «models» в наборе автотестов: модели включены, ни одна не потерялась, фургон вспышки находится и после замены, команда <code>dvor.models 0</code> убирает всё поставленное и возвращает прежние модели, обратно — ставит снова — 18 из 18. Полная регрессия с включёнными моделями: 38 сценариев, 777 проверок, не прошло 0.</p>
+
+<h3>Что не сделано</h3>
+<ul>
+<li>Холодильники и касса магазина, гаражи, фонари, почтовые ящики, перила — остались прежними.</li>
+<li>Комнаты квартиры почти не тронуты: мебель там завязана на сцены.</li>
+<li>У машин нет мятого железа: в аварии стоят целые модели, как и раньше.</li>
+<li>Замены держатся на таблице и включаются при запуске; в сами уровни они не записаны. Для сборки игры под Steam их нужно будет «запечь» в уровни — это отдельный шаг после вашей оценки.</li>
+</ul>
+<!-- /s43 -->
 <h2>Проверка</h2>
 <table>
 <tr><th>Сценарий</th><th>Результат</th></tr>

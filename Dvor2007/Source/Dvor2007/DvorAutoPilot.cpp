@@ -1,5 +1,6 @@
 #include "DvorAutoPilot.h"
 #include "DvorLook.h"
+#include "DvorModels.h"
 #include "DvorTv.h"
 #include "DvorCharacter.h"
 #include "DvorPrologue.h"
@@ -1362,6 +1363,7 @@ void ADvorAutoPilot::TickInteract(float RealDt)
    else if(K==TEXT("gun_kills"))N=P->GunKills;else if(K==TEXT("gun_spread"))N=P->CurrentSpreadDeg();else if(K==TEXT("gun_ads"))N=P->AdsW;
    else if(K==TEXT("gun_bloom"))N=P->GunBloom;else if(K==TEXT("gun_ammo"))N=P->Ammo;else if(K==TEXT("gun_reserve"))N=P->ReserveAmmo;
    else if(K==TEXT("gun_marks"))N=P->BulletMarks;else if(K==TEXT("gun_equipped"))N=P->bWeaponEquipped?1:0;else if(K==TEXT("gun_reload"))N=P->ReloadT;
+   else if(K==TEXT("gun_models"))N=FDvorModels::Applied;else if(K==TEXT("gun_models_placed"))N=FDvorModels::Placed;else if(K==TEXT("gun_models_hidden"))N=FDvorModels::Hidden;else if(K==TEXT("gun_models_remeshed"))N=FDvorModels::Remeshed;else if(K==TEXT("gun_models_missing"))N=FDvorModels::Missing;   // stage 43
    else if(K==TEXT("gun_look"))N=FDvorLook::Applied;else if(K==TEXT("gun_look_lamps"))N=FDvorLook::Lamps;   // realism trial
    else if(K==TEXT("gun_look_fog"))N=FDvorLook::FogDensityNow()*1000.f;else if(K==TEXT("gun_look_sky"))N=FDvorLook::SkyIntensityNow()*100.f;
    else if(K==TEXT("gun_look_start"))N=FDvorLook::FogStartNow();else if(K==TEXT("gun_look_indoor"))N=FDvorLook::Indoor*100.f;
